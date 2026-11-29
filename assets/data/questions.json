@@ -7565,7 +7565,7 @@
   "topic": "Temel İlk Yardım Bilgisi",
   "q": "İlk yardımın temel uygulamaları (KBK) hangileridir?",
   "options": [
-   "Koşma - Bağırma - Kaçma",
+   "Koşma - Bağırma - Kaçma, olay yerinden hızla uzaklaşma",
    "Koruma - Bildirme - Kurtarma",
    "Kesme - Bağlama - Kapatma",
    "Kaldırma - Bırakma - Koşma"
@@ -7586,7 +7586,7 @@
   "q": "'Koruma' aşamasında ne yapılır?",
   "options": [
    "Hasta hemen taşınır",
-   "İlaç verilir",
+   "Hastaya ağrı kesici ilaç verilir ve olay yerinden uzaklaştırılır",
    "Olay yerinde ek tehlikelere karşı güvenlik önlemi alınır",
    "Yaralı koşturulur"
   ],
@@ -7607,7 +7607,7 @@
   "options": [
    "Çok güçlü olmak",
    "Tıp eğitimi almış olmak",
-   "Hızlı koşmak",
+   "Hızlı koşmak ve yaralıyı hemen oradan taşımak",
    "Sakin, soğukkanlı ve bilgili olmak"
   ],
   "answer": 3,
@@ -7628,7 +7628,7 @@
    "Yaşam bulguları tehlikede olana (nefes almayan, ağır kanamalı)",
    "En çok bağıran yaralıya",
    "En yakındaki yaralıya",
-   "Çocuk olmayana"
+   "Çocuk olmayana, bağıran ve hareket eden yaralıya önce müdahale edilir"
   ],
   "answer": 0,
   "explanation": "Sessiz durumdaki, nefes almayan veya ağır kanaması olan yaralı önceliklidir; çok bağıranın durumu genelde daha az kritiktir.",
@@ -7665,7 +7665,7 @@
   "topic": "Değerlendirme ve ABC",
   "q": "Bilinç kontrolü nasıl yapılır?",
   "options": [
-   "Yaralıyı sarsarak",
+   "Yaralıyı sertçe sarsarak ve yüzüne su serperek",
    "Yanağına tokat atarak",
    "Omuzlarından hafifçe tutup 'İyi misiniz?' diye seslenerek",
    "Ayaklarını gıdıklayarak"
@@ -7686,7 +7686,7 @@
   "q": "ABC değerlendirmesinde 'A' (Airway) neyi ifade eder?",
   "options": [
    "Ateş ölçümü",
-   "Ayak nabzı",
+   "Ayak nabzının alınması ve kan basıncının ölçülmesi",
    "Ağrı kontrolü",
    "Hava yolunun açıklığı"
   ],
@@ -7708,7 +7708,7 @@
    "B: solunum (breathing), C: dolaşım/kalp (circulation)",
    "B: bacaklar, C: cilt",
    "B: bilinç, C: cilt rengi",
-   "B: basınç, C: cihaz"
+   "B: basınç ölçümü, C: cihaz bağlama (monitör) işlemleri"
   ],
   "answer": 0,
   "explanation": "B: solunumun varlığı ve yeterliliği; C: dolaşımın (kalp atışı, nabız) ve kanamanın değerlendirilmesidir.",
@@ -7728,7 +7728,7 @@
    "Baş yukarı kaldırılır",
    "Baş geriye, çene yukarı (baş-çene pozisyonu)",
    "Boyun sağa çevrilir",
-   "Hasta oturtulur"
+   "Hasta oturtulur ve başı öne eğilerek sırtına vurulur"
   ],
   "answer": 1,
   "explanation": "Bilinci kapalı hastada hava yolu, baş geriye çene yukarı (baş-çene) pozisyonu ile açılır.",
@@ -7746,7 +7746,7 @@
   "q": "Omurga (boyun) yaralanması şüphesinde hava yolu nasıl açılır?",
   "options": [
    "Baş iyice geriye atılır",
-   "Hasta oturtulur",
+   "Hasta hemen oturtulur ve başı geriye yatırılarak çene kaldırılır",
    "Baş hareket ettirilmeden sadece çene öne itilir (çene itme)",
    "Boyun sağa sola çevrilir"
   ],
@@ -7766,7 +7766,7 @@
   "q": "Solunum değerlendirmesi ne kadar sürede ve nasıl yapılır?",
   "options": [
    "1 dakikada, sadece nabızla",
-   "2 dakikada",
+   "En az 2 dakika boyunca yalnızca nabız sayarak",
    "30 saniyede, sadece gözle",
    "En fazla 10 saniyede bak-dinle-hisset yöntemiyle"
   ],
@@ -7788,7 +7788,7 @@
    "Yarı oturur (semi-fowler) pozisyon",
    "Yüzüstü yatış",
    "Tam sırtüstü",
-   "Baş aşağı"
+   "Baş aşağı, bacaklar yukarıda olacak şekilde yatırılır"
   ],
   "answer": 0,
   "explanation": "Solunum sıkıntısı olan bilinçli hastaya yarı oturur pozisyon verilir; bu solunumu kolaylaştırır.",
@@ -7808,7 +7808,7 @@
    "Sırtüstü düz yatış",
    "Koma (yan yatış) pozisyonu",
    "Oturur pozisyon",
-   "Yüzüstü"
+   "Yüzüstü, başı hafifçe yukarı kaldırılmış şekilde yatırılır"
   ],
   "answer": 1,
   "explanation": "Bilinci kapalı, solunumu olan hasta koma (yan yatış) pozisyonuna alınır; böylece kusma ve dilin hava yolunu tıkaması önlenir.",
@@ -7845,7 +7845,7 @@
   "topic": "Değerlendirme ve ABC",
   "q": "Şah damarından (karotis) nabız kontrolü nerede yapılır?",
   "options": [
-   "Bilekte",
+   "Bilekte, başparmak tarafındaki damar üzerinde ve dirsekte",
    "Şakakta",
    "Ayak bileğinde",
    "Boyunda, gırtlağın iki yanında"
@@ -7885,7 +7885,7 @@
   "topic": "Temel Yaşam Desteği",
   "q": "Solunumu olmayan bir yetişkinde temel yaşam desteğine ne zaman başlanır?",
   "options": [
-   "112 geldikten sonra",
+   "112 ekibi gelip değerlendirme yaptıktan sonra uygulanır",
    "Hemen, göğüs basısı ve suni solunum ile",
    "Sadece nabız yoksa, 5 dakika beklenir",
    "Hasta hastaneye ulaşınca"
@@ -7906,7 +7906,7 @@
   "q": "Yetişkinde kalp masajı (göğüs basısı) nereye uygulanır?",
   "options": [
    "Sol meme altına",
-   "Karın üstüne",
+   "Karın üstüne, göğüs kafesinin hemen altına ve sol yana",
    "Göğüs kemiğinin (iman tahtası) alt yarısının ortasına",
    "Köprücük kemiğine"
   ],
@@ -8045,7 +8045,7 @@
   "topic": "Temel Yaşam Desteği",
   "q": "Bebeklerde (0-1 yaş) göğüs basısı nasıl uygulanır?",
   "options": [
-   "İki elle",
+   "İki elle ve bütün gövde ağırlığıyla, 5 cm derinlikte",
    "İki parmak ile göğüs kemiğinin alt yarısına, yaklaşık 4 cm derinlikte",
    "Avuç içiyle",
    "Öne eğilip sırtına vurarak"
@@ -8065,7 +8065,7 @@
   "topic": "Otomatik Dış Defibrilatör (OED)",
   "q": "OED (otomatik dış defibrilatör) ne işe yarar?",
   "options": [
-   "Tansiyon ölçer",
+   "Tansiyonu ölçer ve kan şekerini otomatik olarak dengeler",
    "Kan şekeri ölçer",
    "Kalbin düzensiz ritmini elektrik şoku ile normale döndürmeye çalışır",
    "Solunum desteği sağlar"
@@ -8087,7 +8087,7 @@
   "options": [
    "Hastaya temas edilmelidir",
    "Islak bez örtülmelidir",
-   "Hasta tutulmalıdır",
+   "Hasta sabit kalması için sıkıca tutulmalıdır",
    "Kimse hastaya temas etmemelidir"
   ],
   "answer": 3,
@@ -8107,7 +8107,7 @@
   "options": [
    "Biri sağ köprücük kemiği altına, diğeri sol göğüs alt yan kısmına",
    "İkisi de karına",
-   "İkisi de sırta",
+   "İkisi de sırta, omuz kemiklerinin arasına yapıştırılır",
    "Biri alna biri karna"
   ],
   "answer": 0,
@@ -8128,7 +8128,7 @@
    "Sırtına sertçe vurulur",
    "Öksürmeye teşvik edilir, müdahale edilmez",
    "Karın iç basıncı uygulanır",
-   "Su içirilir"
+   "Boğazı rahatlatmak için bol su içirilir ve sırtına vurulur"
   ],
   "answer": 1,
   "explanation": "Etkili öksürük varsa hasta öksürmeye teşvik edilir; öksürük en etkili yöntemdir ve müdahale edilmez.",
@@ -8148,7 +8148,7 @@
    "Güçlü öksürük ve konuşabilme",
    "Sürekli hapşırma",
    "Konuşamama, nefes alamama, ellerle boğazı tutma ve morarma",
-   "Hafif öksürük"
+   "Hafif öksürük, rahat konuşma ve normal nefes alma"
   ],
   "answer": 2,
   "explanation": "Tam tıkanmada hasta konuşamaz, nefes alamaz, elleriyle boğazını tutar (evrensel işaret) ve giderek morarır.",
@@ -8188,7 +8188,7 @@
    "Göbek ile göğüs kemiği alt ucu arasına",
    "Göğüs kemiğine",
    "Kaburgaların üstüne",
-   "Sırta"
+   "Sırtın alt kısmına, bel omurlarının üzerine yönelik"
   ],
   "answer": 0,
   "explanation": "Karın iç basıncı, göbek ile göğüs kemiğinin alt ucu arasına, içe ve yukarı doğru basılarak uygulanır.",
@@ -8208,7 +8208,7 @@
    "Karın basıncı aynen uygulanır",
    "Sırta vuru yeterli, basınç göğüs kemiğine uygulanır",
    "Hiç müdahale edilmez",
-   "Hasta yatırılır"
+   "Hasta yatırılır ve karın bölgesine bası uygulanır"
   ],
   "answer": 1,
   "explanation": "Hamile ve şişmanlarda karın basıncı yerine göğüs kemiğine basınç uygulanır.",
@@ -8226,7 +8226,7 @@
   "q": "Tam tıkanan hasta bilincini kaybederse ne yapılır?",
   "options": [
    "Ayakları yukarı kaldırılır",
-   "Su içirilir",
+   "Su içirilir, sırtına vurulur ve ayakta tutulmaya devam edilir",
    "Sırtüstü yatırılır, 112 aranır (aranır) ve temel yaşam desteğine başlanır",
    "Ağzına parmak sokulur"
   ],
@@ -8267,7 +8267,7 @@
   "options": [
    "Sadece görülen cisim, tek parmakla yandan süpürülerek çıkarılır",
    "Körlemesine parmakla aranır",
-   "Sırta vurulur",
+   "Sırta vurularak ağızdan çıkması beklenir ve su içirilir",
    "Su ile yutturulur"
   ],
   "answer": 0,
@@ -8285,7 +8285,7 @@
   "topic": "Kanama ve Şok",
   "q": "Dış kanamada ilk müdahale nedir?",
   "options": [
-   "Kanayan yere tuz basılır",
+   "Kanayan yere tuz veya kahve basılarak kan durdurulur",
    "Temiz bir bezle doğrudan bölgeye basınç uygulanır",
    "Kanayan bölge aşağı indirilir",
    "Turnike her zaman ilk uygulanır"
@@ -8305,7 +8305,7 @@
   "topic": "Kanama ve Şok",
   "q": "Basınçlı sargıya rağmen kanama durmazsa ne yapılır?",
   "options": [
-   "Bez çıkarılır",
+   "Bez çıkarılıp yarayı kontrol edilir ve yeni bez konulur",
    "Kanayan bölgeye buz konulur ve basınç bırakılır",
    "Çıkarmadan üzerine ikinci bir bez konulup basınç artırılır",
    "Hasta yürütülür"
@@ -8347,7 +8347,7 @@
   "options": [
    "Kemiği tek olan bölgeye (üst kol veya uyluk), kanayan yerin üst kısmına",
    "Eklem üzerine",
-   "Dize",
+   "Dize veya dirseğe, kanayan yerin hemen üzerindeki eklem bölgesine",
    "Bileğe"
   ],
   "answer": 0,
@@ -8367,7 +8367,7 @@
   "options": [
    "Her 10 dakikada gevşetilir",
    "Uygulama saati not edilir ve hasta hızla hastaneye ulaştırılır",
-   "2 saat beklenir",
+   "Hiç dokunulmadan 2 saat beklenip daha sonra gevşetilir",
    "Turnike çıkarılır"
   ],
   "answer": 1,
@@ -8407,7 +8407,7 @@
   "options": [
    "Baş yukarı kaldırılır",
    "Yüzüstü yatırılır",
-   "Hasta oturtulur",
+   "Hasta oturtulur ve başı dik tutulup bacakları sarkıtılır",
    "Bacaklar yaklaşık 30 cm yukarı kaldırılır, baş düz tutulur"
   ],
   "answer": 3,
@@ -8426,7 +8426,7 @@
   "q": "İç kanama şüphesi olan hastaya ne yapılır?",
   "options": [
    "Ağızdan hiçbir şey verilmez, şok pozisyonu alınır ve 112 aranır",
-   "Ağızdan su verilir",
+   "Ağızdan su verilir ve hasta yürütülerek rahatlatılır",
    "Yürütülerek hareket ettirilir",
    "Sıcak tutulur ve yemek verilir"
   ],
@@ -8448,7 +8448,7 @@
    "Baş geriye atılır",
    "Baş öne eğilir ve burun kanatlarına parmakla basınç uygulanır",
    "Soğuk su içirilir",
-   "Hasta yatırılır"
+   "Hasta sırtüstü yatırılır ve başı geriye doğru yatırılır"
   ],
   "answer": 1,
   "explanation": "Burun kanamasında baş öne eğilir, burun kanatlarına 5-10 dakika basınç uygulanır; geriye atmak kanı yutağa kaçırır.",
@@ -8466,7 +8466,7 @@
   "q": "Kırık şüphesinde ilk yardımın temeli nedir?",
   "options": [
    "Kırık ucu düzeltilir",
-   "Hasta yürütülür",
+   "Hasta ayağa kaldırılıp yürütülerek kırığın yeri kontrol edilir",
    "Etkilenen bölge hareketsiz (tespit) edilir",
    "Bölgeye masaj yapılır"
   ],
@@ -8486,7 +8486,7 @@
   "q": "Açık kırıkta ek olarak ne yapılır?",
   "options": [
    "Kemik ucu içeri itilir",
-   "Hasta hemen taşınır",
+   "Kemik yerine itilir ve hasta hemen sedyeyle taşınır",
    "Sıcak kompres yapılır",
    "Yara temiz bezle örtülür, kemiğe dokunulmaz"
   ],
@@ -8507,7 +8507,7 @@
   "options": [
    "Baş-boyun-gövde ekseni bozulmadan hasta sabitlenir, hareket ettirilmez",
    "Hasta hemen ayağa kaldırılır",
-   "Hasta oturtulur",
+   "Hasta rahat etsin diye oturtulur ve başı yastıkla desteklenir",
    "Boyun masajı yapılır"
   ],
   "answer": 0,
@@ -8525,7 +8525,7 @@
   "topic": "Kırık, Çıkık ve Burkulma",
   "q": "Burkulma ve incinmelerde ilk uygulama nedir?",
   "options": [
-   "Sıcak kompres",
+   "Sıcak kompres uygulanır ve bölge yoğun şekilde masaj edilir",
    "Soğuk uygulama, bölgenin yukarı kaldırılması ve dinlendirilmesi",
    "Bölgeye sert masaj",
    "Hemen hareket ettirme"
@@ -8546,7 +8546,7 @@
   "q": "Kırık tespitinde atel hangi eklemleri kapsamalıdır?",
   "options": [
    "Sadece kırık bölge",
-   "Sadece üst eklem",
+   "Yalnızca kırığın üstündeki eklem ve bir komşu kemik",
    "Kırığın üstündeki ve altındaki eklemler",
    "Sadece alt eklem"
   ],
@@ -8586,7 +8586,7 @@
   "q": "Birinci derece yanığın özelliği nedir?",
   "options": [
    "Sadece kızarıklık ve ağrı",
-   "Su toplama (bül)",
+   "Su toplama (bül), derin doku hasarı ve hissizlik",
    "Derin doku hasarı",
    "Deride kömürleşme"
   ],
@@ -8608,7 +8608,7 @@
    "Sadece kızarıklık",
    "Su toplama (bül oluşumu)",
    "Kömürleşme",
-   "Hissizlik"
+   "Derinin kömürleşmesi ve tamamen hissizlik"
   ],
   "answer": 1,
   "explanation": "2. derece yanıkta deride su toplama (bül) görülür; büller patlatılmaz.",
@@ -8628,7 +8628,7 @@
    "Diş macunu sürülür",
    "Buz doğrudan konulur",
    "En az 10 dakika soğuk (akan) su tutulur",
-   "Yoğurt sürülür"
+   "Yoğurt, diş macunu veya tereyağı sürülerek serinletilir"
   ],
   "answer": 2,
   "explanation": "Yanık bölge en az 10 dakika soğuk akan suya tutulur; buz doğrudan konmaz, hiçbir madde sürülmez.",
@@ -8668,7 +8668,7 @@
    "Bölge bol suyla yıkanır ve kontamine giysiler çıkarılır",
    "Nötralize edici madde sürülür",
    "Bölge kapatılır",
-   "Isıtılır"
+   "Bölge ısıtılır ve kimyasal madde üzerine nötr bir krem sürülür"
   ],
   "answer": 0,
   "explanation": "Kimyasal yanıklarda bölge bol suyla yıkanır, kimyasal bulaşmış giysiler çıkarılır.",
@@ -8685,7 +8685,7 @@
   "topic": "Yanık ve Donma",
   "q": "Donma (soğuk ısırması) durumunda ne yapılmaz?",
   "options": [
-   "Yavaş ısıtılır",
+   "Hızla sıcak suya daldırılır ve ateşe yaklaştırılarak ısıtılır",
    "Donmuş bölge ovuşturulmaz ve karla sürülmez",
    "Hasta sıcak ortama alınır",
    "Hareketsiz tutulur"
@@ -8706,7 +8706,7 @@
   "q": "Elektrik çarpmasında ilk yapılacak iş nedir?",
   "options": [
    "Yaralıya hemen dokunmak",
-   "Su dökmek",
+   "Hastaya hemen dokunup üzerine su dökerek soğutmak",
    "Elektrik akımını kesmek / yalıtkan cisimle teması ayırmak",
    "Yaralıyı sarsmak"
   ],
@@ -8725,7 +8725,7 @@
   "topic": "Bilinç Bozuklukları",
   "q": "Bayılan (senkop) hastaya ne yapılır?",
   "options": [
-   "Ayağa kaldırılır",
+   "Hemen ayağa kaldırılıp yürütülerek ve su içirilerek",
    "Oturur pozisyonda tutulur",
    "Su yüzüne serpilir ve tokatlanır",
    "Sırtüstü yatırılıp bacakları yukarı kaldırılır, sıkan giysiler gevşetilir"
@@ -8747,7 +8747,7 @@
   "options": [
    "Ağzına kaşık, parmak veya sert cisim sokulmaz, su verilmez",
    "Çevresindeki sert cisimler uzaklaştırılır",
-   "Kafası korunur",
+   "Kafası ve vücudu korunur, çevresindeki tehlikeli eşyalar kaldırılır ve ağzına kaşık sokulur",
    "Nöbet süresi gözlenir"
   ],
   "answer": 0,
@@ -8765,7 +8765,7 @@
   "topic": "Bilinç Bozuklukları",
   "q": "Sara nöbeti sona erdiğinde hasta hangi pozisyona alınır?",
   "options": [
-   "Oturur",
+   "Oturur pozisyona alınıp sırtına yaslanması sağlanır",
    "Koma (yan yatış) pozisyonu",
    "Yüzüstü",
    "Ayağa kaldırılır"
@@ -8805,7 +8805,7 @@
   "topic": "Bilinç Bozuklukları",
   "q": "Göğüs ağrısı, nefes darlığı ve soğuk terleme ile seyreden kalp krizi şüphesinde ne yapılır?",
   "options": [
-   "Hasta yürütülür",
+   "Hasta yürütülerek rahatlatılır ve soğuk su içirilir",
    "Göğse soğuk uygulanır",
    "Ağrı kesici verilir",
    "Hasta yarı oturur pozisyona alınır, hareket ettirilmez ve 112 aranır"
@@ -8848,7 +8848,7 @@
    "Hastaya süt içirilir",
    "Ortam havalandırılır, hasta temiz havaya çıkarılır",
    "Pencereler kapatılır",
-   "Hasta uyutulur"
+   "Hasta dinlenmesi için uyutulur ve ortam kapalı tutulur"
   ],
   "answer": 1,
   "explanation": "Karbonmonoksit zehirlenmesinde önce ortam havalandırılır, hasta temiz havaya çıkarılır ve 112 aranır.",
@@ -8885,7 +8885,7 @@
   "topic": "Zehirlenme ve Diğer",
   "q": "Böcek (arı) sokmasında iğne görünüyorsa ne yapılır?",
   "options": [
-   "İğne içeride bırakılır",
+   "İğne içeride bırakılır ve bölgeye bastırılarak sıkılır",
    "Parmakla sıkılarak çıkarılır",
    "Üzerine kolonya dökülür",
    "Cımbızla deriye paralel tutularak çıkarılır"
@@ -8945,7 +8945,7 @@
   "topic": "Zehirlenme ve Diğer",
   "q": "Kulaktan veya burundan berrak sıvı / kan gelmesi (kafa travması sonrası) neyi düşündürür?",
   "options": [
-   "Sinüzit",
+   "Sinüzit veya kulak enfeksiyonu belirtisi, önemsenmez",
    "Normal durum",
    "Kafatası kırığı olasılığı",
    "Soğuk algınlığı"
@@ -8966,7 +8966,7 @@
   "q": "Suda boğulma durumunda sudan çıkarılan kişiye ilk müdahale nedir?",
   "options": [
    "Karnına basılarak su çıkarılır",
-   "Sıcak duş yaptırılır",
+   "Sıcak duş yaptırılır ve hasta ısıtılarak kendiliğinden toparlanması beklenir",
    "Ayaklarından sallanır",
    "ABC değerlendirilir, solunum yoksa temel yaşam desteğine başlanır"
   ],
@@ -8988,7 +8988,7 @@
    "Hasta serin ve gölge yere alınır, giysiler gevşetilir, vücut serinletilir",
    "Hasta sarılır ve sıcak tutulur",
    "Sıcak içecek verilir",
-   "Hasta yürütülür"
+   "Hasta yürütülür, bol sıcak içecek verilir ve giysileri sıkılaştırılır"
   ],
   "answer": 0,
   "explanation": "Sıcak çarpmasında hasta gölgeye alınır, giysiler gevşetilir, vücut ıslak bezlerle ve esintiyle serinletilir; bilinç açıksa sıvı verilir.",
@@ -9028,7 +9028,7 @@
    "Her durumda",
    "Hasta hafifse",
    "Yangın, patlama riski gibi yaşamı tehdit eden acil tehlike varsa",
-   "Yol uzunsa"
+   "Yol uzunsa, hasta sedyeye alınmadan hemen sürüklenir"
   ],
   "answer": 2,
   "explanation": "Sürükleme yalnızca yangın, patlama gibi acil tehlikelerde uygulanır; ayak bileklerinden tutularak yapılır.",
@@ -9047,7 +9047,7 @@
   "options": [
    "Sürüklenerek",
    "Baş aşağı",
-   "Kucakta",
+   "Kucakta ya da yerde sürüklenerek taşınır, başı geride bırakılır",
    "Sırta alınarak veya koluna girilerek"
   ],
   "answer": 3,
@@ -9067,7 +9067,7 @@
   "options": [
    "Gidecekleri yönün tersine (taşıyıcıların görebilmesi için)",
    "Her zaman ileri yönde",
-   "Yana dönük",
+   "Yana dönük, taşıyıcıların başı görmemesi için yatırılmış şekilde",
    "Fark etmez"
   ],
   "answer": 0,
@@ -9106,7 +9106,7 @@
   "q": "Rentek manevrası nedir?",
   "options": [
    "Hastayı sürükleme yöntemi",
-   "Suni solunum tekniği",
+   "Suni solunum ve kalp masajını birlikte uygulama tekniği",
    "Kazazedeyi araçtan baş-boyun-gövde eksenini koruyarak çıkarma tekniği",
    "Turnike bağlama tekniği"
   ],
@@ -9127,7 +9127,7 @@
   "options": [
    "Kesin tedavi etmek",
    "Ameliyat etmek",
-   "İlaç vermek",
+   "İlaç vermek, tanı koymak ve hastayı hızla iyileştirmek",
    "Yaşamı kurtarmak, durumun kötüleşmesini önlemek ve iyileşmeyi desteklemek"
   ],
   "answer": 3,
@@ -9147,7 +9147,7 @@
   "options": [
    "Hemen yaralıya dokunmak",
    "Olay yerinin güvenliğini sağlamak (kendisi, yaralı ve çevre için)",
-   "Yaralıyı taşımak",
+   "Yaralıyı hemen en yakın hastaneye taşımak ve kendini korumak",
    "Telefonla fotoğraf çekmek"
   ],
   "answer": 1,
@@ -9168,7 +9168,7 @@
    "Maske takması yeterli",
    "Hiçbir önlem gerekmez",
    "Mümkünse eldiven kullanmak, kan ve vücut sıvılarından korunmak",
-   "Sadece yıkanmak"
+   "Yalnızca müdahaleden sonra ellerini yıkamak; eldiven gerekmez"
   ],
   "answer": 2,
   "explanation": "Kan ve vücut sıvıları bulaş riski taşır; eldiven/engel kullanılır, sonrasında eller yıkanır.",
@@ -9206,7 +9206,7 @@
   "q": "112 aranırken verilmesi gereken bilgiler hangisidir?",
   "options": [
    "Olayın yeri, niteliği, yaralı sayısı ve durumu; telefon numarası",
-   "Sadece isim",
+   "Sadece arayanın ismi, yaşı ve açık adresi; olay anlatılmaz",
    "Sadece adres",
    "Sadece olay türü"
   ],
@@ -9227,7 +9227,7 @@
   "options": [
    "Önce kendisi kapatmalı",
    "Görevlinin yönlendirmelerini dinlemeli ve o kapatmadan kapatmamalı",
-   "Hızla kapatmalı",
+   "Hızla telefonu kapatıp yaralının başına dönmeli",
    "Beklemeden yaralıya dönmeli"
   ],
   "answer": 1,
@@ -9245,7 +9245,7 @@
   "topic": "Temel İlk Yardım Bilgisi",
   "q": "Birden çok yaralı varsa öncelik sıralamasına ne denir?",
   "options": [
-   "Taşıma",
+   "Taşıma önceliği; yaralıların ağırlığına göre sıralanması",
    "Bandajlama",
    "Triyaj (önceliklendirme)",
    "Sabitlenme"
@@ -9266,7 +9266,7 @@
   "q": "Triyajda en öncelikli müdahale edilecek yaralı hangisidir?",
   "options": [
    "Hafif sıyrıklı",
-   "Ağlayan",
+   "Ağlayan ve bağıran, hafif yaralı olanlar önce müdahale edilir",
    "Kırığı olan",
    "Solunumu veya kalbi duran, ağır kanamalı"
   ],
@@ -9286,7 +9286,7 @@
   "q": "İlk yardımın ABC'sinde 'A' neyi ifade eder?",
   "options": [
    "Airway: hava yolunun açıklığı",
-   "Ağrı",
+   "Ağrı seviyesinin ve yaralanma bölgesinin belirlenmesi",
    "Ayak",
    "Ateş"
   ],
@@ -9305,7 +9305,7 @@
   "topic": "Değerlendirme ve ABC",
   "q": "İlk yardımın ABC'sinde 'B' neyi ifade eder?",
   "options": [
-   "Baş",
+   "Başın ve boynun pozisyonunun değerlendirilmesi",
    "Breathing: solunum",
    "Bilek",
    "Bağırsak"
@@ -9325,7 +9325,7 @@
   "topic": "Değerlendirme ve ABC",
   "q": "İlk yardımın ABC'sinde 'C' neyi ifade eder?",
   "options": [
-   "Cam",
+   "Cam kırıklarının ve çevredeki tehlikelerin kontrolü ve temizliği",
    "Camgöbeği",
    "Circulation: dolaşım (kalp atımı/kanama kontrolü)",
    "Cilt"
@@ -9347,7 +9347,7 @@
   "options": [
    "Başı öne eğmek",
    "Karnına basmak",
-   "Yana çevirmek",
+   "Yana çevirip başı öne eğerek hava yolunu açmak",
    "Başı geriye alıp çeneyi kaldırmak (baş geri-çene yukarı)"
   ],
   "answer": 3,
@@ -9385,7 +9385,7 @@
   "topic": "Değerlendirme ve ABC",
   "q": "Bak-dinle-hisset yönteminde ne yapılır?",
   "options": [
-   "Nabız sayılır",
+   "Nabız sayılır, tansiyon ölçülür ve göz bebekleri kontrol edilir",
    "Göğüs hareketi izlenir, solunum sesi dinlenir ve soluk yanakta hissedilir",
    "Kan basıncı ölçülür",
    "Ağız içine bakılır"
@@ -9405,7 +9405,7 @@
   "topic": "Değerlendirme ve ABC",
   "q": "Bilinci kapalı ama solunumu olan yaralıya verilecek pozisyon nedir?",
   "options": [
-   "Yüzüstü yatış",
+   "Yüzüstü yatış, başı yastıkla yükseltilmiş şekilde",
    "Sırtüstü bacaklar yukarı",
    "Koma (yan yatış) pozisyonu",
    "Oturur pozisyon"
@@ -9426,7 +9426,7 @@
   "q": "Koma pozisyonunun amacı nedir?",
   "options": [
    "Kanamayı durdurmak",
-   "Ateşi düşürmek",
+   "Hastanın ateşini düşürüp kan dolaşımını hızlandırmak",
    "Kırığı sabitlemek",
    "Kusma halinde hava yolunun tıkanmasını önlemek"
   ],
@@ -9448,7 +9448,7 @@
    "Nabız almak",
    "Omuzdan hafifçe sarsıp sesli sormak: 'İyi misiniz?'",
    "Yüzüne su dökmek",
-   "Tokatlamak"
+   "Yüzüne sert şekilde tokat atarak tepki almaya çalışmak"
   ],
   "answer": 1,
   "explanation": "Önce sözlü ve hafif dokunsal uyaranla bilinç değerlendirilir.",
@@ -9507,7 +9507,7 @@
   "options": [
    "Yüzde tek taraflı kayma, kolda güçsüzlük, konuşma bozukluğu",
    "İki taraflı kaşıntı",
-   "Sadece ateş",
+   "Sadece ateş, öksürük ve genel halsizlik belirtileri",
    "Sadece hapşırık"
   ],
   "answer": 0,
@@ -9527,7 +9527,7 @@
   "options": [
    "Bekleyip gözlemlemek",
    "Hemen 112'yi aramak; belirti başlama saatini not etmek",
-   "Yürütmek",
+   "Hastayı yürütüp serin yerde dinlendirmek ve su içirmek",
    "Yemek yedirmek"
   ],
   "answer": 1,
@@ -9545,7 +9545,7 @@
   "topic": "Bilinç Bozuklukları",
   "q": "Diyabetlide kan şekeri düşüklüğünde (hipoglisemi) belirti nedir?",
   "options": [
-   "Sadece uyku",
+   "Sadece aşırı uyku hali, iştah artışı ve ciltte kızarıklık",
    "Sadece ateş",
    "Titreme, soğuk ter, huzursuzluk, bilinç değişikliği",
    "Sadece burun kanaması"
@@ -9565,7 +9565,7 @@
   "topic": "Bilinç Bozuklukları",
   "q": "Bilinci açık hipoglisemili hastaya ne verilir?",
   "options": [
-   "Su",
+   "Bol su ve bir miktar tuzlu içecek",
    "Hiçbir şey",
    "Tuzlu ayran",
    "Şekerli gıda/içecek (şeker, meyve suyu)"
@@ -9588,7 +9588,7 @@
    "Solunum yoluna kaçma (aspirasyon) ve boğulma riski",
    "Hiçbir risk",
    "Sindirim sorunu",
-   "Alerji"
+   "Alerji ve ciltte kızarıklık, midede yanma riski"
   ],
   "answer": 0,
   "explanation": "Bilinç kapalıyken yutma refleksi çalışmaz; verilen şey akciğere kaçar.",
@@ -9605,7 +9605,7 @@
   "topic": "Bilinç Bozuklukları",
   "q": "Bayılma (senkop) durumunda yapılması gereken nedir?",
   "options": [
-   "Ayağa kaldırmak",
+   "Hemen ayağa kaldırmak ve yürüterek açık havaya çıkarmak",
    "Sırtüstü yatırıp bacakları 30 cm yükseltmek, sıkı giysileri gevşetmek",
    "Yüzüne tokat atmak",
    "Kucaklayıp taşımak"
@@ -9646,7 +9646,7 @@
   "q": "Epilepsi nöbeti ne zaman 112'yi aramayı gerektirir?",
   "options": [
    "Her zaman gerekmez",
-   "Hiçbir zaman",
+   "Hiçbir zaman gerekmez, nöbetler her durumda kendiliğinden geçer",
    "Sadece geceyse",
    "Nöbet 5 dakikadan uzun sürerse, arka arkaya gelirse veya yaralanma varsa"
   ],
@@ -9685,7 +9685,7 @@
   "topic": "Zehirlenme ve Diğer",
   "q": "Gıda zehirlenmesi belirtileri hangisidir?",
   "options": [
-   "Sadece ateş",
+   "Sadece yüksek ateş, öksürük ve burun akıntısı",
    "Bulantı, kusma, ishal, karın ağrısı",
    "Sadece saç dökülmesi",
    "Sadece kulak çınlaması"
@@ -9706,7 +9706,7 @@
   "q": "Karbonmonoksit zehirlenmesinde (soba gazı) ilk yapılacak nedir?",
   "options": [
    "Hastayı yıkamak",
-   "Süt içirmek",
+   "Süt içirmek ve kişiyi kapalı ortamda dinlendirmek",
    "Ortamı havalandırıp kişiyi temiz havaya çıkarmak ve 112'yi aramak",
    "Ayakta yürütmek"
   ],
@@ -9725,7 +9725,7 @@
   "topic": "Zehirlenme ve Diğer",
   "q": "Karbonmonoksit zehirlenmesinin tipik belirtisi nedir?",
   "options": [
-   "Mavi dil",
+   "Mavi dil, yüzde solukluk ve aşırı terleme belirtileri",
    "Siyah dışkı",
    "Sarı cilt",
    "Baş ağrısı, baş dönmesi, bulantı, yüzde kiraz kırmızısı renk"
@@ -9768,7 +9768,7 @@
    "Hafif kızarıklık",
    "Dilde/boğazda şişme, nefes darlığı, yaygın döküntü (anaflaksi belirtileri)",
    "Hafif kaşıntı",
-   "Hafif ağrı"
+   "Hafif ağrı, sokma yerinde kızarıklık ve kısa süreli kaşıntı"
   ],
   "answer": 1,
   "explanation": "Anaflaksi belirtileri (nefes darlığı, yüz/dil şişmesi) hayatidir; 112 aranır.",
@@ -9806,7 +9806,7 @@
   "q": "Kuduz şüpheli hayvan ısırığında ilk yardım nedir?",
   "options": [
    "Sadece krem sürmek",
-   "Tuz basmak",
+   "Yaraya tuz basmak ve sağlık kuruluşuna gitmeden beklemek",
    "Sarmak ve unutmak",
    "Yarayı bol su ve sabunla 15 dakika yıkamak ve sağlık kuruluşuna başvurmak"
   ],
@@ -9827,7 +9827,7 @@
   "options": [
    "Temel yaşam desteğine (kalp masajı + suni solunum) başlamak",
    "Karnına bastırıp su çıkarmak",
-   "Isıtıp beklemek",
+   "Isıtıp 112 gelene kadar beklemek, solunum desteğine başlamamak",
    "Ayaklarından sallamak"
   ],
   "answer": 0,
@@ -9866,7 +9866,7 @@
   "q": "Atardamar (arter) kanamasının özelliği nedir?",
   "options": [
    "Koyu renkli, yavaş akar",
-   "Sızıntı şeklinde",
+   "Sızıntı şeklinde, yavaş, koyu renkli ve düzenli akış",
    "Kesik kesik, kalp atımıyla uyumlu fışkırır tarzda, açık kırmızı renkli",
    "Kendiliğinden durur"
   ],
@@ -9886,7 +9886,7 @@
   "q": "Toplardamar (ven) kanamasının özelliği nedir?",
   "options": [
    "Fışkırır tarzda",
-   "Açık pembe",
+   "Açık pembe, fışkırır tarzda ve kesik kesik akış şeklinde",
    "Sızıntı gibi",
    "Koyu kırmızı, sürekli ve düzenli akış şeklinde"
   ],
@@ -9906,7 +9906,7 @@
   "q": "Kılcal damar kanamasının özelliği nedir?",
   "options": [
    "Sızıntı şeklinde, yüzeyden yavaş sızar ve genelde kendiliğinden durur",
-   "Fışkırır",
+   "Fışkırır tarzda, kesik kesik ve çok miktarda kan kaybettirir",
    "Kesik kesik",
    "Hayati tehlike"
   ],
@@ -9928,7 +9928,7 @@
    "Turnike uygulamak",
    "Temiz bir bezle yara üzerine doğrudan baskı yapmak",
    "Yarayı yıkamak",
-   "Kanı silmek"
+   "Kanı sürekli silerek yaranın durumunu görmek ve kanamayı izlemek"
   ],
   "answer": 1,
   "explanation": "İlk müdahale temiz bezle doğrudan baskıdır.",
@@ -9946,7 +9946,7 @@
   "q": "Baskı ile durmayan ve bez kana doyan kanamada ne yapılır?",
   "options": [
    "Bezi çıkarıp yenisini koymak",
-   "Baskıyı bırakmak",
+   "Baskıyı bırakıp bezi çıkararak yeni bez ile sarmak",
    "Islanan bezi çıkarmadan üzerine ikinci bez koyup baskıya devam etmek",
    "Yarayı açık bırakmak"
   ],
@@ -9967,7 +9967,7 @@
   "options": [
    "Uzvun aşağı sarkıtılması",
    "Sıcak uygulama",
-   "Uzva masaj",
+   "Uzva sert masaj yaparak kan dolaşımını hızlandırmak",
    "Kanayan uzvun kalp seviyesinden yukarı kaldırılması"
   ],
   "answer": 3,
@@ -10028,7 +10028,7 @@
    "Başı geriye atmak",
    "Burna pamuk tıkamak",
    "Başı hafif öne eğip burun kanatlarını 10-15 dk sıkıştırmak",
-   "Yüzüstü yatırmak"
+   "Yüzüstü yatırmak ve başı geriye yatırarak soğuk uygulamak"
   ],
   "answer": 2,
   "explanation": "Baş öne eğilir, burun kanatları 10-15 dk sıkıştırılır; geriye atmak kanı genze kaçırır.",
@@ -10066,7 +10066,7 @@
   "q": "Şokun belirtileri hangisidir?",
   "options": [
    "Soluk-soğuk-nemli cilt, hızlı ve zayıf nabız, huzursuzluk, susuzluk hissi",
-   "Sadece ateş",
+   "Sadece yüksek ateş, kızarık ve sıcak cilt ve yavaş nabız",
    "Sadece öksürük",
    "Sadece döküntü"
   ],
@@ -10085,7 +10085,7 @@
   "topic": "Kanama ve Şok",
   "q": "Şoktaki kişiye ağızdan su/yiyecek verilir mi?",
   "options": [
-   "Evet, bol su",
+   "Evet, bol su ve tuzlu içecekler verilerek susuzluk giderilir",
    "Sadece şekerli su",
    "Hayır; hiçbir şey verilmez",
    "Sadece çorba"
@@ -10105,7 +10105,7 @@
   "topic": "Kanama ve Şok",
   "q": "Yaraya saplanmış cisim (bıçak, cam) varsa ne yapılır?",
   "options": [
-   "Cismi çıkarmak",
+   "Cismi hemen çekip çıkarmak ve yarayı sıkıca sarmak",
    "Cismi derine itmek",
    "Cismi oynatmak",
    "Cismi çıkarmadan etrafını destekleyerek sabitlemek ve 112'yi aramak"
@@ -10145,7 +10145,7 @@
   "topic": "Kanama ve Şok",
   "q": "Kafa derisi kanamalarının özelliği ve müdahalesi nedir?",
   "options": [
-   "Az kanar",
+   "Az kanar ve kendiliğinden hemen durur, müdahale gerekmez",
    "Çok kanar; temiz bezle doğrudan baskı uygulanır",
    "Basılmaz",
    "Sıcak tutulur"
@@ -10206,7 +10206,7 @@
   "q": "Bandaj uygulamasının amacı nedir?",
   "options": [
    "Yarayı korumak, kanamayı kontrol etmek ve ateli sabitlemek",
-   "Süslemek",
+   "Süslemek ve yaranın görünümünü güzelleştirmek amacıyla",
    "Ağrıyı tamamen kesmek",
    "Yarayı iyileştirmek"
   ],
@@ -10248,7 +10248,7 @@
    "Parmak kesiklerinde",
    "Burun kanamasında",
    "Kol kırığı/çıkığında kolu vücuda desteklemek için",
-   "Göz yarasında"
+   "Göz yarasında gözü kapatıp başı sabitlemek için"
   ],
   "answer": 2,
   "explanation": "Üçgen askı, kol ve ön kol yaralanmalarında uzvu destekler.",
@@ -10288,7 +10288,7 @@
    "Toprak/paslı cisimle oluşan derin ve kirli yaralar, hayvan ısırıkları",
    "Temiz kağıt kesikleri",
    "Sadece sıyrıklar",
-   "Hiçbiri"
+   "Hiçbiri, tetanos yalnızca temiz kesiklerde ve yanıklarda görülür"
   ],
   "answer": 0,
   "explanation": "Kirli, derin, toprak/pas temaslı yaralar ve ısırıklar tetanos riski taşır; aşı durumu sorgulanır.",
@@ -10307,7 +10307,7 @@
   "options": [
    "Sadece kaşıntı",
    "Ağrı, şişlik, şekil bozukluğu, hareket kısıtlılığı ve hassasiyet",
-   "Sadece üşüme",
+   "Sadece üşüme, ateş ve genel halsizlik belirtileri",
    "Sadece terleme"
   ],
   "answer": 1,
@@ -10326,7 +10326,7 @@
   "q": "Atel uygulamasında kural nedir?",
   "options": [
    "Sadece kırık bölgesi sabitlenir",
-   "Sadece yumuşak sargı",
+   "Sadece yumuşak sargı ile kırık yeri sıkıca sarılır",
    "Sadece parmak sabitlenir",
    "Kırık yerinin altındaki ve üstündeki eklemler de sabitlenir"
   ],
@@ -10348,7 +10348,7 @@
    "Kanama kontrolü + steril örtüyle kapatma + olduğu gibi sabitleme ve 112",
    "Kemiği içeri itmek",
    "Düzeltmek",
-   "Çekmek"
+   "Kemiği çekip yerine oturtmak ve sıkıca sarmak, hasta sedyeyle taşınır"
   ],
   "answer": 0,
   "explanation": "Açık kırıkta kemik itilmez; kanama baskılanır, yara örtülür, uzuv sabitlenir, 112 aranır.",
@@ -10385,7 +10385,7 @@
   "topic": "Kırık, Çıkık ve Burkulma",
   "q": "Omurga şüpheli yaralıyı taşımak gerekirse nasıl taşınır?",
   "options": [
-   "Tek kişi kucakta",
+   "Tek kişi kucakta, başı omuza yaslanmış şekilde taşınır",
    "Battaniyeyle sarkıtarak",
    "Baş-boyun-gövde ekseni korunarak sert sedyeyle ve düz kütük gibi çevirerek",
    "Koltuk altlarından çekerek"
@@ -10407,7 +10407,7 @@
   "options": [
    "Eklemi yerine oturtmaya çalışmak",
    "Egzersiz",
-   "Masaj",
+   "Çıkık eklemi masaj yaparak ve çekerek yerine oturtmak",
    "Çıkık eklemi bulunduğu pozisyonda sabitlemek ve sağlık kuruluşuna götürmek"
   ],
   "answer": 3,
@@ -10428,7 +10428,7 @@
    "Dinlendirme, soğuk uygulama, elastik bandaj ve uzvu kalpten yüksekte tutma",
    "Sıcak kompres",
    "Yürümeye devam",
-   "Masaj"
+   "Bölgeyi sıcak sarmak, yoğun masaj yapmak ve yürütmek"
   ],
   "answer": 0,
   "explanation": "Burkulmada dinlendirme + soğuk + bandaj + yüksekte tutma uygulanır; sıcak ilk gün yapılmaz.",
@@ -10447,7 +10447,7 @@
   "options": [
    "Ayağa kaldırıp yürütmek",
    "Hareket ettirmeden olduğu pozisyonda tutmak ve 112'yi aramak",
-   "Bacağı çekmek",
+   "Bacağı düzeltmek için çekip hastayı hemen ayağa kaldırmak",
    "Oturur yapmak"
   ],
   "answer": 1,
@@ -10488,7 +10488,7 @@
    "İçi su dolu kabarcıklar (bül) ve şiddetli ağrı",
    "Sadece kızarıklık",
    "Deri siyahlaşır",
-   "Ağrısız"
+   "Ağrısız, yalnızca kızarıklık ve deride hafif soyulma"
   ],
   "answer": 0,
   "explanation": "2. derece yanıkta büller ve şiddetli ağrı vardır.",
@@ -10526,7 +10526,7 @@
   "q": "Isı yanığında ilk yardımın ilk adımı nedir?",
   "options": [
    "Diş macunu sürmek",
-   "Buz koymak",
+   "Yanığın üzerine doğrudan buz koyup sarmak",
    "Yanık bölgeyi en az 10-15 dakika musluk (serin) suyla soğutmak",
    "Bülleri patlatmak"
   ],
@@ -10547,7 +10547,7 @@
   "options": [
    "Nötralize etmeye çalışmak",
    "Krem sürmek",
-   "Kurulamak",
+   "Kuru bezle kurulamak ve bölgeye krem sürmek",
    "Bol suyla en az 15-20 dakika yıkamak ve bulaşmış giysileri çıkarmak"
   ],
   "answer": 3,
@@ -10727,7 +10727,7 @@
   "options": [
    "Bir elin ayası göğüs ortasına, diğer el üzerine; kollar düz, omuzlar üstte",
    "Parmak uçlarıyla",
-   "Yumrukla",
+   "Yumrukla göğse vurarak ve kollar bükük şekilde",
    "Tek parmakla"
   ],
   "answer": 0,
@@ -10766,7 +10766,7 @@
   "q": "Suni solunum vermek istemeyen/veremeyen ilk yardımcı ne yapmalıdır?",
   "options": [
    "Hiçbir şey yapmamalı",
-   "Sadece beklemeli",
+   "Sadece beklemeli ve 112 ekibinin gelmesini izlemeli",
    "Kesintisiz sadece kalp masajı (hands-only CPR) yapmalı",
    "Koma pozisyonu verip gitmeli"
   ],
@@ -10808,7 +10808,7 @@
    "İki parmakla (orta ve yüzük) meme başları hizasının bir parmak altına",
    "İki el ayasıyla",
    "Yumrukla",
-   "Topukla"
+   "Tek elin topuğuyla ve tüm vücut ağırlığıyla göğse bastırarak"
   ],
   "answer": 0,
   "explanation": "Bebekte iki parmakla, meme ucu hizasının bir parmak altına basılır.",
@@ -10825,7 +10825,7 @@
   "topic": "Temel Yaşam Desteği",
   "q": "Bebeklerde kalp masajı derinliği yaklaşık kaçtır?",
   "options": [
-   "1 cm",
+   "Yaklaşık 1 cm, göğsün yalnızca yüzeysel olarak bastırılması",
    "Göğüs yüksekliğinin 1/3'ü (yaklaşık 4 cm)",
    "8 cm",
    "10 cm"
@@ -10847,7 +10847,7 @@
   "options": [
    "Kalp masajına devam",
    "Hastayı kaldırmak",
-   "Hastayı tutmak",
+   "Hastayı sıkıca tutarak hareket etmesini engellemek",
    "Kimse hastaya dokunmamalı ('temas yok') ve komutlara uyulmalı"
   ],
   "answer": 3,
@@ -10866,7 +10866,7 @@
   "q": "OED pedleri (elektrotları) yetişkinde nereye yapıştırılır?",
   "options": [
    "Biri sağ köprücük kemiği altına, diğeri sol meme altı-koltuk altı hizasına",
-   "İkisi de karna",
+   "İkisi de karna, göbek çevresine yapıştırılır",
    "İkisi de sırta",
    "İkisi de boyna"
   ],
@@ -10885,7 +10885,7 @@
   "topic": "Otomatik Dış Defibrilatör (OED)",
   "q": "Islak ortamda/terli göğüste OED kullanımı için ne yapılır?",
   "options": [
-   "Kullanılmaz",
+   "Hiçbir şekilde kullanılmaz, yalnızca ekip gelince uygulanır",
    "Hasta sudan çıkarılır, göğüs kurulanır ve pedler öyle yapıştırılır",
    "Islakken yapıştırılır",
    "Üzerine havlu konup şok verilir"
@@ -10908,7 +10908,7 @@
    "Sırtına vurmak",
    "Heimlich uygulamak",
    "Öksürmeye teşvik etmek ve izlemek",
-   "Su içirmek"
+   "Bol su içirmek ve sırtına sert şekilde vurmak"
   ],
   "answer": 2,
   "explanation": "Kısmi tıkanmada kişinin öksürmesi desteklenir; müdahale öksürüğü bozabilir.",
@@ -10968,7 +10968,7 @@
    "Karına",
    "Göğüs ortasına (göğüs basısı)",
    "Sırta sadece",
-   "Boyna"
+   "Boyna ve çeneye doğru yukarı yönde bası yapılır"
   ],
   "answer": 1,
   "explanation": "Hamile/obezde karın yerine göğüs basısı uygulanır.",
@@ -11006,7 +11006,7 @@
   "q": "Tıkanan kişi bilincini kaybederse ne yapılır?",
   "options": [
    "Sırt vurmaya devam",
-   "Ayakta tutmak",
+   "Ayakta tutup sırtına vurmaya devam etmek ve beklemek",
    "Ağzına parmak sokmak",
    "Yere yatırıp 112'yi aramak ve temel yaşam desteğine başlamak"
   ],
@@ -11066,7 +11066,7 @@
   "q": "Hipotermide (vücut ısısı 35°C altı) yapılması gereken nedir?",
   "options": [
    "Hızla sıcak suya sokmak",
-   "Koşturmak",
+   "Hızla koşturmak ve hastaya sıcak içecek vererek ısıtmak",
    "Islak giysileri çıkarmak, kuru örtüyle yavaş ısıtmak ve 112'yi aramak",
    "Alkol içirmek"
   ],
@@ -11087,7 +11087,7 @@
   "options": [
    "Yüzüstü",
    "Yan gelişigüzel",
-   "Oturur",
+   "Oturur pozisyonda ve başı öne eğik şekilde yerleştirilir",
    "Sırtüstü, baş-boyun-gövde aynı eksende, kemerlerle sabitlenmiş"
   ],
   "answer": 3,
@@ -11107,7 +11107,7 @@
   "options": [
    "Kucaklama veya iki kurtarıcının el kenetlemesiyle taşıma (koltuk yöntemi)",
    "Sürüklemek",
-   "Baş aşağı",
+   "Baş aşağı tutularak omuza alınır ve taşınır",
    "Tek kolundan çekmek"
   ],
   "answer": 0,
@@ -11145,7 +11145,7 @@
   "topic": "Zehirlenme ve Diğer",
   "q": "Alerjik reaksiyonda (kurdeşen, şişme) genel yaklaşım nedir?",
   "options": [
-   "Kaşımak",
+   "Kaşımak, bölgeye sıcak su dökmek ve hastayı beklemek",
    "Sıcak duş",
    "Tetikleyiciden uzaklaştırmak, izlemek; solunum/yüz şişmesi varsa 112",
    "Tuzlu su"
@@ -11228,7 +11228,7 @@
    "Sadece yara bandı",
    "İlaçlar ve serum",
    "Steril gazlı bez, bandaj, üçgen sargı, makas, eldiven, flaster, antiseptik",
-   "Ameliyat seti"
+   "Ameliyat seti, ilaç şişeleri, serum ve enjektör takımı"
   ],
   "answer": 2,
   "explanation": "Temel çantada steril bez, bandaj, üçgen sargı, makas, eldiven, flaster ve antiseptik bulunur.",
@@ -11287,7 +11287,7 @@
   "options": [
    "Ayak bileğinden",
    "Boynun iki yanındaki şah damarından (karotis) veya bilekten",
-   "Dirsekten",
+   "Dirsekten, kasıktan veya karın bölgesinden alınır",
    "Diz arkasından"
   ],
   "answer": 1,
@@ -11306,7 +11306,7 @@
   "q": "Vücut ısısını ve genel durumu değerlendirirken ilk bakılan bulgular hangisidir?",
   "options": [
    "Sadece tansiyon",
-   "Sadece ateş",
+   "Sadece ateş, tansiyon ve kan şekeri ölçülmesi gerekir",
    "Bilinç düzeyi, solunum, cilt rengi-sıcaklığı-nemi, nabız",
    "Sadece göz bebeği"
   ],
@@ -11325,7 +11325,7 @@
   "topic": "Değerlendirme ve ABC",
   "q": "Yaralıda solunumun normalliğini değerlendirmede bakılanlar hangisidir?",
   "options": [
-   "Sadece ses",
+   "Sadece ses ve hastanın konuşabilme durumuna bakılır",
    "Sadece hıçkırık",
    "Sadece öksürük",
    "Solunum sayısı, ritmi, derinliği ve göğüs hareketinin simetrisi"
@@ -11348,7 +11348,7 @@
    "3-5 dakika",
    "1 dakika",
    "30 dakika",
-   "2 saat"
+   "Yaklaşık 2 saat içinde, ilk dakikalarda hasar oluşmaz"
   ],
   "answer": 0,
   "explanation": "Kalp durmasından sonra beyin hasarı 3-5 dakikada başlayabilir; bu yüzden TYD'ye hemen başlanır.",
