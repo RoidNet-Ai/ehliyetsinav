@@ -11,6 +11,16 @@ void main() {
       .map(Question.fromJson)
       .toList();
 
+  test('every question carries a non-empty source field', () {
+    final list = (jsonDecode(raw) as List).cast<Map<String, dynamic>>();
+    for (final q in list) {
+      final src = q['source'];
+      expect(src, isA<String>(), reason: '${q['id']} has no source');
+      expect((src as String).trim().length, greaterThan(10),
+          reason: '${q['id']} source too short');
+    }
+  });
+
   test('bank has all four subjects with enough questions', () {
     expect(qs.where((q) => q.subject == Subject.trafik).length, greaterThanOrEqualTo(360));
     expect(qs.where((q) => q.subject == Subject.ilkyardim).length, greaterThanOrEqualTo(190));
