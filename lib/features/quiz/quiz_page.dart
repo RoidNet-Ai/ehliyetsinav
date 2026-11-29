@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/models/question.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
+import 'option_explanations.dart';
 import 'option_tile.dart';
 import 'results_page.dart';
 
@@ -363,10 +364,7 @@ class _Explanation extends StatelessWidget {
                 ?.copyWith(color: color, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
-          Text(
-            question.explanation,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.45),
-          ),
+          OptionExplanations(question: question),
         ],
       ),
     );

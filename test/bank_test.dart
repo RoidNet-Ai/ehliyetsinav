@@ -12,10 +12,11 @@ void main() {
       .toList();
 
   test('bank has all four subjects with enough questions', () {
-    expect(qs.where((q) => q.subject == Subject.trafik).length, greaterThanOrEqualTo(100));
-    expect(qs.where((q) => q.subject == Subject.ilkyardim).length, greaterThanOrEqualTo(70));
-    expect(qs.where((q) => q.subject == Subject.aracteknigi).length, greaterThanOrEqualTo(60));
-    expect(qs.where((q) => q.subject == Subject.adap).length, greaterThanOrEqualTo(20));
+    expect(qs.where((q) => q.subject == Subject.trafik).length, greaterThanOrEqualTo(360));
+    expect(qs.where((q) => q.subject == Subject.ilkyardim).length, greaterThanOrEqualTo(190));
+    expect(qs.where((q) => q.subject == Subject.aracteknigi).length, greaterThanOrEqualTo(140));
+    expect(qs.where((q) => q.subject == Subject.adap).length, greaterThanOrEqualTo(95));
+    expect(qs.length, greaterThanOrEqualTo(800));
   });
 
   test('every question is well formed', () {
@@ -27,6 +28,10 @@ void main() {
       expect(q.answer, inInclusiveRange(0, 3), reason: q.id);
       expect(q.text.trim(), isNotEmpty, reason: q.id);
       expect(q.explanation.trim().length, greaterThan(12), reason: q.id);
+      expect(q.optionExplanations.length, q.options.length, reason: q.id);
+      for (final oe in q.optionExplanations) {
+        expect(oe.trim().length, greaterThan(12), reason: '${q.id} option explanation');
+      }
     }
   });
 

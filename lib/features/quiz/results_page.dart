@@ -4,6 +4,7 @@ import '../../core/models/question.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../../core/services/ad_service.dart';
+import 'option_explanations.dart';
 
 class ResultsPage extends StatelessWidget {
   const ResultsPage({
@@ -174,7 +175,7 @@ class _ReviewTile extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text(question.explanation, style: theme.bodyLarge?.copyWith(height: 1.45)),
+            OptionExplanations(question: question),
           ],
         ),
       ),

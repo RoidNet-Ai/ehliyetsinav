@@ -25,6 +25,7 @@ class Question {
     required this.options,
     required this.answer,
     required this.explanation,
+    required this.optionExplanations,
   });
 
   factory Question.fromJson(Map<String, dynamic> j) => Question(
@@ -35,6 +36,7 @@ class Question {
         options: List<String>.from(j['options'] as List),
         answer: j['answer'] as int,
         explanation: j['explanation'] as String,
+        optionExplanations: List<String>.from(j['optionExplanations'] as List),
       );
 
   final String id;
@@ -44,6 +46,9 @@ class Question {
   final List<String> options;
   final int answer;
   final String explanation;
+
+  /// Why each option (A-D) is right or wrong; same order as [options].
+  final List<String> optionExplanations;
 
   static const letters = ['A', 'B', 'C', 'D'];
 }
