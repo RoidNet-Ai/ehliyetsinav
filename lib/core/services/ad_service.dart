@@ -47,7 +47,7 @@ class AdService {
   static int _rewardedRetryDelay = 2;
   static int _appOpenRetryDelay = 2;
 
-  /// No ads SDK exists under `flutter test` (or on web): every entry
+  /// No mobile-ads SDK exists under `flutter test` (or on web): every entry
   /// point no-ops there. The UMP plugin reports missing-channel errors as
   /// unhandled zone errors, which a caller-side try/catch cannot hold.
   static final bool isTestEnv =
