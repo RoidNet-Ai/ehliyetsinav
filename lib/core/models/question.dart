@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../answer_layout.dart';
+
 enum Subject {
   trafik('trafik', 'Trafik ve Çevre'),
   ilkyardim('ilkyardim', 'İlk Yardım'),
@@ -65,7 +67,10 @@ class QuestionBank {
       'assets/data/questions.json',
     );
     final list = (jsonDecode(raw) as List).cast<Map<String, dynamic>>();
-    return QuestionBank(list.map(Question.fromJson).toList());
+    return QuestionBank([
+      for (var i = 0; i < list.length; i++)
+        Question.fromJson(list[i]).laidOut(i),
+    ]);
   }
 
   Question? byId(String id) => _byId[id];
