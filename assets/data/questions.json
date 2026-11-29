@@ -285,7 +285,7 @@
   "topic": "Geçme (Sollama) Kuralları",
   "q": "Aşağıdakilerden hangisinde geçme (sollama) yapmak yasaktır?",
   "options": [
-   "Bölünmüş yolda",
+   "Bölünmüş yolda ve görüşün açık olduğu düz yol bölümlerinde yasaktır",
    "Görüşün yeterli olduğu düz yolda",
    "Kavşak yaklaşımlarında ve kavşaklarda",
    "Gündüz ve açık havada"
@@ -307,7 +307,7 @@
   "options": [
    "Yakıt tüketimini artırdığı için",
    "Lastikleri aşındırdığı için",
-   "Motoru zorladığı için",
+   "Aracın motorunu fazla zorladığı ve yakıt tüketimini belirgin şekilde artırdığı için",
    "Karşı yönden gelen aracın görülememesi nedeniyle çarpışma riski yüksek olduğu için"
   ],
   "answer": 3,
@@ -327,7 +327,7 @@
   "options": [
    "Hızını sabit tutmalı veya gerekiyorsa azaltmalı, yol vermelidir",
    "Şerit değiştirmelidir",
-   "Hızını artırmalıdır",
+   "Hızını artırarak geçen aracın öne geçmesini zorlaştırmalı ve yol vermemelidir",
    "Sollayan aracı uzunlarla uyarmalıdır"
   ],
   "answer": 0,
@@ -348,7 +348,7 @@
    "Karşı yönden araç geldiği sürece hiçbir zaman",
    "Geçişin güvenli olduğundan emin olunca, yeterli görüş mesafesi varken",
    "Öndeki araç sağa yanaşınca",
-   "Öndeki araç durduğunda"
+   "Öndeki araç durduğunda ve arkada başka araç yokken, görüş mesafesine bakmadan"
   ],
   "answer": 1,
   "explanation": "Geçme ancak karşı şeridin yeterince görüldüğü ve geçişin güvenli olduğu durumlarda yapılır.",
@@ -406,7 +406,7 @@
   "q": "Sağdan geçme hangi durumda yapılabilir?",
   "options": [
    "Öndeki araç sola dönmek için işaret verip yolun soluna yanaşmışsa",
-   "Hiçbir durumda",
+   "Hiçbir durumda yapılamaz, çünkü sağdan geçme her koşulda yasaktır ve cezalandırılır",
    "Sürücü acelesi varsa",
    "Yol üç şeritli ise her zaman"
   ],
@@ -486,7 +486,7 @@
   "q": "Geçme manevrasına başlamadan önce sürücünün ilk yapması gereken nedir?",
   "options": [
    "Aynalardan ve kör noktalardan kontrol edip sinyal vermek",
-   "Gaza yüklenmek",
+   "Gaza yüklenip hızı artırmak ve ardından korna çalarak şeride girmek",
    "Korna çalıp hızla şeride girmek ve gaza basmak",
    "Farları kapatmak"
   ],
@@ -588,7 +588,7 @@
    "Sol şeride geçmelidir",
    "Sağ şeride veya sağa yanaşıp sinyal vermelidir",
    "Hızını artırıp sol şeritten sağa dönmelidir",
-   "Dörtlüleri yakmalıdır"
+   "Dörtlüleri yakıp sol şeride geçmeli ve hızını artırarak dönmelidir"
   ],
   "answer": 1,
   "explanation": "Sağa dönüşte sürücü sağ şeride girer veya sağa yanaşır, sinyal verir ve yayalara yol verir.",
@@ -625,7 +625,7 @@
   "topic": "Kavşak Kuralları",
   "q": "Trafik yoğunluğu nedeniyle kavşak içinde durmak zorunda kalınacağı anlaşılırsa sürücü ne yapmalıdır?",
   "options": [
-   "Kavşağa girip beklemelidir",
+   "Kavşağa girip kavşak ortasında beklemeli, diğer araçların kendisini geçmesini sağlamalıdır",
    "Korna çalarak yol açtırmalıdır",
    "Banketi kullanıp kavşağın içinde beklemelidir",
    "Kavşağa girmemeli, kavşak öncesinde beklemelidir"
@@ -1025,7 +1025,7 @@
   "topic": "Şerit Kullanımı",
   "q": "Banket ne zaman kullanılabilir?",
   "options": [
-   "Geçme yaparken",
+   "Geçme yaparken ve trafik yoğunluğunda hız kazanmak amacıyla serbestçe",
    "Park için her zaman",
    "Hızlı gitmek için",
    "Zorunlu hallerde ve yaya, bisikletli, engelli gibi kullanıcılara ayrılmış güvenlik şeridi olarak"
@@ -1326,7 +1326,7 @@
   "q": "Duraklama ile park etme arasındaki temel fark nedir?",
   "options": [
    "Park etme sadece gece yapılır",
-   "İkisi aynıdır",
+   "İkisi aynıdır, yalnızca bekleme süresi bakımından resmi bir fark gözetilmez",
    "Duraklama kısa süreli beklemedir, park etme aracın uzun süre bırakılmasıdır",
    "Duraklama sadece kavşakta yapılır"
   ],
@@ -1427,7 +1427,7 @@
   "options": [
    "Sadece el freni çekilir",
    "Dörtlü yakılır yeterlidir",
-   "Sadece vitese takılır",
+   "Sadece vitese takılır, el freni çekilmez ve tekerlekler yola doğru çevrilir",
    "El freni çekilir, uygun vitese bırakılır ve tekerlekler kaldırıma doğru çevrilir"
   ],
   "answer": 3,
@@ -1606,7 +1606,7 @@
   "q": "100 ceza puanını üçüncü kez dolduran sürücüye ne uygulanır?",
   "options": [
    "Süresiz geri alma (psikoteknik değerlendirme sonrası)",
-   "4 ay geri alma",
+   "Dört ay süreyle geri alınır ve süre sonunda belge iade edilir",
    "Sadece para cezası",
    "Sadece yazılı uyarı yapılır ve belge iade edilir"
   ],
@@ -1966,7 +1966,7 @@
   "q": "Araç lastiklerinin havaya saldığı zararlı gazları azaltmak için ne yapılmalıdır?",
   "options": [
    "Büyük lastik takmak",
-   "Daha hızlı gitmek",
+   "Daha hızlı gitmek ve motoru yüksek devirde, uzun süre çalıştırmak",
    "Motor bakımının düzenli yaptırılması ve egzoz emisyon ölçümünün zamanında yapılması",
    "Klima kullanmamak"
   ],
@@ -2007,7 +2007,7 @@
   "options": [
    "Yolcuları indirip güvenli uzaklığa götürmek ve demiryolu görevlilerine haber vermek",
    "Yolcuları araçta tutup beklemek",
-   "Aracı itmeye çalışmak",
+   "Aracı itmeye çalışmak ve tren gelene kadar yolcuları içeride bekletmek",
    "Dörtlüleri yakıp beklemek"
   ],
   "answer": 0,
@@ -2088,7 +2088,7 @@
    "Aracın diğer yol kullanıcıları tarafından daha erken fark edilmesini sağlamak",
    "Yolu aydınlatmak",
    "Aküyü şarj etmek",
-   "Yakıt tasarrufu"
+   "Yakıt tasarrufu sağlamak ve aracın aküsünü daha az yormak"
   ],
   "answer": 0,
   "explanation": "Gündüz kısa far kullanımı aracın görünürlüğünü artırır; amaç görmek değil görülmektir.",
@@ -2227,7 +2227,7 @@
   "options": [
    "Sadece aynalara bakmalıdır",
    "Korna çalarak geri gitmelidir",
-   "Hızla geri gitmelidir",
+   "Hızla geri gitmeli, yalnızca aynalara bakıp korna çalarak yolunu açmalıdır",
    "Gerektiğinde arka camdan bakarak yolu kontrol etmeli, yayalara ve araçlara yol vermelidir"
   ],
   "answer": 3,
@@ -2467,7 +2467,7 @@
   "options": [
    "Sadece yolcuların",
    "Sadece uzun yolda",
-   "Sadece ön koltuk",
+   "Sadece ön koltuktaki yolcuların kendi sorumluluğudur, arka koltukta zorunlu değildir",
    "Sürücünün ve her yolcunun kendi sorumluluğu; sürücü ayrıca araçta kemer takılmasını sağlamakla yükümlüdür"
   ],
   "answer": 3,
@@ -2488,7 +2488,7 @@
    "Hızını görüş mesafesine göre düşürmeli ve gerekirse güvenli yerde durmalıdır",
    "Uzun farları yakıp hızla devam etmelidir",
    "Sadece korna çalmalıdır",
-   "Şerit değiştirmelidir"
+   "Şerit değiştirmeli, hızını korumalı ve arkadan gelen araçlara yol vermemelidir"
   ],
   "answer": 0,
   "explanation": "Görüş azaldığında hız görüş mesafesine göre düşürülür; görüş çok azalmışsa güvenli bir yerde beklenir.",
@@ -2508,7 +2508,7 @@
    "Tüm otomobillerde hız ölçümü için",
    "Ticari yük ve yolcu taşıyan araçlarda sürüş ve dinlenme sürelerinin kaydı için",
    "Motosikletlerde",
-   "Traktörlerde"
+   "Traktörlerde ve özel otomobillerde, yakıt tüketimini ölçmek amacıyla"
   ],
   "answer": 1,
   "explanation": "Takograf, ticari taşıtlarda sürücünün sürüş ve dinlenme sürelerini kaydeden zorunlu cihazdır.",
@@ -2528,7 +2528,7 @@
    "Kontak kapatılıp vites boşa alınmalı",
    "Gaza basılı tutulmalı",
    "Vites birde ve debriyaja basılı tutulabilir ya da duruma göre boş vites ve el freni",
-   "Motor kapatılmalı"
+   "Motor kapatılmalı ve kontak her seferinde yeniden çevrilmelidir"
   ],
   "answer": 2,
   "explanation": "Kısa duruşlarda debriyaja uzun süre basmak baskı-balatayı yorar; güvenli duruşta boş vites ve el freni/ayak freni kullanılır.",
@@ -2546,7 +2546,7 @@
   "q": "Sürüş sırasında araçtan duman veya yanık kokusu gelirse ne yapılmalıdır?",
   "options": [
    "Devam edip servise gidilir",
-   "Dörtlüler kapatılır",
+   "Dörtlüler kapatılır, hız artırılır ve en yakın servise kadar sürülür",
    "Kaput hemen açılır ve elle müdahale edilir",
    "Güvenli yerde durulur, kontak kapatılır ve araçtan uzaklaşılıp yardım istenir"
   ],
@@ -2566,7 +2566,7 @@
   "q": "Uzun yolculuk öncesi yapılması gereken kontrollerden biri hangisidir?",
   "options": [
    "Lastik basınçları, yağ, su, silecek, aydınlatma ve fren kontrolü",
-   "Sadece yakıt",
+   "Sadece yakıt miktarı ve aracın dış temizliği kontrol edilir",
    "Sadece yıkama",
    "Sadece ayna temizliği"
   ],
@@ -3267,7 +3267,7 @@
   "options": [
    "Yasak levhası olmayan, görüşü engellemeyen uygun yol kenarı",
    "Tünel içi veya köprü üzerinde, hızlıca yanaşılan yer",
-   "Köprü üzeri",
+   "Köprü üzeri veya yaya geçidinin hemen yanındaki geniş boşluk",
    "Yaya kaldırımı"
   ],
   "answer": 0,
@@ -3388,7 +3388,7 @@
    "Sollama kesin yasak",
    "Her koşulda park serbesttir ve yol sonlanır",
    "Kurallara uygun şerit değişimi ve sollama yapılabilir",
-   "Duraklama yasak"
+   "Duraklama ve park yasaktır, geçiş ise hiçbir koşulda yapılamaz"
   ],
   "answer": 2,
   "explanation": "Kesikli çizgi geçilebilir; kurallara uygun şerit değişimi ve sollamaya izin verir.",
@@ -3445,7 +3445,7 @@
   "topic": "Işıklı İşaretler",
   "q": "Sarı ışıkta sürücü ne yapmalıdır?",
   "options": [
-   "Hızlanıp geçmek",
+   "Hızlanıp geçmek ve kavşağı en kısa sürede terk etmek",
    "Durabiliyorsa durmak, duramıyorsa dikkatle geçmek",
    "Geri giderek kavşağa girmeden yeşili beklemek",
    "Beklemeden geçmek"
@@ -3468,7 +3468,7 @@
    "Hiçbir şeye; tam yetki vardır",
    "Korna çalmaya ve geçiş hızını artırmaya",
    "Kavşağın boş ve geçişin güvenli olduğuna",
-   "Hızı artırmaya"
+   "Hızı artırmaya ve kavşağı olabildiğince çabuk geçmeye"
   ],
   "answer": 2,
   "explanation": "Yeşil geçiş yetkisi verir ama kavşak boşluğu ve güvenlik kontrol edilir.",
@@ -3548,7 +3548,7 @@
    "Her zaman sol şerit",
    "Orta şerit yasaktır, yalnızca sağ ve sol şerit kullanılır",
    "Boşken sağ şerit kullanılır; sol şerit geçiş/dönüş içindir",
-   "Şerit fark etmez"
+   "Şerit fark etmez, sürücü istediği şeridi serbestçe sürekli kullanabilir"
   ],
   "answer": 2,
   "explanation": "Boş yolda sağ şerit esastır; sol şeritler sollama ve dönüş içindir.",
@@ -3607,7 +3607,7 @@
   "options": [
    "Hemen geçilenin önüne kırarak",
    "Dikiz aynasında geçilen araç görülüp güvenli mesafe oluşunca, sinyalle",
-   "Frenle",
+   "Hemen, geçilen aracın önüne keskin biçimde girerek ve frenle",
    "Korna ile"
   ],
   "answer": 1,
@@ -3626,7 +3626,7 @@
   "q": "Geçilen sürücü ne yapmalıdır?",
   "options": [
    "Hızlanıp geçen aracın öne geçmesini engellemek",
-   "Selektör yapmak",
+   "Selektör yapıp hızlanarak geçen aracı uyarmak ve şeridini korumak",
    "Hızı sabit tutmak, gerekirse yavaşlayıp sağa yanaşmak",
    "Şerit değiştirmek"
   ],
@@ -3747,7 +3747,7 @@
   "options": [
    "Yaş ve boya uygun çocuk bağlama sistemiyle",
    "Normal kemerle",
-   "Kucakta",
+   "Kucakta ve emniyet kemeri takılmadan, yetişkinin yanında",
    "Ayakta ve ön koltuk arasında, tutunarak"
   ],
   "answer": 0,
@@ -3845,7 +3845,7 @@
   "topic": "Özel Durumlar",
   "q": "Seyir halinde lastik patlarsa ne yapılır?",
   "options": [
-   "Ani fren",
+   "Ani fren yapıp direksiyonu sert biçimde çevirerek durmaya çalışmak",
    "Direksiyonu sıkı tutup kademeli yavaşlayarak güvenli yere çekmek",
    "Gaza basmak",
    "Orta şeritte durmak"
@@ -3908,7 +3908,7 @@
    "Kayma yönüne doğru yumuşak direksiyon ve gazı bırakma",
    "Kayma yönünün tersine sert direksiyon",
    "Ani fren ve direksiyonu zıt yöne sert çevirmek",
-   "El freni çekmek"
+   "El freni çekmek ve direksiyonu ani şekilde sert çevirmek"
   ],
   "answer": 0,
   "explanation": "Savruklukta gaz bırakılır ve kayma yönüne yumuşak direksiyon müdahalesi yapılır.",
@@ -3925,7 +3925,7 @@
   "topic": "Özel Durumlar",
   "q": "Kaza yapan ve yaralısı olan araçta sürücünün ilk görevi nedir?",
   "options": [
-   "Olay yerini terk etmek",
+   "Olay yerini terk edip durumu daha sonra yetkililere bildirmek",
    "Aracı güvenli hale getirip 112'yi aramak ve ilk yardıma başlamak",
    "Yaralıyı hemen taşımak",
    "Sadece fotoğraf çekmek"
@@ -3946,7 +3946,7 @@
   "q": "Motor bölmesinde yangın çıkarsa ne yapılır?",
   "options": [
    "Kaputu tam açmak",
-   "Su dökmek",
+   "Kaputu tam açıp motora bol su dökmek ve içine doğru eğilmek",
    "Aracı durdurup kontağı kapatmak, kaputu aralayarak yangın söndürücüyle müdahale etmek",
    "Gaza basıp uzaklaşmak"
   ],
