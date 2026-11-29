@@ -53,7 +53,22 @@ extension AnswerLayout on Question {
     final te = e[target];
     e[target] = e[answer];
     e[answer] = te;
+    Map<String, dynamic>? loc;
+    if (i18n != null) {
+      loc = {};
+      i18n!.forEach((k, v) {
+        final m = Map<String, dynamic>.of(v as Map<String, dynamic>);
+        final lo = List<String>.from(m['options'] as List);
+        final t = lo[target];
+        lo[target] = lo[answer];
+        lo[answer] = t;
+        m['options'] = lo;
+        loc![k] = m;
+      });
+    }
     return Question(
+      scene: scene,
+      i18n: loc,
       id: id,
       subject: subject,
       topic: topic,

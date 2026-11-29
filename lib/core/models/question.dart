@@ -28,6 +28,8 @@ class Question {
     required this.answer,
     required this.explanation,
     required this.optionExplanations,
+    this.scene,
+    this.i18n,
   });
 
   factory Question.fromJson(Map<String, dynamic> j) => Question(
@@ -39,6 +41,8 @@ class Question {
         answer: j['answer'] as int,
         explanation: j['explanation'] as String,
         optionExplanations: List<String>.from(j['optionExplanations'] as List),
+        scene: j['scene'] as Map<String, dynamic>?,
+        i18n: j['i18n'] as Map<String, dynamic>?,
       );
 
   final String id;
@@ -51,6 +55,27 @@ class Question {
 
   /// Why each option (A-D) is right or wrong; same order as [options].
   final List<String> optionExplanations;
+
+  /// Animated scenario (road, actors, signs) drawn by the scenario view.
+  final Map<String, dynamic>? scene;
+
+  /// Optional en/ar text: {lang: {q, options, explanation}}, same option
+  /// order as [options] before layout.
+  final Map<String, dynamic>? i18n;
+
+  bool get isScenario => scene != null;
+
+  /// Text for [lang] ('tr' falls back to the authored Turkish).
+  String textFor(String lang) =>
+      lang == 'tr' ? text : ((i18n?[lang] as Map?)?['q'] as String? ?? text);
+
+  List<String> optionsFor(String lang) => lang == 'tr'
+      ? options
+      : List<String>.from(((i18n?[lang] as Map?)?['options'] as List?) ?? options);
+
+  String explanationFor(String lang) => lang == 'tr'
+      ? explanation
+      : ((i18n?[lang] as Map?)?['explanation'] as String? ?? explanation);
 
   static const letters = ['A', 'B', 'C', 'D'];
 }

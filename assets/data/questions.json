@@ -16987,5 +16987,2786 @@
    "Gösteriş değildir."
   ],
   "source": "MEB Özel Motorlu Taşıt Sürücü Kursu müfredatı (trafik adabı)"
+ },
+ {
+  "id": "sc001",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "İşaretsiz bir kavşağa mavi araçla yaklaşıyorsunuz. Sağınızdan turuncu bir araç da kavşağa geliyor. Ne yapmalısınız?",
+  "options": [
+   "Hızımı düşürüp sağımdan gelen araca geçiş hakkı vermeliyim",
+   "Önce girdiğim için hızlanıp kavşağı hemen geçmeliyim",
+   "Korna çalıp sağımdaki aracın yavaşlamasını sağlamalıyım, böylece zaman kazanırım",
+   "Sol şeride geçip iki aracın arasından sıyrılmalıyım"
+  ],
+  "answer": 0,
+  "explanation": "Işık ve işaret olmayan kavşakta sağdan gelen araç geçiş üstünlüğüne sahiptir; yavaşlayıp ona yol verilir.",
+  "optionExplanations": [
+   "Işık ve işaret olmayan kavşakta sağdan gelen araç geçiş üstünlüğüne sahiptir; yavaşlayıp ona yol verilir.",
+   "Yanlış seçenek. Işık ve işaret olmayan kavşakta sağdan gelen araç geçiş üstünlüğüne sahiptir; yavaşlayıp ona yol verilir.",
+   "Yanlış seçenek. Işık ve işaret olmayan kavşakta sağdan gelen araç geçiş üstünlüğüne sahiptir; yavaşlayıp ona yol verilir.",
+   "Yanlış seçenek. Işık ve işaret olmayan kavşakta sağdan gelen araç geçiş üstünlüğüne sahiptir; yavaşlayıp ona yol verilir."
+  ],
+  "scene": {
+   "road": "cross",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       56,
+       100
+      ],
+      [
+       56,
+       66
+      ]
+     ],
+     "t": [
+      0,
+      0.55
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       100,
+       44
+      ],
+      [
+       62,
+       44
+      ]
+     ],
+     "t": [
+      0,
+      0.55
+     ],
+     "c": 4293357393
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "You approach an uncontrolled intersection in the blue car. An orange car is also arriving from your right. What should you do?",
+    "options": [
+     "Slow down and give way to the car coming from my right",
+     "Speed up and cross first because I got there earlier",
+     "Sound the horn so the car on my right slows down to save time",
+     "Move to the left lane and squeeze between both cars"
+    ],
+    "explanation": "At an intersection with no lights or signs, the vehicle coming from the right has priority, so you slow down and give way."
+   },
+   "ar": {
+    "q": "تقترب بالسيارة الزرقاء من تقاطع بلا إشارات، وتصل من يمينك سيارة برتقالية. ماذا تفعل؟",
+    "options": [
+     "أخفف السرعة وأعطي الأولوية للسيارة القادمة من يميني",
+     "أسرّع وأعبر أولاً لأنني وصلت قبلها",
+     "أطلق البوق كي تخفف السيارة على يميني سرعتها لأوفر الوقت",
+     "أنتقل إلى المسار الأيسر وأمرّ بين السيارتين"
+    ],
+    "explanation": "في تقاطع بلا إشارات أو علامات تكون الأولوية للمركبة القادمة من اليمين، لذلك تخفف السرعة وتعطيها الطريق."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu (geçiş üstünlüğü ve geçiş hakkı hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc002",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "İşaretsiz kavşakta mavi araçla ilerliyorsunuz ve soldan turuncu bir araç geliyor. Sağınızda araç yok. Hangisi doğrudur?",
+  "options": [
+   "Geçiş hakkı bende ama kavşağa dikkatle girmeliyim",
+   "Soldaki araç öndeyse her koşulda ona yol vermeliyim",
+   "Kavşağın ortasında durup aracın geçmesini beklemeliyim",
+   "Aracı geçirmek için geri geri uzaklaşmaya başlamalıyım"
+  ],
+  "answer": 0,
+  "explanation": "Sağdan gelen araç olmadığı için geçiş üstünlüğü sizdedir; yine de diğer sürücünün durumunu izleyerek dikkatle girilir.",
+  "optionExplanations": [
+   "Sağdan gelen araç olmadığı için geçiş üstünlüğü sizdedir; yine de diğer sürücünün durumunu izleyerek dikkatle girilir.",
+   "Yanlış seçenek. Sağdan gelen araç olmadığı için geçiş üstünlüğü sizdedir; yine de diğer sürücünün durumunu izleyerek dikkatle girilir.",
+   "Yanlış seçenek. Sağdan gelen araç olmadığı için geçiş üstünlüğü sizdedir; yine de diğer sürücünün durumunu izleyerek dikkatle girilir.",
+   "Yanlış seçenek. Sağdan gelen araç olmadığı için geçiş üstünlüğü sizdedir; yine de diğer sürücünün durumunu izleyerek dikkatle girilir."
+  ],
+  "scene": {
+   "road": "cross",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       56,
+       100
+      ],
+      [
+       56,
+       64
+      ]
+     ],
+     "t": [
+      0,
+      0.5
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       0,
+       56
+      ],
+      [
+       36,
+       56
+      ]
+     ],
+     "t": [
+      0,
+      0.5
+     ],
+     "c": 4293357393
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "In the blue car you cross an uncontrolled intersection and an orange car comes from your left. Nothing comes from your right. What is correct?",
+    "options": [
+     "I have priority but must enter the intersection carefully",
+     "I must always yield to a car on my left if it is ahead",
+     "I should stop in the middle and wait for the car to pass",
+     "I should start reversing away to let the car through"
+    ],
+    "explanation": "No vehicle comes from your right, so you have priority; you still watch the other driver and enter carefully."
+   },
+   "ar": {
+    "q": "تسير بالسيارة الزرقاء في تقاطع بلا إشارات وتأتي سيارة برتقالية من يسارك، ولا مركبة من يمينك. ما الصحيح؟",
+    "options": [
+     "الأولوية لي لكن يجب أن أدخل التقاطع بحذر",
+     "يجب أن أعطي الطريق دائماً للسيارة على يساري إن كانت أمامي",
+     "أتوقف في منتصف التقاطع وأنتظر مرور السيارة",
+     "أبدأ بالرجوع للخلف لأسمح للسيارة بالمرور"
+    ],
+    "explanation": "لا توجد مركبة من اليمين فالأولوية لك، ومع ذلك تراقب السائق الآخر وتدخل بحذر."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu (geçiş üstünlüğü ve geçiş hakkı hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc003",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Kavşakta DUR levhası var. Mavi araçla durma çizgisine geldiğinizde soldan bir araç geçiyor. Ne yapmalısınız?",
+  "options": [
+   "Durma çizgisinde tamamen durup yol boşalınca geçmeliyim",
+   "Yavaşlayıp araç uzaktaysa durmadan kavşağı geçmeliyim",
+   "Aracın arkasından hızla takip edip kavşaktan çıkmalıyım",
+   "Yalnızca korna çalarak geldiğimi bildirip ilerlemeliyim"
+  ],
+  "answer": 0,
+  "explanation": "DUR levhasında araç tamamen durdurulur, kavşak kontrol edilir ve yol güvenli olunca geçilir.",
+  "optionExplanations": [
+   "DUR levhasında araç tamamen durdurulur, kavşak kontrol edilir ve yol güvenli olunca geçilir.",
+   "Yanlış seçenek. DUR levhasında araç tamamen durdurulur, kavşak kontrol edilir ve yol güvenli olunca geçilir.",
+   "Yanlış seçenek. DUR levhasında araç tamamen durdurulur, kavşak kontrol edilir ve yol güvenli olunca geçilir.",
+   "Yanlış seçenek. DUR levhasında araç tamamen durdurulur, kavşak kontrol edilir ve yol güvenli olunca geçilir."
+  ],
+  "scene": {
+   "road": "cross",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       56,
+       100
+      ],
+      [
+       56,
+       72
+      ]
+     ],
+     "t": [
+      0,
+      0.35
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       0,
+       56
+      ],
+      [
+       100,
+       56
+      ]
+     ],
+     "t": [
+      0.1,
+      0.7
+     ],
+     "c": 4293357393
+    }
+   ],
+   "signs": [
+    {
+     "kind": "stop",
+     "x": 68,
+     "y": 76
+    }
+   ]
+  },
+  "i18n": {
+   "en": {
+    "q": "There is a STOP sign. At the stop line in the blue car, another car passes from your left. What should you do?",
+    "options": [
+     "Stop completely at the line and go once the road is clear",
+     "Slow down and cross without stopping if the car is far",
+     "Follow the passing car closely and leave the junction fast",
+     "Only sound the horn to announce myself and move ahead"
+    ],
+    "explanation": "At a STOP sign you stop fully, check the junction and go only when it is safe."
+   },
+   "ar": {
+    "q": "توجد علامة قف. عند خط التوقف بالسيارة الزرقاء تمر سيارة من يسارك. ماذا تفعل؟",
+    "options": [
+     "أتوقف تماماً عند الخط وأعبر عندما يخلو الطريق",
+     "أخفف السرعة وأعبر دون توقف إذا كانت السيارة بعيدة",
+     "ألحق بالسيارة المارة بسرعة وأغادر التقاطع",
+     "أكتفي بالبوق لأعلن وجودي وأتقدم"
+    ],
+    "explanation": "عند علامة قف تتوقف توقفاً كاملاً وتتحقق من التقاطع ولا تتحرك إلا حين يكون ذلك آمناً."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu (geçiş üstünlüğü ve geçiş hakkı hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc004",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Kavşağa yaklaşırken YOL VER levhası görüyorsunuz ve sağdan bir araç geçiyor. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Hızı azaltıp gerekirse durarak kavşaktaki araca yol vermeliyim",
+   "Levhanın yalnızca bilgi verdiğini düşünüp hızla geçmeliyim, böylece zaman kazanırım",
+   "Aracın önüne girerek kavşağı ondan önce terk etmeliyim",
+   "Sağa dönmek zorunda olmasam da şerit değiştirip kaçmalıyım"
+  ],
+  "answer": 0,
+  "explanation": "YOL VER levhasında hız azaltılır, gerekirse durulur ve kavşaktaki araçlara geçiş hakkı verilir.",
+  "optionExplanations": [
+   "YOL VER levhasında hız azaltılır, gerekirse durulur ve kavşaktaki araçlara geçiş hakkı verilir.",
+   "Yanlış seçenek. YOL VER levhasında hız azaltılır, gerekirse durulur ve kavşaktaki araçlara geçiş hakkı verilir.",
+   "Yanlış seçenek. YOL VER levhasında hız azaltılır, gerekirse durulur ve kavşaktaki araçlara geçiş hakkı verilir.",
+   "Yanlış seçenek. YOL VER levhasında hız azaltılır, gerekirse durulur ve kavşaktaki araçlara geçiş hakkı verilir."
+  ],
+  "scene": {
+   "road": "cross",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       56,
+       100
+      ],
+      [
+       56,
+       72
+      ]
+     ],
+     "t": [
+      0,
+      0.4
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       100,
+       44
+      ],
+      [
+       0,
+       44
+      ]
+     ],
+     "t": [
+      0.05,
+      0.7
+     ],
+     "c": 4293357393
+    }
+   ],
+   "signs": [
+    {
+     "kind": "yield",
+     "x": 68,
+     "y": 76
+    }
+   ]
+  },
+  "i18n": {
+   "en": {
+    "q": "You see a YIELD sign and a car passes from the right. What should you do in the blue car?",
+    "options": [
+     "Reduce speed, stop if needed and give way to the car",
+     "Treat the sign as information only and cross quickly to save time",
+     "Cut in front of the car and leave the junction first",
+     "Change lanes to escape even though I need not turn right"
+    ],
+    "explanation": "At a YIELD sign you slow down, stop if necessary and give way to vehicles in the junction."
+   },
+   "ar": {
+    "q": "ترى علامة أعطِ الأولوية وتمر سيارة من اليمين. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "أخفف السرعة وأتوقف عند الحاجة وأعطي السيارة الأولوية",
+     "أعدّ العلامة مجرد معلومة وأعبر بسرعة لأوفر الوقت",
+     "أقطع الطريق أمام السيارة وأغادر التقاطع قبلها",
+     "أغيّر المسار هرباً مع أنني لست مضطراً للانعطاف يميناً"
+    ],
+    "explanation": "عند علامة أعطِ الأولوية تخفف السرعة وتتوقف إن لزم وتترك الطريق للمركبات في التقاطع."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu (geçiş üstünlüğü ve geçiş hakkı hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc005",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Kavşağa yaklaşırken sağdan ikaz ışıkları ve sireni açık bir ambulans geliyor. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Yavaşlayıp gerekirse durarak ambulansa geçiş hakkı vermeliyim",
+   "Işığım yeşilse ambulansın beklemesi gerektiğini düşünmeliyim, böylece zaman kazanırım",
+   "Ambulansın arkasına takılıp hızla kavşaktan geçmeliyim",
+   "Korna çalıp ambulansın yön değiştirmesini beklemeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Görev halindeki ambulans geçiş üstünlüğüne sahiptir; diğer sürücüler yavaşlar, gerekirse durur ve yol verir.",
+  "optionExplanations": [
+   "Görev halindeki ambulans geçiş üstünlüğüne sahiptir; diğer sürücüler yavaşlar, gerekirse durur ve yol verir.",
+   "Yanlış seçenek. Görev halindeki ambulans geçiş üstünlüğüne sahiptir; diğer sürücüler yavaşlar, gerekirse durur ve yol verir.",
+   "Yanlış seçenek. Görev halindeki ambulans geçiş üstünlüğüne sahiptir; diğer sürücüler yavaşlar, gerekirse durur ve yol verir.",
+   "Yanlış seçenek. Görev halindeki ambulans geçiş üstünlüğüne sahiptir; diğer sürücüler yavaşlar, gerekirse durur ve yol verir."
+  ],
+  "scene": {
+   "road": "cross",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       56,
+       100
+      ],
+      [
+       56,
+       72
+      ]
+     ],
+     "t": [
+      0,
+      0.4
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "ambulance",
+     "p": [
+      [
+       100,
+       44
+      ],
+      [
+       0,
+       44
+      ]
+     ],
+     "t": [
+      0.05,
+      0.65
+     ],
+     "c": 4294967295
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "As you approach the junction, an ambulance with flashing lights and siren comes from the right. What should you do in the blue car?",
+    "options": [
+     "Slow down, stop if needed and give the ambulance way",
+     "Assume the ambulance must wait if my light is green to save time",
+     "Tailgate the ambulance and rush through the junction",
+     "Sound the horn and wait for the ambulance to change course"
+    ],
+    "explanation": "An ambulance on duty has priority; other drivers slow down, stop if needed and give way."
+   },
+   "ar": {
+    "q": "وأنت تقترب من التقاطع تأتي من اليمين سيارة إسعاف بأضوائها وصفارتها. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "أخفف السرعة وأتوقف عند الحاجة وأعطي الإسعاف الأولوية",
+     "أعتبر أن الإسعاف يجب أن ينتظر إن كانت إشارتي خضراء لأوفر الوقت",
+     "ألتصق بالإسعاف وأعبر التقاطع مسرعاً",
+     "أطلق البوق وأنتظر أن يغيّر الإسعاف اتجاهه"
+    ],
+    "explanation": "لسيارة الإسعاف أثناء المهمة أولوية المرور، فيخفف السائقون السرعة ويتوقفون عند الحاجة ويفسحون الطريق."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu (geçiş üstünlüğü ve geçiş hakkı hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc006",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Mavi araçla kavşakta sola dönmek istiyorsunuz. Karşıdan turuncu bir araç düz gelerek kavşaktan geçecek. Ne yapmalısınız?",
+  "options": [
+   "Karşıdan düz gelen araca ve yayalara yol verip öyle dönmeliyim",
+   "Sinyal verdiğim için karşıdaki aracın beni beklemesini beklemeliyim",
+   "Hızla dönüp karşı aracın önünden geçmeye çalışmalıyım",
+   "Sol şeridi kullanmadan geniş bir yay çizerek dönmeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Sola dönen sürücü, karşıdan düz gelen araçlara ve yayalara geçiş hakkı verir.",
+  "optionExplanations": [
+   "Sola dönen sürücü, karşıdan düz gelen araçlara ve yayalara geçiş hakkı verir.",
+   "Yanlış seçenek. Sola dönen sürücü, karşıdan düz gelen araçlara ve yayalara geçiş hakkı verir.",
+   "Yanlış seçenek. Sola dönen sürücü, karşıdan düz gelen araçlara ve yayalara geçiş hakkı verir.",
+   "Yanlış seçenek. Sola dönen sürücü, karşıdan düz gelen araçlara ve yayalara geçiş hakkı verir."
+  ],
+  "scene": {
+   "road": "cross",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       56,
+       100
+      ],
+      [
+       56,
+       64
+      ],
+      [
+       48,
+       52
+      ],
+      [
+       0,
+       44
+      ]
+     ],
+     "t": [
+      0,
+      0.6
+     ],
+     "c": 4280182517,
+     "you": true,
+     "sig": "L"
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       44,
+       0
+      ],
+      [
+       44,
+       100
+      ]
+     ],
+     "t": [
+      0,
+      0.6
+     ],
+     "c": 4293357393
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "You want to turn left at the junction in the blue car. An orange car comes straight from the opposite side. What should you do?",
+    "options": [
+     "Give way to the oncoming car and pedestrians, then turn",
+     "Expect the oncoming car to wait because I signalled",
+     "Turn fast and cut across in front of the oncoming car",
+     "Swing wide in a big arc without using the left lane"
+    ],
+    "explanation": "A driver turning left gives way to oncoming vehicles going straight and to pedestrians."
+   },
+   "ar": {
+    "q": "تريد الانعطاف يساراً في التقاطع بالسيارة الزرقاء، وتأتي سيارة برتقالية مباشرة من المقابل. ماذا تفعل؟",
+    "options": [
+     "أعطي الأولوية للسيارة المقابلة وللمشاة ثم أنعطف",
+     "أتوقع أن تنتظرني السيارة المقابلة لأنني أشرت",
+     "أنعطف بسرعة وأقطع الطريق أمام السيارة المقابلة",
+     "أنعطف بقوس واسع دون استخدام المسار الأيسر"
+    ],
+    "explanation": "السائق المنعطف يساراً يعطي الأولوية للمركبات المقابلة المتجهة مباشرة وللمشاة."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu (geçiş üstünlüğü ve geçiş hakkı hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc007",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Kesik eksen çizgili, düz ve boş bir yolda önünüzdeki yavaş kamyonu geçmek istiyorsunuz. Karşıdan araç yok. Ne yapmalısınız?",
+  "options": [
+   "Ayna ve kör noktayı kontrol edip sinyal vererek soldan geçmeliyim",
+   "Sağdan geçmek için sağ banketi kullanmalıyım",
+   "Sinyal vermeden hızlanıp kamyonun hemen önüne girmeliyim",
+   "Kamyonun hızını artırması için arkasından korna çalmalıyım, böylece zaman kazanırım"
+  ],
+  "answer": 0,
+  "explanation": "Kesik çizgide, görüş açık ve karşıdan araç yokken; ayna, kör nokta ve sinyal kontrolünden sonra soldan geçilir.",
+  "optionExplanations": [
+   "Kesik çizgide, görüş açık ve karşıdan araç yokken; ayna, kör nokta ve sinyal kontrolünden sonra soldan geçilir.",
+   "Yanlış seçenek. Kesik çizgide, görüş açık ve karşıdan araç yokken; ayna, kör nokta ve sinyal kontrolünden sonra soldan geçilir.",
+   "Yanlış seçenek. Kesik çizgide, görüş açık ve karşıdan araç yokken; ayna, kör nokta ve sinyal kontrolünden sonra soldan geçilir.",
+   "Yanlış seçenek. Kesik çizgide, görüş açık ve karşıdan araç yokken; ayna, kör nokta ve sinyal kontrolünden sonra soldan geçilir."
+  ],
+  "scene": {
+   "road": "twoway",
+   "line": "dashed",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       82
+      ],
+      [
+       42,
+       62
+      ],
+      [
+       42,
+       30
+      ],
+      [
+       60,
+       10
+      ]
+     ],
+     "t": [
+      0,
+      0.9
+     ],
+     "c": 4280182517,
+     "you": true,
+     "sig": "L"
+    },
+    {
+     "k": "truck",
+     "p": [
+      [
+       60,
+       66
+      ],
+      [
+       60,
+       18
+      ]
+     ],
+     "t": [
+      0,
+      0.9
+     ],
+     "c": 4287469998
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "On a straight empty road with a dashed centre line you want to pass a slow truck. Nothing comes from the front. What should you do?",
+    "options": [
+     "Check mirrors and blind spot, signal and pass on the left",
+     "Pass on the right using the hard shoulder",
+     "Speed up and cut in right in front of the truck without signalling",
+     "Sound the horn behind the truck so it speeds up to save time"
+    ],
+    "explanation": "With a dashed line, clear view and no oncoming traffic, you check mirrors and blind spot, signal and pass on the left."
+   },
+   "ar": {
+    "q": "على طريق مستقيم فارغ بخط متقطع تريد تجاوز شاحنة بطيئة، ولا سيارة قادمة من المقابل. ماذا تفعل؟",
+    "options": [
+     "أتحقق من المرايا والنقطة العمياء وأشير ثم أتجاوز من اليسار",
+     "أتجاوز من اليمين مستخدماً الكتف",
+     "أسرّع وأقطع أمام الشاحنة دون إشارة",
+     "أطلق البوق خلف الشاحنة لتزيد سرعتها لأوفر الوقت"
+    ],
+    "explanation": "مع الخط المتقطع ورؤية واضحة ودون سيارات مقابلة، تتحقق من المرايا والنقطة العمياء وتشير ثم تتجاوز من اليسار."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (geçme ve sollama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc008",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Eksen çizgisi sürekli olan yolda mavi araçla yavaş giden turuncu aracın arkasındasınız. Yol boş görünüyor. Ne yapmalısınız?",
+  "options": [
+   "Çizgi sürekli olduğu için geçme yapmamalı, arkada kalmalıyım",
+   "Yol boş olduğu için çizgiyi aşıp hızla geçmeliyim",
+   "Çizgiyi yalnızca kısa süreliğine aşıp hemen sağa dönmeliyim",
+   "Dörtlüleri yakınca çizgiyi aşmanın serbest olduğunu düşünmeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Sürekli eksen çizgisi aşılamaz; yol boş görünse bile çizgiyi geçerek sollama yapılmaz.",
+  "optionExplanations": [
+   "Sürekli eksen çizgisi aşılamaz; yol boş görünse bile çizgiyi geçerek sollama yapılmaz.",
+   "Yanlış seçenek. Sürekli eksen çizgisi aşılamaz; yol boş görünse bile çizgiyi geçerek sollama yapılmaz.",
+   "Yanlış seçenek. Sürekli eksen çizgisi aşılamaz; yol boş görünse bile çizgiyi geçerek sollama yapılmaz.",
+   "Yanlış seçenek. Sürekli eksen çizgisi aşılamaz; yol boş görünse bile çizgiyi geçerek sollama yapılmaz."
+  ],
+  "scene": {
+   "road": "twoway",
+   "line": "solid",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       60
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       70
+      ],
+      [
+       60,
+       20
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4293357393
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "The centre line is solid. In the blue car you are behind a slow orange car and the road looks empty. What should you do?",
+    "options": [
+     "Not overtake because the line is solid, and stay behind",
+     "Cross the line and pass quickly because the road is empty",
+     "Cross the line only briefly and return to the right at once",
+     "Switch on the hazard lights and treat crossing as allowed"
+    ],
+    "explanation": "A solid centre line must not be crossed; you do not overtake even if the road looks empty."
+   },
+   "ar": {
+    "q": "خط المنتصف متصل. أنت بالسيارة الزرقاء خلف سيارة برتقالية بطيئة والطريق يبدو فارغاً. ماذا تفعل؟",
+    "options": [
+     "لا أتجاوز لأن الخط متصل وأبقى خلفها",
+     "أعبر الخط وأتجاوز بسرعة لأن الطريق فارغ",
+     "أعبر الخط لحظة فقط ثم أعود فوراً إلى اليمين",
+     "أشغّل التحذير وأعدّ العبور مسموحاً"
+    ],
+    "explanation": "لا يجوز عبور خط المنتصف المتصل، فلا يُجرى التجاوز حتى لو بدا الطريق فارغاً."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (geçme ve sollama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc009",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Dar bir yolda önünüzdeki kamyonu geçmeyi düşünüyorsunuz, fakat karşıdan bir araç yaklaşıyor. Ne yapmalısınız?",
+  "options": [
+   "Karşıdan araç geçişi tehlikeye soktuğu için geçmeye başlamamalıyım",
+   "Karşıdaki araç yavaşlar diye hemen sola çıkıp hızlanmalıyım",
+   "Işık yakıp karşıdaki sürücünün kenara çekilmesini beklemeliyim",
+   "Kamyonun yanına gelip aracı yarı yarıya yolun ortasına almalıyım, böylece zaman kazanırım"
+  ],
+  "answer": 0,
+  "explanation": "Karşıdan gelen araç varken, geçmeyi tamamlayacak mesafe ve görüş yoksa sollama başlatılmaz.",
+  "optionExplanations": [
+   "Karşıdan gelen araç varken, geçmeyi tamamlayacak mesafe ve görüş yoksa sollama başlatılmaz.",
+   "Yanlış seçenek. Karşıdan gelen araç varken, geçmeyi tamamlayacak mesafe ve görüş yoksa sollama başlatılmaz.",
+   "Yanlış seçenek. Karşıdan gelen araç varken, geçmeyi tamamlayacak mesafe ve görüş yoksa sollama başlatılmaz.",
+   "Yanlış seçenek. Karşıdan gelen araç varken, geçmeyi tamamlayacak mesafe ve görüş yoksa sollama başlatılmaz."
+  ],
+  "scene": {
+   "road": "twoway",
+   "line": "dashed",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       72
+      ]
+     ],
+     "t": [
+      0,
+      0.5
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "truck",
+     "p": [
+      [
+       60,
+       66
+      ],
+      [
+       60,
+       36
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4287469998
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       40,
+       0
+      ],
+      [
+       40,
+       60
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4293357393
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "On a narrow road you consider passing the truck ahead, but a car is approaching from the front. What should you do?",
+    "options": [
+     "Not start overtaking because the oncoming car makes it unsafe",
+     "Pull out and accelerate now, hoping the oncoming car slows",
+     "Flash the lights and expect the other driver to pull aside",
+     "Move next to the truck and straddle the middle of the road to save time"
+    ],
+    "explanation": "With an oncoming car and not enough room and view to finish the manoeuvre, you do not start overtaking."
+   },
+   "ar": {
+    "q": "على طريق ضيق تفكر بتجاوز الشاحنة أمامك، لكن سيارة تقترب من المقابل. ماذا تفعل؟",
+    "options": [
+     "لا أبدأ التجاوز لأن السيارة المقابلة تجعله خطراً",
+     "أخرج وأسرّع الآن على أمل أن تخفف السيارة المقابلة سرعتها",
+     "أومض بالأضواء وأتوقع أن يتنحى السائق الآخر",
+     "أتجه بجانب الشاحنة وأقود في منتصف الطريق لأوفر الوقت"
+    ],
+    "explanation": "مع وجود سيارة مقابلة وعدم كفاية المسافة والرؤية لإنهاء المناورة لا يُبدأ التجاوز."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (geçme ve sollama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc010",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Önünüzdeki turuncu araç sola sinyal verip yavaşlıyor. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Sollamamalı, yavaşlayıp aracın dönüşünü tamamlamasını beklemeliyim",
+   "Aracın sola dönmeden önce hızlıca sollamasını sağlamalıyım, böylece zaman kazanırım",
+   "Sağdan geçip dönüşüne engel olmamak için hızlanmalıyım",
+   "Karşı şeride çıkıp aracı korna çalarak geçmeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Öndeki araç sola dönmek için işaret vermişse sollama yapılmaz; yavaşlanıp dönüşün bitmesi beklenir.",
+  "optionExplanations": [
+   "Öndeki araç sola dönmek için işaret vermişse sollama yapılmaz; yavaşlanıp dönüşün bitmesi beklenir.",
+   "Yanlış seçenek. Öndeki araç sola dönmek için işaret vermişse sollama yapılmaz; yavaşlanıp dönüşün bitmesi beklenir.",
+   "Yanlış seçenek. Öndeki araç sola dönmek için işaret vermişse sollama yapılmaz; yavaşlanıp dönüşün bitmesi beklenir.",
+   "Yanlış seçenek. Öndeki araç sola dönmek için işaret vermişse sollama yapılmaz; yavaşlanıp dönüşün bitmesi beklenir."
+  ],
+  "scene": {
+   "road": "twoway",
+   "line": "dashed",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       74
+      ]
+     ],
+     "t": [
+      0,
+      0.5
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       66
+      ],
+      [
+       60,
+       48
+      ],
+      [
+       50,
+       40
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4293357393,
+     "sig": "L",
+     "brake": [
+      0.3,
+      0.8
+     ]
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "The orange car ahead signals left and slows down. What should you do in the blue car?",
+    "options": [
+     "Not overtake, slow down and wait for it to finish turning",
+     "Overtake quickly before the car turns left to save time",
+     "Pass on the right and speed up to avoid blocking its turn",
+     "Move into the oncoming lane and pass with the horn"
+    ],
+    "explanation": "If the car ahead signals a left turn you do not overtake; you slow down and wait until it has turned."
+   },
+   "ar": {
+    "q": "السيارة البرتقالية أمامك تشير يساراً وتخفف سرعتها. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "لا أتجاوز وأخفف السرعة وأنتظر حتى تنهي انعطافها",
+     "أتجاوزها بسرعة قبل أن تنعطف يساراً لأوفر الوقت",
+     "أمرّ من اليمين وأسرّع حتى لا أعيق انعطافها",
+     "أنتقل إلى المسار المقابل وأتجاوز مع البوق"
+    ],
+    "explanation": "إذا أشارت السيارة أمامك إلى الانعطاف يساراً فلا تتجاوزها بل تخفف السرعة وتنتظر حتى تنعطف."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (geçme ve sollama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc011",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Mavi araçla tepe üstüne yaklaşıyorsunuz; yol tepenin ardında görünmüyor ve önünüzde yavaş bir kamyon var. Ne yapmalısınız?",
+  "options": [
+   "Tepe üstünde görüş olmadığı için sollama yapmamalıyım",
+   "Kamyonu tepeye gelmeden hızla geçmeye çalışmalıyım",
+   "Işık yakıp karşıdan araç gelmeyeceğini varsaymalıyım, böylece zaman kazanırım",
+   "Sol şeritte durup yolun görünmesini beklemeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Görüşün sınırlı olduğu tepe üstlerinde ve dönemeçlerde sollama yapılmaz.",
+  "optionExplanations": [
+   "Görüşün sınırlı olduğu tepe üstlerinde ve dönemeçlerde sollama yapılmaz.",
+   "Yanlış seçenek. Görüşün sınırlı olduğu tepe üstlerinde ve dönemeçlerde sollama yapılmaz.",
+   "Yanlış seçenek. Görüşün sınırlı olduğu tepe üstlerinde ve dönemeçlerde sollama yapılmaz.",
+   "Yanlış seçenek. Görüşün sınırlı olduğu tepe üstlerinde ve dönemeçlerde sollama yapılmaz."
+  ],
+  "scene": {
+   "road": "crest",
+   "line": "dashed",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       60
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "truck",
+     "p": [
+      [
+       60,
+       66
+      ],
+      [
+       60,
+       50
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4287469998
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "You approach a hill crest in the blue car; you cannot see the road beyond it and a slow truck is ahead. What should you do?",
+    "options": [
+     "Not overtake because I cannot see over the crest",
+     "Try to pass the truck fast before the crest",
+     "Flash the lights and assume nothing will come to save time",
+     "Stop in the left lane and wait for the road to appear"
+    ],
+    "explanation": "You do not overtake on hill crests or bends where your view is limited."
+   },
+   "ar": {
+    "q": "تقترب من قمة تلة بالسيارة الزرقاء ولا ترى الطريق خلفها وأمامك شاحنة بطيئة. ماذا تفعل؟",
+    "options": [
+     "لا أتجاوز لأنني لا أرى ما بعد القمة",
+     "أحاول تجاوز الشاحنة بسرعة قبل القمة",
+     "أومض بالأضواء وأفترض أنه لن تأتي سيارة لأوفر الوقت",
+     "أتوقف في المسار الأيسر وأنتظر ظهور الطريق"
+    ],
+    "explanation": "لا يُجرى التجاوز عند قمم التلال والمنعطفات حيث تكون الرؤية محدودة."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (geçme ve sollama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc012",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Mavi araçla gidiyorsunuz ve arkanızdan turuncu bir araç sizi geçmeye başlıyor. Ne yapmalısınız?",
+  "options": [
+   "Hızımı artırmadan sağda kalıp gerekirse yavaşlayarak geçişe yardım etmeliyim",
+   "Geçilmemek için hızımı artırıp yarışmalıyım",
+   "Sola kayarak geçen aracın yolunu kapatmalıyım",
+   "Dörtlüleri yakıp şeridin ortasında durmalıyım"
+  ],
+  "answer": 0,
+  "explanation": "Geçilen sürücü hızını artırmaz, sağda kalır ve gerekiyorsa yavaşlayarak geçişi kolaylaştırır.",
+  "optionExplanations": [
+   "Geçilen sürücü hızını artırmaz, sağda kalır ve gerekiyorsa yavaşlayarak geçişi kolaylaştırır.",
+   "Yanlış seçenek. Geçilen sürücü hızını artırmaz, sağda kalır ve gerekiyorsa yavaşlayarak geçişi kolaylaştırır.",
+   "Yanlış seçenek. Geçilen sürücü hızını artırmaz, sağda kalır ve gerekiyorsa yavaşlayarak geçişi kolaylaştırır.",
+   "Yanlış seçenek. Geçilen sürücü hızını artırmaz, sağda kalır ve gerekiyorsa yavaşlayarak geçişi kolaylaştırır."
+  ],
+  "scene": {
+   "road": "twoway",
+   "line": "dashed",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       80
+      ],
+      [
+       42,
+       62
+      ],
+      [
+       42,
+       25
+      ],
+      [
+       60,
+       10
+      ]
+     ],
+     "t": [
+      0,
+      0.85
+     ],
+     "c": 4293357393,
+     "sig": "L"
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       70
+      ],
+      [
+       60,
+       40
+      ]
+     ],
+     "t": [
+      0,
+      0.85
+     ],
+     "c": 4280182517,
+     "you": true
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "You drive the blue car and the orange car behind begins to overtake you. What should you do?",
+    "options": [
+     "Not speed up, stay right and slow slightly to help it pass",
+     "Speed up and race so I am not overtaken",
+     "Drift left and block the overtaking car",
+     "Switch on hazards and stop in the middle of the lane"
+    ],
+    "explanation": "The driver being overtaken does not speed up, keeps right and slows down if needed to ease the pass."
+   },
+   "ar": {
+    "q": "تقود السيارة الزرقاء وتبدأ السيارة البرتقالية خلفك بتجاوزك. ماذا تفعل؟",
+    "options": [
+     "لا أزيد سرعتي وأبقى يميناً وأخفف عند الحاجة لتسهيل التجاوز",
+     "أزيد سرعتي وأسابقها كي لا أُتجاوز",
+     "أنحرف يساراً وأسد طريق السيارة المتجاوزة",
+     "أشغّل التحذير وأتوقف في منتصف المسار"
+    ],
+    "explanation": "السائق الذي يتم تجاوزه لا يزيد سرعته ويبقى يميناً ويخفف عند الحاجة لتسهيل التجاوز."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (geçme ve sollama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc013",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Mavi araçla yaya geçidine yaklaşıyorsunuz ve bir yaya geçmek için kaldırımda bekliyor. Ne yapmalısınız?",
+  "options": [
+   "Yavaşlayıp durarak yayaya geçiş hakkı vermeliyim",
+   "Yaya ışık beklemediği için hızla geçip gitmeliyim",
+   "Korna çalıp yayanın geri çekilmesini sağlamalıyım",
+   "Yayanın arkasından geçmek için sola kaymalıyım"
+  ],
+  "answer": 0,
+  "explanation": "Yaya geçidinde geçmek isteyen yayaya yol verilir; araç yavaşlar ve gerekirse durur.",
+  "optionExplanations": [
+   "Yaya geçidinde geçmek isteyen yayaya yol verilir; araç yavaşlar ve gerekirse durur.",
+   "Yanlış seçenek. Yaya geçidinde geçmek isteyen yayaya yol verilir; araç yavaşlar ve gerekirse durur.",
+   "Yanlış seçenek. Yaya geçidinde geçmek isteyen yayaya yol verilir; araç yavaşlar ve gerekirse durur.",
+   "Yanlış seçenek. Yaya geçidinde geçmek isteyen yayaya yol verilir; araç yavaşlar ve gerekirse durur."
+  ],
+  "scene": {
+   "road": "twoway",
+   "zebra": true,
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       60
+      ]
+     ],
+     "t": [
+      0,
+      0.7
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "ped",
+     "p": [
+      [
+       25,
+       45
+      ],
+      [
+       40,
+       45
+      ]
+     ],
+     "t": [
+      0.3,
+      0.6
+     ],
+     "c": 4294222433
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "You approach a pedestrian crossing in the blue car and a pedestrian waits at the kerb to cross. What should you do?",
+    "options": [
+     "Slow down and stop to give the pedestrian way",
+     "Drive on quickly because the pedestrian is not at a light",
+     "Sound the horn so the pedestrian steps back",
+     "Swerve left to pass behind the pedestrian"
+    ],
+    "explanation": "At a pedestrian crossing you give way to people who want to cross; slow down and stop if needed."
+   },
+   "ar": {
+    "q": "تقترب من ممر مشاة بالسيارة الزرقاء ويقف مشاة على الرصيف ينتظر العبور. ماذا تفعل؟",
+    "options": [
+     "أخفف السرعة وأتوقف لأعطي المشاة الأولوية",
+     "أواصل بسرعة لأن المشاة لا ينتظر إشارة",
+     "أطلق البوق كي يتراجع المشاة",
+     "أنحرف يساراً لأمرّ خلف المشاة"
+    ],
+    "explanation": "عند ممر المشاة تعطي الأولوية لمن يريد العبور فتخفف السرعة وتتوقف عند الحاجة."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu ve Karayolları Trafik Yönetmeliği (yaya geçidi ve yaya önceliği hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc014",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Yaya geçidinde yaya, mavi aracın şeridinden geçmekte. Ne yapmalısınız?",
+  "options": [
+   "Yaya geçişini tamamlayana kadar durup beklemeliyim",
+   "Yayanın önünden hızlıca geçerek zaman kazanmalıyım",
+   "Yaya yolun yarısını geçince hemen hareket etmeliyim",
+   "Sadece aracın ön tamponunu yayaya yaklaştırmalıyım"
+  ],
+  "answer": 0,
+  "explanation": "Yaya geçişini güvenle tamamlayana kadar yaya geçidinden önce beklenir.",
+  "optionExplanations": [
+   "Yaya geçişini güvenle tamamlayana kadar yaya geçidinden önce beklenir.",
+   "Yanlış seçenek. Yaya geçişini güvenle tamamlayana kadar yaya geçidinden önce beklenir.",
+   "Yanlış seçenek. Yaya geçişini güvenle tamamlayana kadar yaya geçidinden önce beklenir.",
+   "Yanlış seçenek. Yaya geçişini güvenle tamamlayana kadar yaya geçidinden önce beklenir."
+  ],
+  "scene": {
+   "road": "twoway",
+   "zebra": true,
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       62
+      ]
+     ],
+     "t": [
+      0,
+      0.45
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "ped",
+     "p": [
+      [
+       75,
+       45
+      ],
+      [
+       52,
+       45
+      ],
+      [
+       28,
+       45
+      ]
+     ],
+     "t": [
+      0.1,
+      0.8
+     ],
+     "c": 4294222433
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "A pedestrian is crossing through the blue car's lane at the crossing. What should you do?",
+    "options": [
+     "Stop and wait until the pedestrian has finished crossing",
+     "Pass quickly in front of the pedestrian to save time",
+     "Move off as soon as the pedestrian is halfway across",
+     "Only nudge the front bumper closer to the pedestrian"
+    ],
+    "explanation": "You wait before the crossing until the pedestrian has safely finished crossing."
+   },
+   "ar": {
+    "q": "مشاة يعبر ممر المشاة عبر مسار السيارة الزرقاء. ماذا تفعل؟",
+    "options": [
+     "أتوقف وأنتظر حتى ينهي المشاة العبور",
+     "أمرّ بسرعة أمام المشاة لأوفر الوقت",
+     "أتحرك بمجرد أن يقطع المشاة نصف الطريق",
+     "أقرّب مقدمة السيارة من المشاة فقط"
+    ],
+    "explanation": "تنتظر قبل الممر حتى ينهي المشاة العبور بأمان."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu ve Karayolları Trafik Yönetmeliği (yaya geçidi ve yaya önceliği hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc015",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Okul geçidi levhasının olduğu yerde kaldırımda çocuklar duruyor. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Hızımı düşürüp her an durabilecek şekilde dikkatle ilerlemeliyim",
+   "Çocuklar kaldırımda olduğu için hızımı korumalıyım",
+   "Çocukları uyarmak için sürekli korna çalmalıyım",
+   "Yolun ortasına yaklaşıp çocuklardan uzaklaşmalıyım"
+  ],
+  "answer": 0,
+  "explanation": "Okul geçitlerinde hız düşürülür ve çocukların ani yola çıkabileceği düşünülerek her an durulabilecek şekilde ilerlenir.",
+  "optionExplanations": [
+   "Okul geçitlerinde hız düşürülür ve çocukların ani yola çıkabileceği düşünülerek her an durulabilecek şekilde ilerlenir.",
+   "Yanlış seçenek. Okul geçitlerinde hız düşürülür ve çocukların ani yola çıkabileceği düşünülerek her an durulabilecek şekilde ilerlenir.",
+   "Yanlış seçenek. Okul geçitlerinde hız düşürülür ve çocukların ani yola çıkabileceği düşünülerek her an durulabilecek şekilde ilerlenir.",
+   "Yanlış seçenek. Okul geçitlerinde hız düşürülür ve çocukların ani yola çıkabileceği düşünülerek her an durulabilecek şekilde ilerlenir."
+  ],
+  "scene": {
+   "road": "twoway",
+   "zebra": true,
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       66
+      ]
+     ],
+     "t": [
+      0,
+      0.6
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "ped",
+     "p": [
+      [
+       26,
+       46
+      ],
+      [
+       27,
+       46
+      ]
+     ],
+     "t": [
+      0,
+      1
+     ],
+     "c": 4293510250
+    },
+    {
+     "k": "ped",
+     "p": [
+      [
+       22,
+       47
+      ],
+      [
+       23,
+       47
+      ]
+     ],
+     "t": [
+      0,
+      1
+     ],
+     "c": 4293357393
+    }
+   ],
+   "signs": [
+    {
+     "kind": "school",
+     "x": 74,
+     "y": 64
+    }
+   ]
+  },
+  "i18n": {
+   "en": {
+    "q": "Children stand on the pavement near a school crossing sign. What should you do in the blue car?",
+    "options": [
+     "Slow down and proceed ready to stop at any moment",
+     "Keep my speed because the children are on the pavement",
+     "Keep sounding the horn to warn the children",
+     "Move toward the middle of the road away from them"
+    ],
+    "explanation": "At school crossings you slow down and drive ready to stop, since children may step out suddenly."
+   },
+   "ar": {
+    "q": "يقف أطفال على الرصيف عند علامة عبور مدرسي. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "أخفف السرعة وأتقدم مستعداً للتوقف في أي لحظة",
+     "أحافظ على سرعتي لأن الأطفال على الرصيف",
+     "أطلق البوق باستمرار لتنبيههم",
+     "أقترب من منتصف الطريق مبتعداً عنهم"
+    ],
+    "explanation": "عند العبور المدرسي تخفف السرعة وتتقدم مستعداً للتوقف لأن الأطفال قد يخرجون فجأة."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu ve Karayolları Trafik Yönetmeliği (yaya geçidi ve yaya önceliği hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc016",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Yaya geçidi olmayan yerde bir yaya aniden yola çıkıp karşıya geçmeye başlıyor. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Yaya hatalı olsa da çarpmamak için yavaşlayıp gerekirse durmalıyım",
+   "Yaya geçidi olmadığı için hızımı koruyup geçmeliyim",
+   "Yayaya engel olmak için şeridimde yavaşça yaklaşmalıyım",
+   "Yalnızca korna çalıp yayanın kaçmasını beklemeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Yaya kural dışı da geçse sürücü, kazayı önlemek için yavaşlamak ve gerekirse durmak zorundadır.",
+  "optionExplanations": [
+   "Yaya kural dışı da geçse sürücü, kazayı önlemek için yavaşlamak ve gerekirse durmak zorundadır.",
+   "Yanlış seçenek. Yaya kural dışı da geçse sürücü, kazayı önlemek için yavaşlamak ve gerekirse durmak zorundadır.",
+   "Yanlış seçenek. Yaya kural dışı da geçse sürücü, kazayı önlemek için yavaşlamak ve gerekirse durmak zorundadır.",
+   "Yanlış seçenek. Yaya kural dışı da geçse sürücü, kazayı önlemek için yavaşlamak ve gerekirse durmak zorundadır."
+  ],
+  "scene": {
+   "road": "twoway",
+   "zebra": false,
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       62
+      ]
+     ],
+     "t": [
+      0,
+      0.55
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "ped",
+     "p": [
+      [
+       22,
+       26
+      ],
+      [
+       78,
+       26
+      ]
+     ],
+     "t": [
+      0.1,
+      0.8
+     ],
+     "c": 4294222433
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "Where there is no crossing, a pedestrian suddenly steps out and starts to cross. What should you do in the blue car?",
+    "options": [
+     "Slow down and stop if needed to avoid a collision, even if the pedestrian is wrong",
+     "Keep my speed because there is no crossing here",
+     "Edge toward the pedestrian slowly to block the way",
+     "Only sound the horn and wait for the pedestrian to run"
+    ],
+    "explanation": "Even if the pedestrian breaks the rules, the driver must slow down and stop if needed to prevent a collision."
+   },
+   "ar": {
+    "q": "حيث لا يوجد ممر مشاة يخرج مشاة فجأة ويبدأ بالعبور. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "أخفف السرعة وأتوقف عند الحاجة لتفادي الاصطدام حتى لو أخطأ المشاة",
+     "أحافظ على سرعتي لأنه لا يوجد ممر هنا",
+     "أقترب ببطء من المشاة لأسد عليه الطريق",
+     "أطلق البوق فقط وأنتظر أن يركض المشاة"
+    ],
+    "explanation": "حتى لو خالف المشاة القواعد على السائق أن يخفف السرعة ويتوقف عند الحاجة لمنع الاصطدام."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu ve Karayolları Trafik Yönetmeliği (yaya geçidi ve yaya önceliği hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc017",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Yaya geçidinde soldaki şeritte bir araç duruyor ve yaya geçiyor. Mavi araçla sağ şeritte yaklaşıyorsunuz. Ne yapmalısınız?",
+  "options": [
+   "Duran aracı geçmemeli, ben de durup yayanın geçmesini beklemeliyim",
+   "Yaya soldaki araç önünde olduğu için hızlanıp geçmeliyim, böylece zaman kazanırım",
+   "Duran aracı sağdan geçerek yayadan önce geçidi aşmalıyım",
+   "Yayaya el işareti yapıp yavaşça geçişe devam etmeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Yaya geçidinde yayaya yol vermek için duran aracı geçmek yasaktır; arkada kalınır ve yaya beklenir.",
+  "optionExplanations": [
+   "Yaya geçidinde yayaya yol vermek için duran aracı geçmek yasaktır; arkada kalınır ve yaya beklenir.",
+   "Yanlış seçenek. Yaya geçidinde yayaya yol vermek için duran aracı geçmek yasaktır; arkada kalınır ve yaya beklenir.",
+   "Yanlış seçenek. Yaya geçidinde yayaya yol vermek için duran aracı geçmek yasaktır; arkada kalınır ve yaya beklenir.",
+   "Yanlış seçenek. Yaya geçidinde yayaya yol vermek için duran aracı geçmek yasaktır; arkada kalınır ve yaya beklenir."
+  ],
+  "scene": {
+   "road": "oneway",
+   "zebra": true,
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       40,
+       100
+      ],
+      [
+       40,
+       60
+      ]
+     ],
+     "t": [
+      0,
+      0.5
+     ],
+     "c": 4280982927,
+     "brake": [
+      0.3,
+      0.9
+     ]
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       68
+      ]
+     ],
+     "t": [
+      0,
+      0.6
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "ped",
+     "p": [
+      [
+       25,
+       45
+      ],
+      [
+       75,
+       45
+      ]
+     ],
+     "t": [
+      0.15,
+      0.85
+     ],
+     "c": 4294222433
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "At a crossing a car stands in the left lane and a pedestrian crosses. You approach in the right lane in the blue car. What should you do?",
+    "options": [
+     "Not pass the stopped car; stop too and wait for the pedestrian",
+     "Speed up and pass because the pedestrian is in front of the left car to save time",
+     "Pass the stopped car and clear the crossing before the pedestrian",
+     "Wave at the pedestrian and keep rolling slowly through"
+    ],
+    "explanation": "It is forbidden to overtake a car that has stopped for a pedestrian at a crossing; you stop and wait."
+   },
+   "ar": {
+    "q": "عند ممر المشاة تقف سيارة في المسار الأيسر ويعبر شخص. تقترب بالسيارة الزرقاء في المسار الأيمن. ماذا تفعل؟",
+    "options": [
+     "لا أتجاوز السيارة الواقفة بل أتوقف وأنتظر عبور المشاة",
+     "أسرّع وأتجاوز لأن المشاة أمام السيارة اليسرى لأوفر الوقت",
+     "أتجاوز السيارة الواقفة وأخلي الممر قبل المشاة",
+     "ألوّح للمشاة وأواصل ببطء"
+    ],
+    "explanation": "يُمنع تجاوز سيارة توقفت لإعطاء المشاة الأولوية عند الممر، فتتوقف وتنتظر."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu ve Karayolları Trafik Yönetmeliği (yaya geçidi ve yaya önceliği hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc018",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Yeşil ışıkta yaya geçidinde yaşlı bir yaya yavaş yavaş karşıya geçiyor. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Sabırla bekleyip yaya geçişi bitirince hareket etmeliyim",
+   "Yaya yavaş olduğu için kornayla acele ettirmeliyim",
+   "Yayanın arkasından hızlıca geçmeliyim",
+   "Işık yeşil olduğu için yayayı beklemeden ilerlemeliyim, böylece zaman kazanırım"
+  ],
+  "answer": 0,
+  "explanation": "Yaşlı, çocuk veya engelli yayalara öncelik verilir; sabırla beklenir, korna çalınmaz.",
+  "optionExplanations": [
+   "Yaşlı, çocuk veya engelli yayalara öncelik verilir; sabırla beklenir, korna çalınmaz.",
+   "Yanlış seçenek. Yaşlı, çocuk veya engelli yayalara öncelik verilir; sabırla beklenir, korna çalınmaz.",
+   "Yanlış seçenek. Yaşlı, çocuk veya engelli yayalara öncelik verilir; sabırla beklenir, korna çalınmaz.",
+   "Yanlış seçenek. Yaşlı, çocuk veya engelli yayalara öncelik verilir; sabırla beklenir, korna çalınmaz."
+  ],
+  "scene": {
+   "road": "twoway",
+   "zebra": true,
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       60,
+       100
+      ],
+      [
+       60,
+       62
+      ]
+     ],
+     "t": [
+      0,
+      0.5
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "ped",
+     "p": [
+      [
+       28,
+       45
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       70,
+       45
+      ]
+     ],
+     "t": [
+      0.1,
+      1
+     ],
+     "c": 4290295992
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "At a green light an elderly pedestrian slowly crosses the crossing. What should you do in the blue car?",
+    "options": [
+     "Wait patiently and move only when the pedestrian has finished",
+     "Rush the pedestrian with the horn because they are slow",
+     "Slip quickly behind the pedestrian",
+     "Drive on without waiting because my light is green to save time"
+    ],
+    "explanation": "You give priority to elderly, child or disabled pedestrians, waiting patiently without sounding the horn."
+   },
+   "ar": {
+    "q": "عند الإشارة الخضراء يعبر مشاة مسنّ ببطء. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "أنتظر بصبر ولا أتحرك حتى ينهي العبور",
+     "أستعجله بالبوق لأنه بطيء",
+     "أمرّ بسرعة من خلفه",
+     "أتابع دون انتظار لأن إشارتي خضراء لأوفر الوقت"
+    ],
+    "explanation": "تعطي الأولوية للمسنين والأطفال وذوي الإعاقة وتنتظر بصبر دون استخدام البوق."
+   }
+  },
+  "source": "2918 sayılı Karayolları Trafik Kanunu ve Karayolları Trafik Yönetmeliği (yaya geçidi ve yaya önceliği hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc019",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Otoyola katılma şeridindesiniz ve ana yolda araçlar akıyor. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Hızlanma şeridinde hızımı ayarlayıp uygun boşluğa sinyalle katılmalıyım",
+   "Şeridin başında durup bütün araçların geçmesini beklemeliyim",
+   "Hızımı değiştirmeden ana yola dikkat etmeden girmeliyim",
+   "Şeridin sonuna kadar yavaş gidip aniden sola dönmeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Hızlanma şeridinde ana yol hızına yaklaşılır; uygun boşlukta sinyalle, ana yoldaki araçlara yol verilerek katılınır.",
+  "optionExplanations": [
+   "Hızlanma şeridinde ana yol hızına yaklaşılır; uygun boşlukta sinyalle, ana yoldaki araçlara yol verilerek katılınır.",
+   "Yanlış seçenek. Hızlanma şeridinde ana yol hızına yaklaşılır; uygun boşlukta sinyalle, ana yoldaki araçlara yol verilerek katılınır.",
+   "Yanlış seçenek. Hızlanma şeridinde ana yol hızına yaklaşılır; uygun boşlukta sinyalle, ana yoldaki araçlara yol verilerek katılınır.",
+   "Yanlış seçenek. Hızlanma şeridinde ana yol hızına yaklaşılır; uygun boşlukta sinyalle, ana yoldaki araçlara yol verilerek katılınır."
+  ],
+  "scene": {
+   "road": "merge",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       72,
+       100
+      ],
+      [
+       72,
+       64
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       55,
+       5
+      ]
+     ],
+     "t": [
+      0,
+      0.85
+     ],
+     "c": 4280182517,
+     "you": true,
+     "sig": "L"
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       55,
+       100
+      ],
+      [
+       55,
+       20
+      ]
+     ],
+     "t": [
+      0,
+      0.9
+     ],
+     "c": 4280982927
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "You are on the motorway acceleration lane while traffic flows on the main road. What should you do in the blue car?",
+    "options": [
+     "Match speed in the lane and join a gap with a signal",
+     "Stop at the start of the lane and wait for all cars to pass",
+     "Enter the main road without changing speed or looking",
+     "Crawl to the end of the lane, then turn left suddenly"
+    ],
+    "explanation": "In the acceleration lane you build up to main-road speed and join a suitable gap with a signal, giving way to traffic on the main road."
+   },
+   "ar": {
+    "q": "أنت في مسار التسارع للطريق السريع والسيارات تتدفق على الطريق الرئيسي. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "أضبط سرعتي في المسار وأنضم إلى فجوة مناسبة مع الإشارة",
+     "أتوقف في بداية المسار وأنتظر مرور كل السيارات",
+     "أدخل الطريق الرئيسي دون تغيير السرعة أو النظر",
+     "أزحف حتى نهاية المسار ثم أنعطف يساراً فجأة"
+    ],
+    "explanation": "في مسار التسارع تقترب من سرعة الطريق الرئيسي وتنضم إلى فجوة مناسبة مع الإشارة وتعطي الأولوية لمن على الطريق."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (otoyol, şerit değiştirme ve duraklama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc020",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Mavi araçla ana yolun sağ şeridinde gidiyorsunuz ve yandaki yoldan turuncu bir araç katılmaya çalışıyor. Ne yapmalısınız?",
+  "options": [
+   "Güvenliyse sol şeride geçip veya hızımı ayarlayıp katılan araca yer açmalıyım",
+   "Hızlanıp katılan aracın yolunu kapatmalıyım",
+   "Aniden fren yapıp şeridimde durmalıyım",
+   "Korna çalıp sert biçimde sola çekilmeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Katılan araca yer açmak, güvenliyse şerit değiştirmek veya hızı ayarlamak güvenli ve kibar bir davranıştır; sert manevra yapılmaz.",
+  "optionExplanations": [
+   "Katılan araca yer açmak, güvenliyse şerit değiştirmek veya hızı ayarlamak güvenli ve kibar bir davranıştır; sert manevra yapılmaz.",
+   "Yanlış seçenek. Katılan araca yer açmak, güvenliyse şerit değiştirmek veya hızı ayarlamak güvenli ve kibar bir davranıştır; sert manevra yapılmaz.",
+   "Yanlış seçenek. Katılan araca yer açmak, güvenliyse şerit değiştirmek veya hızı ayarlamak güvenli ve kibar bir davranıştır; sert manevra yapılmaz.",
+   "Yanlış seçenek. Katılan araca yer açmak, güvenliyse şerit değiştirmek veya hızı ayarlamak güvenli ve kibar bir davranıştır; sert manevra yapılmaz."
+  ],
+  "scene": {
+   "road": "merge",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       55,
+       100
+      ],
+      [
+       55,
+       10
+      ]
+     ],
+     "t": [
+      0,
+      1
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       72,
+       100
+      ],
+      [
+       72,
+       66
+      ],
+      [
+       56,
+       42
+      ],
+      [
+       56,
+       18
+      ]
+     ],
+     "t": [
+      0,
+      0.9
+     ],
+     "c": 4293357393,
+     "sig": "L"
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "You drive in the right lane of the main road and an orange car tries to join from the ramp. What should you do in the blue car?",
+    "options": [
+     "Move to the left lane if safe or adjust speed to make room",
+     "Speed up and close the gap on the joining car",
+     "Brake hard and stop in my lane",
+     "Sound the horn and swerve left sharply"
+    ],
+    "explanation": "Making room for the joining car by changing lanes safely or adjusting speed is the safe approach; no sharp manoeuvres."
+   },
+   "ar": {
+    "q": "تسير في المسار الأيمن من الطريق الرئيسي وتحاول سيارة برتقالية الانضمام من المنحدر. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "أنتقل إلى المسار الأيسر إن كان آمناً أو أعدّل سرعتي لأفسح مجالاً",
+     "أسرّع وأسد الفجوة أمام السيارة المنضمة",
+     "أكبح بقوة وأتوقف في مساري",
+     "أطلق البوق وأنحرف يساراً بحدة"
+    ],
+    "explanation": "إفساح المجال للسيارة المنضمة بتغيير المسار بأمان أو بتعديل السرعة هو التصرف الآمن، دون مناورات حادة."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (otoyol, şerit değiştirme ve duraklama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc021",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Aynı yönde iki şeritli yolda mavi araçla sağ şeritten sola geçmek istiyorsunuz; solda arkadan bir araç yaklaşıyor. Ne yapmalısınız?",
+  "options": [
+   "Ayna ve kör nokta kontrolünden sonra sinyal verip boşluk olunca geçmeliyim",
+   "Sinyal verdiğim için hemen sola çıkmalıyım",
+   "Yalnızca iç aynaya bakıp hızlanarak şerit değiştirmeliyim",
+   "Soldaki aracın yavaşlamasını bekleyip korna çalmalıyım"
+  ],
+  "answer": 0,
+  "explanation": "Şerit değiştirmeden önce aynalara ve kör noktaya bakılır, sinyal verilir ve yalnızca güvenli boşlukta geçilir.",
+  "optionExplanations": [
+   "Şerit değiştirmeden önce aynalara ve kör noktaya bakılır, sinyal verilir ve yalnızca güvenli boşlukta geçilir.",
+   "Yanlış seçenek. Şerit değiştirmeden önce aynalara ve kör noktaya bakılır, sinyal verilir ve yalnızca güvenli boşlukta geçilir.",
+   "Yanlış seçenek. Şerit değiştirmeden önce aynalara ve kör noktaya bakılır, sinyal verilir ve yalnızca güvenli boşlukta geçilir.",
+   "Yanlış seçenek. Şerit değiştirmeden önce aynalara ve kör noktaya bakılır, sinyal verilir ve yalnızca güvenli boşlukta geçilir."
+  ],
+  "scene": {
+   "road": "oneway",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       100
+      ],
+      [
+       59,
+       70
+      ],
+      [
+       41,
+       50
+      ],
+      [
+       41,
+       10
+      ]
+     ],
+     "t": [
+      0,
+      0.9
+     ],
+     "c": 4280182517,
+     "you": true,
+     "sig": "L"
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       41,
+       100
+      ],
+      [
+       41,
+       50
+      ]
+     ],
+     "t": [
+      0,
+      0.9
+     ],
+     "c": 4280982927
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "On a two-lane road in the same direction you want to move left from the right lane in the blue car; a car approaches from behind on the left. What should you do?",
+    "options": [
+     "Check mirrors and blind spot, signal and move when there is a gap",
+     "Move left at once because I have signalled",
+     "Glance only at the rear-view mirror and speed into the lane",
+     "Wait for the left car to slow and sound the horn"
+    ],
+    "explanation": "Before changing lanes you check mirrors and blind spot, signal and move only into a safe gap."
+   },
+   "ar": {
+    "q": "على طريق بمسارين في الاتجاه نفسه تريد الانتقال يساراً بالسيارة الزرقاء وتقترب سيارة من الخلف في اليسار. ماذا تفعل؟",
+    "options": [
+     "أتحقق من المرايا والنقطة العمياء وأشير وأنتقل عند وجود فجوة",
+     "أنتقل يساراً فوراً لأنني أشرت",
+     "أنظر في المرآة الداخلية فقط وأسرّع إلى المسار",
+     "أنتظر أن تخفف السيارة اليسرى وأطلق البوق"
+    ],
+    "explanation": "قبل تغيير المسار تتحقق من المرايا والنقطة العمياء وتشير ولا تنتقل إلا إلى فجوة آمنة."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (otoyol, şerit değiştirme ve duraklama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc022",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Otoyolda çıkışı kaçırdınız ve mavi araçla çıkış şeridinin yanından geçtiniz. Ne yapmalısınız?",
+  "options": [
+   "Bir sonraki çıkışa kadar devam etmeliyim",
+   "Güvenli bir yerde durup geri geri çıkışa dönmeliyim",
+   "Ani frenle sağa dönüp şeridi ihlal ederek çıkmalıyım",
+   "Aracı bırakıp yürüyerek çıkışı aramalıyım"
+  ],
+  "answer": 0,
+  "explanation": "Otoyolda geri gitmek veya duraklamak yasaktır; çıkış kaçırılırsa bir sonraki çıkışa kadar devam edilir.",
+  "optionExplanations": [
+   "Otoyolda geri gitmek veya duraklamak yasaktır; çıkış kaçırılırsa bir sonraki çıkışa kadar devam edilir.",
+   "Yanlış seçenek. Otoyolda geri gitmek veya duraklamak yasaktır; çıkış kaçırılırsa bir sonraki çıkışa kadar devam edilir.",
+   "Yanlış seçenek. Otoyolda geri gitmek veya duraklamak yasaktır; çıkış kaçırılırsa bir sonraki çıkışa kadar devam edilir.",
+   "Yanlış seçenek. Otoyolda geri gitmek veya duraklamak yasaktır; çıkış kaçırılırsa bir sonraki çıkışa kadar devam edilir."
+  ],
+  "scene": {
+   "road": "exit",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       55,
+       100
+      ],
+      [
+       55,
+       0
+      ]
+     ],
+     "t": [
+      0,
+      1
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       72,
+       100
+      ],
+      [
+       72,
+       64
+      ]
+     ],
+     "t": [
+      0,
+      0.5
+     ],
+     "c": 4280982927
+    }
+   ],
+   "signs": [
+    {
+     "kind": "yield",
+     "x": 86,
+     "y": 50
+    }
+   ]
+  },
+  "i18n": {
+   "en": {
+    "q": "You missed your motorway exit and passed the exit lane in the blue car. What should you do?",
+    "options": [
+     "Continue to the next exit",
+     "Stop somewhere safe and reverse back to the exit",
+     "Brake hard and cut across to the exit illegally",
+     "Leave the car and walk to find the exit"
+    ],
+    "explanation": "Reversing or stopping on a motorway is forbidden; if you miss the exit, you continue to the next one."
+   },
+   "ar": {
+    "q": "فاتك مخرج الطريق السريع ومررت بجانب مسار الخروج بالسيارة الزرقاء. ماذا تفعل؟",
+    "options": [
+     "أتابع حتى المخرج التالي",
+     "أتوقف في مكان آمن وأرجع للخلف إلى المخرج",
+     "أكبح بقوة وأقطع إلى المخرج بشكل مخالف",
+     "أترك السيارة وأمشي لأبحث عن المخرج"
+    ],
+    "explanation": "الرجوع للخلف أو التوقف على الطريق السريع ممنوع، وإذا فاتك المخرج فتابع إلى المخرج التالي."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (otoyol, şerit değiştirme ve duraklama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc023",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Otoyolda aracınız arızalandı ve mavi araç yolda durdu. Ne yapmalısınız?",
+  "options": [
+   "Aracı mümkünse sağa, emniyet şeridine çekip dörtlüleri yakmalı ve reflektör koymalıyım",
+   "Aracı şeridin ortasında bırakıp yolda yürümeliyim",
+   "Dörtlüleri yakmadan hemen aracın altına bakmalıyım",
+   "Aracı geri geri sürüp bir önceki çıkışa gitmeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Arızalanan araç mümkünse güvenli bölgeye çekilir, dörtlüler yakılır, reflektör yeterince geriye konur ve yardım istenir.",
+  "optionExplanations": [
+   "Arızalanan araç mümkünse güvenli bölgeye çekilir, dörtlüler yakılır, reflektör yeterince geriye konur ve yardım istenir.",
+   "Yanlış seçenek. Arızalanan araç mümkünse güvenli bölgeye çekilir, dörtlüler yakılır, reflektör yeterince geriye konur ve yardım istenir.",
+   "Yanlış seçenek. Arızalanan araç mümkünse güvenli bölgeye çekilir, dörtlüler yakılır, reflektör yeterince geriye konur ve yardım istenir.",
+   "Yanlış seçenek. Arızalanan araç mümkünse güvenli bölgeye çekilir, dörtlüler yakılır, reflektör yeterince geriye konur ve yardım istenir."
+  ],
+  "scene": {
+   "road": "oneway",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       100
+      ],
+      [
+       69,
+       66
+      ]
+     ],
+     "t": [
+      0,
+      0.4
+     ],
+     "c": 4280182517,
+     "you": true,
+     "brake": [
+      0.2,
+      0.4
+     ],
+     "sig": "R"
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       41,
+       100
+      ],
+      [
+       41,
+       0
+      ]
+     ],
+     "t": [
+      0,
+      1
+     ],
+     "c": 4280982927
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "Your car breaks down on the motorway and the blue car stops on the road. What should you do?",
+    "options": [
+     "Pull to the right onto the hard shoulder if possible, switch on hazards and place a reflector",
+     "Leave the car in the middle of the lane and walk on the road",
+     "Look under the car at once without turning on the hazards",
+     "Reverse to the previous exit"
+    ],
+    "explanation": "A broken-down car is moved to a safe area if possible, hazards are switched on, a reflector is placed far enough behind and help is called."
+   },
+   "ar": {
+    "q": "تعطلت سيارتك على الطريق السريع وتوقفت السيارة الزرقاء في الطريق. ماذا تفعل؟",
+    "options": [
+     "أسحبها إن أمكن إلى الكتف الأيمن وأشغّل التحذير وأضع عاكساً",
+     "أترك السيارة في منتصف المسار وأمشي على الطريق",
+     "أنظر تحت السيارة فوراً دون تشغيل التحذير",
+     "أرجع للخلف إلى المخرج السابق"
+    ],
+    "explanation": "تُسحب السيارة المعطلة إن أمكن إلى منطقة آمنة وتُشغَّل الإشارات التحذيرية ويوضع عاكس بعيداً بما يكفي ويُطلب المساعدة."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (otoyol, şerit değiştirme ve duraklama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc024",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Otoyoldan çıkacaksınız. Mavi araçla çıkış şeridine yaklaşıyorsunuz. Ne zaman yavaşlamalısınız?",
+  "options": [
+   "Sinyal verip çıkış şeridine girdikten sonra, o şeritte yavaşlamalıyım",
+   "Ana şeritte aniden fren yapıp sonra şeride girmeliyim",
+   "Çıkış şeridini geçtikten sonra yavaşlamalıyım",
+   "Yavaşlamadan çıkış yoluna yüksek hızla girmeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Çıkışta önce sinyal verilip çıkış şeridine girilir ve yavaşlama o şeritte yapılır; ana şeritte ani fren yapılmaz.",
+  "optionExplanations": [
+   "Çıkışta önce sinyal verilip çıkış şeridine girilir ve yavaşlama o şeritte yapılır; ana şeritte ani fren yapılmaz.",
+   "Yanlış seçenek. Çıkışta önce sinyal verilip çıkış şeridine girilir ve yavaşlama o şeritte yapılır; ana şeritte ani fren yapılmaz.",
+   "Yanlış seçenek. Çıkışta önce sinyal verilip çıkış şeridine girilir ve yavaşlama o şeritte yapılır; ana şeritte ani fren yapılmaz.",
+   "Yanlış seçenek. Çıkışta önce sinyal verilip çıkış şeridine girilir ve yavaşlama o şeritte yapılır; ana şeritte ani fren yapılmaz."
+  ],
+  "scene": {
+   "road": "exit",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       55,
+       100
+      ],
+      [
+       55,
+       62
+      ],
+      [
+       72,
+       38
+      ],
+      [
+       72,
+       0
+      ]
+     ],
+     "t": [
+      0,
+      0.9
+     ],
+     "c": 4280182517,
+     "you": true,
+     "sig": "R"
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       46,
+       100
+      ],
+      [
+       46,
+       10
+      ]
+     ],
+     "t": [
+      0,
+      0.9
+     ],
+     "c": 4280982927
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "You will leave the motorway. You approach the exit lane in the blue car. When should you slow down?",
+    "options": [
+     "After signalling and entering the exit lane, slowing down in that lane",
+     "Brake suddenly in the main lane and then enter the lane",
+     "After passing the exit lane",
+     "Without slowing, entering the exit road at high speed"
+    ],
+    "explanation": "At an exit you signal, move into the exit lane and slow down there; you do not brake hard in the main lane."
+   },
+   "ar": {
+    "q": "ستغادر الطريق السريع وتقترب من مسار الخروج بالسيارة الزرقاء. متى تخفف السرعة؟",
+    "options": [
+     "بعد الإشارة والدخول إلى مسار الخروج وأخفف فيه",
+     "أكبح فجأة في المسار الرئيسي ثم أدخل المسار",
+     "بعد أن أتجاوز مسار الخروج",
+     "دون تخفيف وأدخل طريق الخروج بسرعة عالية"
+    ],
+    "explanation": "عند المخرج تشير وتدخل مسار الخروج وتخفف السرعة فيه، ولا تكبح بقوة في المسار الرئيسي."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği (otoyol, şerit değiştirme ve duraklama hükümleri); özgün senaryo çizimi"
+ },
+ {
+  "id": "sc025",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Önünüzdeki turuncu aracın fren lambaları yanıyor ve araç yavaşlıyor. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Gazı bırakıp kademeli frenle takip mesafemi korumalıyım",
+   "Aracı geçmek için hemen sola çıkıp hızlanmalıyım",
+   "Yakınına gelip korna çalarak hızlanmasını istemeliyim, böylece zaman kazanırım",
+   "Frene dokunmadan aynı hızla devam etmeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Öndeki aracın fren lambaları yandığında gazdan çekilip kademeli frenle güvenli takip mesafesi korunur.",
+  "optionExplanations": [
+   "Öndeki aracın fren lambaları yandığında gazdan çekilip kademeli frenle güvenli takip mesafesi korunur.",
+   "Yanlış seçenek. Öndeki aracın fren lambaları yandığında gazdan çekilip kademeli frenle güvenli takip mesafesi korunur.",
+   "Yanlış seçenek. Öndeki aracın fren lambaları yandığında gazdan çekilip kademeli frenle güvenli takip mesafesi korunur.",
+   "Yanlış seçenek. Öndeki aracın fren lambaları yandığında gazdan çekilip kademeli frenle güvenli takip mesafesi korunur."
+  ],
+  "scene": {
+   "road": "oneway",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       60
+      ],
+      [
+       59,
+       38
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4293357393,
+     "brake": [
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       100
+      ],
+      [
+       59,
+       64
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4280182517,
+     "you": true
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "The orange car ahead has its brake lights on and is slowing. What should you do in the blue car?",
+    "options": [
+     "Ease off the gas and brake gradually to keep my following distance",
+     "Pull left at once and speed up to pass it",
+     "Get close and sound the horn to make it speed up to save time",
+     "Keep the same speed without touching the brake"
+    ],
+    "explanation": "When the car ahead shows brake lights you ease off the gas and brake gradually to keep a safe following distance."
+   },
+   "ar": {
+    "q": "أضواء الفرامل في السيارة البرتقالية أمامك مضاءة وهي تخفف سرعتها. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "أرفع قدمي عن الوقود وأفرمل تدريجياً لأحافظ على المسافة",
+     "أنتقل يساراً فوراً وأسرّع لأتجاوزها",
+     "أقترب وأطلق البوق لتسرّع لأوفر الوقت",
+     "أواصل بالسرعة نفسها دون لمس الفرامل"
+    ],
+    "explanation": "عند إضاءة فرامل السيارة أمامك ترفع قدمك عن الوقود وتفرمل تدريجياً للحفاظ على مسافة آمنة."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği md.107 (araçlar arasındaki mesafe) ve sürücü eğitimi müfredatı; özgün senaryo çizimi"
+ },
+ {
+  "id": "sc026",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Yağmurlu havada mavi araçla bir aracı takip ediyorsunuz. Takip mesafeniz nasıl olmalıdır?",
+  "options": [
+   "Normalin en az iki katına çıkarılmalıdır",
+   "Yol ıslak olsa da normal mesafe yeterlidir",
+   "Hız artırılıp mesafe kısaltılmalıdır",
+   "Mesafe önemli değildir, farlar yeterlidir"
+  ],
+  "answer": 0,
+  "explanation": "Islak zeminde fren mesafesi uzar; yağmurda takip mesafesi normalin en az iki katına çıkarılır.",
+  "optionExplanations": [
+   "Islak zeminde fren mesafesi uzar; yağmurda takip mesafesi normalin en az iki katına çıkarılır.",
+   "Yanlış seçenek. Islak zeminde fren mesafesi uzar; yağmurda takip mesafesi normalin en az iki katına çıkarılır.",
+   "Yanlış seçenek. Islak zeminde fren mesafesi uzar; yağmurda takip mesafesi normalin en az iki katına çıkarılır.",
+   "Yanlış seçenek. Islak zeminde fren mesafesi uzar; yağmurda takip mesafesi normalin en az iki katına çıkarılır."
+  ],
+  "scene": {
+   "road": "oneway",
+   "rain": true,
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       58
+      ],
+      [
+       59,
+       34
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4293357393
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       100
+      ],
+      [
+       59,
+       68
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4280182517,
+     "you": true
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "It rains and you follow a car in the blue car. How should your following distance be?",
+    "options": [
+     "At least twice the normal distance",
+     "The normal distance is enough even on a wet road",
+     "I should speed up and shorten the distance",
+     "Distance does not matter, headlights are enough"
+    ],
+    "explanation": "Braking distance grows on a wet surface; in rain the following distance is at least doubled."
+   },
+   "ar": {
+    "q": "تمطر وتتبع سيارة بالسيارة الزرقاء. كيف تكون مسافة التتبع؟",
+    "options": [
+     "ضعف المسافة العادية على الأقل",
+     "المسافة العادية تكفي حتى على الطريق المبلل",
+     "أسرّع وأقصّر المسافة",
+     "المسافة غير مهمة والأضواء تكفي"
+    ],
+    "explanation": "تطول مسافة الفرملة على السطح المبلل، فتُضاعف مسافة التتبع على الأقل في المطر."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği md.107 (araçlar arasındaki mesafe) ve sürücü eğitimi müfredatı; özgün senaryo çizimi"
+ },
+ {
+  "id": "sc027",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Arkanızdaki yeşil araç mavi aracınıza çok yakın takip ediyor. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Ani fren yapmadan hızımı sabit tutup güvenliyse geçmesine izin vermeliyim",
+   "Arkadaki aracı korkutmak için aniden fren yapmalıyım",
+   "Hızı artırıp arkadaki aracı yarışa davet etmeliyim",
+   "Şerit çizgisinde ilerleyip her iki şeridi kapatmalıyım"
+  ],
+  "answer": 0,
+  "explanation": "Yakın takip edene karşı sakin kalınır, ani fren yapılmaz ve güvenliyse geçmesine izin verilir.",
+  "optionExplanations": [
+   "Yakın takip edene karşı sakin kalınır, ani fren yapılmaz ve güvenliyse geçmesine izin verilir.",
+   "Yanlış seçenek. Yakın takip edene karşı sakin kalınır, ani fren yapılmaz ve güvenliyse geçmesine izin verilir.",
+   "Yanlış seçenek. Yakın takip edene karşı sakin kalınır, ani fren yapılmaz ve güvenliyse geçmesine izin verilir.",
+   "Yanlış seçenek. Yakın takip edene karşı sakin kalınır, ani fren yapılmaz ve güvenliyse geçmesine izin verilir."
+  ],
+  "scene": {
+   "road": "oneway",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       100
+      ],
+      [
+       59,
+       50
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       126
+      ],
+      [
+       59,
+       76
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4280982927
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "The green car behind follows your blue car very closely. What should you do?",
+    "options": [
+     "Keep a steady speed without sudden braking and let it pass if safe",
+     "Brake suddenly to scare the car behind",
+     "Speed up and race the car behind",
+     "Straddle the lane line and block both lanes"
+    ],
+    "explanation": "Stay calm with a tailgater, do not brake suddenly and let the car pass if it is safe."
+   },
+   "ar": {
+    "q": "السيارة الخضراء خلفك تتبع سيارتك الزرقاء عن قرب شديد. ماذا تفعل؟",
+    "options": [
+     "أحافظ على سرعة ثابتة دون فرملة مفاجئة وأدعها تتجاوز إن كان آمناً",
+     "أفرمل فجأة لأخيف السيارة التي خلفي",
+     "أسرّع وأسابق السيارة الخلفية",
+     "أسير على خط المسار وأسد المسارين"
+    ],
+    "explanation": "تبقى هادئاً مع من يلتصق بك فلا تفرمل فجأة وتدعه يتجاوز إذا كان آمناً."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği md.107 (araçlar arasındaki mesafe) ve sürücü eğitimi müfredatı; özgün senaryo çizimi"
+ },
+ {
+  "id": "sc028",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Önünüzde büyük bir kamyon var ve yolu göremiyorsunuz. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Kamyonu rahat görebileceğim kadar geride kalıp mesafeyi artırmalıyım",
+   "Kamyonun hemen arkasına girip yolu onunla birlikte izlemeliyim, böylece zaman kazanırım",
+   "Görüşü açmak için kamyonun yan şeridinde seyretmeliyim",
+   "Mesafeyi azaltıp kamyonun gölgesinde hızlanmalıyım"
+  ],
+  "answer": 0,
+  "explanation": "Büyük araçların arkasında görüş kısıtlıdır; mesafe artırılarak hem yol hem araç görülebilir ve fren için yer kalır.",
+  "optionExplanations": [
+   "Büyük araçların arkasında görüş kısıtlıdır; mesafe artırılarak hem yol hem araç görülebilir ve fren için yer kalır.",
+   "Yanlış seçenek. Büyük araçların arkasında görüş kısıtlıdır; mesafe artırılarak hem yol hem araç görülebilir ve fren için yer kalır.",
+   "Yanlış seçenek. Büyük araçların arkasında görüş kısıtlıdır; mesafe artırılarak hem yol hem araç görülebilir ve fren için yer kalır.",
+   "Yanlış seçenek. Büyük araçların arkasında görüş kısıtlıdır; mesafe artırılarak hem yol hem araç görülebilir ve fren için yer kalır."
+  ],
+  "scene": {
+   "road": "oneway",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       100
+      ],
+      [
+       59,
+       70
+      ]
+     ],
+     "t": [
+      0,
+      0.7
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "truck",
+     "p": [
+      [
+       59,
+       56
+      ],
+      [
+       59,
+       28
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4287469998
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "A big truck ahead blocks your view of the road. What should you do in the blue car?",
+    "options": [
+     "Stay far enough back to see around it and increase the gap",
+     "Tuck right behind the truck and follow the road with it to save time",
+     "Drive beside the truck in the next lane to see ahead",
+     "Close the gap and speed up in the truck's shadow"
+    ],
+    "explanation": "Behind large vehicles your view is limited; a bigger gap lets you see the road and leaves room to brake."
+   },
+   "ar": {
+    "q": "أمامك شاحنة كبيرة تحجب الرؤية. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "أبقى بعيداً بما يكفي لأرى الطريق وأزيد المسافة",
+     "ألتصق بالشاحنة وأتابع الطريق معها لأوفر الوقت",
+     "أسير بجانب الشاحنة في المسار المجاور لأرى",
+     "أقصّر المسافة وأسرّع في ظل الشاحنة"
+    ],
+    "explanation": "الرؤية محدودة خلف المركبات الكبيرة، فزيادة المسافة تتيح رؤية الطريق وتترك مجالاً للفرملة."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği md.107 (araçlar arasındaki mesafe) ve sürücü eğitimi müfredatı; özgün senaryo çizimi"
+ },
+ {
+  "id": "sc029",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Mavi araçla saatte 80 km hızla gidiyorsunuz. Yönetmeliğe göre öndeki araçla en az kaç metre mesafe bırakmalısınız?",
+  "options": [
+   "En az 40 metre",
+   "En az 8 metre",
+   "En az 80 metre",
+   "En az 20 metre"
+  ],
+  "answer": 0,
+  "explanation": "Karayolları Trafik Yönetmeliği m.107: takip mesafesi, kilometre/saat hızının en az yarısı kadar metredir; 80 km/saatte 40 metre.",
+  "optionExplanations": [
+   "Karayolları Trafik Yönetmeliği m.107: takip mesafesi, kilometre/saat hızının en az yarısı kadar metredir; 80 km/saatte 40 metre.",
+   "Yanlış seçenek. Karayolları Trafik Yönetmeliği m.107: takip mesafesi, kilometre/saat hızının en az yarısı kadar metredir; 80 km/saatte 40 metre.",
+   "Yanlış seçenek. Karayolları Trafik Yönetmeliği m.107: takip mesafesi, kilometre/saat hızının en az yarısı kadar metredir; 80 km/saatte 40 metre.",
+   "Yanlış seçenek. Karayolları Trafik Yönetmeliği m.107: takip mesafesi, kilometre/saat hızının en az yarısı kadar metredir; 80 km/saatte 40 metre."
+  ],
+  "scene": {
+   "road": "oneway",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       100
+      ],
+      [
+       59,
+       70
+      ]
+     ],
+     "t": [
+      0,
+      0.7
+     ],
+     "c": 4280182517,
+     "you": true
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       56
+      ],
+      [
+       59,
+       28
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4293357393
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "You drive at 80 km/h in the blue car. According to the regulation, what is the minimum distance to the car ahead?",
+    "options": [
+     "At least 40 metres",
+     "At least 8 metres",
+     "At least 80 metres",
+     "At least 20 metres"
+    ],
+    "explanation": "Turkish Road Traffic Regulation art. 107: the following distance is at least half the speed in km/h, in metres; 40 m at 80 km/h."
+   },
+   "ar": {
+    "q": "تسير بسرعة 80 كم/س بالسيارة الزرقاء. حسب اللائحة، ما أدنى مسافة تتركها للسيارة أمامك؟",
+    "options": [
+     "40 متراً على الأقل",
+     "8 أمتار على الأقل",
+     "80 متراً على الأقل",
+     "20 متراً على الأقل"
+    ],
+    "explanation": "المادة 107 من لائحة المرور التركية: مسافة التتبع نصف السرعة بالكم/س على الأقل بالأمتار، أي 40 م عند 80 كم/س."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği md.107 (araçlar arasındaki mesafe) ve sürücü eğitimi müfredatı; özgün senaryo çizimi"
+ },
+ {
+  "id": "sc030",
+  "subject": "trafik",
+  "topic": "Senaryo",
+  "q": "Önünüzdeki turuncu araç sağa sinyal verip yavaşlıyor. Mavi araçla ne yapmalısınız?",
+  "options": [
+   "Ben de yavaşlayıp aracın manevrasını tamamlamasına izin vermeliyim",
+   "Hızlanıp aracın sağa dönmeden önce önüne geçmeliyim",
+   "Aracı sağdan geçmek için banketi kullanmalıyım",
+   "Yakın takip edip sinyalini görmezden gelmeliyim"
+  ],
+  "answer": 0,
+  "explanation": "Öndeki aracın sinyalini izleyip yavaşlayarak ona manevrasını tamamlaması için yer ve zaman verilir.",
+  "optionExplanations": [
+   "Öndeki aracın sinyalini izleyip yavaşlayarak ona manevrasını tamamlaması için yer ve zaman verilir.",
+   "Yanlış seçenek. Öndeki aracın sinyalini izleyip yavaşlayarak ona manevrasını tamamlaması için yer ve zaman verilir.",
+   "Yanlış seçenek. Öndeki aracın sinyalini izleyip yavaşlayarak ona manevrasını tamamlaması için yer ve zaman verilir.",
+   "Yanlış seçenek. Öndeki aracın sinyalini izleyip yavaşlayarak ona manevrasını tamamlaması için yer ve zaman verilir."
+  ],
+  "scene": {
+   "road": "oneway",
+   "actors": [
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       60
+      ],
+      [
+       59,
+       45
+      ],
+      [
+       75,
+       28
+      ]
+     ],
+     "t": [
+      0,
+      0.9
+     ],
+     "c": 4293357393,
+     "sig": "R",
+     "brake": [
+      0.1,
+      0.6
+     ]
+    },
+    {
+     "k": "car",
+     "p": [
+      [
+       59,
+       100
+      ],
+      [
+       59,
+       72
+      ]
+     ],
+     "t": [
+      0,
+      0.8
+     ],
+     "c": 4280182517,
+     "you": true
+    }
+   ],
+   "signs": []
+  },
+  "i18n": {
+   "en": {
+    "q": "The orange car ahead signals right and slows. What should you do in the blue car?",
+    "options": [
+     "Slow down too and let it complete its manoeuvre",
+     "Speed up and get in front of it before it turns right",
+     "Use the hard shoulder to pass it on the right",
+     "Follow closely and ignore its signal"
+    ],
+    "explanation": "You watch the signal of the car ahead and slow down to give it room and time to finish its manoeuvre."
+   },
+   "ar": {
+    "q": "السيارة البرتقالية أمامك تشير يميناً وتخفف سرعتها. ماذا تفعل بالسيارة الزرقاء؟",
+    "options": [
+     "أخفف سرعتي أنا أيضاً وأدعها تكمل مناورتها",
+     "أسرّع وأسبقها قبل أن تنعطف يميناً",
+     "أستخدم الكتف لأتجاوزها من اليمين",
+     "ألتصق بها وأتجاهل إشارتها"
+    ],
+    "explanation": "تراقب إشارة السيارة أمامك وتخفف السرعة لتمنحها المجال والوقت لإكمال مناورتها."
+   }
+  },
+  "source": "Karayolları Trafik Yönetmeliği md.107 (araçlar arasındaki mesafe) ve sürücü eğitimi müfredatı; özgün senaryo çizimi"
  }
 ]

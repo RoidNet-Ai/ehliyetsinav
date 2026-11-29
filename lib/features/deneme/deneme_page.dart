@@ -19,6 +19,9 @@ const Map<Subject, int> kDenemeCounts = {
 final int kDenemeTotal = kDenemeCounts.values.fold(0, (a, b) => a + b);
 const int kDenemeMinutes = 45;
 
+/// Animated scenario questions mixed into every mock (counted in Trafik).
+const int kDenemeScenarios = 3;
+
 class DenemePage extends StatelessWidget {
   const DenemePage({super.key});
 
@@ -26,8 +29,17 @@ class DenemePage extends StatelessWidget {
     // Prefer questions not yet answered correctly, fill with the rest.
     final out = <Question>[];
     for (final s in Subject.values) {
-      final pool = List<Question>.of(bank.ofSubject(s))..shuffle();
-      out.addAll(pool.take(kDenemeCounts[s]!));
+      final pool = List<Question>.of(bank.ofSubject(s));
+      if (s == Subject.trafik) {
+        // The real e-sinav mixes in a few animated scenario questions.
+        final sc = pool.where((q) => q.isScenario).toList()..shuffle();
+        final plain = pool.where((q) => !q.isScenario).toList()..shuffle();
+        final k = sc.length < kDenemeScenarios ? sc.length : kDenemeScenarios;
+        out.addAll([...sc.take(k), ...plain.take(kDenemeCounts[s]! - k)]..shuffle());
+      } else {
+        pool.shuffle();
+        out.addAll(pool.take(kDenemeCounts[s]!));
+      }
     }
     return out;
   }

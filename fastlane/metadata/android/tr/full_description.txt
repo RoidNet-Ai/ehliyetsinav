@@ -1,7 +1,8 @@
-Ehliyet Sınavı 2027 ile e-sınava hazırlan: Trafik ve Çevre, İlk Yardım, Araç Tekniği ve Trafik Adabı derslerinden 825 özgün soru.
+Ehliyet Sınavı 2027 ile e-sınava hazırlan: Trafik ve Çevre, İlk Yardım, Araç Tekniği ve Trafik Adabı derslerinden 839 özgün soru.
 
 - Konu konu çalışma ve karışık soru modu
 - 50 soruluk deneme sınavı: 45 dakika, gerçek sınav düzeninde
+- 30 animasyonlu senaryo sorusu (TR/EN/AR metin), her denemede 3 tane
 - Her seçenek için açıklama
 - Yanlışlarını tekrar çöz, zayıf konularını gör
 - İstatistik ve günlük çalışma planı

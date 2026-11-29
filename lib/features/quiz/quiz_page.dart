@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../scenario/scenario_view.dart';
+
 import '../../core/models/question.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
@@ -36,6 +38,7 @@ class _QuizPageState extends State<QuizPage> {
   int _index = 0;
   final Map<int, int> _chosen = {};
   bool _revealed = false;
+  String _lang = 'tr';
   Timer? _timer;
   late int _secondsLeft;
 
@@ -279,18 +282,47 @@ class _QuizPageState extends State<QuizPage> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    QuestionText(_q.text),
+                    if (_q.isScenario) ...[
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: SegmentedButton<String>(
+                          key: const Key('scenario_lang'),
+                          showSelectedIcon: false,
+                          style: const ButtonStyle(
+                              visualDensity: VisualDensity.compact),
+                          segments: const [
+                            ButtonSegment(value: 'tr', label: Text('TR')),
+                            ButtonSegment(value: 'en', label: Text('EN')),
+                            ButtonSegment(value: 'ar', label: Text('AR')),
+                          ],
+                          selected: {_lang},
+                          onSelectionChanged: (v) =>
+                              setState(() => _lang = v.first),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      ScenarioView(
+                          key: ValueKey(_q.id), scene: _q.scene!),
+                      const SizedBox(height: 12),
+                    ],
+                    Directionality(
+                      textDirection: _q.isScenario && _lang == 'ar'
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                      child: QuestionText(
+                          _q.isScenario ? _q.textFor(_lang) : _q.text),
+                    ),
                     const SizedBox(height: 16),
                     for (var o = 0; o < _q.options.length; o++) ...[
                       OptionTile(
                         letter: Question.letters[o],
-                        text: _q.options[o],
+                        text: _q.isScenario ? _q.optionsFor(_lang)[o] : _q.options[o],
                         state: _stateOf(o, chosen),
                         onTap: () => _pick(o),
                       ),
                       const SizedBox(height: 10),
                     ],
-                    if (_revealed && !_exam) _Explanation(question: _q, chosen: chosen),
+                    if (_revealed && !_exam) _Explanation(question: _q, chosen: chosen, lang: _lang),
                   ],
                 ),
               ),
@@ -335,8 +367,10 @@ class ProgressLine extends StatelessWidget {
 }
 
 class _Explanation extends StatelessWidget {
-  const _Explanation({required this.question, required this.chosen});
+  const _Explanation(
+      {required this.question, required this.chosen, this.lang = 'tr'});
   final Question question;
+  final String lang;
   final int? chosen;
 
   @override
@@ -364,7 +398,18 @@ class _Explanation extends StatelessWidget {
                 ?.copyWith(color: color, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
-          OptionExplanations(question: question),
+          if (question.isScenario && lang != 'tr')
+            Directionality(
+              textDirection:
+                  lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+              child: Text(question.explanationFor(lang),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(height: 1.4)),
+            )
+          else
+            OptionExplanations(question: question),
         ],
       ),
     );
