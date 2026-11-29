@@ -106,7 +106,7 @@ class HomePage extends StatelessWidget {
                 child: Icon(Icons.timer_rounded, color: scheme.onPrimaryContainer),
               ),
               title: const Text('Deneme sınavı'),
-              subtitle: const Text('50 soru, 60 dakika, gerçek sınav düzeninde'),
+              subtitle: const Text('50 soru, 45 dakika, gerçek sınav düzeninde'),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => onOpenTab(2),
             ),

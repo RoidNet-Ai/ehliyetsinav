@@ -8,7 +8,7 @@ import '../paywall/paywall_page.dart';
 import '../quiz/quiz_page.dart';
 
 /// Questions per subject, matching the real MEB e-sinav distribution for
-/// class B (50 questions, 60 minutes): 23 Trafik ve Cevre, 12 Ilk Yardim,
+/// class B (50 questions, 45 minutes): 23 Trafik ve Cevre, 12 Ilk Yardim,
 /// 9 Arac Teknigi, 6 Trafik Adabi. Passing score is 70/100.
 const Map<Subject, int> kDenemeCounts = {
   Subject.trafik: 23,
@@ -17,7 +17,7 @@ const Map<Subject, int> kDenemeCounts = {
   Subject.adap: 6,
 };
 final int kDenemeTotal = kDenemeCounts.values.fold(0, (a, b) => a + b);
-const int kDenemeMinutes = 60;
+const int kDenemeMinutes = 45;
 
 class DenemePage extends StatelessWidget {
   const DenemePage({super.key});
