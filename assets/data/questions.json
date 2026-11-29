@@ -1,0 +1,4188 @@
+[
+{
+"id": "tr001",
+"subject": "trafik",
+"topic": "Hız Sınırları",
+"q": "Yerleşim yeri içinde, başka bir hız sınırı levhası yoksa otomobil için azami hız kaç km/saat'tir?",
+"options": [
+"50",
+"70",
+"90",
+"30"
+],
+"answer": 0,
+"explanation": "KTK'ya göre yerleşim yeri içinde otomobil azami hız sınırı 50 km/saat'tir."
+},
+{
+"id": "tr002",
+"subject": "trafik",
+"topic": "Hız Sınırları",
+"q": "Yerleşim yeri dışındaki çift yönlü kara yolunda, levha yoksa otomobil için azami hız kaç km/saat'tir?",
+"options": [
+"80",
+"90",
+"100",
+"110"
+],
+"answer": 1,
+"explanation": "Şehirlerarası çift yönlü kara yollarında otomobil için azami hız 90 km/saat'tir."
+},
+{
+"id": "tr003",
+"subject": "trafik",
+"topic": "Hız Sınırları",
+"q": "Bölünmüş devlet ve il yollarında, levha yoksa otomobil için azami hız kaç km/saat'tir?",
+"options": [
+"90",
+"100",
+"110",
+"120"
+],
+"answer": 2,
+"explanation": "Bölünmüş kara yollarında otomobil için azami hız 110 km/saat'tir."
+},
+{
+"id": "tr004",
+"subject": "trafik",
+"topic": "Hız Sınırları",
+"q": "Otoyolda, başka bir levha yoksa otomobil için azami hız kaç km/saat'tir?",
+"options": [
+"130",
+"140",
+"110",
+"120"
+],
+"answer": 3,
+"explanation": "Otoyollarda otomobil için genel azami hız sınırı 120 km/saat'tir."
+},
+{
+"id": "tr005",
+"subject": "trafik",
+"topic": "Hız Sınırları",
+"q": "Otoyolda sürücülerin uyması gereken en düşük hız kaç km/saat'tir?",
+"options": [
+"40",
+"50",
+"60",
+"30"
+],
+"answer": 0,
+"explanation": "Otoyolda en düşük hız 40 km/saat'tir; daha yavaş gidilemez."
+},
+{
+"id": "tr006",
+"subject": "trafik",
+"topic": "Hız Sınırları",
+"q": "Yerleşim yeri içinde motorlu bisiklet (mopet) için azami hız kaç km/saat'tir?",
+"options": [
+"30",
+"45",
+"50",
+"60"
+],
+"answer": 1,
+"explanation": "Mopetler yerleşim yeri içinde en fazla 45 km/saat hızla gidebilir."
+},
+{
+"id": "tr007",
+"subject": "trafik",
+"topic": "Hız Sınırları",
+"q": "Tehlikeli madde taşıyan araçlar yerleşim yeri içinde en fazla kaç km/saat hızla gidebilir?",
+"options": [
+"50",
+"70",
+"30",
+"40"
+],
+"answer": 2,
+"explanation": "Tehlikeli madde taşıyan araçlar için yerleşim yeri içinde azami hız 30 km/saat'tir."
+},
+{
+"id": "tr008",
+"subject": "trafik",
+"topic": "Hız Sınırları",
+"q": "Arızalı bir aracı çeken araç için azami hız kaç km/saat'tir?",
+"options": [
+"40",
+"50",
+"20",
+"30"
+],
+"answer": 3,
+"explanation": "Çekilen (arızalı) araçları çeken araçlar en fazla 30 km/saat hızla gidebilir."
+},
+{
+"id": "tr009",
+"subject": "trafik",
+"topic": "Hız Sınırları",
+"q": "Hız sınırı levhası ile belirtilen sınır, kanundaki genel sınırdan farklıysa sürücü ne yapmalıdır?",
+"options": [
+"Levha ile belirtilen sınıra uyar",
+"İkisinin ortalamasını alır",
+"Dilediği hızı seçer",
+"Kanundaki genel sınıra uyar"
+],
+"answer": 0,
+"explanation": "İşaret levhası ile belirlenen hız sınırı, o yol kesimi için geçerlidir ve genel sınırın yerine geçer."
+},
+{
+"id": "tr010",
+"subject": "trafik",
+"topic": "Hız Sınırları",
+"q": "Hız sınırları içinde kalmak sürücüye hangi hakkı verir?",
+"options": [
+"Koşullar gerektirdiğinde daha yavaş gitme zorunluluğu doğurmaz",
+"Görüşün azaldığı yerlerde hızı düşürme zorunluluğu vardır",
+"Diğer araçları sollama zorunluluğu",
+"Her durumda o hızla gitme hakkı"
+],
+"answer": 1,
+"explanation": "Hız sınırı bir üst limittir; yağmur, sis, yoğunluk gibi durumlarda hız koşullara göre düşürülmelidir."
+},
+{
+"id": "tr011",
+"subject": "trafik",
+"topic": "Takip Mesafesi",
+"q": "90 km/saat hızla giden bir sürücü, öndeki araçla arasında en az kaç metre takip mesafesi bırakmalıdır?",
+"options": [
+"30",
+"40",
+"45",
+"60"
+],
+"answer": 2,
+"explanation": "Kural olarak takip mesafesi, hızın en az yarısı kadar metredir: 90/2 = 45 metre."
+},
+{
+"id": "tr012",
+"subject": "trafik",
+"topic": "Takip Mesafesi",
+"q": "70 km/saat hızla giden bir sürücü için en az güvenli takip mesafesi kaç metredir?",
+"options": [
+"40",
+"25",
+"30",
+"35"
+],
+"answer": 3,
+"explanation": "Takip mesafesi hızın yarısı kadar metredir: 70/2 = 35 metre."
+},
+{
+"id": "tr013",
+"subject": "trafik",
+"topic": "Takip Mesafesi",
+"q": "Yağmurlu veya buzlu havalarda takip mesafesi için ne yapılmalıdır?",
+"options": [
+"Artırılır",
+"Öndeki araca göre rastgele ayarlanır",
+"Aynı tutulur",
+"Azaltılır"
+],
+"answer": 0,
+"explanation": "Kaygan zeminde durma mesafesi uzar; takip mesafesi normalin üzerine çıkarılmalıdır."
+},
+{
+"id": "tr014",
+"subject": "trafik",
+"topic": "Takip Mesafesi",
+"q": "Öndeki aracı geçmek isteyen sürücü, geçiş bitene kadar ne yapmalıdır?",
+"options": [
+"Araca iyice yaklaşmalıdır",
+"Takip mesafesini korumalıdır",
+"Korna çalarak uyarmalıdır",
+"Uzun farları açmalıdır"
+],
+"answer": 1,
+"explanation": "Geçiş kararı verilene kadar takip mesafesi korunur; bu mesafe ancak güvenli geçiş başlayınca kısalır."
+},
+{
+"id": "tr015",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "Aşağıdakilerden hangisinde geçme (sollama) yapmak yasaktır?",
+"options": [
+"Bölünmüş yolda",
+"Görüşün yeterli olduğu düz yolda",
+"Kavşak yaklaşımlarında ve kavşaklarda",
+"Gündüz ve açık havada"
+],
+"answer": 2,
+"explanation": "Kavşaklarda, kavşak yaklaşımlarında, yaya ve okul geçitlerinde, demiryolu geçitlerinde, köprü ve tünellerde geçme yasaktır."
+},
+{
+"id": "tr016",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "Görüşe açık olmayan dönemeçlerde ve tepe üstlerinde geçme yapılması neden yasaktır?",
+"options": [
+"Motoru zorladığı için",
+"Lastikleri aşındırdığı için",
+"Yakıt tüketimini artırdığı için",
+"Karşı yönden gelen aracın görülememesi nedeniyle çarpışma riski yüksek olduğu için"
+],
+"answer": 3,
+"explanation": "Görüşün yetersiz olduğu yerlerde karşı yönden gelen tehlike görülemez; bu yüzden geçme yasaktır."
+},
+{
+"id": "tr017",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "Geçme sırasında geçilen aracın sürücüsü ne yapmalıdır?",
+"options": [
+"Hızını sabit tutmalı veya gerekiyorsa azaltmalı, yol vermelidir",
+"Sollayan aracı uzunlarla uyarmalıdır",
+"Hızını artırmalıdır",
+"Şerit değiştirmelidir"
+],
+"answer": 0,
+"explanation": "Geçilen sürücü geçişin güvenli bitmesi için hızını artırmaz, gerekirse yavaşlayıp yol verir."
+},
+{
+"id": "tr018",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "Geçmeye başlayan sürücü, önündeki aracı ne zaman geçebilir?",
+"options": [
+"Öndeki araç sağa yanaşınca",
+"Geçişin güvenli olduğundan emin olunca, yeterli görüş mesafesi varken",
+"Öndeki araç durduğunda",
+"Karşı yönden araç geldiği sürece hiçbir zaman"
+],
+"answer": 1,
+"explanation": "Geçme ancak karşı şeridin yeterince görüldüğü ve geçişin güvenli olduğu durumlarda yapılır."
+},
+{
+"id": "tr019",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "İki yönlü yolda öndeki aracı geçerken hangi şerit kullanılır?",
+"options": [
+"Bisiklet yolu",
+"Her zaman sağ şerit",
+"Karşı yöne ait sol şerit",
+"Banket"
+],
+"answer": 2,
+"explanation": "Geçme, kural olarak öndeki aracın solundan, yani karşı yöne ait şeritten yapılır."
+},
+{
+"id": "tr020",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "Bisiklet veya yavaş giden bir aracı geçerken sürücü ne yapmalıdır?",
+"options": [
+"Bankete çıkıp geçmelidir",
+"Mümkün olduğunca yakından geçmelidir",
+"Korna çalıp hızla geçmelidir",
+"Güvenli yan mesafe bırakarak geçmelidir"
+],
+"answer": 3,
+"explanation": "Savunmasız yol kullanıcıları geçilirken güvenli yan mesafe bırakılır."
+},
+{
+"id": "tr021",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "Sağdan geçme hangi durumda yapılabilir?",
+"options": [
+"Öndeki araç sola dönmek için işaret verip yolun soluna yanaşmışsa",
+"Sürücü acelesi varsa",
+"Yol üç şeritli ise her zaman",
+"Hiçbir durumda"
+],
+"answer": 0,
+"explanation": "Öndeki araç sola dönüş için yolun soluna yanaşmışsa ve sağında yeterli yer varsa sağdan geçilebilir."
+},
+{
+"id": "tr022",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "Tramvay yolu ortada olan yollarda tramvay hangi taraftan geçilir?",
+"options": [
+"Sağından",
+"Solundan",
+"İki taraftan da",
+"Geçilemez"
+],
+"answer": 1,
+"explanation": "Tramvay yolu ortadaysa tramvay soldan geçilir; yol ortada değilse sağdan da geçilebilir."
+},
+{
+"id": "tr023",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "Geçme yasağı levhası ne zaman sona erer?",
+"options": [
+"Gece saatlerinde",
+"Sürücü karar verince",
+"Geçme yasağı sonu levhasında veya bir sonraki kavşakta",
+"Her zaman 500 metre sonra"
+],
+"answer": 2,
+"explanation": "Geçme yasağı, yasağın bittiğini gösteren levha veya kavşakla son bulur."
+},
+{
+"id": "tr024",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "Geçme sırasında karşı yönden araç gelirse sürücü ne yapmalıdır?",
+"options": [
+"Karşıdaki araca selektör yapmalıdır",
+"Bankete çıkmalıdır",
+"Geçişi hızla tamamlamalıdır",
+"Geçişten vazgeçip kendi şeridine dönmelidir"
+],
+"answer": 3,
+"explanation": "Güvenlik için geçiş yarıda bırakılır ve sürücü kendi şeridine geri döner."
+},
+{
+"id": "tr025",
+"subject": "trafik",
+"topic": "Geçme (Sollama) Kuralları",
+"q": "Geçme manevrasına başlamadan önce sürücünün ilk yapması gereken nedir?",
+"options": [
+"Aynalardan ve kör noktalardan kontrol edip sinyal vermek",
+"Korna çalmak",
+"Farları kapatmak",
+"Gaza yüklenmek"
+],
+"answer": 0,
+"explanation": "Geçme öncesinde iç-dış dikiz aynaları kontrol edilir, kör noktaya bakılır ve sola sinyal verilir."
+},
+{
+"id": "tr026",
+"subject": "trafik",
+"topic": "Kavşak Kuralları",
+"q": "Işıklı veya görevli bulunmayan, levhasız bir kavşakta hangi araç geçiş üstünlüğüne sahiptir?",
+"options": [
+"Soldan gelen araç",
+"Sağdan gelen araç",
+"Hızlı giden araç",
+"Büyük araç"
+],
+"answer": 1,
+"explanation": "Levhasız kavşaklarda sürücü, sağından gelen araca yol vermek zorundadır."
+},
+{
+"id": "tr027",
+"subject": "trafik",
+"topic": "Kavşak Kuralları",
+"q": "Ana yol - tali yol kavşağında, tali yoldan gelen sürücü ne yapmalıdır?",
+"options": [
+"Hızını artırıp geçmelidir",
+"Durmadan geçebilir",
+"Ana yoldaki araçlara yol vermelidir",
+"Korna çalıp geçmelidir"
+],
+"answer": 2,
+"explanation": "Tali yoldan gelen araçlar ana yoldaki araçlara yol verir."
+},
+{
+"id": "tr028",
+"subject": "trafik",
+"topic": "Kavşak Kuralları",
+"q": "Dönel kavşağa girecek sürücü ne yapmalıdır?",
+"options": [
+"Hızla girip öne geçmelidir",
+"Kavşak içinde durmalıdır",
+"Sola sinyal verip girmelidir",
+"Kavşak içindeki araçlara yol vermelidir"
+],
+"answer": 3,
+"explanation": "Dönel kavşağa giren sürücü, kavşak içinde dolaşan araçlara yol verir."
+},
+{
+"id": "tr029",
+"subject": "trafik",
+"topic": "Kavşak Kuralları",
+"q": "Kavşakta sola dönecek sürücü ne yapmalıdır?",
+"options": [
+"Karşıdan gelen araçlara yol vermelidir",
+"Durmadan dönebilir",
+"Sağ şeritten dönmelidir",
+"Kavşağın ortasında bekleyemez"
+],
+"answer": 0,
+"explanation": "Sola dönüşte karşı yönden gelen araçlara ve yolun karşısına geçen yayalara yol verilir."
+},
+{
+"id": "tr030",
+"subject": "trafik",
+"topic": "Kavşak Kuralları",
+"q": "Sağa dönecek sürücü dönüş öncesi ne yapmalıdır?",
+"options": [
+"Sol şeride geçmelidir",
+"Sağ şeride veya sağa yanaşıp sinyal vermelidir",
+"Hızını artırmalıdır",
+"Dörtlüleri yakmalıdır"
+],
+"answer": 1,
+"explanation": "Sağa dönüşte sürücü sağ şeride girer veya sağa yanaşır, sinyal verir ve yayalara yol verir."
+},
+{
+"id": "tr031",
+"subject": "trafik",
+"topic": "Kavşak Kuralları",
+"q": "Kavşaklarda dönüş yapan araç ile doğru giden araç karşılaşırsa üstünlük kimdedir?",
+"options": [
+"Önce korna çalanda",
+"Dönüş yapanda",
+"Doğru gidende",
+"Sağdan gelende"
+],
+"answer": 2,
+"explanation": "Doğru giden araç, dönüş yapan araca göre geçiş üstünlüğüne sahiptir."
+},
+{
+"id": "tr032",
+"subject": "trafik",
+"topic": "Kavşak Kuralları",
+"q": "Trafik yoğunluğu nedeniyle kavşak içinde durmak zorunda kalınacağı anlaşılırsa sürücü ne yapmalıdır?",
+"options": [
+"Banketi kullanmalıdır",
+"Korna çalarak yol açtırmalıdır",
+"Kavşağa girip beklemelidir",
+"Kavşağa girmemeli, kavşak öncesinde beklemelidir"
+],
+"answer": 3,
+"explanation": "Kavşak içinin açık tutulması gerekir; geçilemeyecekse kavşağa girilmez."
+},
+{
+"id": "tr033",
+"subject": "trafik",
+"topic": "Kavşak Kuralları",
+"q": "Aynı anda kavşağa giren, biri sağa biri sola dönmek isteyen iki araçtan hangisi önce geçer?",
+"options": [
+"Sağa dönen",
+"Büyük olan",
+"Hızlı olan",
+"Sola dönen"
+],
+"answer": 0,
+"explanation": "Dönüşlerde sağa dönen araç, sola dönene göre önce geçer; sağa dönüş daha kısa yoldan yapılır."
+},
+{
+"id": "tr034",
+"subject": "trafik",
+"topic": "Geçiş Üstünlüğü",
+"q": "Geçiş üstünlüğü sıralamasında ilk sırada hangi araç vardır?",
+"options": [
+"Polis aracı",
+"Cankurtaran (ambulans)",
+"İtfaiye",
+"Zırhlı para aracı"
+],
+"answer": 1,
+"explanation": "Görev halindeki cankurtaran araçları geçiş üstünlüğünde ilk sıradadır; sonra itfaiye, ardından polis ve jandarma gelir."
+},
+{
+"id": "tr035",
+"subject": "trafik",
+"topic": "Geçiş Üstünlüğü",
+"q": "Arkadan siren çalan bir ambulans yaklaşınca sürücü ne yapmalıdır?",
+"options": [
+"Ambulansın önüne geçmelidir",
+"Hızını artırıp yolundan çekilmeden devam etmelidir",
+"Güvenli şekilde sağa yanaşıp yol vermelidir",
+"Aniden fren yapıp olduğu yerde durmalıdır"
+],
+"answer": 2,
+"explanation": "Sürücü güvenli biçimde yol verir; ani fren yerine sağa yanaşmak güvenlidir."
+},
+{
+"id": "tr036",
+"subject": "trafik",
+"topic": "Geçiş Üstünlüğü",
+"q": "Görev halinde olmayan bir itfaiye aracı hangi kurallara tabidir?",
+"options": [
+"Hız sınırına uymak zorunda değildir",
+"Kırmızı ışıkta durmak zorunda değildir",
+"Her zaman geçiş üstünlüğü vardır",
+"Diğer araçlarla aynı trafik kurallarına tabidir"
+],
+"answer": 3,
+"explanation": "Geçiş üstünlüğü yalnızca görev (siren/tepe lambası) halinde vardır; aksi durumda genel kurallar geçerlidir."
+},
+{
+"id": "tr037",
+"subject": "trafik",
+"topic": "Geçiş Üstünlüğü",
+"q": "Kavşakta bir yaya yola adım atmışken sürücü ne yapmalıdır?",
+"options": [
+"Yayaya yol vermelidir",
+"Hızını artırıp önce geçmelidir",
+"Yayadan yol istemelidir",
+"Korna ile uyarıp geçmelidir"
+],
+"answer": 0,
+"explanation": "Yaya geçidinde ve kavşaklarda yayalara ilk geçiş hakkı verilir."
+},
+{
+"id": "tr038",
+"subject": "trafik",
+"topic": "Geçiş Üstünlüğü",
+"q": "Görme engelli, bastonla yürüyen bir yayayı fark eden sürücü ne yapmalıdır?",
+"options": [
+"Yayanın çekilmesini beklemelidir",
+"Yavaşlayıp gerekirse durarak yol vermelidir",
+"Korna çalarak uyarmalıdır",
+"Normal hızla geçmelidir"
+],
+"answer": 1,
+"explanation": "Görme engelli yayalara öncelik verilir; korna çalmak yayayı ürkütebilir, yavaşlanır ve gerekirse durulur."
+},
+{
+"id": "tr039",
+"subject": "trafik",
+"topic": "Geçiş Üstünlüğü",
+"q": "Okul taşıtı durup 'DUR' işaretini açmışsa arkadan gelen sürücü ne yapmalıdır?",
+"options": [
+"Karşı şeritten geçmelidir",
+"Hızını düşürüp geçmelidir",
+"Durmalı ve öğrencilerin güvenliğini sağlamalıdır",
+"Korna çalıp yol istemelidir"
+],
+"answer": 2,
+"explanation": "Okul taşıtının DUR lambası yanıyorsa araçlar durur; öğrenci iniş-binişi bitene kadar beklenir."
+},
+{
+"id": "tr040",
+"subject": "trafik",
+"topic": "Işıklı İşaretler",
+"q": "Kırmızı ışık ne anlama gelir?",
+"options": [
+"Hazırlan",
+"Hızlan",
+"Dikkatli geç",
+"Dur"
+],
+"answer": 3,
+"explanation": "Kırmızı ışıkta durmak zorunludur."
+},
+{
+"id": "tr041",
+"subject": "trafik",
+"topic": "Işıklı İşaretler",
+"q": "Yeşil ışık yanıyorken kavşağa yaklaşan sürücü ne yapmalıdır?",
+"options": [
+"Kavşağın boş olduğundan eminse geçebilir",
+"Durmalıdır",
+"Sadece sağa dönebilir",
+"Her durumda geçebilir"
+],
+"answer": 0,
+"explanation": "Yeşil ışık geçiş izni verir ancak kavşak doluysa içinde kalınmaz; güvenlik kontrolü yine sürücünün sorumluluğundadır."
+},
+{
+"id": "tr042",
+"subject": "trafik",
+"topic": "Işıklı İşaretler",
+"q": "Sarı ışık yandığında sürücü ne yapmalıdır?",
+"options": [
+"Her zaman geçmelidir",
+"Durabilecek mesafedeyse durmalıdır",
+"Hızını artırmalıdır",
+"Geri gitmelidir"
+],
+"answer": 1,
+"explanation": "Sarı ışık kırmızıya geçiş uyarısıdır; güvenli durulabilecekse durulur, durmak güvenli değilse dikkatle geçilir."
+},
+{
+"id": "tr043",
+"subject": "trafik",
+"topic": "Işıklı İşaretler",
+"q": "Yanıp sönen sarı ışık ne anlama gelir?",
+"options": [
+"Sadece yayalar geçebilir",
+"Dur, sonra geç",
+"Dikkatli ve yavaş geç",
+"Geçiş yasak"
+],
+"answer": 2,
+"explanation": "Yanıp sönen sarı ışık, dikkatli ve yavaş geçilmesi gerektiğini bildirir."
+},
+{
+"id": "tr044",
+"subject": "trafik",
+"topic": "Işıklı İşaretler",
+"q": "Yanıp sönen kırmızı ışık ne anlama gelir?",
+"options": [
+"Serbestçe geçilir",
+"Yol kapalıdır, geri dönülür",
+"Sadece toplu taşıma geçebilir",
+"Dur tabelası gibi durulur, yol açıksa geçilir"
+],
+"answer": 3,
+"explanation": "Yanıp sönen kırmızı ışık dur levhası gibidir: durulur, yol kontrol edilir, güvenliyse geçilir."
+},
+{
+"id": "tr045",
+"subject": "trafik",
+"topic": "Işıklı İşaretler",
+"q": "Işıklarda yayalar için yeşil yandığında araç sürücüsü dönüş yaparken ne yapmalıdır?",
+"options": [
+"Yayaların geçmesini beklemelidir",
+"Yayaların arasından yavaşça geçmelidir",
+"Işığa bakmadan dönebilir",
+"Yayalara korna ile haber verip geçmelidir"
+],
+"answer": 0,
+"explanation": "Dönüş yapan sürücü, yeşilde geçen yayalara yol vermek zorundadır."
+},
+{
+"id": "tr046",
+"subject": "trafik",
+"topic": "Işıklı İşaretler",
+"q": "Trafik görevlisinin el işareti ile ışıklı işaret çelişirse hangisine uyulur?",
+"options": [
+"Işıklı işarete",
+"Trafik görevlisinin işaretine",
+"Levhalara",
+"Sürücü kendi karar verir"
+],
+"answer": 1,
+"explanation": "Trafik işaretlerinde öncelik sırası: görevli işaretleri, ışıklı işaretler, işaret levhaları, yol çizgileridir."
+},
+{
+"id": "tr047",
+"subject": "trafik",
+"topic": "Işıklı İşaretler",
+"q": "Trafik görevlisi kolunu yukarı kaldırmışsa bu hangi anlama gelir?",
+"options": [
+"Dön",
+"Geç",
+"Dur",
+"Yavaşla"
+],
+"answer": 2,
+"explanation": "Görevlinin kolunu yukarı kaldırması 'dur' işaretidir."
+},
+{
+"id": "tr048",
+"subject": "trafik",
+"topic": "Şerit Kullanımı",
+"q": "İki yönlü, iki şeritli yolda sürücü hangi şeridi kullanmalıdır?",
+"options": [
+"Ortayı",
+"Dilediği şeridi",
+"Sol şeridi",
+"Sağ şeridi"
+],
+"answer": 3,
+"explanation": "Gidişe ayrılan yol bölümünün en sağ şeridi kullanılır; sol şerit geçme için ayrılır."
+},
+{
+"id": "tr049",
+"subject": "trafik",
+"topic": "Şerit Kullanımı",
+"q": "Şerit değiştirmeden önce sürücü ne yapmalıdır?",
+"options": [
+"Ayna ve kör nokta kontrolü yapıp sinyal vermelidir",
+"Korna çalmalıdır",
+"Fren yapmalıdır",
+"Hızını artırmalıdır"
+],
+"answer": 0,
+"explanation": "Şerit değişiminde önce aynalar ve kör nokta kontrol edilir, sinyal verilir, güvenliyse geçilir."
+},
+{
+"id": "tr050",
+"subject": "trafik",
+"topic": "Şerit Kullanımı",
+"q": "Otoyolda sürekli sol şeritte gitmek doğru mudur?",
+"options": [
+"Evet, hızlıysa sorun yok",
+"Hayır, sol şerit geçme dışında boş bırakılmalıdır",
+"Evet, kamyonlar için serbesttir",
+"Hayır, sol şerit sadece kamyonlar içindir"
+],
+"answer": 1,
+"explanation": "Sol şerit sürekli kullanılmaz; geçme bitince sağ şeride dönülür."
+},
+{
+"id": "tr051",
+"subject": "trafik",
+"topic": "Şerit Kullanımı",
+"q": "Bisiklet yolu olan bir yolda motorlu araç sürücüsü ne yapabilir?",
+"options": [
+"Sadece gece kullanabilir",
+"Bisiklet yolunda park edebilir",
+"Bisiklet yolunu kullanamaz",
+"Boşken bisiklet yolundan gidebilir"
+],
+"answer": 2,
+"explanation": "Bisiklet yolları bisikletlilere aittir; motorlu araçlar bu yolu kullanamaz ve üzerine park edemez."
+},
+{
+"id": "tr052",
+"subject": "trafik",
+"topic": "Şerit Kullanımı",
+"q": "Banket ne zaman kullanılabilir?",
+"options": [
+"Hızlı gitmek için",
+"Park için her zaman",
+"Geçme yaparken",
+"Zorunlu hallerde ve yaya, bisikletli, engelli gibi kullanıcılara ayrılmış güvenlik şeridi olarak"
+],
+"answer": 3,
+"explanation": "Banket trafik şeridi değildir; ancak zorunlu durumlarda (arıza gibi) durmak için kullanılır."
+},
+{
+"id": "tr053",
+"subject": "trafik",
+"topic": "Yol Çizgileri",
+"q": "Kesikli şerit çizgisi ne anlama gelir?",
+"options": [
+"Şerit değiştirilebilir ve geçme yapılabilir",
+"Geçme yasaktır",
+"Park edilebilir",
+"Yol sonu"
+],
+"answer": 0,
+"explanation": "Kesikli çizgi, kurallara uygun şekilde şerit değiştirilebileceğini ve geçme yapılabileceğini gösterir."
+},
+{
+"id": "tr054",
+"subject": "trafik",
+"topic": "Yol Çizgileri",
+"q": "Sürekli (devamlı) şerit çizgisi ne anlama gelir?",
+"options": [
+"Geçilebilir",
+"Geçilemez, üzerinden geçmek yasaktır",
+"Sadece gece geçilebilir",
+"Sadece kamyonlar geçemez"
+],
+"answer": 1,
+"explanation": "Sürekli çizgi üzerinden geçilmez; geçme ve şerit değiştirme yasaktır."
+},
+{
+"id": "tr055",
+"subject": "trafik",
+"topic": "Yol Çizgileri",
+"q": "Yan yana çizilmiş çift sürekli çizgi ne anlama gelir?",
+"options": [
+"Geçme serbesttir",
+"Park yasağı vardır",
+"Her iki yön için de çizgi üzerinden geçmek yasaktır",
+"Sadece bir yön geçemez"
+],
+"answer": 2,
+"explanation": "Çift sürekli çizgide iki yönden de çizgi aşılamaz."
+},
+{
+"id": "tr056",
+"subject": "trafik",
+"topic": "Yol Çizgileri",
+"q": "Yavaşlama uyarı çizgileri (taralı alanlar) sürücüye ne bildirir?",
+"options": [
+"Durması gerektiğini",
+"Park edebileceğini",
+"Hızlanması gerektiğini",
+"Hızını azaltması gerektiğini"
+],
+"answer": 3,
+"explanation": "Taralı yavaşlama çizgileri sürücüye hızını düşürmesi gerektiğini bildirir."
+},
+{
+"id": "tr057",
+"subject": "trafik",
+"topic": "Trafik İşaret Levhaları",
+"q": "Üçgen (eşkenar) şeklindeki trafik levhaları genel olarak neyi bildirir?",
+"options": [
+"Tehlike uyarısı",
+"Yasaklama",
+"Otopark",
+"Bilgi"
+],
+"answer": 0,
+"explanation": "Eşkenar üçgen levhalar tehlike uyarı levhalarıdır; ilerideki bir tehlikeye karşı dikkatli olunmasını ister."
+},
+{
+"id": "tr058",
+"subject": "trafik",
+"topic": "Trafik İşaret Levhaları",
+"q": "Kırmızı çerçeveli daire biçimindeki levhalar genel olarak neyi bildirir?",
+"options": [
+"Tehlike uyarısı",
+"Yasaklama ve sınırlama",
+"Bilgi",
+"Yön"
+],
+"answer": 1,
+"explanation": "Kırmızı halkalı daire levhalar yasaklama ve sınırlama bildirir (hız sınırı, geçme yasağı, giriş yasağı gibi)."
+},
+{
+"id": "tr059",
+"subject": "trafik",
+"topic": "Trafik İşaret Levhaları",
+"q": "Mavi zeminli kare veya dikdörtgen levhalar genel olarak neyi bildirir?",
+"options": [
+"Yasaklama",
+"Tehlike",
+"Bilgi",
+"Yapım çalışması"
+],
+"answer": 2,
+"explanation": "Mavi zeminli levhalar bilgi levhalarıdır (otopark, hastane, tek yön, yaya geçidi gibi)."
+},
+{
+"id": "tr060",
+"subject": "trafik",
+"topic": "Trafik İşaret Levhaları",
+"q": "Yeşil zeminli yön levhaları hangi yolları gösterir?",
+"options": [
+"İl yolları",
+"Köy yolları",
+"Devlet yolları",
+"Otoyollar"
+],
+"answer": 3,
+"explanation": "Otoyollarda yön ve bilgi levhaları yeşil zeminlidir."
+},
+{
+"id": "tr061",
+"subject": "trafik",
+"topic": "Trafik İşaret Levhaları",
+"q": "Turuncu zeminli levhalar neyi bildirir?",
+"options": [
+"Yol yapım, bakım ve onarım çalışması",
+"Turistik bölge",
+"Askeri bölge",
+"Otoyol çıkışı"
+],
+"answer": 0,
+"explanation": "Turuncu levhalar yol yapım ve bakım çalışmaları ile ilgili geçici uyarılardır."
+},
+{
+"id": "tr062",
+"subject": "trafik",
+"topic": "Trafik İşaret Levhaları",
+"q": "'T' tehlike uyarı levhasındaki kaygan yol işareti sürücüye ne yapmasını söyler?",
+"options": [
+"Hızını artırmasını",
+"Hızını azaltıp ani fren ve manevradan kaçınmasını",
+"Durmasını",
+"Sadece gündüz dikkat etmesini"
+],
+"answer": 1,
+"explanation": "Kaygan yol levhası fren mesafesinin uzayacağını bildirir; hız düşürülür, ani hareketlerden kaçınılır."
+},
+{
+"id": "tr063",
+"subject": "trafik",
+"topic": "Trafik İşaret Levhaları",
+"q": "'Dur' levhasında sürücü ne yapmalıdır?",
+"options": [
+"Korna çalıp geçmelidir",
+"Yavaşlayıp geçmelidir",
+"Tam olarak durmalı, yolu kontrol edip öyle devam etmelidir",
+"Sadece yaya varsa durmalıdır"
+],
+"answer": 2,
+"explanation": "Dur levhasında araç tamamen durdurulur, yol güvenliyse devam edilir."
+},
+{
+"id": "tr064",
+"subject": "trafik",
+"topic": "Trafik İşaret Levhaları",
+"q": "'Yol ver' levhasında sürücü ne yapmalıdır?",
+"options": [
+"Hızını artırmalıdır",
+"Sadece gece uymalıdır",
+"Mutlaka durmalıdır",
+"Diğer araçlara yol vermeli, gerekirse durmalıdır"
+],
+"answer": 3,
+"explanation": "Yol ver levhası kesişen yoldaki araçlara öncelik tanır; gerekirse durulur."
+},
+{
+"id": "tr065",
+"subject": "trafik",
+"topic": "Trafik İşaret Levhaları",
+"q": "'Girişi yasak' levhası (kırmızı daire içinde beyaz yatay çizgi) ne anlama gelir?",
+"options": [
+"Levhanın olduğu yönden giriş yasak",
+"Sadece kamyon giremez",
+"Sadece gece girilemez",
+"Her iki yönden giriş yasak"
+],
+"answer": 0,
+"explanation": "Bu levha, bulunduğu yönden yola girişin tüm araçlara yasak olduğunu bildirir."
+},
+{
+"id": "tr066",
+"subject": "trafik",
+"topic": "Trafik İşaret Levhaları",
+"q": "'Taşıt trafiğine kapalı yol' levhası ne anlama gelir?",
+"options": [
+"Sadece yayalar girebilir",
+"Her iki yönden tüm taşıt trafiğine kapalıdır",
+"Sadece kamyonlar giremez",
+"Tek yönlüdür"
+],
+"answer": 1,
+"explanation": "Bu levha yolun iki yönden de tüm taşıtlara kapalı olduğunu bildirir."
+},
+{
+"id": "tr067",
+"subject": "trafik",
+"topic": "Durma ve Park Etme",
+"q": "Duraklama ile park etme arasındaki temel fark nedir?",
+"options": [
+"Park etme sadece gece yapılır",
+"Duraklama sadece kavşakta yapılır",
+"Duraklama kısa süreli beklemedir, park etme aracın uzun süre bırakılmasıdır",
+"İkisi aynıdır"
+],
+"answer": 2,
+"explanation": "Duraklama; yolcu indirme-bindirme, yükleme gibi kısa süreli beklemelerdir. Park etme aracın uzun süre bırakılmasıdır."
+},
+{
+"id": "tr068",
+"subject": "trafik",
+"topic": "Durma ve Park Etme",
+"q": "Yaya geçitlerinde ve bu geçitlerin kaç metre yakınında duraklamak ve park etmek yasaktır?",
+"options": [
+"10",
+"15",
+"3",
+"5"
+],
+"answer": 3,
+"explanation": "Yaya geçitlerinde ve geçitlerin 5 metre yakınında durmak ve park etmek yasaktır."
+},
+{
+"id": "tr069",
+"subject": "trafik",
+"topic": "Durma ve Park Etme",
+"q": "Kavşaklara kaç metre mesafede park etmek yasaktır?",
+"options": [
+"5",
+"10",
+"20",
+"3"
+],
+"answer": 0,
+"explanation": "Kavşaklara 5 metre mesafe içinde park edilemez."
+},
+{
+"id": "tr070",
+"subject": "trafik",
+"topic": "Durma ve Park Etme",
+"q": "Toplu taşıma araçlarının duraklarına kaç metre mesafede duraklamak ve park etmek yasaktır?",
+"options": [
+"10",
+"15",
+"20",
+"5"
+],
+"answer": 1,
+"explanation": "Duraklara 15 metre mesafe içinde duraklamak ve park etmek yasaktır."
+},
+{
+"id": "tr071",
+"subject": "trafik",
+"topic": "Durma ve Park Etme",
+"q": "Yangın musluklarına kaç metre mesafede durmak yasaktır?",
+"options": [
+"15",
+"3",
+"5",
+"10"
+],
+"answer": 2,
+"explanation": "Yangın musluklarına 5 metre mesafe içinde durulamaz."
+},
+{
+"id": "tr072",
+"subject": "trafik",
+"topic": "Durma ve Park Etme",
+"q": "Araç eğimli yolda park edilirken hangi önlemler alınır?",
+"options": [
+"Sadece vitese takılır",
+"Dörtlü yakılır yeterlidir",
+"Sadece el freni çekilir",
+"El freni çekilir, uygun vitese bırakılır ve tekerlekler kaldırıma doğru çevrilir"
+],
+"answer": 3,
+"explanation": "Eğimde el freni çekilir, inişte geri/çıkışta birinci vitese bırakılır, tekerlekler kaldırıma çevrilir."
+},
+{
+"id": "tr073",
+"subject": "trafik",
+"topic": "Durma ve Park Etme",
+"q": "Engelli park yerine engelli kartı olmayan bir araç park ederse ne olur?",
+"options": [
+"Trafik cezası uygulanır ve araç çekilebilir",
+"Sadece uyarılır",
+"Aracın muayenesi iptal olur",
+"Bir şey olmaz"
+],
+"answer": 0,
+"explanation": "Engelli park yerleri yalnızca engelli kartı olan araçlara ayrılmıştır; ihlalde ceza ve çekme uygulanır."
+},
+{
+"id": "tr074",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "Hususi otomobil sürücüleri için yasal alkol sınırı kaç promildir?",
+"options": [
+"0.20",
+"0.50",
+"0.80",
+"1.00"
+],
+"answer": 1,
+"explanation": "Hususi araç sürücüleri için alkol sınırı 0.50 promildir."
+},
+{
+"id": "tr075",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "Ticari yük ve yolcu taşıyan sürücüler için alkol sınırı kaç promildir?",
+"options": [
+"0.80",
+"Sınırsız",
+"0.20",
+"0.50"
+],
+"answer": 2,
+"explanation": "Ticari taşıt sürücüleri için sınır 0.20 promildir."
+},
+{
+"id": "tr076",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "Alkollü araç kullanmada birinci ihlalde sürücü belgesi kaç ay geri alınır?",
+"options": [
+"12",
+"2",
+"4",
+"6"
+],
+"answer": 3,
+"explanation": "İlk yakalanmada sürücü belgesi 6 ay geri alınır."
+},
+{
+"id": "tr077",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "Alkollü araç kullanmada ikinci ihlalde sürücü belgesi ne kadar süre geri alınır?",
+"options": [
+"2 yıl",
+"Süresiz",
+"6 ay",
+"1 yıl"
+],
+"answer": 0,
+"explanation": "İkinci ihlalde belge 2 yıl geri alınır."
+},
+{
+"id": "tr078",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "Uyuşturucu veya uyarıcı madde etkisinde araç kullanan sürücünün belgesi ne kadar süre geri alınır?",
+"options": [
+"2 yıl",
+"5 yıl",
+"6 ay",
+"1 yıl"
+],
+"answer": 1,
+"explanation": "Uyuşturucu etkisinde araç kullanmada sürücü belgesi 5 yıl geri alınır."
+},
+{
+"id": "tr079",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "Bir yıl içinde ceza puanı toplamı kaçı dolduran sürücünün belgesi geri alınır?",
+"options": [
+"50",
+"75",
+"100",
+"150"
+],
+"answer": 2,
+"explanation": "Bir yılda 100 ceza puanını dolduran sürücünün belgesi 2 ay geri alınır."
+},
+{
+"id": "tr080",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "100 ceza puanını ikinci kez dolduran sürücünün belgesi ne kadar geri alınır?",
+"options": [
+"1 yıl",
+"Süresiz",
+"2 ay",
+"4 ay"
+],
+"answer": 3,
+"explanation": "İkinci kez 100 puanın dolmasında belge 4 ay geri alınır."
+},
+{
+"id": "tr081",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "100 ceza puanını üçüncü kez dolduran sürücüye ne uygulanır?",
+"options": [
+"Süresiz geri alma (psikoteknik değerlendirme sonrası)",
+"Sadece para cezası",
+"Sadece uyarı",
+"4 ay geri alma"
+],
+"answer": 0,
+"explanation": "Üçüncü kez doldurmada belge süresiz geri alınır; sürücü psikoteknik değerlendirmeye tabi tutulur."
+},
+{
+"id": "tr082",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "Stajyer sürücülük dönemi kaç yıldır?",
+"options": [
+"1",
+"2",
+"3",
+"5"
+],
+"answer": 1,
+"explanation": "İlk kez ehliyet alanlar 2 yıl süreyle stajyer sürücü sayılır."
+},
+{
+"id": "tr083",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "Stajyer sürücü, stajyerlik döneminde kaç ceza puanını doldurursa belgesi daimi olarak iptal edilir?",
+"options": [
+"120",
+"50",
+"75",
+"100"
+],
+"answer": 2,
+"explanation": "Stajyerlik döneminde 75 ceza puanı dolarsa sürücü belgesi daimi iptal edilir."
+},
+{
+"id": "tr084",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "Emniyet kemeri takmamanın sonuçlarından biri nedir?",
+"options": [
+"Ehliyet geri alınır",
+"Araç bağlanır",
+"Sadece uyarı yazılır",
+"Para cezası ve ceza puanı uygulanır"
+],
+"answer": 3,
+"explanation": "Emniyet kemeri kullanmamak idari para cezası ve ceza puanı gerektirir; ayrıca kazada yaralanma riskini büyük ölçüde artırır."
+},
+{
+"id": "tr085",
+"subject": "trafik",
+"topic": "Alkol, Uyuşturucu ve Cezalar",
+"q": "Seyir halinde cep telefonu ile konuşmak neden yasaktır?",
+"options": [
+"Dikkati dağıtıp tepki süresini uzattığı için",
+"Telefonu bozduğu için",
+"Sadece gürültü yaptığı için",
+"Şebekeyi meşgul ettiği için"
+],
+"answer": 0,
+"explanation": "Telefonla konuşmak dikkati dağıtır, tepki süresini uzatır ve kaza riskini belirgin şekilde artırır."
+},
+{
+"id": "tr086",
+"subject": "trafik",
+"topic": "Belgeler ve Ehliyet Sınıfları",
+"q": "B sınıfı sürücü belgesi almak için en az kaç yaşında olmak gerekir?",
+"options": [
+"17",
+"18",
+"21",
+"16"
+],
+"answer": 1,
+"explanation": "B sınıfı (otomobil) ehliyeti için asgari yaş 18'dir."
+},
+{
+"id": "tr087",
+"subject": "trafik",
+"topic": "Belgeler ve Ehliyet Sınıfları",
+"q": "M sınıfı (motorlu bisiklet) ehliyeti için asgari yaş kaçtır?",
+"options": [
+"21",
+"14",
+"16",
+"18"
+],
+"answer": 2,
+"explanation": "M sınıfı için asgari yaş 16'dır."
+},
+{
+"id": "tr088",
+"subject": "trafik",
+"topic": "Belgeler ve Ehliyet Sınıfları",
+"q": "A2 sınıfı motosiklet ehliyeti için asgari yaş kaçtır?",
+"options": [
+"20",
+"24",
+"16",
+"18"
+],
+"answer": 3,
+"explanation": "A2 sınıfı için asgari yaş 18'dir."
+},
+{
+"id": "tr089",
+"subject": "trafik",
+"topic": "Belgeler ve Ehliyet Sınıfları",
+"q": "B sınıfı ehliyetle aşağıdakilerden hangisi kullanılabilir?",
+"options": [
+"Otomobil ve kamyonet",
+"Tır",
+"Motosiklet (A)",
+"Otobüs"
+],
+"answer": 0,
+"explanation": "B sınıfı; otomobil, kamyonet ve ayrıca M, B1 ve F sınıfı araçları kullanma yetkisi verir."
+},
+{
+"id": "tr090",
+"subject": "trafik",
+"topic": "Belgeler ve Ehliyet Sınıfları",
+"q": "B sınıfı ehliyetle hangi römork çekilebilir?",
+"options": [
+"Her türlü römork",
+"Azami yüklü ağırlığı 750 kg'ı geçmeyen römork",
+"Römork çekilemez",
+"Sadece tekne römorku"
+],
+"answer": 1,
+"explanation": "B sınıfı ile azami yüklü ağırlığı 750 kg'ı geçmeyen römork çekilebilir; daha ağırı için BE gerekir."
+},
+{
+"id": "tr091",
+"subject": "trafik",
+"topic": "Belgeler ve Ehliyet Sınıfları",
+"q": "Sürücü belgesi olmadan trafiğe çıkan sürücüye ne uygulanır?",
+"options": [
+"Bir şey yapılmaz",
+"Sadece uyarı",
+"İdari para cezası uygulanır",
+"Araç hemen satılır"
+],
+"answer": 2,
+"explanation": "Ehliyetsiz araç kullanmak idari para cezası gerektirir ve araç sahibinin ehliyetli birine teslimine kadar araç trafikten men edilebilir."
+},
+{
+"id": "tr092",
+"subject": "trafik",
+"topic": "Belgeler ve Ehliyet Sınıfları",
+"q": "Yeni satın alınan aracın tescil değişikliği en geç ne zaman yaptırılmalıdır?",
+"options": [
+"3 ay",
+"6 ay",
+"1 hafta",
+"1 ay"
+],
+"answer": 3,
+"explanation": "Satın alınan aracın tescil değişikliği bir ay içinde yaptırılmalıdır."
+},
+{
+"id": "tr093",
+"subject": "trafik",
+"topic": "Belgeler ve Ehliyet Sınıfları",
+"q": "Hususi otomobillerde ilk periyodik araç muayenesi ne zaman yapılır?",
+"options": [
+"İlk üç yaş sonunda, sonrasında her iki yılda bir",
+"Her yıl",
+"Beş yılda bir",
+"İlk yıl sonunda"
+],
+"answer": 0,
+"explanation": "Hususi otomobiller ilk üç yaş sonunda, sonrasında iki yılda bir muayeneye girer."
+},
+{
+"id": "tr094",
+"subject": "trafik",
+"topic": "Yayalar ve Okul Güvenliği",
+"q": "150 cm'den kısa ve 36 kg'dan hafif çocuklar araçta nasıl taşınmalıdır?",
+"options": [
+"Ön koltukta emniyet kemeriyle",
+"Çocuk bağlama (koltuk) sisteminde",
+"Yetişkin kucağında",
+"Arka koltukta kemersiz"
+],
+"answer": 1,
+"explanation": "150 cm'den kısa ve 36 kg'dan hafif çocuklar çocuk bağlama sistemi olmadan araçta taşınamaz."
+},
+{
+"id": "tr095",
+"subject": "trafik",
+"topic": "Yayalar ve Okul Güvenliği",
+"q": "Okul geçidinde öğrenciler geçerken sürücü ne yapmalıdır?",
+"options": [
+"Hızını sabit tutmalıdır",
+"Yavaşlayıp dikkatle geçmelidir",
+"Durup öğrencilerin geçişini beklemelidir",
+"Korna çalarak yolu açmalıdır"
+],
+"answer": 2,
+"explanation": "Okul geçitlerinde öğrencilere yol verilir, gerekirse durulur."
+},
+{
+"id": "tr096",
+"subject": "trafik",
+"topic": "Yayalar ve Okul Güvenliği",
+"q": "Yaya geçidine yaklaşan sürücü ne yapmalıdır?",
+"options": [
+"Korna çalıp geçmelidir",
+"Hızını artırmalıdır",
+"Farları kapatmalıdır",
+"Hızını azaltmalı, yaya varsa durmalıdır"
+],
+"answer": 3,
+"explanation": "Yaya geçidine yaklaşırken hız düşürülür; geçen veya geçmek üzere olan yayalara yol verilir."
+},
+{
+"id": "tr097",
+"subject": "trafik",
+"topic": "Çevre ve Toplum",
+"q": "Gereksiz yere korna çalmak özellikle nerelerde yasaktır?",
+"options": [
+"Hastane, okul ve yerleşim yeri çevrelerinde",
+"Köy yollarında",
+"Dağ yollarında",
+"Otoyolda"
+],
+"answer": 0,
+"explanation": "Hastane, okul ve yerleşim çevrelerinde gereksiz ses çıkarmak (gürültü kirliliği) yasaktır."
+},
+{
+"id": "tr098",
+"subject": "trafik",
+"topic": "Çevre ve Toplum",
+"q": "Araçtan yola çöp atmak hangi sonuçları doğurur?",
+"options": [
+"Sadece görüntü kirliliği",
+"Çevre kirliliği ve trafik güvenliğinin bozulması",
+"Hiçbir sonucu yoktur",
+"Sadece belediyeyi ilgilendirir"
+],
+"answer": 1,
+"explanation": "Yola atılan çöp çevreyi kirletir, diğer araçlar için tehlike oluşturur ve cezai yaptırımı vardır."
+},
+{
+"id": "tr099",
+"subject": "trafik",
+"topic": "Çevre ve Toplum",
+"q": "Araç lastiklerinin havaya saldığı zararlı gazları azaltmak için ne yapılmalıdır?",
+"options": [
+"Büyük lastik takmak",
+"Klima kullanmamak",
+"Motor bakımının düzenli yaptırılması ve egzoz emisyon ölçümünün zamanında yapılması",
+"Daha hızlı gitmek"
+],
+"answer": 2,
+"explanation": "Düzenli bakım ve zamanında egzoz emisyon ölçümü zararlı salımları azaltır; ölçümü olmayan araçlar trafikten men edilebilir."
+},
+{
+"id": "tr100",
+"subject": "trafik",
+"topic": "Özel Durumlar",
+"q": "Demiryolu (hemzemin) geçidinde bariyer inmeye başlamışsa sürücü ne yapmalıdır?",
+"options": [
+"Bariyerin altından geçmelidir",
+"Korna çalıp geçmelidir",
+"Hızla geçmelidir",
+"Durmalı ve geçidin açılmasını beklemelidir"
+],
+"answer": 3,
+"explanation": "Hemzemin geçitte bariyer iniyorsa durulur; geçit ancak tamamen açık ve güvenliyken geçilir."
+},
+{
+"id": "tr101",
+"subject": "trafik",
+"topic": "Özel Durumlar",
+"q": "Demiryolu geçidinden geçerken araç durursa (kalırsa) ilk yapılacak iş nedir?",
+"options": [
+"Yolcuları indirip güvenli uzaklığa götürmek ve demiryolu görevlilerine haber vermek",
+"Aracı itmeye çalışmak",
+"Dörtlüleri yakıp beklemek",
+"Yolcuları araçta tutup beklemek"
+],
+"answer": 0,
+"explanation": "Önce can güvenliği: yolcular indirilir ve uzaklaştırılır, ardından demiryolu yetkililerine ve 112'ye haber verilir."
+},
+{
+"id": "tr102",
+"subject": "trafik",
+"topic": "Özel Durumlar",
+"q": "Tünel içinde aşağıdakilerden hangisi yapılmaz?",
+"options": [
+"Yakın (kısa) farlar yakılır",
+"Durulur veya geri geri gidilir",
+"Şerit takip edilir",
+"Hız sınırına uyulur"
+],
+"answer": 1,
+"explanation": "Tünellerde durmak, park etmek, geri gitmek ve geçme (sollama) yasaktır."
+},
+{
+"id": "tr103",
+"subject": "trafik",
+"topic": "Özel Durumlar",
+"q": "Sisli havada hangi farlar kullanılmalıdır?",
+"options": [
+"Far yakılmaz",
+"Sadece uzun farlar",
+"Sis farları ve kısa (yakın) farlar",
+"Sadece park lambaları"
+],
+"answer": 2,
+"explanation": "Sisli havada sis farları ile kısa farlar kullanılır; uzun far sis içinde yansıyıp görüşü daha da azaltır."
+},
+{
+"id": "tr104",
+"subject": "trafik",
+"topic": "Özel Durumlar",
+"q": "Karşılaşmalarda (gece) uzun farlar ne zaman kısa fara çevrilir?",
+"options": [
+"Hiçbir zaman",
+"Sadece şehir içinde",
+"Karşıdaki araç geçtikten sonra",
+"Karşıdan gelen araçla karşılaşıldığında"
+],
+"answer": 3,
+"explanation": "Karşılaşmalarda uzun far karşıdaki sürücünün gözünü alır; karşılaşma anında kısa fara geçilir."
+},
+{
+"id": "tr105",
+"subject": "trafik",
+"topic": "Özel Durumlar",
+"q": "Gündüzleri kısa far yakmanın amacı nedir?",
+"options": [
+"Aracın diğer yol kullanıcıları tarafından daha erken fark edilmesini sağlamak",
+"Aküyü şarj etmek",
+"Yakıt tasarrufu",
+"Yolu aydınlatmak"
+],
+"answer": 0,
+"explanation": "Gündüz kısa far kullanımı aracın görünürlüğünü artırır; amaç görmek değil görülmektir."
+},
+{
+"id": "tr106",
+"subject": "trafik",
+"topic": "Özel Durumlar",
+"q": "Arızalanan araç otoyolda nereye çekilir?",
+"options": [
+"Sol şeride",
+"Emniyet şeridine",
+"Orta şeride",
+"Geldigi yöne geri"
+],
+"answer": 1,
+"explanation": "Otoyolda arızalanan araç emniyet şeridine çekilir, dörtlüler yakılır ve reflektör konulur."
+},
+{
+"id": "tr107",
+"subject": "trafik",
+"topic": "Özel Durumlar",
+"q": "Arızalanan araç için reflektör (üçgen) otoyolda aracın kaç metre gerisine konulur?",
+"options": [
+"15",
+"30",
+"150",
+"300"
+],
+"answer": 2,
+"explanation": "Otoyollarda üçgen reflektör aracın 150 metre gerisine konulur (diğer yollarda 30 metre)."
+},
+{
+"id": "tr108",
+"subject": "trafik",
+"topic": "Özel Durumlar",
+"q": "Arızalanan araç için üçgen reflektör normal yollarda aracın kaç metre gerisine konulur?",
+"options": [
+"100",
+"150",
+"10",
+"30"
+],
+"answer": 3,
+"explanation": "Otoyol dışındaki yollarda reflektör 30 metre geriye konulur."
+},
+{
+"id": "tr109",
+"subject": "trafik",
+"topic": "Otoyol Kuralları",
+"q": "Otoyola hangi araçlar giremez?",
+"options": [
+"Motorlu bisiklet (mopet), bisiklet, yaya ve motorsuz taşıtlar",
+"Kamyonlar",
+"Otobüsler",
+"Otomobiller"
+],
+"answer": 0,
+"explanation": "Otoyollara yaya, bisiklet, motorsuz taşıt ve en yüksek hızı düşük araçlar (mopet gibi) giremez."
+},
+{
+"id": "tr110",
+"subject": "trafik",
+"topic": "Otoyol Kuralları",
+"q": "Otoyolda geri geri gitmek veya geri dönmek ile ilgili doğru olan nedir?",
+"options": [
+"Boşken yapılabilir",
+"Kesinlikle yasaktır",
+"Sadece gece yapılabilir",
+"Kısa mesafe serbesttir"
+],
+"answer": 1,
+"explanation": "Otoyolda geri gitmek ve geri dönmek kesinlikle yasaktır; kaçırılan çıkıştan sonraki çıkış kullanılır."
+},
+{
+"id": "tr111",
+"subject": "trafik",
+"topic": "Otoyol Kuralları",
+"q": "Otoyolda en ağır ve yavaş araçlar hangi şeridi kullanır?",
+"options": [
+"Emniyet şeridi",
+"Sol şerit",
+"En sağ şerit",
+"Orta şerit"
+],
+"answer": 2,
+"explanation": "Yavaş ve ağır araçlar en sağ şeridi kullanır; diğer şeritler geçme içindir."
+},
+{
+"id": "tr112",
+"subject": "trafik",
+"topic": "Dönüş ve Geri Gitme",
+"q": "Geri geri giderken sürücü ne yapmalıdır?",
+"options": [
+"Hızla geri gitmelidir",
+"Korna çalarak geri gitmelidir",
+"Sadece aynalara bakmalıdır",
+"Gerektiğinde arka camdan bakarak yolu kontrol etmeli, yayalara ve araçlara yol vermelidir"
+],
+"answer": 3,
+"explanation": "Geri giderken dönüş yapan araç diğer yol kullanıcılarına yol verir; manevra yavaş ve kontrollü yapılır."
+},
+{
+"id": "tr113",
+"subject": "trafik",
+"topic": "Dönüş ve Geri Gitme",
+"q": "'U' dönüşü yaparken sürücü ne yapmalıdır?",
+"options": [
+"Geniş ve güvenli yer seçip diğer araçlara yol vermelidir",
+"Kavşak ortasında durup dönmelidir",
+"Yaya geçidinde dönmelidir",
+"Tepe üstünde dönmelidir"
+],
+"answer": 0,
+"explanation": "Dönüş, görüşün açık ve trafiğin güvenli olduğu yerde, diğer araç ve yayalar engellenmeden yapılır."
+},
+{
+"id": "tr114",
+"subject": "trafik",
+"topic": "Yük ve Taşıma",
+"q": "Araçta yük taşınırken yükün üzerinde yolcu taşınabilir mi?",
+"options": [
+"Evet, kısa mesafe olabilir",
+"Hayır, yük üzerinde yolcu taşınamaz",
+"Evet, tutunursa",
+"Evet, gece olabilir"
+],
+"answer": 1,
+"explanation": "Yük üzerinde yolcu taşımak yasak ve tehlikelidir."
+},
+{
+"id": "tr115",
+"subject": "trafik",
+"topic": "Yük ve Taşıma",
+"q": "Yükün karayoluna dökülmesini veya düşmesini önlemek için ne yapılmalıdır?",
+"options": [
+"Sadece dörtlü yakılmalıdır",
+"Yükün üzerine biri oturtulmalıdır",
+"Yük uygun şekilde bağlanmalı ve örtülmelidir",
+"Hız artırılmalıdır"
+],
+"answer": 2,
+"explanation": "Yük, düşmeyecek ve savrulmayacak şekilde bağlanır ve örtülür; aksi durum hem tehlike hem cezadır."
+},
+{
+"id": "tr116",
+"subject": "trafik",
+"topic": "Yük ve Taşıma",
+"q": "Gabari dışı (aşırı geniş/uzun/ağır) yük taşımak için ne gereklidir?",
+"options": [
+"Sadece reflektör",
+"Sadece büyük araç",
+"Hiçbir şey",
+"İlgili kurumlardan özel izin belgesi"
+],
+"answer": 3,
+"explanation": "Gabari dışı yükler ancak özel izin belgesiyle ve belirlenen koşullarda taşınabilir."
+},
+{
+"id": "tr117",
+"subject": "trafik",
+"topic": "Zorunlu Ekipman",
+"q": "Otomobillerde bulundurulması zorunlu ekipmanlardan biri hangisidir?",
+"options": [
+"Üçgen reflektör",
+"Yedek akü",
+"Çadır",
+"Çekme halatı"
+],
+"answer": 0,
+"explanation": "Üçgen reflektör, ilk yardım çantası ve yangın söndürme cihazı otomobillerde zorunlu ekipmanlardandır."
+},
+{
+"id": "tr118",
+"subject": "trafik",
+"topic": "Zorunlu Ekipman",
+"q": "İlk yardım çantasında bulunması zorunlu olmayan malzeme hangisidir?",
+"options": [
+"Flaster (yara bandı)",
+"Ağrı kesici ilaç",
+"Makas",
+"Steril sargı bezi"
+],
+"answer": 1,
+"explanation": "İlk yardım çantasında ilaç bulunmaz; çanta içeriği yönetmelikteki sarf malzemelerle sınırlıdır."
+},
+{
+"id": "tr119",
+"subject": "trafik",
+"topic": "Zorunlu Ekipman",
+"q": "Kış lastiği uygulaması hangi tarihler arasında zorunludur?",
+"options": [
+"15 Aralık - 15 Mart",
+"1 Kasım - 1 Mart",
+"1 Aralık - 1 Nisan",
+"1 Ocak - 1 Nisan"
+],
+"answer": 2,
+"explanation": "Kış lastiği zorunluluğu 1 Aralık - 1 Nisan tarihleri arasında uygulanır (özellikle ticari araçlar ve valilikçe belirlenen araçlar için)."
+},
+{
+"id": "tr120",
+"subject": "trafik",
+"topic": "Zorunlu Ekipman",
+"q": "Kış lastiği zorunluluğu öncelikle hangi araçları kapsar?",
+"options": [
+"Sadece motosikletler",
+"Sadece traktörler",
+"Sadece hususi otomobiller",
+"Şehirlerarası yük ve yolcu taşıyan ticari araçlar"
+],
+"answer": 3,
+"explanation": "Zorunluluk öncelikle şehirlerarası yük ve yolcu taşıyan ticari araçları kapsar; valilikler hususi araçlar için de karar alabilir."
+},
+{
+"id": "tr121",
+"subject": "trafik",
+"topic": "Genel Sürüş Kuralları",
+"q": "Motor çalıştırılmadan önce yapılması gereken ilk kontrol nedir?",
+"options": [
+"Vitesin boşta ve el freninin çekili olup olmadığı",
+"Farların açık olup olmadığı",
+"Klimanın kapalı olup olmadığı",
+"Radyonun kapalı olup olmadığı"
+],
+"answer": 0,
+"explanation": "Motor çalıştırılmadan önce vitesin boşta olduğu ve el freninin çekili olduğu kontrol edilir."
+},
+{
+"id": "tr122",
+"subject": "trafik",
+"topic": "Genel Sürüş Kuralları",
+"q": "Araca bindikten sonra hareket etmeden önce hangi ayarlar yapılmalıdır?",
+"options": [
+"Sadece ayna ayarı",
+"Koltuk, baş desteği, aynalar ve emniyet kemeri",
+"Sadece kemer",
+"Sadece koltuk"
+],
+"answer": 1,
+"explanation": "Güvenli sürüş için koltuk ve baş desteği ayarlanır, aynalar ayarlanır, emniyet kemeri takılır."
+},
+{
+"id": "tr123",
+"subject": "trafik",
+"topic": "Genel Sürüş Kuralları",
+"q": "Baş desteğinin (başlığın) doğru konumu nedir?",
+"options": [
+"Hiç önemli değil",
+"Boyun hizasında",
+"Başın üst arka kısmı hizasında",
+"Omuz hizasında"
+],
+"answer": 2,
+"explanation": "Baş desteği, arkadan çarpmalarda boyun (whiplash) yaralanmasını önlemek için başın üst arka kısmı hizasında olmalıdır."
+},
+{
+"id": "tr124",
+"subject": "trafik",
+"topic": "Genel Sürüş Kuralları",
+"q": "Araç içinde sürücü ve yolcuların emniyet kemeri takması kimin sorumluluğundadır?",
+"options": [
+"Sadece ön koltuk",
+"Sadece uzun yolda",
+"Sadece yolcuların",
+"Sürücünün ve her yolcunun kendi sorumluluğu; sürücü ayrıca araçta kemer takılmasını sağlamakla yükümlüdür"
+],
+"answer": 3,
+"explanation": "Tüm koltuklarda kemer takılır; sürücü kendi kemerinden ve araçtaki kullanımın sağlanmasından sorumludur."
+},
+{
+"id": "tr125",
+"subject": "trafik",
+"topic": "Genel Sürüş Kuralları",
+"q": "Sis, yağmur veya kar nedeniyle görüş azaldığında sürücü ne yapmalıdır?",
+"options": [
+"Hızını görüş mesafesine göre düşürmeli ve gerekirse güvenli yerde durmalıdır",
+"Uzun farları yakıp hızla devam etmelidir",
+"Sadece korna çalmalıdır",
+"Şerit değiştirmelidir"
+],
+"answer": 0,
+"explanation": "Görüş azaldığında hız görüş mesafesine göre düşürülür; görüş çok azalmışsa güvenli bir yerde beklenir."
+},
+{
+"id": "tr126",
+"subject": "trafik",
+"topic": "Genel Sürüş Kuralları",
+"q": "Takograf hangi araçlarda ve ne amaçla kullanılır?",
+"options": [
+"Tüm otomobillerde hız ölçümü için",
+"Ticari yük ve yolcu taşıyan araçlarda sürüş ve dinlenme sürelerinin kaydı için",
+"Motosikletlerde",
+"Traktörlerde"
+],
+"answer": 1,
+"explanation": "Takograf, ticari taşıtlarda sürücünün sürüş ve dinlenme sürelerini kaydeden zorunlu cihazdır."
+},
+{
+"id": "tr127",
+"subject": "trafik",
+"topic": "Genel Sürüş Kuralları",
+"q": "Kısa süreli duruşlarda (kırmızı ışık gibi) araç hangi konumda tutulmalıdır?",
+"options": [
+"Motor kapatılmalı",
+"Kontak kapatılıp vites boşa alınmalı",
+"Vites birde ve debriyaja basılı tutulabilir ya da duruma göre boş vites ve el freni",
+"Gaza basılı tutulmalı"
+],
+"answer": 2,
+"explanation": "Kısa duruşlarda debriyaja uzun süre basmak baskı-balatayı yorar; güvenli duruşta boş vites ve el freni/ayak freni kullanılır."
+},
+{
+"id": "tr128",
+"subject": "trafik",
+"topic": "Genel Sürüş Kuralları",
+"q": "Sürüş sırasında araçtan duman veya yanık kokusu gelirse ne yapılmalıdır?",
+"options": [
+"Kaput hemen açılır ve elle müdahale edilir",
+"Dörtlüler kapatılır",
+"Devam edip servise gidilir",
+"Güvenli yerde durulur, kontak kapatılır ve araçtan uzaklaşılıp yardım istenir"
+],
+"answer": 3,
+"explanation": "Güvenli yerde durulur, kontak kapatılır, herkes araçtan uzaklaştırılır; yangın varsa 112 aranır."
+},
+{
+"id": "tr129",
+"subject": "trafik",
+"topic": "Genel Sürüş Kuralları",
+"q": "Uzun yolculuk öncesi yapılması gereken kontrollerden biri hangisidir?",
+"options": [
+"Lastik basınçları, yağ, su, silecek, aydınlatma ve fren kontrolü",
+"Sadece yıkama",
+"Sadece ayna temizliği",
+"Sadece yakıt"
+],
+"answer": 0,
+"explanation": "Uzun yol öncesi lastik, yağ, soğutma suyu, fren, aydınlatma ve silecekler kontrol edilir."
+},
+{
+"id": "iy001",
+"subject": "ilkyardim",
+"topic": "Temel İlk Yardım Bilgisi",
+"q": "İlk yardımın öncelikli amacı nedir?",
+"options": [
+"Yaşamsal fonksiyonların sürdürülmesini sağlamak ve durumun kötüleşmesini önlemek",
+"İlaç tedavisi uygulamak",
+"Hastayı hastaneye kendi aracıyla taşımak",
+"Kesin teşhis koymak"
+],
+"answer": 0,
+"explanation": "İlk yardımın amacı hayati fonksiyonları sürdürmek, durumun kötüleşmesini önlemek ve iyileşmeyi kolaylaştırmaktır; teşhis ve tedavi sağlık personelinin işidir."
+},
+{
+"id": "iy002",
+"subject": "ilkyardim",
+"topic": "Temel İlk Yardım Bilgisi",
+"q": "İlk yardım ile acil tedavi arasındaki fark nedir?",
+"options": [
+"İkisi aynıdır",
+"İlk yardım, olay yerinde sağlık görevlisi gelene kadar ilaçsız yapılan müdahaledir; acil tedavi sağlık personelince yapılır",
+"İlk yardım sadece doktorlarca yapılır",
+"Acil tedavi ilaçsızdır"
+],
+"answer": 1,
+"explanation": "İlk yardım, mevcut imkanlarla ve ilaçsız yapılan geçici müdahaledir; acil tedavi sağlık kuruluşlarında veya sağlık ekiplerince yapılır."
+},
+{
+"id": "iy003",
+"subject": "ilkyardim",
+"topic": "Temel İlk Yardım Bilgisi",
+"q": "Türkiye'de acil sağlık yardımı için aranacak telefon numarası nedir?",
+"options": [
+"156",
+"110",
+"112",
+"155"
+],
+"answer": 2,
+"explanation": "112 acil çağrı merkezi tüm acil durumlar için ortak numaradır."
+},
+{
+"id": "iy004",
+"subject": "ilkyardim",
+"topic": "Temel İlk Yardım Bilgisi",
+"q": "112 arandığında aşağıdakilerden hangisi söylenmelidir?",
+"options": [
+"Sadece plaka",
+"Sadece şikayet",
+"Sadece isim",
+"Olayın yeri ve tanımı, yaralı sayısı, durumları ve arayanın telefon numarası"
+],
+"answer": 3,
+"explanation": "Adres, olayın ne olduğu, yaralı sayısı ve durumu ile geri aranabilecek bir telefon numarası net biçimde verilir."
+},
+{
+"id": "iy005",
+"subject": "ilkyardim",
+"topic": "Temel İlk Yardım Bilgisi",
+"q": "İlk yardımın temel uygulamaları (KBK) hangileridir?",
+"options": [
+"Koruma - Bildirme - Kurtarma",
+"Koşma - Bağırma - Kaçma",
+"Kesme - Bağlama - Kapatma",
+"Kaldırma - Bırakma - Koşma"
+],
+"answer": 0,
+"explanation": "İlk yardımın temel uygulamaları Koruma, Bildirme ve Kurtarma'dır (KBK)."
+},
+{
+"id": "iy006",
+"subject": "ilkyardim",
+"topic": "Temel İlk Yardım Bilgisi",
+"q": "'Koruma' aşamasında ne yapılır?",
+"options": [
+"Hasta hemen taşınır",
+"Olay yerinde ek tehlikelere karşı güvenlik önlemi alınır",
+"İlaç verilir",
+"Yaralı koşturulur"
+],
+"answer": 1,
+"explanation": "Koruma; olay yerinin güvenliğini sağlamak (park eden araç, dörtlüler, reflektör, akım kapatma gibi) ve ikinci kazayı önlemektir."
+},
+{
+"id": "iy007",
+"subject": "ilkyardim",
+"topic": "Temel İlk Yardım Bilgisi",
+"q": "İlk yardımcının öncelikli özelliği ne olmalıdır?",
+"options": [
+"Tıp eğitimi almış olmak",
+"Çok güçlü olmak",
+"Sakin, soğukkanlı ve bilgili olmak",
+"Hızlı koşmak"
+],
+"answer": 2,
+"explanation": "İlk yardımcı sakin olmalı, panik yapmadan, bildiği sınırlar içinde müdahale etmelidir."
+},
+{
+"id": "iy008",
+"subject": "ilkyardim",
+"topic": "Temel İlk Yardım Bilgisi",
+"q": "Olay yerinde yaralı sayısı birden fazlaysa önce kime müdahale edilir?",
+"options": [
+"En yakındaki yaralıya",
+"Çocuk olmayana",
+"En çok bağıran yaralıya",
+"Yaşam bulguları tehlikede olana (nefes almayan, ağır kanamalı)"
+],
+"answer": 3,
+"explanation": "Sessiz durumdaki, nefes almayan veya ağır kanaması olan yaralı önceliklidir; çok bağıranın durumu genelde daha az kritiktir."
+},
+{
+"id": "iy009",
+"subject": "ilkyardim",
+"topic": "Temel İlk Yardım Bilgisi",
+"q": "İnsan vücudundaki kan miktarı yaklaşık olarak vücut ağırlığının yüzde kaçıdır?",
+"options": [
+"%8",
+"%20",
+"%40",
+"%2"
+],
+"answer": 0,
+"explanation": "Vücuttaki kan miktarı yaklaşık vücut ağırlığının %8'idir (70 kg'lık yetişkinde yaklaşık 5-6 litre)."
+},
+{
+"id": "iy010",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "Bilinç kontrolü nasıl yapılır?",
+"options": [
+"Yaralıyı sarsarak",
+"Omuzlarından hafifçe tutup 'İyi misiniz?' diye seslenerek",
+"Yanağına tokat atarak",
+"Ayaklarını gıdıklayarak"
+],
+"answer": 1,
+"explanation": "Bilinç, omuzlardan hafifçe tutup seslenilerek değerlendirilir; yanıt yoksa bilinç kapalı kabul edilir."
+},
+{
+"id": "iy011",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "ABC değerlendirmesinde 'A' (Airway) neyi ifade eder?",
+"options": [
+"Ayak nabzı",
+"Ateş ölçümü",
+"Hava yolunun açıklığı",
+"Ağrı kontrolü"
+],
+"answer": 2,
+"explanation": "A (Airway): hava yolunun açık olup olmadığının değerlendirilmesidir."
+},
+{
+"id": "iy012",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "ABC'de 'B' ve 'C' neyi ifade eder?",
+"options": [
+"B: bilinç, C: cilt rengi",
+"B: basınç, C: cihaz",
+"B: bacaklar, C: cilt",
+"B: solunum (breathing), C: dolaşım/kalp (circulation)"
+],
+"answer": 3,
+"explanation": "B: solunumun varlığı ve yeterliliği; C: dolaşımın (kalp atışı, nabız) ve kanamanın değerlendirilmesidir."
+},
+{
+"id": "iy013",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "Hava yolunu açmak için uygulanan temel manevra nedir?",
+"options": [
+"Baş geriye, çene yukarı (baş-çene pozisyonu)",
+"Boyun sağa çevrilir",
+"Hasta oturtulur",
+"Baş yukarı kaldırılır"
+],
+"answer": 0,
+"explanation": "Bilinci kapalı hastada hava yolu, baş geriye çene yukarı (baş-çene) pozisyonu ile açılır."
+},
+{
+"id": "iy014",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "Omurga (boyun) yaralanması şüphesinde hava yolu nasıl açılır?",
+"options": [
+"Baş iyice geriye atılır",
+"Baş hareket ettirilmeden sadece çene öne itilir (çene itme)",
+"Hasta oturtulur",
+"Boyun sağa sola çevrilir"
+],
+"answer": 1,
+"explanation": "Omurga yaralanması şüphesinde baş hareket ettirilmez; çene itme (jaw thrust) manevrası kullanılır."
+},
+{
+"id": "iy015",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "Solunum değerlendirmesi ne kadar sürede ve nasıl yapılır?",
+"options": [
+"2 dakikada",
+"1 dakikada, sadece nabızla",
+"En fazla 10 saniyede bak-dinle-hisset yöntemiyle",
+"30 saniyede, sadece gözle"
+],
+"answer": 2,
+"explanation": "Solunum en fazla 10 saniyede, göğüs hareketine bakılıp soluk sesi dinlenerek ve yanakta soluk hissedilerek değerlendirilir."
+},
+{
+"id": "iy016",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "Bilinci açık ama nefes almakta zorlanan hastaya hangi pozisyon verilir?",
+"options": [
+"Tam sırtüstü",
+"Baş aşağı",
+"Yüzüstü yatış",
+"Yarı oturur (semi-fowler) pozisyon"
+],
+"answer": 3,
+"explanation": "Solunum sıkıntısı olan bilinçli hastaya yarı oturur pozisyon verilir; bu solunumu kolaylaştırır."
+},
+{
+"id": "iy017",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "Bilinci kapalı ancak solunumu olan hastaya hangi pozisyon verilir?",
+"options": [
+"Koma (yan yatış) pozisyonu",
+"Oturur pozisyon",
+"Yüzüstü",
+"Sırtüstü düz yatış"
+],
+"answer": 0,
+"explanation": "Bilinci kapalı, solunumu olan hasta koma (yan yatış) pozisyonuna alınır; böylece kusma ve dilin hava yolunu tıkaması önlenir."
+},
+{
+"id": "iy018",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "Koma pozisyonunda hasta genellikle hangi tarafına yatırılır?",
+"options": [
+"Sağ tarafına",
+"Sol tarafına",
+"Yüzüstü",
+"Fark etmez"
+],
+"answer": 1,
+"explanation": "Koma pozisyonunda hasta genellikle sol tarafına yatırılır."
+},
+{
+"id": "iy019",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "Şah damarından (karotis) nabız kontrolü nerede yapılır?",
+"options": [
+"Şakakta",
+"Bilekte",
+"Boyunda, gırtlağın iki yanında",
+"Ayak bileğinde"
+],
+"answer": 2,
+"explanation": "Şah damarı (karotis) nabzı boyunda, gırtlağın (adem elmasının) iki yanında hissedilir."
+},
+{
+"id": "iy020",
+"subject": "ilkyardim",
+"topic": "Değerlendirme ve ABC",
+"q": "Yetişkinde kalp atışının (nabzın) dakikada normal aralığı nedir?",
+"options": [
+"120-160",
+"160-200",
+"30-50",
+"60-100"
+],
+"answer": 3,
+"explanation": "Yetişkinde normal nabız dakikada 60-100 atımdır."
+},
+{
+"id": "iy021",
+"subject": "ilkyardim",
+"topic": "Temel Yaşam Desteği",
+"q": "Solunumu olmayan bir yetişkinde temel yaşam desteğine ne zaman başlanır?",
+"options": [
+"Hemen, göğüs basısı ve suni solunum ile",
+"Sadece nabız yoksa, 5 dakika beklenir",
+"Hasta hastaneye ulaşınca",
+"112 geldikten sonra"
+],
+"answer": 0,
+"explanation": "Solunum yoksa vakit kaybetmeden temel yaşam desteği başlanır; her dakika yaşam şansını azaltır."
+},
+{
+"id": "iy022",
+"subject": "ilkyardim",
+"topic": "Temel Yaşam Desteği",
+"q": "Yetişkinde kalp masajı (göğüs basısı) nereye uygulanır?",
+"options": [
+"Köprücük kemiğine",
+"Göğüs kemiğinin (iman tahtası) alt yarısının ortasına",
+"Karın üstüne",
+"Sol meme altına"
+],
+"answer": 1,
+"explanation": "Göğüs basısı, göğüs kemiğinin alt yarısının ortasına, iki meme arası hayali çizginin orta noktasına uygulanır."
+},
+{
+"id": "iy023",
+"subject": "ilkyardim",
+"topic": "Temel Yaşam Desteği",
+"q": "Yetişkinde göğüs basısı derinliği ne kadar olmalıdır?",
+"options": [
+"1-2 cm",
+"3-4 cm",
+"5-6 cm",
+"8-10 cm"
+],
+"answer": 2,
+"explanation": "Yetişkinde bası derinliği 5-6 cm olmalıdır."
+},
+{
+"id": "iy024",
+"subject": "ilkyardim",
+"topic": "Temel Yaşam Desteği",
+"q": "Kalp masajının dakikadaki hızı ne olmalıdır?",
+"options": [
+"140-160",
+"60-80",
+"80-100",
+"100-120"
+],
+"answer": 3,
+"explanation": "Göğüs basısı dakikada 100-120 hızında yapılmalıdır."
+},
+{
+"id": "iy025",
+"subject": "ilkyardim",
+"topic": "Temel Yaşam Desteği",
+"q": "Yetişkinde göğüs basısı - suni solunum oranı nedir?",
+"options": [
+"30:2",
+"5:1",
+"10:2",
+"15:1"
+],
+"answer": 0,
+"explanation": "Yetişkinde 30 göğüs basısına karşılık 2 suni solunum uygulanır (30:2)."
+},
+{
+"id": "iy026",
+"subject": "ilkyardim",
+"topic": "Temel Yaşam Desteği",
+"q": "Suni solunum sırasında ne yapılmalıdır?",
+"options": [
+"Hastanın ağzı açık bırakılır",
+"Burun kapatılır, ağza tam kapatma yapılarak göğüs kafesi kabaracak kadar üflenir",
+"Sadece burna üflenir",
+"Göğse bası yapılır"
+],
+"answer": 1,
+"explanation": "Baş-çene pozisyonunda burun kapatılır, ağız tam kapatılarak göğüs kafesinin kabardığı görülene kadar yaklaşık 1 saniye üflenir."
+},
+{
+"id": "iy027",
+"subject": "ilkyardim",
+"topic": "Temel Yaşam Desteği",
+"q": "Temel yaşam desteği ne zamana kadar sürdürülür?",
+"options": [
+"20 dakika sonra kesilir",
+"5 dakika sonra bırakılır",
+"Hastanın yaşam bulguları dönene, yardım gelene ya da ilk yardımcı yorulup yerini birine devredene kadar",
+"Sadece 112 aranana kadar"
+],
+"answer": 2,
+"explanation": "Müdahale, hasta kendine gelene, sağlık ekibi devralana veya ilk yardımcı yorulup güvenli şekilde yerini devredene kadar sürer."
+},
+{
+"id": "iy028",
+"subject": "ilkyardim",
+"topic": "Temel Yaşam Desteği",
+"q": "Çocuklarda (1-8 yaş) göğüs basısı nasıl uygulanır?",
+"options": [
+"Sadece parmak uçlarıyla",
+"Yumrukla",
+"İki elle, yetişkinle aynı derinlik",
+"Tek elle veya iki elle, göğüs kemiği yüksekliğinin yaklaşık 1/3'ü (yaklaşık 5 cm) derinlikte"
+],
+"answer": 3,
+"explanation": "Çocuklarda göğüs basısı yaklaşık 5 cm derinlikte, tek veya iki elle uygulanır; oran yine 30:2'dir."
+},
+{
+"id": "iy029",
+"subject": "ilkyardim",
+"topic": "Temel Yaşam Desteği",
+"q": "Bebeklerde (0-1 yaş) göğüs basısı nasıl uygulanır?",
+"options": [
+"İki parmak ile göğüs kemiğinin alt yarısına, yaklaşık 4 cm derinlikte",
+"Avuç içiyle",
+"Öne eğilip sırtına vurarak",
+"İki elle"
+],
+"answer": 0,
+"explanation": "Bebeklerde göğüs basısı iki parmakla (orta ve yüzük parmağı) yaklaşık 4 cm derinlikte uygulanır."
+},
+{
+"id": "iy030",
+"subject": "ilkyardim",
+"topic": "Otomatik Dış Defibrilatör (OED)",
+"q": "OED (otomatik dış defibrilatör) ne işe yarar?",
+"options": [
+"Tansiyon ölçer",
+"Kalbin düzensiz ritmini elektrik şoku ile normale döndürmeye çalışır",
+"Kan şekeri ölçer",
+"Solunum desteği sağlar"
+],
+"answer": 1,
+"explanation": "OED, duran kalbin düzensiz ritmini analiz eder ve gerektiğinde elektrik şoku uygular; cihaz sesli yönlendirme yapar."
+},
+{
+"id": "iy031",
+"subject": "ilkyardim",
+"topic": "Otomatik Dış Defibrilatör (OED)",
+"q": "OED şok verirken ne yapılmalıdır?",
+"options": [
+"Islak bez örtülmelidir",
+"Hastaya temas edilmelidir",
+"Kimse hastaya temas etmemelidir",
+"Hasta tutulmalıdır"
+],
+"answer": 2,
+"explanation": "Şok uygulanmadan önce ve uygulanırken kimse hastaya dokunmamalıdır."
+},
+{
+"id": "iy032",
+"subject": "ilkyardim",
+"topic": "Otomatik Dış Defibrilatör (OED)",
+"q": "OED elektrotları (pedleri) yetişkinde nereye yapıştırılır?",
+"options": [
+"İkisi de sırta",
+"Biri alna biri karna",
+"İkisi de karına",
+"Biri sağ köprücük kemiği altına, diğeri sol göğüs alt yan kısmına"
+],
+"answer": 3,
+"explanation": "Bir ped sağ köprücük kemiğinin altına, diğeri sol göğsün alt yan kısmına yapıştırılır."
+},
+{
+"id": "iy033",
+"subject": "ilkyardim",
+"topic": "Solunum Yolu Tıkanıklığı",
+"q": "Kısmi tıkanıklığı olan (etkili öksürebilen) hastaya ne yapılmalıdır?",
+"options": [
+"Öksürmeye teşvik edilir, müdahale edilmez",
+"Su içirilir",
+"Sırtına sertçe vurulur",
+"Karın iç basıncı uygulanır"
+],
+"answer": 0,
+"explanation": "Etkili öksürük varsa hasta öksürmeye teşvik edilir; öksürük en etkili yöntemdir ve müdahale edilmez."
+},
+{
+"id": "iy034",
+"subject": "ilkyardim",
+"topic": "Solunum Yolu Tıkanıklığı",
+"q": "Tam tıkanıklık belirtileri nelerdir?",
+"options": [
+"Güçlü öksürük ve konuşabilme",
+"Konuşamama, nefes alamama, ellerle boğazı tutma ve morarma",
+"Sürekli hapşırma",
+"Hafif öksürük"
+],
+"answer": 1,
+"explanation": "Tam tıkanmada hasta konuşamaz, nefes alamaz, elleriyle boğazını tutar (evrensel işaret) ve giderek morarır."
+},
+{
+"id": "iy035",
+"subject": "ilkyardim",
+"topic": "Solunum Yolu Tıkanıklığı",
+"q": "Tam tıkanan bilinçli yetişkinde ilk müdahale nedir?",
+"options": [
+"Parmağıyla cisim çıkarılmaya çalışılır",
+"Heimlich önce",
+"5 kez sırta (kürek kemikleri arasına) vurulur, tıkanma açılmazsa 5 kez karın iç basıncı (Heimlich) uygulanır",
+"Hasta sırtüstü yatırılır"
+],
+"answer": 2,
+"explanation": "Tam tıkanmada önce 5 sırta vuru, açılmazsa 5 karın iç basıncı (Heimlich) uygulanır; döngü devam eder."
+},
+{
+"id": "iy036",
+"subject": "ilkyardim",
+"topic": "Solunum Yolu Tıkanıklığı",
+"q": "Heimlich manevrası (karın iç basıncı) nereye uygulanır?",
+"options": [
+"Kaburgaların üstüne",
+"Sırta",
+"Göğüs kemiğine",
+"Göbek ile göğüs kemiği alt ucu arasına"
+],
+"answer": 3,
+"explanation": "Karın iç basıncı, göbek ile göğüs kemiğinin alt ucu arasına, içe ve yukarı doğru basılarak uygulanır."
+},
+{
+"id": "iy037",
+"subject": "ilkyardim",
+"topic": "Solunum Yolu Tıkanıklığı",
+"q": "Hamile veya çok şişman birinde tam tıkanıklıkta Heimlich yerine ne uygulanır?",
+"options": [
+"Sırta vuru yeterli, basınç göğüs kemiğine uygulanır",
+"Karın basıncı aynen uygulanır",
+"Hiç müdahale edilmez",
+"Hasta yatırılır"
+],
+"answer": 0,
+"explanation": "Hamile ve şişmanlarda karın basıncı yerine göğüs kemiğine basınç uygulanır."
+},
+{
+"id": "iy038",
+"subject": "ilkyardim",
+"topic": "Solunum Yolu Tıkanıklığı",
+"q": "Tam tıkanan hasta bilincini kaybederse ne yapılır?",
+"options": [
+"Ayakları yukarı kaldırılır",
+"Sırtüstü yatırılır, 112 aranır (aranır) ve temel yaşam desteğine başlanır",
+"Su içirilir",
+"Ağzına parmak sokulur"
+],
+"answer": 1,
+"explanation": "Bilinç kapanırsa hasta yatırılır, 112 aranır ve temel yaşam desteğine başlanır."
+},
+{
+"id": "iy039",
+"subject": "ilkyardim",
+"topic": "Solunum Yolu Tıkanıklığı",
+"q": "Bebeklerde (0-1 yaş) tam tıkanıklıkta ne yapılır?",
+"options": [
+"Sarsılır",
+"Heimlich uygulanır",
+"Kol üzerinde başı aşağı 5 sırta vuru, açılmazsa göğüs kemiğine iki parmakla 5 bası",
+"Su içirilir"
+],
+"answer": 2,
+"explanation": "Bebek önkol üzerinde yüzüstü ve başı aşağı tutularak 5 sırta vuru, açılmazsa iki parmakla 5 göğüs basısı uygulanır."
+},
+{
+"id": "iy040",
+"subject": "ilkyardim",
+"topic": "Solunum Yolu Tıkanıklığı",
+"q": "Ağızda görünen yabancı cisim nasıl çıkarılır?",
+"options": [
+"Sırta vurulur",
+"Su ile yutturulur",
+"Körlemesine parmakla aranır",
+"Sadece görülen cisim, tek parmakla yandan süpürülerek çıkarılır"
+],
+"answer": 3,
+"explanation": "Körlemesine parmak sokulmaz; yalnızca görülen cisim parmakla yandan süpürülerek çıkarılır."
+},
+{
+"id": "iy041",
+"subject": "ilkyardim",
+"topic": "Kanama ve Şok",
+"q": "Dış kanamada ilk müdahale nedir?",
+"options": [
+"Temiz bir bezle doğrudan bölgeye basınç uygulanır",
+"Kanayan bölge aşağı indirilir",
+"Turnike her zaman ilk uygulanır",
+"Kanayan yere tuz basılır"
+],
+"answer": 0,
+"explanation": "Dış kanamada ilk iş temiz bir bezle kanayan bölgeye doğrudan basınç uygulamaktır."
+},
+{
+"id": "iy042",
+"subject": "ilkyardim",
+"topic": "Kanama ve Şok",
+"q": "Basınçlı sargıya rağmen kanama durmazsa ne yapılır?",
+"options": [
+"Bez çıkarılır",
+"Çıkarmadan üzerine ikinci bir bez konulup basınç artırılır",
+"Kanayan bölgeye buz konulur ve basınç bırakılır",
+"Hasta yürütülür"
+],
+"answer": 1,
+"explanation": "İlk bez çıkarılmaz; üzerine ikinci bez konularak basınç artırılır. Çıkarmak pıhtıyı bozar."
+},
+{
+"id": "iy043",
+"subject": "ilkyardim",
+"topic": "Kanama ve Şok",
+"q": "Turnike (boğucu sargı) hangi durumda uygulanır?",
+"options": [
+"Kafa kanamalarında",
+"Her kanamada",
+"Basınçlı sargıyla durmayan, uzuvda kalmasına izin verilmeyen ağır kanamalarda (uzuv kopması gibi)",
+"Burun kanamasında"
+],
+"answer": 2,
+"explanation": "Turnike son çaredir; basınçla durmayan ağır kol-bacak kanamalarında ve uzuv kopmalarında uygulanır."
+},
+{
+"id": "iy044",
+"subject": "ilkyardim",
+"topic": "Kanama ve Şok",
+"q": "Turnike nereye uygulanır?",
+"options": [
+"Dize",
+"Bileğe",
+"Eklem üzerine",
+"Kemiği tek olan bölgeye (üst kol veya uyluk), kanayan yerin üst kısmına"
+],
+"answer": 3,
+"explanation": "Turnike tek kemikli bölgelere (üst kol, uyluk) uygulanır; uygulama saati mutlaka not edilir."
+},
+{
+"id": "iy045",
+"subject": "ilkyardim",
+"topic": "Kanama ve Şok",
+"q": "Turnike uygulandıktan sonra ne yapılmalıdır?",
+"options": [
+"Uygulama saati not edilir ve hasta hızla hastaneye ulaştırılır",
+"2 saat beklenir",
+"Turnike çıkarılır",
+"Her 10 dakikada gevşetilir"
+],
+"answer": 0,
+"explanation": "Turnike saati not edilir; hasta en kısa sürede sağlık kuruluşuna ulaştırılır."
+},
+{
+"id": "iy046",
+"subject": "ilkyardim",
+"topic": "Kanama ve Şok",
+"q": "Şokun belirtileri nelerdir?",
+"options": [
+"Ciltte kızarıklık ve sıcaklık",
+"Soluk, soğuk, nemli cilt; hızlı ve zayıf nabız; huzursuzluk ve susuzluk hissi",
+"Yüksek ateş",
+"Şişkin karın"
+],
+"answer": 1,
+"explanation": "Şokta cilt soluk, soğuk ve nemlidir; nabız hızlı-zayıftır; huzursuzluk, endişe ve susuzluk görülür."
+},
+{
+"id": "iy047",
+"subject": "ilkyardim",
+"topic": "Kanama ve Şok",
+"q": "Şok pozisyonu nasıl verilir?",
+"options": [
+"Yüzüstü yatırılır",
+"Baş yukarı kaldırılır",
+"Bacaklar yaklaşık 30 cm yukarı kaldırılır, baş düz tutulur",
+"Hasta oturtulur"
+],
+"answer": 2,
+"explanation": "Şok pozisyonunda bacaklar yaklaşık 30 cm kaldırılır; böylece kan hayati organlara yönelir."
+},
+{
+"id": "iy048",
+"subject": "ilkyardim",
+"topic": "Kanama ve Şok",
+"q": "İç kanama şüphesi olan hastaya ne yapılır?",
+"options": [
+"Yürütülerek hareket ettirilir",
+"Sıcak tutulur ve yemek verilir",
+"Ağızdan su verilir",
+"Ağızdan hiçbir şey verilmez, şok pozisyonu alınır ve 112 aranır"
+],
+"answer": 3,
+"explanation": "İç kanama şüphesinde ağızdan hiçbir şey verilmez (olası ameliyat için), şok pozisyonu alınır, 112 aranır."
+},
+{
+"id": "iy049",
+"subject": "ilkyardim",
+"topic": "Kanama ve Şok",
+"q": "Burun kanamasında doğru uygulama hangisidir?",
+"options": [
+"Baş öne eğilir ve burun kanatlarına parmakla basınç uygulanır",
+"Soğuk su içirilir",
+"Hasta yatırılır",
+"Baş geriye atılır"
+],
+"answer": 0,
+"explanation": "Burun kanamasında baş öne eğilir, burun kanatlarına 5-10 dakika basınç uygulanır; geriye atmak kanı yutağa kaçırır."
+},
+{
+"id": "iy050",
+"subject": "ilkyardim",
+"topic": "Kırık, Çıkık ve Burkulma",
+"q": "Kırık şüphesinde ilk yardımın temeli nedir?",
+"options": [
+"Kırık ucu düzeltilir",
+"Etkilenen bölge hareketsiz (tespit) edilir",
+"Hasta yürütülür",
+"Bölgeye masaj yapılır"
+],
+"answer": 1,
+"explanation": "Kırık bölge, üst ve alt eklemleri de kapsayacak şekilde tespit (sabitlenir); düzeltmeye çalışılmaz."
+},
+{
+"id": "iy051",
+"subject": "ilkyardim",
+"topic": "Kırık, Çıkık ve Burkulma",
+"q": "Açık kırıkta ek olarak ne yapılır?",
+"options": [
+"Hasta hemen taşınır",
+"Kemik ucu içeri itilir",
+"Yara temiz bezle örtülür, kemiğe dokunulmaz",
+"Sıcak kompres yapılır"
+],
+"answer": 2,
+"explanation": "Açık kırıkta yara steril/temiz bezle örtülür; çıkan kemiğe müdahale edilmez."
+},
+{
+"id": "iy052",
+"subject": "ilkyardim",
+"topic": "Kırık, Çıkık ve Burkulma",
+"q": "Boyun veya omurga yaralanması şüphesinde en önemli kural nedir?",
+"options": [
+"Hasta oturtulur",
+"Boyun masajı yapılır",
+"Hasta hemen ayağa kaldırılır",
+"Baş-boyun-gövde ekseni bozulmadan hasta sabitlenir, hareket ettirilmez"
+],
+"answer": 3,
+"explanation": "Omurga yaralanması şüphesinde hasta hareket ettirilmez; baş-boyun-gövde ekseni korunarak sabitlenir."
+},
+{
+"id": "iy053",
+"subject": "ilkyardim",
+"topic": "Kırık, Çıkık ve Burkulma",
+"q": "Burkulma ve incinmelerde ilk uygulama nedir?",
+"options": [
+"Soğuk uygulama, bölgenin yukarı kaldırılması ve dinlendirilmesi",
+"Bölgeye sert masaj",
+"Hemen hareket ettirme",
+"Sıcak kompres"
+],
+"answer": 0,
+"explanation": "Burkulmada soğuk uygulanır, bölge yukarı kaldırılır ve dinlendirilir; sıcak ve masaj ödemi artırır."
+},
+{
+"id": "iy054",
+"subject": "ilkyardim",
+"topic": "Kırık, Çıkık ve Burkulma",
+"q": "Kırık tespitinde atel hangi eklemleri kapsamalıdır?",
+"options": [
+"Sadece kırık bölge",
+"Kırığın üstündeki ve altındaki eklemler",
+"Sadece üst eklem",
+"Sadece alt eklem"
+],
+"answer": 1,
+"explanation": "Tespit, kırığın üst ve alt eklemlerini de kapsamalıdır; böylece hareket tamamen engellenir."
+},
+{
+"id": "iy055",
+"subject": "ilkyardim",
+"topic": "Kırık, Çıkık ve Burkulma",
+"q": "Kopan uzuv (parmak, el gibi) nasıl saklanır ve taşınır?",
+"options": [
+"Sıcak suda",
+"Doğrudan buz içinde",
+"Kopan parça temiz ıslak beze sarılıp su geçirmez torbaya konur, torba buzlu su içinde (parça buza değmeden) taşınır",
+"Alkol içinde"
+],
+"answer": 2,
+"explanation": "Kopan parça buza doğrudan değmez; ıslak bez ve poşet içinde, buzlu su dolu ikinci kapta taşınır."
+},
+{
+"id": "iy056",
+"subject": "ilkyardim",
+"topic": "Yanık ve Donma",
+"q": "Birinci derece yanığın özelliği nedir?",
+"options": [
+"Derin doku hasarı",
+"Deride kömürleşme",
+"Su toplama (bül)",
+"Sadece kızarıklık ve ağrı"
+],
+"answer": 3,
+"explanation": "1. derece yanıkta deride kızarıklık ve ağrı vardır; su toplama 2. derece yanığın belirtisidir."
+},
+{
+"id": "iy057",
+"subject": "ilkyardim",
+"topic": "Yanık ve Donma",
+"q": "İkinci derece yanığın tipik belirtisi nedir?",
+"options": [
+"Su toplama (bül oluşumu)",
+"Kömürleşme",
+"Hissizlik",
+"Sadece kızarıklık"
+],
+"answer": 0,
+"explanation": "2. derece yanıkta deride su toplama (bül) görülür; büller patlatılmaz."
+},
+{
+"id": "iy058",
+"subject": "ilkyardim",
+"topic": "Yanık ve Donma",
+"q": "Yanık bölgeye ilk uygulama nedir?",
+"options": [
+"Diş macunu sürülür",
+"En az 10 dakika soğuk (akan) su tutulur",
+"Buz doğrudan konulur",
+"Yoğurt sürülür"
+],
+"answer": 1,
+"explanation": "Yanık bölge en az 10 dakika soğuk akan suya tutulur; buz doğrudan konmaz, hiçbir madde sürülmez."
+},
+{
+"id": "iy059",
+"subject": "ilkyardim",
+"topic": "Yanık ve Donma",
+"q": "Yanık üzerine neden diş macunu, salça veya yoğurt sürülmez?",
+"options": [
+"Kokusu kötü olduğu için",
+"Pahalı olduğu için",
+"Enfeksiyon riskini artırdığı ve yanık derecesinin değerlendirilmesini güçleştirdiği için",
+"Soğutmadığı için"
+],
+"answer": 2,
+"explanation": "Bu maddeler enfeksiyona yol açar ve sağlık ekibinin yanığı değerlendirmesini zorlaştırır; yanığa hiçbir madde sürülmez."
+},
+{
+"id": "iy060",
+"subject": "ilkyardim",
+"topic": "Yanık ve Donma",
+"q": "Kimyasal madde yanığında ilk yardım nedir?",
+"options": [
+"Bölge kapatılır",
+"Isıtılır",
+"Nötralize edici madde sürülür",
+"Bölge bol suyla yıkanır ve kontamine giysiler çıkarılır"
+],
+"answer": 3,
+"explanation": "Kimyasal yanıklarda bölge bol suyla yıkanır, kimyasal bulaşmış giysiler çıkarılır."
+},
+{
+"id": "iy061",
+"subject": "ilkyardim",
+"topic": "Yanık ve Donma",
+"q": "Donma (soğuk ısırması) durumunda ne yapılmaz?",
+"options": [
+"Donmuş bölge ovuşturulmaz ve karla sürülmez",
+"Hasta sıcak ortama alınır",
+"Hareketsiz tutulur",
+"Yavaş ısıtılır"
+],
+"answer": 0,
+"explanation": "Donmuş bölge ovuşturulmaz ve karla sürülmez; bu doku hasarını artırır. Bölge yavaş yavaş ısıtılır."
+},
+{
+"id": "iy062",
+"subject": "ilkyardim",
+"topic": "Yanık ve Donma",
+"q": "Elektrik çarpmasında ilk yapılacak iş nedir?",
+"options": [
+"Yaralıya hemen dokunmak",
+"Elektrik akımını kesmek / yalıtkan cisimle teması ayırmak",
+"Su dökmek",
+"Yaralıyı sarsmak"
+],
+"answer": 1,
+"explanation": "Önce elektrik akımı kesilir veya yalıtkan bir cisimle temas ayrılır; akım kesilmeden yaralıya dokunulmaz."
+},
+{
+"id": "iy063",
+"subject": "ilkyardim",
+"topic": "Bilinç Bozuklukları",
+"q": "Bayılan (senkop) hastaya ne yapılır?",
+"options": [
+"Oturur pozisyonda tutulur",
+"Ayağa kaldırılır",
+"Sırtüstü yatırılıp bacakları yukarı kaldırılır, sıkan giysiler gevşetilir",
+"Su yüzüne serpilir ve tokatlanır"
+],
+"answer": 2,
+"explanation": "Bayılmada hasta sırtüstü yatırılır, bacaklar yukarı kaldırılır, sıkı giysiler gevşetilir; beyne kan akışı artırılır."
+},
+{
+"id": "iy064",
+"subject": "ilkyardim",
+"topic": "Bilinç Bozuklukları",
+"q": "Sara (epilepsi) nöbeti geçiren hastaya ne yapılmaz?",
+"options": [
+"Kafası korunur",
+"Nöbet süresi gözlenir",
+"Çevresindeki sert cisimler uzaklaştırılır",
+"Ağzına kaşık, parmak veya sert cisim sokulmaz, su verilmez"
+],
+"answer": 3,
+"explanation": "Nöbet sırasında ağza hiçbir şey sokulmaz, su verilmez, hasta zorla tutulmaz; çevre güvenli hale getirilir."
+},
+{
+"id": "iy065",
+"subject": "ilkyardim",
+"topic": "Bilinç Bozuklukları",
+"q": "Sara nöbeti sona erdiğinde hasta hangi pozisyona alınır?",
+"options": [
+"Koma (yan yatış) pozisyonu",
+"Yüzüstü",
+"Ayağa kaldırılır",
+"Oturur"
+],
+"answer": 0,
+"explanation": "Nöbet sonrası bilinç kapalıysa hasta koma pozisyonuna alınır ve gerekirse 112 aranır."
+},
+{
+"id": "iy066",
+"subject": "ilkyardim",
+"topic": "Bilinç Bozuklukları",
+"q": "Şeker hastalığına bağlı kan şekeri düşüklüğünde (bilinç açıkken) ne yapılır?",
+"options": [
+"İnsülin iğnesi yapılır",
+"Şekerli su verilir",
+"Aç bırakılır",
+"Sıcak su ile yıkanır"
+],
+"answer": 1,
+"explanation": "Bilinci açık hastaya şekerli su verilir; bilinç kapalıysa ağızdan hiçbir şey verilmez, 112 aranır."
+},
+{
+"id": "iy067",
+"subject": "ilkyardim",
+"topic": "Bilinç Bozuklukları",
+"q": "Göğüs ağrısı, nefes darlığı ve soğuk terleme ile seyreden kalp krizi şüphesinde ne yapılır?",
+"options": [
+"Göğse soğuk uygulanır",
+"Hasta yürütülür",
+"Hasta yarı oturur pozisyona alınır, hareket ettirilmez ve 112 aranır",
+"Ağrı kesici verilir"
+],
+"answer": 2,
+"explanation": "Kalp krizi şüphesinde hasta yarı oturur pozisyona alınır, hareket ettirilmez, giysiler gevşetilir ve 112 aranır."
+},
+{
+"id": "iy068",
+"subject": "ilkyardim",
+"topic": "Zehirlenme ve Diğer",
+"q": "Zehirlenme şüphesinde hastaya genel kural olarak ne yapılmaz?",
+"options": [
+"Zehirlenme nedeni sorgulanır",
+"Bilinci kontrol edilir",
+"112 aranır",
+"Hasta kusturulmaz"
+],
+"answer": 3,
+"explanation": "Kusturmak özellikle aşındırıcı maddelerde yemek borusunda ikinci hasara yol açar; hasta kusturulmaz."
+},
+{
+"id": "iy069",
+"subject": "ilkyardim",
+"topic": "Zehirlenme ve Diğer",
+"q": "Karbonmonoksit (soba, şofben) zehirlenmesinde ilk önlem nedir?",
+"options": [
+"Ortam havalandırılır, hasta temiz havaya çıkarılır",
+"Pencereler kapatılır",
+"Hasta uyutulur",
+"Hastaya süt içirilir"
+],
+"answer": 0,
+"explanation": "Karbonmonoksit zehirlenmesinde önce ortam havalandırılır, hasta temiz havaya çıkarılır ve 112 aranır."
+},
+{
+"id": "iy070",
+"subject": "ilkyardim",
+"topic": "Zehirlenme ve Diğer",
+"q": "Göze yabancı cisim kaçtığında ne yapılmaz?",
+"options": [
+"Göz bol suyla yıkanır",
+"Göz ovuşturulmaz",
+"Üst kapak alt kapak üzerine çekilip gözyaşı sağlanır",
+"Kimyasal kaçtıysa bol su ile yıkanır"
+],
+"answer": 1,
+"explanation": "Göz ovuşturulmaz; bu korneayı çizer. Göz bol suyla yıkanır, cisim çıkmazsa sağlık kuruluşuna gidilir."
+},
+{
+"id": "iy071",
+"subject": "ilkyardim",
+"topic": "Zehirlenme ve Diğer",
+"q": "Böcek (arı) sokmasında iğne görünüyorsa ne yapılır?",
+"options": [
+"Üzerine kolonya dökülür",
+"İğne içeride bırakılır",
+"Cımbızla deriye paralel tutularak çıkarılır",
+"Parmakla sıkılarak çıkarılır"
+],
+"answer": 2,
+"explanation": "Arı iğnesi cımbızla deriye paralel tutulup sıkıştırılmadan çıkarılır; sıkıştırmak zehrin yayılmasını artırır."
+},
+{
+"id": "iy072",
+"subject": "ilkyardim",
+"topic": "Zehirlenme ve Diğer",
+"q": "Arı sokmasına alerjik reaksiyon (nefes darlığı, yaygın şişlik) eşlik ederse ne yapılır?",
+"options": [
+"Soğuk kompres yeterlidir",
+"Tuzlu su içirilir",
+"Evde izlenir",
+"Hemen 112 aranır"
+],
+"answer": 3,
+"explanation": "Alerjik reaksiyon (anaflaksi) yaşamı tehdit eder; nefes darlığı ve yaygın şişlikte hemen 112 aranır."
+},
+{
+"id": "iy073",
+"subject": "ilkyardim",
+"topic": "Zehirlenme ve Diğer",
+"q": "Yılan ısırmasında ne yapılmaz?",
+"options": [
+"Isırık yeri emilmez ve kesilmez",
+"112 aranır",
+"Isırılan uzuv kalp seviyesinde tutulur",
+"Hasta hareketsiz tutulur"
+],
+"answer": 0,
+"explanation": "Isırık yeri emilmez, kesilmez, turnike yapılmaz; hasta hareketsiz tutulup en kısa sürede hastaneye ulaştırılır."
+},
+{
+"id": "iy074",
+"subject": "ilkyardim",
+"topic": "Zehirlenme ve Diğer",
+"q": "Kulaktan veya burundan berrak sıvı / kan gelmesi (kafa travması sonrası) neyi düşündürür?",
+"options": [
+"Sinüzit",
+"Kafatası kırığı olasılığı",
+"Normal durum",
+"Soğuk algınlığı"
+],
+"answer": 1,
+"explanation": "Kafa travması sonrası kulak-burundan kan veya berrak sıvı gelmesi kafatası kırığı bulgusu olabilir; tıkanmaz, dışarı akmasına izin verilir, 112 aranır."
+},
+{
+"id": "iy075",
+"subject": "ilkyardim",
+"topic": "Zehirlenme ve Diğer",
+"q": "Suda boğulma durumunda sudan çıkarılan kişiye ilk müdahale nedir?",
+"options": [
+"Sıcak duş yaptırılır",
+"Karnına basılarak su çıkarılır",
+"ABC değerlendirilir, solunum yoksa temel yaşam desteğine başlanır",
+"Ayaklarından sallanır"
+],
+"answer": 2,
+"explanation": "Boğulan kişide su çıkarmaya çalışılmaz; ABC değerlendirilir ve gerekiyorsa temel yaşam desteği uygulanır."
+},
+{
+"id": "iy076",
+"subject": "ilkyardim",
+"topic": "Zehirlenme ve Diğer",
+"q": "Sıcak çarpmasında (güneş çarpması) ne yapılır?",
+"options": [
+"Sıcak içecek verilir",
+"Hasta yürütülür",
+"Hasta sarılır ve sıcak tutulur",
+"Hasta serin ve gölge yere alınır, giysiler gevşetilir, vücut serinletilir"
+],
+"answer": 3,
+"explanation": "Sıcak çarpmasında hasta gölgeye alınır, giysiler gevşetilir, vücut ıslak bezlerle ve esintiyle serinletilir; bilinç açıksa sıvı verilir."
+},
+{
+"id": "iy077",
+"subject": "ilkyardim",
+"topic": "Taşıma Teknikleri",
+"q": "Hastanın taşınmasında temel kural nedir?",
+"options": [
+"Zorunlu değilse hasta hareket ettirilmez; taşıma gerekiyorsa baş-boyun-gövde ekseni korunur",
+"Hasta sürüklenir",
+"Tek kişi omuzda taşır",
+"Hasta her zaman kucakta taşınır"
+],
+"answer": 0,
+"explanation": "Zorunlu olmadıkça yaralı oynatılmaz; taşıma gerekirse baş-boyun-gövde ekseni korunur."
+},
+{
+"id": "iy078",
+"subject": "ilkyardim",
+"topic": "Taşıma Teknikleri",
+"q": "Olay yerinde yaralıyı sürükleme (acil taşıma) hangi durumda uygulanır?",
+"options": [
+"Her durumda",
+"Yangın, patlama riski gibi yaşamı tehdit eden acil tehlike varsa",
+"Hasta hafifse",
+"Yol uzunsa"
+],
+"answer": 1,
+"explanation": "Sürükleme yalnızca yangın, patlama gibi acil tehlikelerde uygulanır; ayak bileklerinden tutularak yapılır."
+},
+{
+"id": "iy079",
+"subject": "ilkyardim",
+"topic": "Taşıma Teknikleri",
+"q": "Bilinçli ve yürüyebilen hafif yaralı nasıl taşınır?",
+"options": [
+"Baş aşağı",
+"Sürüklenerek",
+"Sırta alınarak veya koluna girilerek",
+"Kucakta"
+],
+"answer": 2,
+"explanation": "Yürüyebilen hafif yaralı, koluna girilerek veya sırta alınarak taşınabilir."
+},
+{
+"id": "iy080",
+"subject": "ilkyardim",
+"topic": "Taşıma Teknikleri",
+"q": "Sedye ile taşımada hastanın başı hangi yönde olmalıdır?",
+"options": [
+"Yana dönük",
+"Fark etmez",
+"Her zaman ileri yönde",
+"Gidecekleri yönün tersine (taşıyıcıların görebilmesi için)"
+],
+"answer": 3,
+"explanation": "Sedye, hastanın başı gidiş yönünün tersine olacak şekilde taşınır; böylece arkada kalan taşıyıcı hastayı izleyebilir."
+},
+{
+"id": "iy081",
+"subject": "ilkyardim",
+"topic": "Taşıma Teknikleri",
+"q": "Kaza yerinde yaralıyı araçtan çıkarmak ne zaman uygundur?",
+"options": [
+"Araçta yangın, patlama gibi ek tehlike varsa veya yaşam desteği için zorunluysa",
+"Yaralı istediğinde",
+"Sadece gece",
+"Her zaman hemen"
+],
+"answer": 0,
+"explanation": "Omurga riski nedeniyle yaralı zorunlu olmadıkça araçtan çıkarılmaz; ek tehlike varsa baş-boyun-gövde ekseni korunarak çıkarılır."
+},
+{
+"id": "iy082",
+"subject": "ilkyardim",
+"topic": "Taşıma Teknikleri",
+"q": "Rentek manevrası nedir?",
+"options": [
+"Hastayı sürükleme yöntemi",
+"Kazazedeyi araçtan baş-boyun-gövde eksenini koruyarak çıkarma tekniği",
+"Suni solunum tekniği",
+"Turnike bağlama tekniği"
+],
+"answer": 1,
+"explanation": "Rentek manevrası, araçtaki yaralının baş-boyun-gövde ekseni korunarak araçtan alınmasını sağlayan acil çıkarma tekniğidir."
+},
+{
+"id": "at001",
+"subject": "aracteknigi",
+"topic": "Motor ve Yakıt Sistemi",
+"q": "Motorun görevi nedir?",
+"options": [
+"Yakıttan elde edilen enerjiyi hareket enerjisine çevirmek",
+"Tekerlekleri yağlamak",
+"Elektrik üretmek",
+"Aracı soğutmak"
+],
+"answer": 0,
+"explanation": "Motor, yakıtın kimyasal enerjisini mekanik (hareket) enerjisine dönüştürür."
+},
+{
+"id": "at002",
+"subject": "aracteknigi",
+"topic": "Motor ve Yakıt Sistemi",
+"q": "Benzinli motorlarda ateşlemeyi hangi parça sağlar?",
+"options": [
+"Enjektör",
+"Buji",
+"Karbüratör",
+"Alternatör"
+],
+"answer": 1,
+"explanation": "Benzinli motorlarda hava-yakıt karışımını buji ateşler."
+},
+{
+"id": "at003",
+"subject": "aracteknigi",
+"topic": "Motor ve Yakıt Sistemi",
+"q": "Dizel motorlarda ateşleme nasıl gerçekleşir?",
+"options": [
+"Kızdırma bujisi ile sürekli",
+"Buji kıvılcımı ile",
+"Sıkıştırılan havanın yüksek sıcaklığı ile (buji yoktur)",
+"Manyetik alanla"
+],
+"answer": 2,
+"explanation": "Dizel motorlarda buji yoktur; sıkıştırılan hava ısınır ve püskürtülen mazot kendiliğinden tutuşur. Kızdırma bujisi sadece soğuk çalıştırmaya yardımcıdır."
+},
+{
+"id": "at004",
+"subject": "aracteknigi",
+"topic": "Motor ve Yakıt Sistemi",
+"q": "Enjektörün görevi nedir?",
+"options": [
+"Suyu soğutmak",
+"Ateşlemeyi sağlamak",
+"Yağı püskürtmek",
+"Yakıtı silindirlere püskürtmek"
+],
+"answer": 3,
+"explanation": "Enjektör, yakıtı belirli basınç ve zamanda silindire (veya emme yoluna) püskürtür."
+},
+{
+"id": "at005",
+"subject": "aracteknigi",
+"topic": "Motor ve Yakıt Sistemi",
+"q": "Turbo beslemenin görevi nedir?",
+"options": [
+"Silindire daha fazla hava göndererek gücü artırmak",
+"Yakıtı temizlemek",
+"Freni güçlendirmek",
+"Motoru soğutmak"
+],
+"answer": 0,
+"explanation": "Turbo, egzoz gazının enerjisiyle çalışarak silindire daha fazla hava basar; böylece güç ve verim artar."
+},
+{
+"id": "at006",
+"subject": "aracteknigi",
+"topic": "Motor ve Yakıt Sistemi",
+"q": "Yakıt filtresinin görevi nedir?",
+"options": [
+"Yakıtı ısıtmak",
+"Yakıttaki kir ve suyu süzmek",
+"Yakıtı püskürtmek",
+"Yakıtı basınçlandırmak"
+],
+"answer": 1,
+"explanation": "Yakıt filtresi, yakıttaki kir ve suyu süzerek enjeksiyon sistemini korur; periyodik değiştirilir."
+},
+{
+"id": "at007",
+"subject": "aracteknigi",
+"topic": "Motor ve Yakıt Sistemi",
+"q": "Dizel araçta yakıt tamamen biterse ne olur?",
+"options": [
+"Akü biter",
+"Hiçbir şey olmaz",
+"Yakıt sistemi hava yapar, motor çalışması için havanın atılması gerekir",
+"Motor yağı değişir"
+],
+"answer": 2,
+"explanation": "Dizel araçlarda yakıt bitince sistem hava yapar; yeniden çalıştırmak için yakıt sistemindeki havanın alınması gerekir."
+},
+{
+"id": "at008",
+"subject": "aracteknigi",
+"topic": "Motor ve Yakıt Sistemi",
+"q": "LPG'li araçlarda periyodik olarak yaptırılması gereken ek kontrol nedir?",
+"options": [
+"Buji kontrolü",
+"Turbo kontrolü",
+"Fren kontrolü",
+"Gaz sızdırmazlık kontrolü"
+],
+"answer": 3,
+"explanation": "LPG'li araçlarda gaz sızdırmazlık kontrolü ve LPG tankının periyodik muayenesi yaptırılmalıdır."
+},
+{
+"id": "at009",
+"subject": "aracteknigi",
+"topic": "Motor ve Yakıt Sistemi",
+"q": "Egzozdan mavi duman gelmesi neyi gösterir?",
+"options": [
+"Motor yağının yanması",
+"Su kaçağı",
+"Normal çalışma",
+"Zengin karışım"
+],
+"answer": 0,
+"explanation": "Mavi duman, motor yağının silindirlerde yandığını (segman/supap aşınması) gösterir."
+},
+{
+"id": "at010",
+"subject": "aracteknigi",
+"topic": "Motor ve Yakıt Sistemi",
+"q": "Egzozdan yoğun siyah duman gelmesi genellikle neyi gösterir?",
+"options": [
+"Yağ yanması",
+"Zengin hava-yakıt karışımı / kirli hava filtresi",
+"Soğutma suyu kaçağı",
+"Fren sorunu"
+],
+"answer": 1,
+"explanation": "Siyah duman, zengin karışım veya kirli hava filtresi nedeniyle yakıtın tam yanmadığını gösterir."
+},
+{
+"id": "at011",
+"subject": "aracteknigi",
+"topic": "Soğutma ve Yağlama",
+"q": "Motor soğutma sisteminin görevi nedir?",
+"options": [
+"Lastikleri soğutmak",
+"Motoru dondurmak",
+"Motorun çalışma sıcaklığını sabit tutmak",
+"Yakıtı soğutmak"
+],
+"answer": 2,
+"explanation": "Soğutma sistemi, motorun aşırı ısınmasını önler ve ideal çalışma sıcaklığında tutar."
+},
+{
+"id": "at012",
+"subject": "aracteknigi",
+"topic": "Soğutma ve Yağlama",
+"q": "Motor hararet yaptığında ilk yapılacak iş nedir?",
+"options": [
+"Radyatör kapağını hemen açmak",
+"Devam etmek",
+"Klimayı açmak",
+"Güvenli yerde durup motoru durdurmak"
+],
+"answer": 3,
+"explanation": "Hararet durumunda güvenli yerde durulur, motor durdurulur; sıcakken radyatör kapağı buhar yanığı riski nedeniyle açılmaz."
+},
+{
+"id": "at013",
+"subject": "aracteknigi",
+"topic": "Soğutma ve Yağlama",
+"q": "Soğutma suyuna kışın hangi madde eklenir?",
+"options": [
+"Antifriz",
+"Motor yağı",
+"Cam suyu",
+"Tuz"
+],
+"answer": 0,
+"explanation": "Kışın soğutma suyuna donmayı önlemek için antifriz eklenir; antifriz ayrıca paslanmayı da önler."
+},
+{
+"id": "at014",
+"subject": "aracteknigi",
+"topic": "Soğutma ve Yağlama",
+"q": "Radyatördeki su eksilmesinin olası nedenlerinden biri nedir?",
+"options": [
+"Normal durum",
+"Sistemde kaçak (hortum, radyatör, conta)",
+"Fazla antifriz",
+"Yüksek devir"
+],
+"answer": 1,
+"explanation": "Soğutma suyu sürekli eksiliyorsa sistemde kaçak vardır; kontrol edilmeden yola devam edilmemelidir."
+},
+{
+"id": "at015",
+"subject": "aracteknigi",
+"topic": "Soğutma ve Yağlama",
+"q": "Motor yağının görevi nedir?",
+"options": [
+"Frenleri güçlendirmek",
+"Motoru soğutmak",
+"Hareketli parçaları yağlamak, sürtünmeyi ve aşınmayı azaltmak",
+"Yakıtı temizlemek"
+],
+"answer": 2,
+"explanation": "Motor yağı, hareketli parçalar arasında film oluşturarak sürtünmeyi ve aşınmayı azaltır; ayrıca soğutmaya ve temizliğe yardımcı olur."
+},
+{
+"id": "at016",
+"subject": "aracteknigi",
+"topic": "Soğutma ve Yağlama",
+"q": "Yağ basınç lambası seyir halinde yanarsa ne yapılmalıdır?",
+"options": [
+"Gaza basılır",
+"Fren yapılmaz",
+"Devam edilir",
+"Motor hemen durdurulur ve yağ seviyesi kontrol edilir"
+],
+"answer": 3,
+"explanation": "Yağ lambası yanarsa motor hemen durdurulur; yağsız çalışan motor kısa sürede ağır hasar görür."
+},
+{
+"id": "at017",
+"subject": "aracteknigi",
+"topic": "Soğutma ve Yağlama",
+"q": "Motor yağ seviyesi nasıl kontrol edilir?",
+"options": [
+"Motor soğuk/durmuş ve araç düz zemindeyken yağ çubuğu ile",
+"Sadece serviste",
+"Gösterge lambasından",
+"Motor çalışırken"
+],
+"answer": 0,
+"explanation": "Yağ seviyesi, araç düz zeminde ve motor durmuşken yağ çubuğu (dipstick) ile kontrol edilir; min-max arasında olmalıdır."
+},
+{
+"id": "at018",
+"subject": "aracteknigi",
+"topic": "Soğutma ve Yağlama",
+"q": "V kayışı (alternatör kayışı) koparsa ne olur?",
+"options": [
+"Fren tutmaz",
+"Akü şarj olmaz, şarj lambası yanar ve motor hararet yapabilir",
+"Direksiyon kilitlenir",
+"Lastik patlar"
+],
+"answer": 1,
+"explanation": "V kayışı alternatörü ve çoğu araçta su pompasını döndürür; kopması şarj kesilmesine ve hararete yol açar."
+},
+{
+"id": "at019",
+"subject": "aracteknigi",
+"topic": "Elektrik Sistemi ve Akü",
+"q": "Akünün görevi nedir?",
+"options": [
+"Freni güçlendirmek",
+"Motoru soğutmak",
+"Marş motorunu çalıştırmak ve motor dururken elektrikli donanımı beslemek",
+"Yakıtı basınçlandırmak"
+],
+"answer": 2,
+"explanation": "Akü, marş motorunu çalıştırır ve motor dururken aracın elektrikli donanımını besler."
+},
+{
+"id": "at020",
+"subject": "aracteknigi",
+"topic": "Elektrik Sistemi ve Akü",
+"q": "Şarj (ikaz) lambası seyir halinde yanarsa ne anlama gelir?",
+"options": [
+"Farlar açık",
+"Klima arızası",
+"Akü dolu",
+"Şarj sistemi arızası (alternatör/kayış); akü boşalacaktır"
+],
+"answer": 3,
+"explanation": "Şarj lambasının yanması, alternatörün aküyü şarj etmediğini gösterir; bir süre sonra akü boşalır ve araç stop eder."
+},
+{
+"id": "at021",
+"subject": "aracteknigi",
+"topic": "Elektrik Sistemi ve Akü",
+"q": "Alternatörün (şarj dinamosu) görevi nedir?",
+"options": [
+"Motor çalışırken elektrik üretmek ve aküyü şarj etmek",
+"Yakıtı pompalamak",
+"Motoru soğutmak",
+"Marşı basmak"
+],
+"answer": 0,
+"explanation": "Alternatör, motor çalışırken elektrik üretir, aküyü şarj eder ve elektrikli donanımı besler."
+},
+{
+"id": "at022",
+"subject": "aracteknigi",
+"topic": "Elektrik Sistemi ve Akü",
+"q": "Akü kutup başlarına takviye kablosu bağlanırken doğru sıra nedir?",
+"options": [
+"Önce eksi, sonra artı",
+"Önce artı (+), sonra eksi (-); sökerken önce eksi",
+"Sıra önemli değil",
+"İkisi aynı anda"
+],
+"answer": 1,
+"explanation": "Takviyede önce artı (+) kutuplar, sonra eksi (-) bağlanır; sökerken önce eksi çıkarılır."
+},
+{
+"id": "at023",
+"subject": "aracteknigi",
+"topic": "Elektrik Sistemi ve Akü",
+"q": "Sigortanın görevi nedir?",
+"options": [
+"Aküyü şarj etmek",
+"Akımı artırmak",
+"Elektrik devresini aşırı akımdan korumak",
+"Farı parlatmak"
+],
+"answer": 2,
+"explanation": "Sigorta, aşırı akım geçtiğinde devreyi keserek elektrik sistemini ve araçtaki donanımları korur."
+},
+{
+"id": "at024",
+"subject": "aracteknigi",
+"topic": "Elektrik Sistemi ve Akü",
+"q": "Marşa basıldığında 'tık' sesi geliyor ama motor dönmüyorsa olası neden nedir?",
+"options": [
+"Yakıt fazlalığı",
+"Lastik basıncı",
+"Fren arızası",
+"Zayıf akü veya marş motoru arızası"
+],
+"answer": 3,
+"explanation": "Marşta 'tık' sesi, genellikle zayıf akü veya marş motoru/otomatiği arızasına işaret eder."
+},
+{
+"id": "at025",
+"subject": "aracteknigi",
+"topic": "Fren Sistemi",
+"q": "Fren hidroliğinin (yağının) görevi nedir?",
+"options": [
+"Fren pedalındaki kuvveti tekerlek frenlerine iletmek",
+"Balataları yağlamak",
+"Silecekleri çalıştırmak",
+"Frenleri soğutmak"
+],
+"answer": 0,
+"explanation": "Fren hidroliği, pedal kuvvetini basınç yoluyla tekerleklerdeki fren mekanizmalarına iletir."
+},
+{
+"id": "at026",
+"subject": "aracteknigi",
+"topic": "Fren Sistemi",
+"q": "Fren mesafesi ile hız arasındaki ilişki nedir?",
+"options": [
+"Hız iki katına çıkarsa fren mesafesi iki katına çıkar",
+"Hız iki katına çıkarsa fren mesafesi yaklaşık dört katına çıkar",
+"İlişki yoktur",
+"Hız artınca fren mesafesi azalır"
+],
+"answer": 1,
+"explanation": "Fren mesafesi hızın karesiyle orantılıdır; hız iki katına çıkarsa fren mesafesi yaklaşık dört katına çıkar."
+},
+{
+"id": "at027",
+"subject": "aracteknigi",
+"topic": "Fren Sistemi",
+"q": "ABS fren sisteminin temel faydası nedir?",
+"options": [
+"Yakıt tüketimini azaltmak",
+"Fren mesafesini her zeminde kısaltmak",
+"Fren sırasında tekerleklerin kilitlenmesini önleyerek direksiyon hakimiyetini korumak",
+"Balata ömrünü uzatmak"
+],
+"answer": 2,
+"explanation": "ABS, kilitlenmeyi önleyerek sürücünün fren sırasında da direksiyonu kontrol etmesini sağlar."
+},
+{
+"id": "at028",
+"subject": "aracteknigi",
+"topic": "Fren Sistemi",
+"q": "El freninin (park freni) görevi nedir?",
+"options": [
+"Fren hidroliğini tamamlamak",
+"Motoru durdurmak",
+"Seyir halinde yavaşlamak",
+"Aracı park halinde sabit tutmak"
+],
+"answer": 3,
+"explanation": "El freni, park halindeki aracın hareket etmesini önler; acil durumlarda yedek fren olarak da kullanılabilir."
+},
+{
+"id": "at029",
+"subject": "aracteknigi",
+"topic": "Fren Sistemi",
+"q": "Uzun inişlerde frenlerin ısınarak etkisini kaybetmesini (fren tutmamasını) önlemek için ne yapılmalıdır?",
+"options": [
+"Vites küçültülerek motor freni kullanılmalıdır",
+"El freni çekilmelidir",
+"Motor durdurulmalıdır",
+"Frene sürekli basılmalıdır"
+],
+"answer": 0,
+"explanation": "Uzun inişlerde vites küçültülerek motor freninden yararlanılır; sürekli frene basmak frenleri ısıtır ve etkisini azaltır."
+},
+{
+"id": "at030",
+"subject": "aracteknigi",
+"topic": "Fren Sistemi",
+"q": "Fren pedalında sertleşme ve frenlerin zayıflaması hidrolik kaçağını düşündürüyorsa ne yapılmalıdır?",
+"options": [
+"Yola devam edilir",
+"Araç güvenli yere çekilir, frenler yaptırılmadan yola çıkılmaz",
+"Hidrolik üzerine su eklenir",
+"Pedala sertçe basılır"
+],
+"answer": 1,
+"explanation": "Fren hidroliği kaçağında frenler tutmayabilir; araç yaptırılmadan yola çıkılmaz."
+},
+{
+"id": "at031",
+"subject": "aracteknigi",
+"topic": "Fren Sistemi",
+"q": "Fren balatalarının aşındığının belirtilerinden biri nedir?",
+"options": [
+"Farların zayıflaması",
+"Motorun hararet yapması",
+"Fren sırasında metalik ses ve fren mesafesinin uzaması",
+"Direksiyon titremesi"
+],
+"answer": 2,
+"explanation": "Aşınmış balatalar fren sırasında ses çıkarır ve fren performansını düşürür; gecikmeden değiştirilmelidir."
+},
+{
+"id": "at032",
+"subject": "aracteknigi",
+"topic": "Lastikler",
+"q": "Binek araç lastiklerinde yasal asgari diş derinliği kaç mm'dir?",
+"options": [
+"3.0",
+"5.0",
+"0.6",
+"1.6"
+],
+"answer": 3,
+"explanation": "Binek araçlarda asgari diş derinliği 1.6 mm'dir; altındaki lastikler hem yasaktır hem kayma riskini artırır."
+},
+{
+"id": "at033",
+"subject": "aracteknigi",
+"topic": "Lastikler",
+"q": "Lastik hava basıncının düşük olmasının sonuçları nelerdir?",
+"options": [
+"Yakıt tüketimi artar, lastik yanakları aşınır",
+"Yakıt tüketimi azalır",
+"Direksiyon hafifler",
+"Fren mesafesi kısalır"
+],
+"answer": 0,
+"explanation": "Düşük basınç yuvarlanma direncini artırarak yakıt tüketimini yükseltir ve lastiğin yanaklarını aşındırır."
+},
+{
+"id": "at034",
+"subject": "aracteknigi",
+"topic": "Lastikler",
+"q": "Lastik hava basıncının yüksek olmasının sonucu nedir?",
+"options": [
+"Direksiyon ağırlaşır",
+"Lastiğin orta kısmı aşınır, yol tutuş azalır",
+"Yanaklar aşınır",
+"Yakıt tüketimi artar"
+],
+"answer": 1,
+"explanation": "Yüksek basınçta lastiğin orta kısmı aşınır, temas yüzeyi azaldığı için yol tutuş ve konfor düşer."
+},
+{
+"id": "at035",
+"subject": "aracteknigi",
+"topic": "Lastikler",
+"q": "Lastik basınçları ne zaman kontrol edilmelidir?",
+"options": [
+"Sadece uzun yolda",
+"Sadece kışın",
+"Lastikler soğukken ve düzenli aralıklarla (en az ayda bir)",
+"Sadece muayenede"
+],
+"answer": 2,
+"explanation": "Basınçlar lastik soğukken, en az ayda bir ve uzun yol öncesi kontrol edilmelidir."
+},
+{
+"id": "at036",
+"subject": "aracteknigi",
+"topic": "Lastikler",
+"q": "Stepne (yedek lastik) hakkında doğru olan nedir?",
+"options": [
+"Her zaman şişirilmiş tutulamaz",
+"Sadece yazın gerekir",
+"Hiç kontrol edilmez",
+"Basıncı düzenli kontrol edilmelidir"
+],
+"answer": 3,
+"explanation": "Stepne basıncı da düzenli kontrol edilmelidir; gerektiğinde kullanılabilir durumda olmalıdır."
+},
+{
+"id": "at037",
+"subject": "aracteknigi",
+"topic": "Lastikler",
+"q": "Su birikintisinde yüksek hızla giden aracın lastiklerinin yol tutuşunu kaybetmesi (su yastığı/hidroplaning) durumunda ne yapılmalıdır?",
+"options": [
+"Gaz bırakılmalı, ani fren ve direksiyon hareketlerinden kaçınılmalıdır",
+"Direksiyon sertçe çevrilmelidir",
+"El freni çekilmelidir",
+"Ani fren yapılmalıdır"
+],
+"answer": 0,
+"explanation": "Hidroplaning sırasında ani fren ve sert direksiyon kaymayı artırır; gaz yavaşça bırakılır, direksiyon sabit tutulur."
+},
+{
+"id": "at038",
+"subject": "aracteknigi",
+"topic": "Aktarma Organları",
+"q": "Debriyajın (kavrama) görevi nedir?",
+"options": [
+"Direksiyonu yönlendirmek",
+"Motor gücünü şanzımana aktarmak ve kesmek",
+"Fren yapmak",
+"Motoru soğutmak"
+],
+"answer": 1,
+"explanation": "Debriyaj, motor ile şanzıman arasındaki güç aktarımını kavrar/keser; vites değişimi bu sayede yapılır."
+},
+{
+"id": "at039",
+"subject": "aracteknigi",
+"topic": "Aktarma Organları",
+"q": "Şanzımanın (vites kutusu) görevi nedir?",
+"options": [
+"Motoru soğutmak",
+"Aracı frenlemek",
+"Motor gücünü hız ve yük durumuna göre tekerleklere uygun oranda aktarmak",
+"Yakıtı temizlemek"
+],
+"answer": 2,
+"explanation": "Şanzıman, motorun gücünü yol ve hız koşullarına uygun tork ve devirle tekerleklere aktarır."
+},
+{
+"id": "at040",
+"subject": "aracteknigi",
+"topic": "Aktarma Organları",
+"q": "Diferansiyelin görevi nedir?",
+"options": [
+"Frenleri güçlendirmek",
+"Motoru şarj etmek",
+"Yakıtı püskürtmek",
+"Virajlarda iç ve dış tekerleklerin farklı hızlarda dönmesini sağlamak"
+],
+"answer": 3,
+"explanation": "Diferansiyel, virajda iç ve dış tekerleklerin farklı devirlerde dönmesine izin verir; bu olmadan viraj alınamaz."
+},
+{
+"id": "at041",
+"subject": "aracteknigi",
+"topic": "Aktarma Organları",
+"q": "Debriyaj pedalına sürüş boyunca sürekli hafifçe basılı tutmanın sonucu nedir?",
+"options": [
+"Baskı-balata (debriyaj) setinin erken aşınması",
+"Frenlerin güçlenmesi",
+"Direksiyonun hafiflemesi",
+"Yakıt tasarrufu"
+],
+"answer": 0,
+"explanation": "Pedal üzerinde sürekli ayak tutmak debriyajı kısmen kaydırır; baskı-balata seti erken aşınır."
+},
+{
+"id": "at042",
+"subject": "aracteknigi",
+"topic": "Gösterge ve İkaz Lambaları",
+"q": "Gösterge panelindeki kırmızı renkli ikaz lambaları neyi bildirir?",
+"options": [
+"Bilgilendirme",
+"Acil müdahale gerektiren önemli bir arıza veya tehlike",
+"Sistem çalışıyor",
+"Farlar açık"
+],
+"answer": 1,
+"explanation": "Kırmızı lambalar acil durum bildirir (yağ basıncı, fren, şarj gibi); araç güvenli şekilde durdurulmalıdır."
+},
+{
+"id": "at043",
+"subject": "aracteknigi",
+"topic": "Gösterge ve İkaz Lambaları",
+"q": "Gösterge panelindeki sarı/turuncu lambalar neyi bildirir?",
+"options": [
+"Kapılar açık",
+"Acil tehlike",
+"Kontrol edilmesi gereken bir durum veya uyarı",
+"Motor soğuk"
+],
+"answer": 2,
+"explanation": "Sarı/turuncu lambalar uyarı niteliğindedir (motor arıza lambası, ABS, lastik basıncı gibi); en kısa sürede kontrol gerekir."
+},
+{
+"id": "at044",
+"subject": "aracteknigi",
+"topic": "Gösterge ve İkaz Lambaları",
+"q": "Hava yastığı (SRS) lambasının sürekli yanması ne anlama gelir?",
+"options": [
+"Kemer takılı",
+"Kaput açık",
+"Hava yastığı devrede",
+"Hava yastığı sisteminde arıza var"
+],
+"answer": 3,
+"explanation": "SRS lambasının sürekli yanması hava yastığı sisteminde arıza olduğunu gösterir; servise başvurulmalıdır."
+},
+{
+"id": "at045",
+"subject": "aracteknigi",
+"topic": "Gösterge ve İkaz Lambaları",
+"q": "Kilometre sayacı (odometre) neyi gösterir?",
+"options": [
+"Aracın katettiği toplam mesafeyi",
+"Yakıt seviyesini",
+"Motor devrini",
+"Anlık hızı"
+],
+"answer": 0,
+"explanation": "Odometre aracın toplam katettiği mesafeyi, takometre (devir saati) motor devrini gösterir."
+},
+{
+"id": "at046",
+"subject": "aracteknigi",
+"topic": "Gösterge ve İkaz Lambaları",
+"q": "Motor arıza lambası yanıp sönerek yanarsa ne yapılmalıdır?",
+"options": [
+"Gaza yüklenilmeli",
+"Hız düşürülüp en kısa sürede servise gidilmeli; yüksek devirden kaçınılmalı",
+"Lamba söndürülmeli",
+"Devam edilmeli"
+],
+"answer": 1,
+"explanation": "Yanıp sönen arıza lambası katalizöre zarar verebilecek ciddi bir sorunu (tekleme) gösterir; yüklenmeden servise gidilir."
+},
+{
+"id": "at047",
+"subject": "aracteknigi",
+"topic": "Güvenlik Sistemleri",
+"q": "Hava yastığının (airbag) görevi nedir?",
+"options": [
+"Koltuğu yumuşatmak",
+"Tek başına emniyet kemeri yerine geçmek",
+"Emniyet kemeri ile birlikte çalışarak çarpma anında baş ve göğsü korumak",
+"Aracı durdurmak"
+],
+"answer": 2,
+"explanation": "Hava yastığı emniyet kemerinin tamamlayıcısıdır; tek başına yeterli koruma sağlamaz, kemer mutlaka takılmalıdır."
+},
+{
+"id": "at048",
+"subject": "aracteknigi",
+"topic": "Güvenlik Sistemleri",
+"q": "ESP (elektronik denge programı) ne işe yarar?",
+"options": [
+"Fren mesafesini sıfırlar",
+"Motoru güçlendirir",
+"Yakıt tasarrufu sağlar",
+"Savruklanma (kayma) anında tekerleklere ayrı ayrı fren uygulayarak aracın dengesini korur"
+],
+"answer": 3,
+"explanation": "ESP, aracın sürücünün istediği yönden sapmaya başladığını algılar ve tekerleklerine ayrı ayrı fren uygulayarak dengeyi korur."
+},
+{
+"id": "at049",
+"subject": "aracteknigi",
+"topic": "Güvenlik Sistemleri",
+"q": "Çekiş kontrol sistemi (TCS/ASR) ne işe yarar?",
+"options": [
+"Kalkış ve hızlanmada tekerleklerin patinaj yapmasını önler",
+"Fren mesafesini kısaltır",
+"Lastik basıncını ayarlar",
+"Farları kontrol eder"
+],
+"answer": 0,
+"explanation": "Çekiş kontrolü, kalkış ve hızlanmada tekerleklerin boşa dönmesini (patinaj) önleyerek çekişi korur."
+},
+{
+"id": "at050",
+"subject": "aracteknigi",
+"topic": "Güvenlik Sistemleri",
+"q": "Emniyet kemerinin çarpma anındaki temel işlevi nedir?",
+"options": [
+"Sürücüyü rahat tutmak",
+"Vücudun araç içinde savrulmasını ve araçtan fırlamasını önlemek",
+"Sırt ağrısını azaltmak",
+"Koltuğu sabitlemek"
+],
+"answer": 1,
+"explanation": "Emniyet kemeri, çarpma anında vücudun savrulmasını ve araçtan fırlamasını önler; ölümlü kaza riskini yaklaşık yarı yarıya azaltır."
+},
+{
+"id": "at051",
+"subject": "aracteknigi",
+"topic": "Güvenlik Sistemleri",
+"q": "Yorgunluk ve uykusuzluk sürüşü nasıl etkiler?",
+"options": [
+"Sadece yaşlıları etkiler",
+"Etkilemez",
+"Tepki süresini uzatır, dikkati azaltır; alkole benzer risk oluşturur",
+"Sadece gece etkiler"
+],
+"answer": 2,
+"explanation": "Yorgunluk tepki süresini uzatır ve dikkati azaltır; uzun yolda düzenli mola verilmelidir."
+},
+{
+"id": "at052",
+"subject": "aracteknigi",
+"topic": "Güvenlik Sistemleri",
+"q": "Uzun yolda yorgunluğu önlemek için önerilen mola sıklığı nedir?",
+"options": [
+"8 saatte bir",
+"Sadece yakıt bitince",
+"Hiç mola verilmez",
+"Yaklaşık 2-2,5 saatte bir 15-20 dakika mola"
+],
+"answer": 3,
+"explanation": "Uzun yolda yaklaşık 2-2,5 saatte bir kısa mola verilmesi yorgunluk kaynaklı kaza riskini azaltır."
+},
+{
+"id": "at053",
+"subject": "aracteknigi",
+"topic": "Aydınlatma ve Farlar",
+"q": "Kısa (yakın) farlar ne zaman yakılmalıdır?",
+"options": [
+"Gece, tünelde, yağmur-sis gibi görüşün azaldığı her durumda",
+"Sadece otoyolda",
+"Sadece şehir dışında",
+"Sadece gece"
+],
+"answer": 0,
+"explanation": "Kısa farlar gece ve görüşün azaldığı tüm durumlarda (tünel, yağmur, sis, alacakaranlık) yakılır."
+},
+{
+"id": "at054",
+"subject": "aracteknigi",
+"topic": "Aydınlatma ve Farlar",
+"q": "Dörtlü flaşör (ikaz) lambaları ne zaman yakılır?",
+"options": [
+"Sisli havada seyir halinde",
+"Arıza, kaza veya tehlike anında dururken ve zorunlu yavaşlamalarda",
+"Park ederken her zaman",
+"Karşılaşmalarda"
+],
+"answer": 1,
+"explanation": "Dörtlü flaşör, arıza-kaza gibi tehlike durumlarında ve zorunlu duruşlarda aracı diğer sürücülere belli etmek için yakılır."
+},
+{
+"id": "at055",
+"subject": "aracteknigi",
+"topic": "Aydınlatma ve Farlar",
+"q": "Uzun farların kullanımı hangi durumda uygunsuzdur?",
+"options": [
+"Tek yönlü yolda",
+"Aydınlatmasız kırsal yolda",
+"Karşıdan araç gelirken ve öndeki aracı takip ederken",
+"Otoyolda gece"
+],
+"answer": 2,
+"explanation": "Uzun far karşıdaki ve öndeki sürücünün gözünü alır; karşılaşmalarda ve takipte kısa fara geçilir."
+},
+{
+"id": "at056",
+"subject": "aracteknigi",
+"topic": "Aydınlatma ve Farlar",
+"q": "Sis farları ne zaman kullanılmalıdır?",
+"options": [
+"Gündüz sürekli",
+"Park halinde",
+"Her gece",
+"Sadece sis, yoğun yağış veya kar nedeniyle görüş ciddi ölçüde azaldığında"
+],
+"answer": 3,
+"explanation": "Sis farları ancak görüşün sis/yoğun yağışla ciddi azaldığında kullanılır; normal koşullarda yakılması karşıdaki sürücüyü rahatsız eder."
+},
+{
+"id": "at057",
+"subject": "aracteknigi",
+"topic": "Aydınlatma ve Farlar",
+"q": "Stop lambalarından biri yanmıyorsa ne yapılmalıdır?",
+"options": [
+"En kısa sürede ampul değiştirilmelidir",
+"Sadece muayenede bakılır",
+"Dörtlülerle idare edilir",
+"Önemsizdir"
+],
+"answer": 0,
+"explanation": "Çalışmayan stop lambası arkadan gelen sürücünün freni fark etmesini engeller; hemen onarılmalıdır."
+},
+{
+"id": "at058",
+"subject": "aracteknigi",
+"topic": "Periyodik Bakım",
+"q": "Periyodik bakımın amacı nedir?",
+"options": [
+"Sadece görünüş",
+"Aracın güvenli, verimli ve uzun ömürlü çalışmasını sağlamak",
+"Vergi azaltmak",
+"Muayeneden kaçmak"
+],
+"answer": 1,
+"explanation": "Periyodik bakım, arızaları oluşmadan önler, güvenliği ve yakıt ekonomisini korur, aracın ömrünü uzatır."
+},
+{
+"id": "at059",
+"subject": "aracteknigi",
+"topic": "Periyodik Bakım",
+"q": "Hava filtresinin kirlenmesi neye yol açar?",
+"options": [
+"Lastiklerin aşınmasına",
+"Farların yanmasına",
+"Yakıt tüketiminin artmasına ve motor gücünün düşmesine",
+"Frenlerin tutmamasına"
+],
+"answer": 2,
+"explanation": "Kirli hava filtresi hava akışını kısıtlar; yanma verimi düşer, güç azalır ve tüketim artar."
+},
+{
+"id": "at060",
+"subject": "aracteknigi",
+"topic": "Periyodik Bakım",
+"q": "Ön düzen (rot balans) ayarsızlığının belirtileri nelerdir?",
+"options": [
+"Frenlerin tutmaması",
+"Motorun hararet yapması",
+"Farların zayıflaması",
+"Düz yolda aracın sağa/sola çekmesi, direksiyon titremesi ve lastiklerin düzensiz aşınması"
+],
+"answer": 3,
+"explanation": "Rot-balans bozukluğu çekme, titreme ve düzensiz lastik aşınması yapar; ayar yaptırılmalıdır."
+},
+{
+"id": "at061",
+"subject": "aracteknigi",
+"topic": "Periyodik Bakım",
+"q": "Silecek lastiklerinin eskimesi neye yol açar?",
+"options": [
+"Yağmurda görüşün bozulmasına",
+"Motor arızasına",
+"Fren sesine",
+"Lastik aşınmasına"
+],
+"answer": 0,
+"explanation": "Eskimiş silecekler camı düzgün temizlemez; yağışlı havalarda görüşü tehlikeli biçimde azaltır."
+},
+{
+"id": "at062",
+"subject": "aracteknigi",
+"topic": "Periyodik Bakım",
+"q": "Cam suyu haznesine ne konulmalıdır?",
+"options": [
+"Motor yağı",
+"Cam suyu veya temiz su (kışın donmaya karşı katkılı)",
+"Antifriz direkt",
+"Fren hidroliği"
+],
+"answer": 1,
+"explanation": "Cam suyu haznesine cam suyu konur; kışın donmayı önleyici katkılı ürün tercih edilir."
+},
+{
+"id": "at063",
+"subject": "aracteknigi",
+"topic": "Ekonomik ve Çevreci Sürüş",
+"q": "Ekonomik (yakıt tasarruflu) sürüş için hangisi doğrudur?",
+"options": [
+"Sürekli düşük vites yüksek hız",
+"Ani hızlanma ve sert fren",
+"Dengeli hız, erken vites büyütme ve gereksiz rölantiden kaçınma",
+"Sürekli yüksek devir"
+],
+"answer": 2,
+"explanation": "Ekonomik sürüşte ani hızlanma-sert frenden kaçınılır, uygun viteste dengeli hızla gidilir ve gereksiz rölanti yapılmaz."
+},
+{
+"id": "at064",
+"subject": "aracteknigi",
+"topic": "Ekonomik ve Çevreci Sürüş",
+"q": "Yüksek hızın yakıt tüketimine etkisi nedir?",
+"options": [
+"Etkilemez",
+"Sadece dizelde artırır",
+"Tüketimi azaltır",
+"Hız arttıkça tüketim belirgin şekilde artar"
+],
+"answer": 3,
+"explanation": "Hız arttıkça hava direnci hızla büyür; yüksek hız yakıt tüketimini belirgin şekilde artırır."
+},
+{
+"id": "at065",
+"subject": "aracteknigi",
+"topic": "Ekonomik ve Çevreci Sürüş",
+"q": "Gereksiz rölantide (boşta) çalıştırmanın zararı nedir?",
+"options": [
+"Yakıt israfı ve gereksiz egzoz salımı",
+"Aküyü şarj eder",
+"Motoru dinlendirir",
+"Yoktur"
+],
+"answer": 0,
+"explanation": "Uzun süreli rölanti yakıt israfıdır ve gereksiz zararlı gaz salımına yol açar; uzun beklemelerde motor durdurulmalıdır."
+},
+{
+"id": "at066",
+"subject": "aracteknigi",
+"topic": "Ekonomik ve Çevreci Sürüş",
+"q": "Araçtaki gereksiz yük ve port bagaj yakıt tüketimini nasıl etkiler?",
+"options": [
+"Etkilemez",
+"Artırır",
+"Azaltır",
+"Sadece dizelde artırır"
+],
+"answer": 1,
+"explanation": "Gereksiz yük ve port bagaj/bagaj üstü taşıyıcılar ağırlık ve hava direncini artırarak tüketimi yükseltir."
+},
+{
+"id": "at067",
+"subject": "aracteknigi",
+"topic": "Ekonomik ve Çevreci Sürüş",
+"q": "Katalizörün (katalitik konvertör) görevi nedir?",
+"options": [
+"Motoru soğutmak",
+"Egzoz sesini artırmak",
+"Egzoz gazındaki zararlı maddeleri daha az zararlı hale dönüştürmek",
+"Yakıtı temizlemek"
+],
+"answer": 2,
+"explanation": "Katalizör, egzozdaki zararlı gazları kimyasal olarak daha az zararlı bileşiklere dönüştürür; kurşunsuz benzin gerektirir."
+},
+{
+"id": "at068",
+"subject": "aracteknigi",
+"topic": "Ekonomik ve Çevreci Sürüş",
+"q": "Egzoz emisyon ölçümü yaptırılmayan araçlar hakkında doğru olan nedir?",
+"options": [
+"Sadece uyarılır",
+"Muayeneden geçer",
+"Hiçbir yaptırım yoktur",
+"Trafikten men edilebilir ve ceza uygulanabilir"
+],
+"answer": 3,
+"explanation": "Egzoz emisyon ölçümü olmayan araçlar trafikten men edilebilir; çevre kirliliği nedeniyle ceza uygulanır."
+},
+{
+"id": "ta001",
+"subject": "adap",
+"topic": "Saygı ve Hoşgörü",
+"q": "Trafik adabının temelinde hangi değer vardır?",
+"options": [
+"Karşılıklı saygı, hoşgörü ve empati",
+"Hızlı gitmek",
+"Korna kullanmak",
+"Öncelik kazanmak"
+],
+"answer": 0,
+"explanation": "Trafik adabı; saygı, hoşgörü, sabır ve empatiye dayanır. Amaç trafikte barışçıl ve güvenli bir ortamdır."
+},
+{
+"id": "ta002",
+"subject": "adap",
+"topic": "Saygı ve Hoşgörü",
+"q": "Yoğun trafikte önünüzdeki sürücünün yavaş gitmesi karşısında adabına uygun davranış nedir?",
+"options": [
+"Sürekli korna çalmak",
+"Sabırlı olup güvenli takip mesafesini korumak",
+"Selektör ile taciz etmek",
+"Sağından tehlikeli geçmek"
+],
+"answer": 1,
+"explanation": "Sabır ve hoşgörü trafik adabının gereğidir; taciz edici davranışlar gerginliği ve kaza riskini artırır."
+},
+{
+"id": "ta003",
+"subject": "adap",
+"topic": "Saygı ve Hoşgörü",
+"q": "Şeridinize girmeye çalışan ve sinyal veren bir araca adabına uygun davranış nedir?",
+"options": [
+"Yanına yaklaşıp uyarmak",
+"Hızlanıp yol vermemek",
+"Güvenlik koşulları elveriyorsa yol vermek",
+"Korna ile engellemek"
+],
+"answer": 2,
+"explanation": "Sinyal vererek şerit değiştirmek isteyen sürücüye, güvenlik elveriyorsa yol vermek trafik adabındandır."
+},
+{
+"id": "ta004",
+"subject": "adap",
+"topic": "Saygı ve Hoşgörü",
+"q": "Trafikte 'öncelik hakkı' ile 'trafik adabı' arasındaki fark nedir?",
+"options": [
+"Adab kuralların üstündedir",
+"Kurallar adabın yerine geçer",
+"İkisi aynıdır",
+"Öncelik hakkı kuraldır; adaba uygun davranış ise hakkından feragat edip nezaket gösterebilmektir"
+],
+"answer": 3,
+"explanation": "Kurallar asgari standardı belirler; trafik adabı ise kuralların ötesinde nazik, hoşgörülü ve özverili davranmayı gerektirir."
+},
+{
+"id": "ta005",
+"subject": "adap",
+"topic": "Saygı ve Hoşgörü",
+"q": "Yaşlı, çocuk veya engelli yayalara karşı adabına uygun davranış nedir?",
+"options": [
+"Onlara ekstra sabır ve öncelik göstermek",
+"Yakından geçmek",
+"Yavaşlamadan geçmek",
+"Korna ile acele ettirmek"
+],
+"answer": 0,
+"explanation": "Savunmasız yol kullanıcılarına sabır ve öncelik göstermek trafik adabının ve trafik kurallarının ortak gereğidir."
+},
+{
+"id": "ta006",
+"subject": "adap",
+"topic": "Saygı ve Hoşgörü",
+"q": "Trafikte diğer sürücülerin hatalarına karşı doğru yaklaşım nedir?",
+"options": [
+"Cezasını kendimiz vermek",
+"Hoşgörülü olmak, herkesin hata yapabileceğini kabul etmek",
+"Peşine takılıp uyarmak",
+"Camdan bağırmak"
+],
+"answer": 1,
+"explanation": "Herkes hata yapabilir; hatalara hoşgörüyle yaklaşmak gerginliği önler ve trafik güvenliğini artırır."
+},
+{
+"id": "ta007",
+"subject": "adap",
+"topic": "Empati",
+"q": "Trafikte empati ne demektir?",
+"options": [
+"Kurallara harfiyen uymak",
+"Hızlı karar vermek",
+"Kendini diğer yol kullanıcısının yerine koyup onun duygu ve ihtiyaçlarını anlamaya çalışmak",
+"Diğerlerinden önce gitmek"
+],
+"answer": 2,
+"explanation": "Empati, kendini karşıdakinin yerine koymaktır; ambulanstaki hasta, yaya, acemi sürücü gibi düşünebilmek trafikte hoşgörüyü doğurur."
+},
+{
+"id": "ta008",
+"subject": "adap",
+"topic": "Empati",
+"q": "Ambulansa yol veren bir sürücü aslında hangi davranışı göstermektedir?",
+"options": [
+"Zorunluluktan kaçınma",
+"Acelecilik",
+"Sadece kurala uyma",
+"Hem kurala uyma hem de empati ve yaşam hakkına saygı"
+],
+"answer": 3,
+"explanation": "Ambulansa yol vermek hem yasal zorunluluk hem de içindeki hastanın yaşam hakkına saygı ve empatidir."
+},
+{
+"id": "ta009",
+"subject": "adap",
+"topic": "Empati",
+"q": "Yeni ehliyet almış (acemi) bir sürücüye karşı adabına uygun davranış nedir?",
+"options": [
+"Sabırlı olup güvenli mesafe bırakmak",
+"Korna ile uyarmak",
+"Tehlikeli şekilde geçmek",
+"Yakından takip edip baskı yapmak"
+],
+"answer": 0,
+"explanation": "Acemi sürücülere baskı yapmak hata yaptırır; sabır ve güvenli mesafe hem adaba hem güvenliğe uygundur."
+},
+{
+"id": "ta010",
+"subject": "adap",
+"topic": "İletişim",
+"q": "Trafikte sürücüler arası iletişimde hangisi kabul edilemez?",
+"options": [
+"Kısa korna ile uyarmak",
+"El-kol hareketleriyle hakaret veya tehdit",
+"Teşekkür işareti",
+"Sinyal kullanmak"
+],
+"answer": 1,
+"explanation": "Hakaret ve tehdit içeren el-kol hareketleri trafik adabına aykırıdır ve tartışmaları körükler."
+},
+{
+"id": "ta011",
+"subject": "adap",
+"topic": "İletişim",
+"q": "Kornanın adabına uygun kullanımı hangisidir?",
+"options": [
+"Yayaları acele ettirmek",
+"Öfkeyi ifade etmek",
+"Tehlikeyi önlemek amacıyla kısa uyarı",
+"Trafik sıkışınca sürekli çalmak"
+],
+"answer": 2,
+"explanation": "Korna yalnızca tehlikeyi önlemeye yönelik kısa bir uyarı aracıdır; öfke ve baskı aracı değildir."
+},
+{
+"id": "ta012",
+"subject": "adap",
+"topic": "İletişim",
+"q": "Hata yaptığını fark eden sürücünün adabına uygun davranışı nedir?",
+"options": [
+"Diğer sürücüyü suçlamak",
+"Hızla uzaklaşmak",
+"Hiçbir şey yokmuş gibi devam etmek",
+"Özür dileyici işaret yapmak (el kaldırmak gibi)"
+],
+"answer": 3,
+"explanation": "Hatasını kabul edip özür dileyen sürücü, olası bir gerginliği büyümeden bitirir; bu trafik adabındandır."
+},
+{
+"id": "ta013",
+"subject": "adap",
+"topic": "İletişim",
+"q": "Selektör (farla işaret) ne amaçla kullanılabilir?",
+"options": [
+"Kısa bir uyarı veya iletişim işareti olarak, taciz etmeden",
+"Sürekli baskı aracı",
+"Yol boşaltma aracı",
+"Öfke ifadesi"
+],
+"answer": 0,
+"explanation": "Selektör kısa ve ölçülü bir uyarı aracıdır; ard arda ve taciz amaçlı kullanımı adaba aykırıdır."
+},
+{
+"id": "ta014",
+"subject": "adap",
+"topic": "Öfke ve Stres Yönetimi",
+"q": "Trafikte öfkelendiğini hisseden sürücü ne yapmalıdır?",
+"options": [
+"Öfkesini diğer sürücüden çıkarmalıdır",
+"Derin nefes alıp sakinleşmeye çalışmalı, gerekirse güvenli bir yerde durup dinlenmelidir",
+"Hızını artırmalıdır",
+"Korna çalmalıdır"
+],
+"answer": 1,
+"explanation": "Öfke dikkati ve karar verme yetisini bozar; derin nefes, sakinleşme ve gerektiğinde güvenli mola doğru davranıştır."
+},
+{
+"id": "ta015",
+"subject": "adap",
+"topic": "Öfke ve Stres Yönetimi",
+"q": "Bir sürücünün sizi tehlikeye atan davranışına karşılık verme şekli nasıl olmalıdır?",
+"options": [
+"Camdan bağırmak",
+"Aynı şekilde karşılık vermek",
+"Sakin kalmak, mesafeyi korumak ve tartışmaya girmemek",
+"Peşine takılmak"
+],
+"answer": 2,
+"explanation": "Öfkeye öfkeyle karşılık vermek durumu tırmandırır; sakin kalmak ve uzaklaşmak hem güvenlik hem adap gereğidir."
+},
+{
+"id": "ta016",
+"subject": "adap",
+"topic": "Öfke ve Stres Yönetimi",
+"q": "Öfkeli bir sürücü aracınızın önünü kesip inerse ne yapmalısınız?",
+"options": [
+"Korna çalmak",
+"Aracı üzerine sürmek",
+"İnip tartışmak",
+"Kapıları kilitleyip sakin kalmak, gerekirse 155'i aramak"
+],
+"answer": 3,
+"explanation": "Tartışmaya girilmez; kapılar kilitlenir, sakin kalınır ve gerektiğinde polis (155) aranır."
+},
+{
+"id": "ta017",
+"subject": "adap",
+"topic": "Öfke ve Stres Yönetimi",
+"q": "Aşırı stresli veya üzgünken direksiyona geçmek neden risklidir?",
+"options": [
+"Dikkat ve karar verme yetisi zayıflar, kaza riski artar",
+"Sadece gece risklidir",
+"Sadece uzun yolda risklidir",
+"Değildir"
+],
+"answer": 0,
+"explanation": "Yoğun stres ve üzüntü dikkati dağıtır; bu ruh halindeyken mümkünse araç kullanılmamalı veya sakinleşinceye kadar beklenmelidir."
+},
+{
+"id": "ta018",
+"subject": "adap",
+"topic": "Sorumluluk ve Toplum Bilinci",
+"q": "Trafik kazasına tanık olan bir sürücünün adabına ve yasaya uygun davranışı nedir?",
+"options": [
+"Yoluna devam etmek",
+"Güvenli şekilde durup 112'yi aramak ve gücü ölçüsünde yardım etmek",
+"Fotoğraf çekip paylaşmak",
+"Kaza yerini izlemek"
+],
+"answer": 1,
+"explanation": "Kazaya tanık olan sürücü, güvenli durup 112'ye haber verir ve bilgisi ölçüsünde yardım eder; yardım etmemek hem adaba hem yasaya aykırıdır."
+},
+{
+"id": "ta019",
+"subject": "adap",
+"topic": "Sorumluluk ve Toplum Bilinci",
+"q": "Trafikte toplum bilincinin gereği nedir?",
+"options": [
+"Hızlı gitmek",
+"Sadece kendi çıkarını düşünmek",
+"Davranışlarının diğer insanları etkilediğinin farkında olmak",
+"Kuralları sadece denetimde uygulamak"
+],
+"answer": 2,
+"explanation": "Trafik toplu yaşam alanıdır; her davranış başkalarını etkiler, bu bilinçle hareket edilir."
+},
+{
+"id": "ta020",
+"subject": "adap",
+"topic": "Sorumluluk ve Toplum Bilinci",
+"q": "Alkollü bir yakınınızın araç kullanmak istemesi durumunda adabına uygun davranış nedir?",
+"options": [
+"Kısa mesafe diye izin vermek",
+"Arkasından gitmek",
+"İzin vermek",
+"Anahtarı alıp alternatif (taksi, toplu taşıma) sunmak"
+],
+"answer": 3,
+"explanation": "Alkollü kişinin direksiyona geçmesini engellemek hem yaşamı korur hem de gerçek bir sorumluluk örneğidir."
+}
+]
