@@ -1,0 +1,533 @@
+{
+ "Hız Sınırları": {
+  "subject": "trafik",
+  "points": [
+   "Otoyolda otomobil için azami hız 120 km/saat'tir (belirli kesimlerde levhayla artırılabilir).",
+   "Tehlikeli madde taşıyan araçlar için yerleşim yeri içinde azami hız 30 km/saat'tir.",
+   "KTK'ya göre otomobilin yerleşim dışı bölünmemiş yollarda azami hızı 90 km/saat'tir.",
+   "Çekilen (arızalı) araçları çeken araçlar en fazla 30 km/saat hızla gidebilir.",
+   "Römorklu otomobil yerleşim dışında en fazla 80 km/saat gidebilir.",
+   "Otoyolda en düşük hız 40 km/saat'tir; daha yavaş gidilemez."
+  ]
+ },
+ "Takip Mesafesi": {
+  "subject": "trafik",
+  "points": [
+   "Kural olarak takip mesafesi, hızın en az yarısı kadar metredir: 90/2 = 45 metre.",
+   "Kaygan zeminde durma mesafesi uzar; takip mesafesi normalin üzerine çıkarılmalıdır.",
+   "Geçiş kararı verilene kadar takip mesafesi korunur; bu mesafe ancak güvenli geçiş başlayınca kısalır."
+  ]
+ },
+ "Geçme (Sollama) Kuralları": {
+  "subject": "trafik",
+  "points": [
+   "Geçme ancak karşı şeridin yeterince görüldüğü ve geçişin güvenli olduğu durumlarda yapılır.",
+   "Geçilen sürücü geçişin güvenli bitmesi için hızını artırmaz, gerekirse yavaşlayıp yol verir.",
+   "Tramvay yolu ortadaysa tramvay soldan geçilir; yol ortada değilse sağdan da geçilebilir.",
+   "Görüşün yetersiz olduğu yerlerde karşı yönden gelen tehlike görülemez; bu yüzden geçme yasaktır.",
+   "Geçme öncesinde iç-dış dikiz aynaları kontrol edilir, kör noktaya bakılır ve sola sinyal verilir.",
+   "Geçme, kural olarak öndeki aracın solundan, yani karşı yöne ait şeritten yapılır."
+  ]
+ },
+ "Kavşak Kuralları": {
+  "subject": "trafik",
+  "points": [
+   "Sağa dönüşte sürücü sağ şeride girer veya sağa yanaşır, sinyal verir ve yayalara yol verir.",
+   "Sola dönüşte karşı yönden gelen araçlara ve yolun karşısına geçen yayalara yol verilir.",
+   "Dönüşlerde sağa dönen araç, sola dönene göre önce geçer; sağa dönüş daha kısa yoldan yapılır.",
+   "Öncelik sırası: trafik polisi > ışıklı işaretler > trafik levhaları > diğer kurallar.",
+   "Dönel kavşaktan çıkışta sağ sinyal verilir, yaya ve bisikletliler gözetilir.",
+   "Levhasız kavşaklarda sürücü, sağından gelen araca yol vermek zorundadır."
+  ]
+ },
+ "Geçiş Üstünlüğü": {
+  "subject": "trafik",
+  "points": [
+   "Görev halindeki cankurtaran, itfaiye ve polis araçları en üst geçiş üstünlüğüne sahiptir.",
+   "Okul taşıtının DUR lambası yanıyorsa araçlar durur; öğrenci iniş-binişi bitene kadar beklenir.",
+   "Geçitlere yaklaşırken yavaşlanır; geçmekte olan yayalara ilk geçiş hakkı verilir.",
+   "Görevli araçlardan sonra yayalar ve tramvay gibi korunan yol kullanıcıları gelir.",
+   "Sürücü güvenli biçimde yol verir; ani fren yerine sağa yanaşmak güvenlidir.",
+   "Görme engelli yayalara öncelik verilir; korna çalmak yayayı ürkütebilir, yavaşlanır ve gerekirse durulur."
+  ]
+ },
+ "Işıklı İşaretler": {
+  "subject": "trafik",
+  "points": [
+   "Yaya sinyalizasyonunda yaya geçişi varken araç durur; araç için ayrı ışık varsa ona uyulur.",
+   "Yanıp sönen kırmızı ışık dur levhası gibidir: durulur, yol kontrol edilir, güvenliyse geçilir.",
+   "Işıklar arızalıysa kavşak kontrolsüz sayılır; levha ve sağdan gelme kuralları işler.",
+   "Kırmızı+sarı, yeşilin geleceğini bildirir; hareket için hazırlanılır ama beklenir.",
+   "Sarı ışık kırmızının geleceğini bildirir; emniyetle durulabiliyorsa durulur.",
+   "Kırmızıda sağa dönüş ancak yeşil ok lambası veya izin levhası varsa yapılır."
+  ]
+ },
+ "Şerit Kullanımı": {
+  "subject": "trafik",
+  "points": [
+   "Banket trafik şeridi değildir; ancak zorunlu durumlarda (arıza gibi) durmak için kullanılır.",
+   "Şerit değişiminde önce aynalar ve kör nokta kontrol edilir, sinyal verilir, güvenliyse geçilir.",
+   "Gidişe ayrılan yol bölümünün en sağ şeridi kullanılır; sol şerit geçme için ayrılır.",
+   "Fermuar sisteminde iki şerit de sonuna kadar kullanılır ve birleşme noktasında dönüşümlü geçilir.",
+   "Bisiklet yolları bisikletlilere aittir; motorlu araçlar bu yolu kullanamaz ve üzerine park edemez.",
+   "Bisiklet yoluna girmek/park etmek yasaktır ve bisikletlileri tehlikeye atar."
+  ]
+ },
+ "Yol Çizgileri": {
+  "subject": "trafik",
+  "points": [
+   "Kesikli çizgi geçilebilir; kurallara uygun şerit değişimi ve sollamaya izin verir.",
+   "Çift çizgide sürücü kendi şeridindeki çizgiye tabidir; kesikli taraf geçebilir, sürekli taraf geçemez.",
+   "Taralı yavaşlama çizgileri sürücüye hızını düşürmesi gerektiğini bildirir.",
+   "Sürekli çizgi üzerinden geçilmez; geçme ve şerit değiştirme yasaktır.",
+   "Çift sürekli çizgide iki yönden de çizgi aşılamaz.",
+   "Sürekli çizgi aşılamaz; sollama yasaktır."
+  ]
+ },
+ "Trafik İşaret Levhaları": {
+  "subject": "trafik",
+  "points": [
+   "Beyaz zeminli kırmızı çember, yolun iki yönden de taşıt trafiğine kapalı olduğunu bildirir.",
+   "Mavi zeminli levhalar bilgi levhalarıdır (otopark, hastane, tek yön, yaya geçidi gibi).",
+   "Kırmızı çemberli levha bisiklet girişini yasaklar; mavi levha bisiklet yolunu bildirir.",
+   "Korna yasağı hastane/okul gibi hassas çevrelerdedir; zorunlu güvenlik dışında korna çalınmaz.",
+   "Kırmızı çemberli levhalar yasak/kısıtlama bildirir (hız sınırı, sollama yasağı vb.).",
+   "Park yasağı levhasında kısa süreli duraklama (yolcu indirme-bindirme) serbesttir; park yasaktır."
+  ]
+ },
+ "Durma ve Park Etme": {
+  "subject": "trafik",
+  "points": [
+   "Yaya geçitlerinde ve geçitlerin 5 metre yakınında durmak ve park etmek yasaktır.",
+   "Duraklara 15 metre mesafe içinde duraklamak ve park etmek yasaktır.",
+   "Normal yollarda reflektör aracın 30 m önüne/arkasına konulur.",
+   "Yangın musluklarına 5 metre mesafe içinde durulamaz.",
+   "Yaya ve okul geçitlerine 5 m mesafede park yasaktır.",
+   "Otoyolda reflektör 150 m mesafeye konulur."
+  ]
+ },
+ "Alkol, Uyuşturucu ve Cezalar": {
+  "subject": "trafik",
+  "points": [
+   "Stajyerlik döneminde 75 ceza puanı dolarsa sürücü belgesi daimi iptal edilir.",
+   "Testi reddeden en ağır şekilde cezalandırılır; belgesi 2 yıl geri alınır.",
+   "Bir yılda 100 ceza puanını dolduran sürücünün belgesi 2 ay geri alınır.",
+   "Uyuşturucu etkisinde araç kullanmada sürücü belgesi 5 yıl geri alınır.",
+   "İlk kez ehliyet alanlar 2 yıl süreyle stajyer sürücü sayılır.",
+   "Hususi araç sürücüleri için alkol sınırı 0.50 promildir."
+  ]
+ },
+ "Belgeler ve Ehliyet Sınıfları": {
+  "subject": "trafik",
+  "points": [
+   "Teorik sınav hakkı toplam 4'tür; haklar bitince dosya işlemden kalkar ve kurs tekrarlanır.",
+   "B sınıfı; otomobil, kamyonet ve ayrıca M, B1 ve F sınıfı araçları kullanma yetkisi verir.",
+   "Direksiyon sınavı için de 4 hak vardır; 4. haktan sonra da başarısızlık olursa dosya kapanır.",
+   "A sınıfı doğrudan 24 yaşında alınabilir (A2'den 2 yıl deneyimle 20 yaşında da geçilir).",
+   "B sınıfı ile azami yüklü ağırlığı 750 kg'ı geçmeyen römork çekilebilir; daha ağırı için BE gerekir.",
+   "Otomobiller ilk 3 yaş sonunda ve sonrasında her 2 yılda bir muayeneye girer."
+  ]
+ },
+ "Yayalar ve Okul Güvenliği": {
+  "subject": "trafik",
+  "points": [
+   "150 cm'den kısa ve 36 kg'dan hafif çocuklar çocuk bağlama sistemi olmadan araçta taşınamaz.",
+   "Yaya geçidine yaklaşırken hız düşürülür; geçen veya geçmek üzere olan yayalara yol verilir.",
+   "Okul geçitlerinde hız düşürülür, çocuklara yol verilir, gerektiğinde durulur.",
+   "Yaşlı ve engelli yayalara sabır ve öncelik gösterilir; gerektiğinde durulur.",
+   "Okul taşıtının DUR lambaları yanıyorsa durulur ve öğrenci geçişi beklenir.",
+   "Yaya geçidinde yayanın geçiş üstünlüğü vardır; sürücü durup yol verir."
+  ]
+ },
+ "Çevre ve Toplum": {
+  "subject": "adap",
+  "points": [
+   "İsraf kişisel değil; enerji, çevre ve ekonomi üzerinde toplumsal yüktür.",
+   "Çevre bilinci; gereksiz rölanti, gürültü ve gereksiz kullanımı azaltır.",
+   "Kısa mesafede aktif ulaşım çevre, sağlık ve trafik açısından kazançtır.",
+   "Gürültü stres, uyku ve işitme sorunları ile dikkat kaybına yol açar.",
+   "Çöpü uygun yere atmak ve bakımlı araç çevreci ve örnek davranıştır.",
+   "Sabırlı, dengeli sürüş daha az yakıt ve emisyon demektir."
+  ]
+ },
+ "Özel Durumlar": {
+  "subject": "trafik",
+  "points": [
+   "Otoyollarda üçgen reflektör aracın 150 metre gerisine konulur (diğer yollarda 30 metre).",
+   "Önce güvenlik (ikaz, kontak kapatma), sonra 112 aranır ve bilinçli şekilde ilk yardım yapılır.",
+   "Güvenli duruş yapılır, 112 aranır ve bilinen ilk yardım uygulanır.",
+   "Önce can güvenliği: yolcular indirilir ve uzaklaştırılır, ardından demiryolu yetkililerine ve 112'ye haber verilir.",
+   "Otoyolda arızalanan araç emniyet şeridine çekilir, dörtlüler yakılır ve reflektör konulur.",
+   "Hemzemin geçitte bariyer iniyorsa durulur; geçit ancak tamamen açık ve güvenliyken geçilir."
+  ]
+ },
+ "Otoyol Kuralları": {
+  "subject": "trafik",
+  "points": [
+   "Bakanlıkça belirlenen kesimlerde levhayla sınır artırılabilir; levhadaki değer geçerlidir.",
+   "Yavaşlamada mesafe korunur, gerekirse dörtlüler yakılır; emniyet şeridi boş bırakılır.",
+   "Yüksek hızda mesafe yetersizse zincirleme kaza kaçınılmaz olur; hızın yarısı kuralı uygulanır.",
+   "Otoyollara yaya, bisiklet, motorsuz taşıt ve en yüksek hızı düşük araçlar (mopet gibi) giremez.",
+   "Çıkış için önceden sinyal verilir, yavaşlama şeridine girilir ve hız orada düşürülür.",
+   "Otoyolda geri gitmek ve geri dönmek kesinlikle yasaktır; kaçırılan çıkıştan sonraki çıkış kullanılır."
+  ]
+ },
+ "Dönüş ve Geri Gitme": {
+  "subject": "trafik",
+  "points": [
+   "Geri manevrada yavaş olunur, ayna ve omuz kontrolü yapılır, yaya/araçlara yol verilir.",
+   "Dönüş, görüşün açık ve trafiğin güvenli olduğu yerde, diğer araç ve yayalar engellenmeden yapılır.",
+   "Geri giderken dönüş yapan araç diğer yol kullanıcılarına yol verir; manevra yavaş ve kontrollü yapılır.",
+   "Dar yolda geri gitmesi daha kolay ve güvenli olan sürücü yol verir."
+  ]
+ },
+ "Yük ve Taşıma": {
+  "subject": "trafik",
+  "points": [
+   "B sınıfı ehliyetle azami yüklü ağırlığı 3500 kg'a kadar olan araçlar kullanılır.",
+   "B sınıfı ile azami yüklü ağırlığı 750 kg'ı geçmeyen hafif römork takılabilir (daha ağırı için BE gerekir).",
+   "Yük taşmaları yönetmelikteki sınırlar içinde olmalı; gerekli durumlarda işaret/flama konulur.",
+   "Yük, düşmeyecek ve savrulmayacak şekilde bağlanır ve örtülür; aksi durum hem tehlike hem cezadır.",
+   "Gabari dışı yükler ancak özel izin belgesiyle ve belirlenen koşullarda taşınabilir.",
+   "Aşırı yük yasaktır; yük normal hale getirilmeden devam edilemez ve ceza uygulanır."
+  ]
+ },
+ "Zorunlu Ekipman": {
+  "subject": "trafik",
+  "points": [
+   "Kış lastiği zorunluluğu 1 Aralık - 1 Nisan tarihleri arasında uygulanır (özellikle ticari araçlar ve valilikçe belirlenen araçlar için).",
+   "Üçgen reflektör, ilk yardım çantası ve araç sınıfına göre yangın söndürme cihazı zorunludur.",
+   "İlk yardım çantasında ilaç bulunmaz; çanta içeriği yönetmelikteki sarf malzemelerle sınırlıdır.",
+   "Çanta, kazada profesyonel yardım gelene kadar temel müdahaleyi sağlar.",
+   "Zorunluluk öncelikle şehirlerarası yük ve yolcu taşıyan ticari araçları kapsar; valilikler hususi araçlar için de karar alabilir."
+  ]
+ },
+ "Genel Sürüş Kuralları": {
+  "subject": "trafik",
+  "points": [
+   "Güvenli yerde durulur, kontak kapatılır, herkes araçtan uzaklaştırılır; yangın varsa 112 aranır.",
+   "İki saniye kuralı, öndeki araçla güvenli mesafeyi pratik biçimde ayarlar (kötü havada 4 saniye).",
+   "Yaralamalı kazada 112 aranır, güvenlik sağlanır ve görevliler beklenir.",
+   "150 cm altı çocuklar uygun çocuk koltuğu/bağlama sistemiyle taşınır.",
+   "Düzenli molalar (yaklaşık 2 saatte bir) yorgunluk riskini azaltır.",
+   "Takip mesafesi hızın yarısı kuralıyla 45 m'dir."
+  ]
+ },
+ "Temel İlk Yardım Bilgisi": {
+  "subject": "ilkyardim",
+  "points": [
+   "Vücuttaki kan miktarı yaklaşık vücut ağırlığının %8'idir (70 kg'lık yetişkinde yaklaşık 5-6 litre).",
+   "112 acil çağrı merkezi tüm acil durumlar için ortak numaradır.",
+   "Türkiye'de tüm acil çağrılar (sağlık dahil) 112'ye yapılır.",
+   "Kan ve vücut sıvıları bulaş riski taşır; eldiven/engel kullanılır, sonrasında eller yıkanır.",
+   "Temel çantada steril bez, bandaj, üçgen sargı, makas, eldiven, flaster ve antiseptik bulunur.",
+   "Yardım etmemek (imkân varken) sorumluluk doğurur; iyi niyetli müdahale hukuken korunur."
+  ]
+ },
+ "Değerlendirme ve ABC": {
+  "subject": "ilkyardim",
+  "points": [
+   "Solunum en fazla 10 saniyede, göğüs hareketine bakılıp soluk sesi dinlenerek ve yanakta soluk hissedilerek değerlendirilir.",
+   "Yetişkinde normal nabız dakikada 60-100 atımdır.",
+   "Bak-dinle-hisset en fazla 10 saniye uygulanır.",
+   "Bilinci kapalı hastada hava yolu, baş geriye çene yukarı (baş-çene) pozisyonu ile açılır.",
+   "Şah damarı (karotis) nabzı boyunda, gırtlağın (adem elmasının) iki yanında hissedilir.",
+   "Solunum sıkıntısı olan bilinçli hastaya yarı oturur pozisyon verilir; bu solunumu kolaylaştırır."
+  ]
+ },
+ "Temel Yaşam Desteği": {
+  "subject": "ilkyardim",
+  "points": [
+   "Kalp durmasından sonra beyin hasarı 3-5 dakikada başlayabilir; bu yüzden TYD'ye hemen başlanır.",
+   "Bebeklerde göğüs basısı iki parmakla (orta ve yüzük parmağı) yaklaşık 4 cm derinlikte uygulanır.",
+   "Çocuklarda göğüs basısı yaklaşık 5 cm derinlikte, tek veya iki elle uygulanır; oran yine 30:2'dir.",
+   "Hava yolu açılır, burun kapatılır, göğsün kabardığı görülene kadar 1 sn üflenir.",
+   "Bebekte göğüs, göğüs derinliğinin yaklaşık 1/3'ü kadar (~4 cm) çöktürülür.",
+   "Yetişkinde 30 göğüs basısına karşılık 2 suni solunum uygulanır (30:2)."
+  ]
+ },
+ "Otomatik Dış Defibrilatör (OED)": {
+  "subject": "ilkyardim",
+  "points": [
+   "Bir ped sağ köprücük kemiğinin altına, diğeri sol göğsün alt yan kısmına yapıştırılır.",
+   "Pedler: biri sağ üst göğüs (köprücük altı), diğeri sol yan göğüs (koltuk altı hizası).",
+   "Analiz ve şok sırasında hastaya temas kesilir; OED'nin sesli komutları izlenir.",
+   "Hasta kuru zemine alınır, göğüs kurulanır; sonra pedler yapıştırılır.",
+   "Şok uygulanmadan önce ve uygulanırken kimse hastaya dokunmamalıdır.",
+   "OED, duran kalbin düzensiz ritmini analiz eder ve gerektiğinde elektrik şoku uygular; cihaz sesli yönlendirme yapar."
+  ]
+ },
+ "Solunum Yolu Tıkanıklığı": {
+  "subject": "ilkyardim",
+  "points": [
+   "Bebekte 5 sırt vuruşu + 5 göğüs basısı (iki parmak) dönüşümlü uygulanır; Heimlich bebeğe yapılmaz.",
+   "Tam tıkanmada önce 5 sırta vuru, açılmazsa 5 karın iç basıncı (Heimlich) uygulanır; döngü devam eder.",
+   "Bilinç kapanırsa hasta yatırılır, 112 aranır ve temel yaşam desteğine başlanır.",
+   "Bebek önkol üzerinde yüzüstü ve başı aşağı tutularak 5 sırta vuru, açılmazsa iki parmakla 5 göğüs basısı uygulanır.",
+   "Körlemesine parmak sokulmaz; yalnızca görülen cisim parmakla yandan süpürülerek çıkarılır.",
+   "Etkili öksürük varsa hasta öksürmeye teşvik edilir; öksürük en etkili yöntemdir ve müdahale edilmez."
+  ]
+ },
+ "Kanama ve Şok": {
+  "subject": "ilkyardim",
+  "points": [
+   "Şok pozisyonunda bacaklar yaklaşık 30 cm kaldırılır; böylece kan hayati organlara yönelir.",
+   "Dışarı çıkan organlar içeri itilmez; nemli temiz örtüyle örtülür, dizler bükülü yatış, 112.",
+   "Baş öne eğilir, burun kanatları 10-15 dk sıkıştırılır; geriye atmak kanı genze kaçırır.",
+   "İç kanamada 112 aranır, kişi hareket ettirilmez, şok pozisyonu verilir, ağızdan bir şey verilmez.",
+   "Açık göğüs yarasında hava girişini önlemek için yara kapatılır; 112 aranır, kişi yarı oturur tutulur.",
+   "Saplanan cisim çıkarılmaz (kanama bariyeridir); sabitlenir ve 112 aranır."
+  ]
+ },
+ "Kırık, Çıkık ve Burkulma": {
+  "subject": "ilkyardim",
+  "points": [
+   "Açık kırıkta kemik itilmez; kanama baskılanır, yara örtülür, uzuv sabitlenir, 112 aranır.",
+   "Omurga şüphesinde kişi hareket ettirilmez; baş iki yandan sabitlenir, 112 beklenir.",
+   "Kalça kırığında hasta hareket ettirilmez, 112 aranır.",
+   "Tespit, kırığın üst ve alt eklemlerini de kapsamalıdır; böylece hareket tamamen engellenir.",
+   "Burkulmada dinlendirme + soğuk + bandaj + yüksekte tutma uygulanır; sıcak ilk gün yapılmaz.",
+   "Omurga yaralısı ancak eksen korunarak, sert sedyeyle, kütük çevirme tekniğiyle taşınır."
+  ]
+ },
+ "Yanık ve Donma": {
+  "subject": "ilkyardim",
+  "points": [
+   "3. derece yanık tüm deriyi tutar; beyaz/kömür görünüm, ağrı azdır çünkü sinirler yanmıştır.",
+   "1. derece yanıkta deride kızarıklık ve ağrı vardır; su toplama 2. derece yanığın belirtisidir.",
+   "Yanık bölge en az 10 dakika soğuk akan suya tutulur; buz doğrudan konmaz, hiçbir madde sürülmez.",
+   "Yanık bölge serin akan suda en az 10-15 dk soğutulur; buz ve macun sürülmez, büller patlatılmaz.",
+   "Kimyasal yanıkta bol su ile uzun süre yıkanır; kimyasalla temas eden giysi çıkarılır.",
+   "Elektrik yanığı içten ilerler; kalp ritmini bozabilir. Mutlaka hastane değerlendirmesi gerekir."
+  ]
+ },
+ "Bilinç Bozuklukları": {
+  "subject": "ilkyardim",
+  "points": [
+   "İnmede yüz-kol-konuşma üçlüsünde tek taraflı bozukluk tipiktir; zaman kritiktir, 112 aranır.",
+   "112 aranır, kişi yarı oturur dinlendirilir, sıkı giysiler gevşetilir; efor yaptırılmaz.",
+   "Nöbet sonrası bilinç kapalıysa hasta koma pozisyonuna alınır ve gerekirse 112 aranır.",
+   "Hipotermide ıslak giysi çıkarılır, yavaş ısıtılır ve 112 aranır; ani ısıtma ve alkol zararlıdır.",
+   "Bilinci açık hastaya şekerli su verilir; bilinç kapalıysa ağızdan hiçbir şey verilmez, 112 aranır.",
+   "İnmede her dakika önemlidir; 112 aranır, belirtilerin başlama saati kaydedilir."
+  ]
+ },
+ "Zehirlenme ve Diğer": {
+  "subject": "ilkyardim",
+  "points": [
+   "İğne keseyi sıkmadan kazınarak çıkarılır, soğuk kompres yapılır; alerji belirtisinde 112.",
+   "Kişi temiz havaya çıkarılır, ortam havalandırılır, 112 aranır; gerekirse TYD uygulanır.",
+   "Kişi sakinleştirilir, uzuv hareketsiz tutulur, 112 aranır; emme/kesme/turnike yapılmaz.",
+   "Yara bol sabunlu suyla 15 dk yıkanır ve kuduz değerlendirmesi için sağlık kuruluşuna gidilir.",
+   "Alerjen uzaklaştırılır; anaflaksi belirtisinde 112 aranır, kişi rahat pozisyona alınır.",
+   "Önce elektrik kaynağı kesilir; yalıtkan malzemeyle temas koparılır, sonra 112/TYD."
+  ]
+ },
+ "Taşıma Teknikleri": {
+  "subject": "ilkyardim",
+  "points": [
+   "Zorunlu olmadıkça yaralı oynatılmaz; taşıma gerekirse baş-boyun-gövde ekseni korunur.",
+   "Yaralı gereksiz yere hareket ettirilmez; taşıma şartsa uygun teknik kullanılır.",
+   "Bilinçli, hafif yaralı kucakta veya dört el (koltuk) yöntemiyle taşınabilir.",
+   "Yürüyebilen hafif yaralı, koluna girilerek veya sırta alınarak taşınabilir.",
+   "Sedye taşımasında yaralı sırtüstü, eksen korunarak ve sabitlenerek taşınır.",
+   "Sürükleme yalnızca yangın, patlama gibi acil tehlikelerde uygulanır; ayak bileklerinden tutularak yapılır."
+  ]
+ },
+ "Yara ve Bandaj": {
+  "subject": "ilkyardim",
+  "points": [
+   "Bandajdan sonra uç dolaşım (renk-ısı-his) kontrol edilir; bozuksa bandaj gevşetilir.",
+   "Kirli, derin, toprak/pas temaslı yaralar ve ısırıklar tetanos riski taşır; aşı durumu sorgulanır.",
+   "Bandaj yarayı kapatır/korur, baskıyla kanamayı kontrol eder, ateli sabitler.",
+   "Yara çevresi temizlenir; saplı cisme dokunulmadan temiz örtüyle kapatılır.",
+   "Üçgen askı, kol ve ön kol yaralanmalarında uzvu destekler."
+  ]
+ },
+ "Motor ve Yakıt Sistemi": {
+  "subject": "aracteknigi",
+  "points": [
+   "Benzinli bujiyle ateşlenir; dizelde yakıt sıkıştırılmış sıcak havaya püskürtülerek tutuşur.",
+   "Yağ basınç lambası kritik uyarıdır; durulur ve motor kapatılır, yoksa motor kilitlenebilir.",
+   "LPG dönüşümü yetkili serviste yapılır, sızdırmazlık muayenesi ve ruhsata işletme zorunludur.",
+   "LPG'li araçlarda gaz sızdırmazlık kontrolü ve LPG tankının periyodik muayenesi yaptırılmalıdır.",
+   "Turuncu kablolar yüksek voltajdır; kaza/bakımda dokunulmaz, uzman müdahalesi gerekir.",
+   "Siyah duman, zengin karışım veya kirli hava filtresi nedeniyle yakıtın tam yanmadığını gösterir."
+  ]
+ },
+ "Soğutma ve Yağlama": {
+  "subject": "aracteknigi",
+  "points": [
+   "Yağ lambası yanarsa motor hemen durdurulur; yağsız çalışan motor kısa sürede ağır hasar görür.",
+   "Soğutma sistemi, motorun aşırı ısınmasını önler ve ideal çalışma sıcaklığında tutar.",
+   "Kışın soğutma suyuna donmayı önlemek için antifriz eklenir; antifriz ayrıca paslanmayı da önler.",
+   "Yağda krema görünümü, soğutma suyunun yağa karıştığını (conta arızası) gösterir; servis şarttır.",
+   "Soğutma suyu sürekli eksiliyorsa sistemde kaçak vardır; kontrol edilmeden yola devam edilmemelidir.",
+   "V kayışı alternatörü ve çoğu araçta su pompasını döndürür; kopması şarj kesilmesine ve hararete yol açar."
+  ]
+ },
+ "Elektrik Sistemi ve Akü": {
+  "subject": "aracteknigi",
+  "points": [
+   "Marşta 'tık' sesi, genellikle zayıf akü veya marş motoru/otomatiği arızasına işaret eder.",
+   "Alternatör, motor çalışırken elektrik üretir, aküyü şarj eder ve elektrikli donanımı besler.",
+   "Takviyede önce artı (+) kutuplar, sonra eksi (-) bağlanır; sökerken önce eksi çıkarılır.",
+   "Akü, marş motorunu çalıştırır ve motor dururken aracın elektrikli donanımını besler.",
+   "Sigorta, aşırı akım geçtiğinde devreyi keserek elektrik sistemini ve araçtaki donanımları korur.",
+   "Şarj lambası seyirde yanıyorsa araç aküden çalışıyor demektir; kısa sürede durup servis gerekir."
+  ]
+ },
+ "Fren Sistemi": {
+  "subject": "aracteknigi",
+  "points": [
+   "Fren hidroliği, pedal kuvvetini basınç yoluyla tekerleklerdeki fren mekanizmalarına iletir.",
+   "ABS, kilitlenmeyi önleyerek sürücünün fren sırasında da direksiyonu kontrol etmesini sağlar.",
+   "Uzun inişte düşük vites + motor freni kullanılır; sürekli fren balatayı ısıtır ve fren tutmaz olur.",
+   "Fren hidroliği kaçağında frenler tutmayabilir; araç yaptırılmadan yola çıkılmaz.",
+   "Yumuşak pedal sistemde hava veya kaçak gösterir; fren tutmayabilir, acil servis.",
+   "Hidrolik eksilmesi kaçak veya balata aşınması işareti olabilir; ihmal edilemez."
+  ]
+ },
+ "Lastikler": {
+  "subject": "aracteknigi",
+  "points": [
+   "Yasal asgari diş derinliği 1.6 mm'dir (güvenlik için 3 mm altı önerilmez).",
+   "Binek araçlarda asgari diş derinliği 1.6 mm'dir; altındaki lastikler hem yasaktır hem kayma riskini artırır.",
+   "M+S çamur-kar, 3PMSF (kar tanesi) ise onaylı kış performansı demektir.",
+   "Stepne basıncı da düzenli kontrol edilmelidir; gerektiğinde kullanılabilir durumda olmalıdır.",
+   "Stepne geçicidir; özellikle dar stepnelerde hız sınırı vardır, asıl lastik onarılır.",
+   "Yüksek basınçta lastiğin orta kısmı aşınır, temas yüzeyi azaldığı için yol tutuş ve konfor düşer."
+  ]
+ },
+ "Aktarma Organları": {
+  "subject": "aracteknigi",
+  "points": [
+   "Şanzıman, motorun gücünü yol ve hız koşullarına uygun tork ve devirle tekerleklere aktarır.",
+   "Debriyaj motor-şanzıman bağlantısını keser/bağlar; vites değişimi ve yumuşak kalkış sağlar.",
+   "Pedal üzerinde sürekli ayak tutmak debriyajı kısmen kaydırır; baskı-balata seti erken aşınır.",
+   "Debriyaj, motor ile şanzıman arasındaki güç aktarımını kavrar/keser; vites değişimi bu sayede yapılır.",
+   "Güç aktarımının hangi dingilde olduğu çekiş karakterini belirler; kaygan zeminde davranışları farklıdır.",
+   "P konumu şanzımanı mekanik kilitler; el freniyle birlikte kullanılır."
+  ]
+ },
+ "Gösterge ve İkaz Lambaları": {
+  "subject": "aracteknigi",
+  "points": [
+   "Odometre aracın toplam katettiği mesafeyi, takometre (devir saati) motor devrini gösterir.",
+   "Airbag lambası sürekli yanıyorsa sistem arızalıdır; kaza anında koruma çalışmayabilir.",
+   "SRS lambasının sürekli yanması hava yastığı sisteminde arıza olduğunu gösterir; servise başvurulmalıdır.",
+   "Sarı lambalar uyarıdır; araç kullanılabilir ama en kısa sürede servis ister.",
+   "Kırmızı lambalar acil durum bildirir (yağ basıncı, fren, şarj gibi); araç güvenli şekilde durdurulmalıdır.",
+   "Yanıp sönen arıza lambası katalizöre zarar verebilecek ciddi bir sorunu (tekleme) gösterir; yüklenmeden servise gidilir."
+  ]
+ },
+ "Güvenlik Sistemleri": {
+  "subject": "aracteknigi",
+  "points": [
+   "Uzun yolda yaklaşık 2-2,5 saatte bir kısa mola verilmesi yorgunluk kaynaklı kaza riskini azaltır.",
+   "Yorgunluk tepki süresini uzatır ve dikkati azaltır; uzun yolda düzenli mola verilmelidir.",
+   "Kemer vücudu sabitler; araç içi çarpma ve dışarı fırlama riskini büyük ölçüde azaltır.",
+   "Şerit sistemleri istemsiz sapmalarda uyarır; bazıları direksiyona hafif müdahale eder.",
+   "Ön gerici, çarpma anında kemeri gererek vücudu sabitler; açılma mesafesini kısaltır.",
+   "Çekiş kontrolü, kalkış ve hızlanmada tekerleklerin boşa dönmesini (patinaj) önleyerek çekişi korur."
+  ]
+ },
+ "Aydınlatma ve Farlar": {
+  "subject": "aracteknigi",
+  "points": [
+   "Stop lambası çalışmıyorsa arkadan gelen freni göremez; çarpma riski doğar ve cezası vardır.",
+   "Yanlış far ayarı karşıyı kamaştırır ya da görüşü azaltır; muayenede de kontrol edilir.",
+   "Kısa farlar gece ve görüşün azaldığı tüm durumlarda (tünel, yağmur, sis, alacakaranlık) yakılır.",
+   "Uzun far karşıdaki ve öndeki sürücünün gözünü alır; karşılaşmalarda ve takipte kısa fara geçilir.",
+   "Çalışmayan stop lambası arkadan gelen sürücünün freni fark etmesini engeller; hemen onarılmalıdır.",
+   "Sis farı sadece görüşün düştüğü hallerde kullanılır; açık havada kamaştırma yapar."
+  ]
+ },
+ "Periyodik Bakım": {
+  "subject": "aracteknigi",
+  "points": [
+   "Kirli hava filtresi hava akışını kısıtlar; yanma verimi düşer, güç azalır ve tüketim artar.",
+   "Rot-balans bozukluğu çekme, titreme ve düzensiz lastik aşınması yapar; ayar yaptırılmalıdır.",
+   "Triger kopması birçok motorda supapların bükülmesine yol açar; periyodunda değiştirilir.",
+   "Eskimiş silecekler camı düzgün temizlemez; yağışlı havalarda görüşü tehlikeli biçimde azaltır.",
+   "Cam suyu haznesine cam suyu konur; kışın donmayı önleyici katkılı ürün tercih edilir.",
+   "Aşınan balata ses yapar, fren mesafesi uzar; ikaz lambası olan araçlarda lamba yanar."
+  ]
+ },
+ "Ekonomik ve Çevreci Sürüş": {
+  "subject": "aracteknigi",
+  "points": [
+   "Hız arttıkça hava direnci hızla büyür; yüksek hız yakıt tüketimini belirgin şekilde artırır.",
+   "Egzoz emisyon ölçümü olmayan araçlar trafikten men edilebilir; çevre kirliliği nedeniyle ceza uygulanır.",
+   "Gereksiz yük ve port bagaj/bagaj üstü taşıyıcılar ağırlık ve hava direncini artırarak tüketimi yükseltir.",
+   "Ekonomik sürüşte ani hızlanma-sert frenden kaçınılır, uygun viteste dengeli hızla gidilir ve gereksiz rölanti yapılmaz.",
+   "Uzun süreli rölanti yakıt israfıdır ve gereksiz zararlı gaz salımına yol açar; uzun beklemelerde motor durdurulmalıdır.",
+   "Katalizör, egzozdaki zararlı gazları kimyasal olarak daha az zararlı bileşiklere dönüştürür; kurşunsuz benzin gerektirir."
+  ]
+ },
+ "Direksiyon ve Süspansiyon": {
+  "subject": "aracteknigi",
+  "points": [
+   "Bozuk amortisör salınımı artırır, yol tutuşu bozar ve lastiği düzensiz aşındırır.",
+   "Hidrolikli sistemlerde yağ eksikliği veya pompa arızası direksiyonu sertleştirir; kontrol edilmelidir.",
+   "Süspansiyon darbeleri emer; tekerleklerin yolla temasını ve konforu korur.",
+   "Rot balans bozukluğu titreme, çekme ve düzensiz aşınma yapar.",
+   "Hidrolik yağ, direksiyon pompasıyla direksiyonu hafifletir."
+  ]
+ },
+ "Saygı ve Hoşgörü": {
+  "subject": "adap",
+  "points": [
+   "Görevliye saygı gösterilir; belgeler sakinlikle verilir, itiraz yasal yollardan yapılır.",
+   "Hoşgörü, kurallar çerçevesinde anlayışlı ve sakin kalmaktır; kural ihlaline göz yummak değildir.",
+   "Herkes hata yapabilir; hatalara hoşgörüyle yaklaşmak gerginliği önler ve trafik güvenliğini artırır.",
+   "Sabır ve hoşgörü trafik adabının gereğidir; taciz edici davranışlar gerginliği ve kaza riskini artırır.",
+   "Sinyal vererek şerit değiştirmek isteyen sürücüye, güvenlik elveriyorsa yol vermek trafik adabındandır.",
+   "Trafik adabı; saygı, hoşgörü, sabır ve empatiye dayanır. Amaç trafikte barışçıl ve güvenli bir ortamdır."
+  ]
+ },
+ "Empati": {
+  "subject": "adap",
+  "points": [
+   "Siren kişisel değil, hayat kurtarma çağrısıdır; anlayış yol vermeyi kolaylaştırır.",
+   "Ambulansa yol vermek hem yasal zorunluluk hem de içindeki hastanın yaşam hakkına saygı ve empatidir.",
+   "Kaza sonrası kişi travmatik olabilir; yargısız, destekleyici yaklaşım doğrudur.",
+   "Acemi sürücülere baskı yapmak hata yaptırır; sabır ve güvenli mesafe hem adaba hem güvenliğe uygundur.",
+   "Empati, karşıdakinin durumunu anlamaya çalışıp sakin ve güvenli davranmaktır.",
+   "Siren, bir hayatın söz konusu olduğu çağrıdır; empati yol vermeyi gerektirir."
+  ]
+ },
+ "İletişim": {
+  "subject": "adap",
+  "points": [
+   "Hata karşısında sakin ve saygılı tutum esastır; tahrik edici davranışlar çatışma yaratır.",
+   "Sinyalsiz şerit değişimi çevredekileri hazırlıksız yakalar; güveni bozar, kaza riski yaratır.",
+   "Hakaret ve tehdit içeren el-kol hareketleri trafik adabına aykırıdır ve tartışmaları körükler.",
+   "Korna sadece güvenlik amaçlı kısa uyarı içindir; sosyal kullanım gürültü kirliliğidir.",
+   "Selektör kısa ve ölçülü bir uyarı aracıdır; ard arda ve taciz amaçlı kullanımı adaba aykırıdır.",
+   "Korna yalnızca tehlikeyi önlemeye yönelik kısa bir uyarı aracıdır; öfke ve baskı aracı değildir."
+  ]
+ },
+ "Öfke ve Stres Yönetimi": {
+  "subject": "adap",
+  "points": [
+   "Tartışmaya girilmez; kapılar kilitlenir, sakin kalınır ve gerektiğinde polis (155) aranır.",
+   "Tacize karşılık verilmez; uzaklaşılır, gerektiğinde güvenli yerde durulup polis aranır.",
+   "Sabır güvenliği artırır, stresi ve çatışmayı azaltır; kaybedilen saniyeler kazanılan güvenliktir.",
+   "Öfke fizyolojik olarak dar görüş ve ani tepkiye yol açar; sürüş güvenliği düşer.",
+   "Nefes ve olumlu iç konuşma öfkeyi yatıştırır; mantıklı karar alanı açar.",
+   "Kişiselleştirici düşünce öfkeyi besler; gerçekçi düşünce sakinleştirir."
+  ]
+ },
+ "Sorumluluk ve Toplum Bilinci": {
+  "subject": "adap",
+  "points": [
+   "Kazaya tanık olan sürücü, güvenli durup 112'ye haber verir ve bilgisi ölçüsünde yardım eder; yardım etmemek hem adaba hem yasaya aykırıdır.",
+   "Trafik toplu yaşam alanıdır; her davranış başkalarını etkiler, bu bilinçle hareket edilir.",
+   "Kazada durmak, yardım etmek ve yetkilileri aramak hem yasal hem ahlaki zorunluluktur.",
+   "İhlallerin maliyeti can kaybı, sakatlık, sağlık ve ekonomi yükü olarak topluma döner.",
+   "Çocuklar gördüğünü öğrenir; kurallara uyan sakin sürücü güvenli davranış modeli olur.",
+   "Denetimlerin amacı caydırıcılıkla güvenliği korumaktır; ceza araçtır, amaç değil."
+  ]
+ }
+}

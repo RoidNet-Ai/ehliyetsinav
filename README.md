@@ -18,3 +18,6 @@ samples, guidance on mobile development, and a full API reference.
 
 ## Numbered mocks
 20 repeatable 50-question mocks (3 animated scenarios each) with best score per mock.
+
+## Ders notları
+Her konu için notes.json (6 madde), maddeler doğrulanmış soru açıklamalarından alınır; test/notes_test.dart bunu denetler.

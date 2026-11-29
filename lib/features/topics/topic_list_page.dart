@@ -5,6 +5,7 @@ import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../quiz/quiz_page.dart';
+import 'notes_page.dart';
 
 /// Full-screen topic list of one subject.
 class TopicListPage extends StatelessWidget {
@@ -117,6 +118,21 @@ class _TopicRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
+              IconButton(
+                tooltip: 'Ders notu',
+                icon: const Icon(Icons.menu_book_rounded),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => NotesPage(
+                      topic: topic,
+                      onPractice: () {
+                        Navigator.of(context).pop();
+                        TopicList._start(context, topic, questions);
+                      },
+                    ),
+                  ),
+                ),
+              ),
               const Icon(Icons.play_circle_outline_rounded),
             ],
           ),
