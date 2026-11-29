@@ -4,6 +4,7 @@ import '../../core/models/question.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../../core/services/ad_service.dart';
+import '../../core/exam_report.dart';
 import 'option_explanations.dart';
 
 class ResultsPage extends StatelessWidget {
@@ -85,6 +86,7 @@ class ResultsPage extends StatelessWidget {
                 ),
               ),
             ),
+            if (exam) _ExamBreakdown(report: ExamReport.of(questions, chosen)),
             if (review.isNotEmpty) ...[
               const SectionTitle('Yanlış ve boş sorular'),
               for (final i in review)
@@ -176,6 +178,84 @@ class _ReviewTile extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             OptionExplanations(question: question),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Pass/fail, points missing to 70 and where the points were lost.
+class _ExamBreakdown extends StatelessWidget {
+  const _ExamBreakdown({required this.report});
+  final ExamReport report;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    final ok = report.passed;
+    final color = ok ? AppColors.success(context) : AppColors.error(context);
+    final w = report.weakest;
+    final String head;
+    if (ok) {
+      head = 'Geçtin! Baraj 70, tahmini puanın ${report.score.round()}.';
+    } else {
+      final pts = report.missing * 100 / report.total;
+      head = 'Baraja ${pts.round()} puan kaldı: ${report.missing} soru daha '
+          'doğru yapmalıydın (en az ${report.neededCorrect} doğru gerekir).';
+    }
+    return Card(
+      key: const Key('exam_breakdown'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(ok ? Icons.check_circle : Icons.flag_rounded, color: color),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(head,
+                    style: theme.titleSmall
+                        ?.copyWith(color: color, fontWeight: FontWeight.w800)),
+              ),
+            ]),
+            const SizedBox(height: 12),
+            for (final l in report.lines)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(children: [
+                  Expanded(
+                    flex: 5,
+                    child: Text(l.subject.label, style: theme.bodyMedium),
+                  ),
+                  Expanded(
+                    flex: 4,
+                    child: ProgressBar(
+                      value: l.total == 0 ? 0 : l.correct / l.total,
+                      color: l.correct == l.total
+                          ? AppColors.success(context)
+                          : AppColors.error(context),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 112,
+                    child: Text(
+                      '${l.correct}/${l.total}  -${report.lost(l).round()} puan',
+                      textAlign: TextAlign.end,
+                      style: theme.bodySmall,
+                    ),
+                  ),
+                ]),
+              ),
+            if (w != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                'En çok puan kaybettiğin ders: ${w.subject.label} '
+                '(${report.lost(w).round()} puan). Önce bu dersi çalış.',
+                style: theme.bodySmall,
+              ),
+            ],
           ],
         ),
       ),
