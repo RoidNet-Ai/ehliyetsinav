@@ -11388,7 +11388,7 @@
    "Aracı soğutmak",
    "Tekerlekleri yağlamak",
    "Yakıttan elde edilen enerjiyi hareket enerjisine çevirmek",
-   "Elektrik üretmek"
+   "Elektrik üretip aküyü şarj ederek farları çalıştırmak"
   ],
   "answer": 2,
   "explanation": "Motor, yakıtın kimyasal enerjisini mekanik (hareket) enerjisine dönüştürür.",
@@ -11426,7 +11426,7 @@
   "q": "Dizel motorlarda ateşleme nasıl gerçekleşir?",
   "options": [
    "Sıkıştırılan havanın yüksek sıcaklığı ile (buji yoktur)",
-   "Buji kıvılcımı ile",
+   "Buji kıvılcımı ve sürekli kızdırma bujisi desteğiyle ateşleme",
    "Manyetik alanla",
    "Kızdırma bujisi ile sürekli"
   ],
@@ -11447,7 +11447,7 @@
   "options": [
    "Yağı püskürtmek",
    "Yakıtı silindirlere püskürtmek",
-   "Suyu soğutmak",
+   "Motor suyunu soğutarak radyatöre geri göndermek",
    "Ateşlemeyi sağlamak"
   ],
   "answer": 1,
@@ -11465,7 +11465,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Turbo beslemenin görevi nedir?",
   "options": [
-   "Motoru soğutmak",
+   "Egzoz gazını soğutup motorun çalışma sıcaklığını düşürmek",
    "Yakıtı temizlemek",
    "Silindire daha fazla hava göndererek gücü artırmak",
    "Freni güçlendirmek"
@@ -11485,7 +11485,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Yakıt filtresinin görevi nedir?",
   "options": [
-   "Yakıtı ısıtmak",
+   "Yakıtı ısıtıp kışın donmasını önleyerek basınçlandırmak",
    "Yakıtı basınçlandırmak",
    "Yakıtı püskürtmek",
    "Yakıttaki kir ve suyu süzmek"
@@ -11506,7 +11506,7 @@
   "q": "Dizel araçta yakıt tamamen biterse ne olur?",
   "options": [
    "Yakıt sistemi hava yapar, motor çalışması için havanın atılması gerekir",
-   "Hiçbir şey olmaz",
+   "Yakıt sistemi etkilenmez, depo doldurulunca motor hemen çalışır, havanın atılması gerekmez",
    "Motor yağı değişir",
    "Akü biter"
   ],
@@ -11525,7 +11525,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "LPG'li araçlarda periyodik olarak yaptırılması gereken ek kontrol nedir?",
   "options": [
-   "Buji kontrolü",
+   "Buji ve ateşleme kablosu kontrolü, her bakımda yenilenir",
    "Gaz sızdırmazlık kontrolü",
    "Turbo kontrolü",
    "Fren kontrolü"
@@ -11546,7 +11546,7 @@
   "q": "Egzozdan mavi duman gelmesi neyi gösterir?",
   "options": [
    "Zengin karışım",
-   "Su kaçağı",
+   "Soğutma suyunun silindire kaçması ve beyaz duman çıkması",
    "Motor yağının yanması",
    "Normal çalışma"
   ],
@@ -11565,7 +11565,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Egzozdan yoğun siyah duman gelmesi genellikle neyi gösterir?",
   "options": [
-   "Yağ yanması",
+   "Motor yağının yanması ve segman aşınması; mavi duman",
    "Fren sorunu",
    "Soğutma suyu kaçağı",
    "Zengin hava-yakıt karışımı / kirli hava filtresi"
@@ -11587,7 +11587,7 @@
   "options": [
    "Motorun çalışma sıcaklığını sabit tutmak",
    "Motoru dondurmak",
-   "Yakıtı soğutmak",
+   "Yakıtı ve motor yağını sürekli dondurma sıcaklığında tutmak",
    "Lastikleri soğutmak"
   ],
   "answer": 0,
@@ -11607,7 +11607,7 @@
   "options": [
    "Klimayı açmak",
    "Güvenli yerde durup motoru durdurmak",
-   "Radyatör kapağını hemen açmak",
+   "Radyatör kapağını hemen açıp soğuk su eklemek, motoru çalışır halde bırakmak",
    "Devam etmek"
   ],
   "answer": 1,
@@ -11645,7 +11645,7 @@
   "topic": "Soğutma ve Yağlama",
   "q": "Radyatördeki su eksilmesinin olası nedenlerinden biri nedir?",
   "options": [
-   "Normal durum",
+   "Her sürüşte olağan bir buharlaşma, sistem sağlamdır ve tamamlama gerekmez",
    "Yüksek devir",
    "Fazla antifriz",
    "Sistemde kaçak (hortum, radyatör, conta)"
@@ -11666,7 +11666,7 @@
   "q": "Motor yağının görevi nedir?",
   "options": [
    "Hareketli parçaları yağlamak, sürtünmeyi ve aşınmayı azaltmak",
-   "Motoru soğutmak",
+   "Yalnızca motoru soğutmak ve yakıt kalitesini artırmak",
    "Yakıtı temizlemek",
    "Frenleri güçlendirmek"
   ],
@@ -11685,7 +11685,7 @@
   "topic": "Soğutma ve Yağlama",
   "q": "Yağ basınç lambası seyir halinde yanarsa ne yapılmalıdır?",
   "options": [
-   "Devam edilir",
+   "Biraz daha devam edilir, ilk durakta yağ seviyesine bakılır",
    "Motor hemen durdurulur ve yağ seviyesi kontrol edilir",
    "Gaza basılır",
    "Fren yapılmaz"
@@ -11705,7 +11705,7 @@
   "topic": "Soğutma ve Yağlama",
   "q": "Motor yağ seviyesi nasıl kontrol edilir?",
   "options": [
-   "Motor çalışırken",
+   "Motor çalışırken ve araç eğimli zeminde dururken yağ çubuğu ile",
    "Sadece serviste",
    "Motor soğuk/durmuş ve araç düz zemindeyken yağ çubuğu ile",
    "Gösterge lambasından"
@@ -11725,7 +11725,7 @@
   "topic": "Soğutma ve Yağlama",
   "q": "V kayışı (alternatör kayışı) koparsa ne olur?",
   "options": [
-   "Fren tutmaz",
+   "Fren tutmaz, direksiyon ağırlaşır ve araç sağa çeker",
    "Lastik patlar",
    "Direksiyon kilitlenir",
    "Akü şarj olmaz, şarj lambası yanar ve motor hararet yapabilir"
@@ -11746,7 +11746,7 @@
   "q": "Akünün görevi nedir?",
   "options": [
    "Marş motorunu çalıştırmak ve motor dururken elektrikli donanımı beslemek",
-   "Motoru soğutmak",
+   "Motoru soğutmak ve soğutma suyu devrini sağlamak",
    "Yakıtı basınçlandırmak",
    "Freni güçlendirmek"
   ],
@@ -11765,7 +11765,7 @@
   "topic": "Elektrik Sistemi ve Akü",
   "q": "Şarj (ikaz) lambası seyir halinde yanarsa ne anlama gelir?",
   "options": [
-   "Akü dolu",
+   "Akü tam dolu, şarj sistemi normal çalışıyor ve farlar zayıf",
    "Şarj sistemi arızası (alternatör/kayış); akü boşalacaktır",
    "Farlar açık",
    "Klima arızası"
@@ -11785,7 +11785,7 @@
   "topic": "Elektrik Sistemi ve Akü",
   "q": "Alternatörün (şarj dinamosu) görevi nedir?",
   "options": [
-   "Marşı basmak",
+   "Marşa basıldığında motoru döndürüp yakıtı pompalamak",
    "Yakıtı pompalamak",
    "Motor çalışırken elektrik üretmek ve aküyü şarj etmek",
    "Motoru soğutmak"
@@ -11806,7 +11806,7 @@
   "q": "Akü kutup başlarına takviye kablosu bağlanırken doğru sıra nedir?",
   "options": [
    "Önce eksi, sonra artı",
-   "İkisi aynı anda",
+   "İki kablonun uçları aynı anda bağlanır, sökerken de aynı anda çıkarılır",
    "Sıra önemli değil",
    "Önce artı (+), sonra eksi (-); sökerken önce eksi"
   ],
@@ -11826,7 +11826,7 @@
   "q": "Sigortanın görevi nedir?",
   "options": [
    "Elektrik devresini aşırı akımdan korumak",
-   "Akımı artırmak",
+   "Devredeki akımı artırıp farların parlaklığını yükseltmek",
    "Farı parlatmak",
    "Aküyü şarj etmek"
   ],
@@ -11845,7 +11845,7 @@
   "topic": "Elektrik Sistemi ve Akü",
   "q": "Marşa basıldığında 'tık' sesi geliyor ama motor dönmüyorsa olası neden nedir?",
   "options": [
-   "Fren arızası",
+   "Fren pedalı arızası veya fren hidroliği eksikliği nedeniyle",
    "Zayıf akü veya marş motoru arızası",
    "Yakıt fazlalığı",
    "Lastik basıncı"
@@ -11865,7 +11865,7 @@
   "topic": "Fren Sistemi",
   "q": "Fren hidroliğinin (yağının) görevi nedir?",
   "options": [
-   "Frenleri soğutmak",
+   "Frenleri soğutup balataları aşınmaya karşı yağlamak",
    "Balataları yağlamak",
    "Fren pedalındaki kuvveti tekerlek frenlerine iletmek",
    "Silecekleri çalıştırmak"
@@ -11906,7 +11906,7 @@
   "q": "ABS fren sisteminin temel faydası nedir?",
   "options": [
    "Fren sırasında tekerleklerin kilitlenmesini önleyerek direksiyon hakimiyetini korumak",
-   "Fren mesafesini her zeminde kısaltmak",
+   "Fren mesafesini her zeminde kısaltmak ve aracı dönüşlerde dengede tutmak için frenleri yönetmek",
    "Balata ömrünü uzatmak",
    "Yakıt tüketimini azaltmak"
   ],
@@ -11928,7 +11928,7 @@
    "Seyir halinde yavaşlamak",
    "Aracı park halinde sabit tutmak",
    "Fren hidroliğini tamamlamak",
-   "Motoru durdurmak"
+   "Motoru durdurup yakıt akışını tamamen kesmek için kullanılır"
   ],
   "answer": 1,
   "explanation": "El freni, park halindeki aracın hareket etmesini önler; acil durumlarda yedek fren olarak da kullanılabilir.",
@@ -11946,7 +11946,7 @@
   "q": "Uzun inişlerde frenlerin ısınarak etkisini kaybetmesini (fren tutmamasını) önlemek için ne yapılmalıdır?",
   "options": [
    "Frene sürekli basılmalıdır",
-   "El freni çekilmelidir",
+   "Sürekli el freni çekilerek aracın hızı düşürülmelidir",
    "Vites küçültülerek motor freni kullanılmalıdır",
    "Motor durdurulmalıdır"
   ],
@@ -11965,7 +11965,7 @@
   "topic": "Fren Sistemi",
   "q": "Fren pedalında sertleşme ve frenlerin zayıflaması hidrolik kaçağını düşündürüyorsa ne yapılmalıdır?",
   "options": [
-   "Yola devam edilir",
+   "Yola devam edilir, pedala sertçe basılarak frenler çalıştırılır ve düzelir",
    "Pedala sertçe basılır",
    "Hidrolik üzerine su eklenir",
    "Araç güvenli yere çekilir, frenler yaptırılmadan yola çıkılmaz"
@@ -11986,7 +11986,7 @@
   "q": "Fren balatalarının aşındığının belirtilerinden biri nedir?",
   "options": [
    "Fren sırasında metalik ses ve fren mesafesinin uzaması",
-   "Direksiyon titremesi",
+   "Direksiyon titremesi ve aracın sürekli sola çekmesi",
    "Farların zayıflaması",
    "Motorun hararet yapması"
   ],
@@ -12025,7 +12025,7 @@
   "topic": "Lastikler",
   "q": "Lastik hava basıncının düşük olmasının sonuçları nelerdir?",
   "options": [
-   "Direksiyon hafifler",
+   "Direksiyon hafifler, yakıt tüketimi azalır ve yanaklar daha az aşınır",
    "Yakıt tüketimi azalır",
    "Yakıt tüketimi artar, lastik yanakları aşınır",
    "Fren mesafesi kısalır"
@@ -12046,7 +12046,7 @@
   "q": "Lastik hava basıncının yüksek olmasının sonucu nedir?",
   "options": [
    "Direksiyon ağırlaşır",
-   "Yanaklar aşınır",
+   "Lastik yanakları aşınır, yol tutuş artar ve yakıt tasarrufu sağlanır",
    "Yakıt tüketimi artar",
    "Lastiğin orta kısmı aşınır, yol tutuş azalır"
   ],
@@ -12066,7 +12066,7 @@
   "q": "Lastik basınçları ne zaman kontrol edilmelidir?",
   "options": [
    "Lastikler soğukken ve düzenli aralıklarla (en az ayda bir)",
-   "Sadece kışın",
+   "Yalnızca kışın ve lastikler sıcakken yapılan kontrol yeterlidir",
    "Sadece muayenede",
    "Sadece uzun yolda"
   ],
@@ -12085,7 +12085,7 @@
   "topic": "Lastikler",
   "q": "Stepne (yedek lastik) hakkında doğru olan nedir?",
   "options": [
-   "Hiç kontrol edilmez",
+   "Hiç kontrol edilmez, yalnızca lastik patlayınca bakılır ve şişirilir",
    "Basıncı düzenli kontrol edilmelidir",
    "Her zaman şişirilmiş tutulamaz",
    "Sadece yazın gerekir"
@@ -12105,7 +12105,7 @@
   "topic": "Lastikler",
   "q": "Su birikintisinde yüksek hızla giden aracın lastiklerinin yol tutuşunu kaybetmesi (su yastığı/hidroplaning) durumunda ne yapılmalıdır?",
   "options": [
-   "Ani fren yapılmalıdır",
+   "Hemen ani fren yapılmalı ve direksiyon sertçe çevrilerek kontrol sağlanmalıdır",
    "Direksiyon sertçe çevrilmelidir",
    "Gaz bırakılmalı, ani fren ve direksiyon hareketlerinden kaçınılmalıdır",
    "El freni çekilmelidir"
@@ -12126,7 +12126,7 @@
   "q": "Debriyajın (kavrama) görevi nedir?",
   "options": [
    "Direksiyonu yönlendirmek",
-   "Fren yapmak",
+   "Fren yapmak ve aracın hızını doğrudan tekerleklerden düşürmek",
    "Motoru soğutmak",
    "Motor gücünü şanzımana aktarmak ve kesmek"
   ],
@@ -12146,7 +12146,7 @@
   "q": "Şanzımanın (vites kutusu) görevi nedir?",
   "options": [
    "Motor gücünü hız ve yük durumuna göre tekerleklere uygun oranda aktarmak",
-   "Yakıtı temizlemek",
+   "Yakıtı temizleyip motorun silindirlerine eşit dağıtmak",
    "Motoru soğutmak",
    "Aracı frenlemek"
   ],
@@ -12165,7 +12165,7 @@
   "topic": "Aktarma Organları",
   "q": "Diferansiyelin görevi nedir?",
   "options": [
-   "Frenleri güçlendirmek",
+   "Frenleri güçlendirip tekerleklerin aynı hızda dönmesini sağlamak",
    "Virajlarda iç ve dış tekerleklerin farklı hızlarda dönmesini sağlamak",
    "Motoru şarj etmek",
    "Yakıtı püskürtmek"
@@ -12186,7 +12186,7 @@
   "q": "Debriyaj pedalına sürüş boyunca sürekli hafifçe basılı tutmanın sonucu nedir?",
   "options": [
    "Yakıt tasarrufu",
-   "Frenlerin güçlenmesi",
+   "Frenlerin güçlenmesi ve vites geçişlerinin yumuşaması",
    "Baskı-balata (debriyaj) setinin erken aşınması",
    "Direksiyonun hafiflemesi"
   ],
@@ -12205,7 +12205,7 @@
   "topic": "Gösterge ve İkaz Lambaları",
   "q": "Gösterge panelindeki kırmızı renkli ikaz lambaları neyi bildirir?",
   "options": [
-   "Bilgilendirme",
+   "Yalnızca bilgilendirme amaçlı olup herhangi bir müdahale gerektirmez",
    "Farlar açık",
    "Sistem çalışıyor",
    "Acil müdahale gerektiren önemli bir arıza veya tehlike"
@@ -12227,7 +12227,7 @@
   "options": [
    "Kontrol edilmesi gereken bir durum veya uyarı",
    "Acil tehlike",
-   "Motor soğuk",
+   "Motor soğuk, yağ yeterli ve araç sürüşe tamamen hazır",
    "Kapılar açık"
   ],
   "answer": 0,
@@ -12248,7 +12248,7 @@
    "Hava yastığı devrede",
    "Hava yastığı sisteminde arıza var",
    "Kemer takılı",
-   "Kaput açık"
+   "Kaput açık, kapılar kilitli ve emniyet kemeri takılı değil"
   ],
   "answer": 1,
   "explanation": "SRS lambasının sürekli yanması hava yastığı sisteminde arıza olduğunu gösterir; servise başvurulmalıdır.",
@@ -12265,7 +12265,7 @@
   "topic": "Gösterge ve İkaz Lambaları",
   "q": "Kilometre sayacı (odometre) neyi gösterir?",
   "options": [
-   "Anlık hızı",
+   "Aracın anlık hızını ve motor devrini göstermek amacıyla çalışır",
    "Yakıt seviyesini",
    "Aracın katettiği toplam mesafeyi",
    "Motor devrini"
@@ -12285,7 +12285,7 @@
   "topic": "Gösterge ve İkaz Lambaları",
   "q": "Motor arıza lambası yanıp sönerek yanarsa ne yapılmalıdır?",
   "options": [
-   "Gaza yüklenilmeli",
+   "Gaza yüklenip hız artırılarak arızanın kendiliğinden geçmesi beklenmeli",
    "Devam edilmeli",
    "Lamba söndürülmeli",
    "Hız düşürülüp en kısa sürede servise gidilmeli; yüksek devirden kaçınılmalı"
@@ -12307,7 +12307,7 @@
   "options": [
    "Emniyet kemeri ile birlikte çalışarak çarpma anında baş ve göğsü korumak",
    "Tek başına emniyet kemeri yerine geçmek",
-   "Aracı durdurmak",
+   "Çarpma anında aracı durdurarak yolcuları sabitlemek ve kemerin yerine geçmek",
    "Koltuğu yumuşatmak"
   ],
   "answer": 0,
@@ -12325,7 +12325,7 @@
   "topic": "Güvenlik Sistemleri",
   "q": "Çekiş kontrol sistemi (TCS/ASR) ne işe yarar?",
   "options": [
-   "Lastik basıncını ayarlar",
+   "Lastik basıncını otomatik ayarlar ve yakıt tasarrufu sağlar",
    "Fren mesafesini kısaltır",
    "Kalkış ve hızlanmada tekerleklerin patinaj yapmasını önler",
    "Farları kontrol eder"
@@ -12345,7 +12345,7 @@
   "topic": "Güvenlik Sistemleri",
   "q": "Emniyet kemerinin çarpma anındaki temel işlevi nedir?",
   "options": [
-   "Sürücüyü rahat tutmak",
+   "Sürücüyü rahat tutup sırt ağrısını azaltmak ve koltuğu sabitlemek",
    "Koltuğu sabitlemek",
    "Sırt ağrısını azaltmak",
    "Vücudun araç içinde savrulmasını ve araçtan fırlamasını önlemek"
@@ -12366,7 +12366,7 @@
   "q": "Yorgunluk ve uykusuzluk sürüşü nasıl etkiler?",
   "options": [
    "Tepki süresini uzatır, dikkati azaltır; alkole benzer risk oluşturur",
-   "Etkilemez",
+   "Etkilemez; yalnızca yeni başlayan sürücülerde dikkat eksikliği yaratır",
    "Sadece gece etkiler",
    "Sadece yaşlıları etkiler"
   ],
@@ -12387,7 +12387,7 @@
   "options": [
    "Hiç mola verilmez",
    "Yaklaşık 2-2,5 saatte bir 15-20 dakika mola",
-   "8 saatte bir",
+   "Sekiz saatte bir yarım saat mola, sürücü yorgunluğu hissettiğinde",
    "Sadece yakıt bitince"
   ],
   "answer": 1,
@@ -12405,7 +12405,7 @@
   "topic": "Aydınlatma ve Farlar",
   "q": "Kısa (yakın) farlar ne zaman yakılmalıdır?",
   "options": [
-   "Sadece gece",
+   "Yalnızca gece yakılır, tünelde ve yağmurda yakmak gerekmez",
    "Sadece otoyolda",
    "Gece, tünelde, yağmur-sis gibi görüşün azaldığı her durumda",
    "Sadece şehir dışında"
@@ -12426,7 +12426,7 @@
   "q": "Dörtlü flaşör (ikaz) lambaları ne zaman yakılır?",
   "options": [
    "Sisli havada seyir halinde",
-   "Karşılaşmalarda",
+   "Karşılaşmalarda ve park ederken her zaman, hız sınırı olan yollarda",
    "Park ederken her zaman",
    "Arıza, kaza veya tehlike anında dururken ve zorunlu yavaşlamalarda"
   ],
@@ -12446,7 +12446,7 @@
   "q": "Uzun farların kullanımı hangi durumda uygunsuzdur?",
   "options": [
    "Karşıdan araç gelirken ve öndeki aracı takip ederken",
-   "Aydınlatmasız kırsal yolda",
+   "Aydınlatmasız kırsal yolda ve karşıdan araç gelmediği durumlarda",
    "Otoyolda gece",
    "Tek yönlü yolda"
   ],
@@ -12465,7 +12465,7 @@
   "topic": "Aydınlatma ve Farlar",
   "q": "Sis farları ne zaman kullanılmalıdır?",
   "options": [
-   "Her gece",
+   "Her gece ve gündüz sürekli, görüş azalmasa bile açık tutulmalıdır",
    "Sadece sis, yoğun yağış veya kar nedeniyle görüş ciddi ölçüde azaldığında",
    "Gündüz sürekli",
    "Park halinde"
@@ -12485,7 +12485,7 @@
   "topic": "Aydınlatma ve Farlar",
   "q": "Stop lambalarından biri yanmıyorsa ne yapılmalıdır?",
   "options": [
-   "Önemsizdir",
+   "Önemsizdir, diğer stop lambası yandığı sürece sürüşe devam edilebilir",
    "Sadece muayenede bakılır",
    "En kısa sürede ampul değiştirilmelidir",
    "Dörtlülerle idare edilir"
@@ -12505,7 +12505,7 @@
   "topic": "Periyodik Bakım",
   "q": "Periyodik bakımın amacı nedir?",
   "options": [
-   "Sadece görünüş",
+   "Yalnızca aracın görünüşünü korumak ve muayeneden kaçmak",
    "Muayeneden kaçmak",
    "Vergi azaltmak",
    "Aracın güvenli, verimli ve uzun ömürlü çalışmasını sağlamak"
@@ -12526,7 +12526,7 @@
   "q": "Hava filtresinin kirlenmesi neye yol açar?",
   "options": [
    "Yakıt tüketiminin artmasına ve motor gücünün düşmesine",
-   "Frenlerin tutmamasına",
+   "Frenlerin tutmamasına ve lastiklerin düzensiz aşınmasına",
    "Lastiklerin aşınmasına",
    "Farların yanmasına"
   ],
@@ -12545,7 +12545,7 @@
   "topic": "Periyodik Bakım",
   "q": "Ön düzen (rot balans) ayarsızlığının belirtileri nelerdir?",
   "options": [
-   "Frenlerin tutmaması",
+   "Frenlerin tutmaması, motorun hararet yapması ve yağ lambasının yanması",
    "Düz yolda aracın sağa/sola çekmesi, direksiyon titremesi ve lastiklerin düzensiz aşınması",
    "Motorun hararet yapması",
    "Farların zayıflaması"
@@ -12565,7 +12565,7 @@
   "topic": "Periyodik Bakım",
   "q": "Silecek lastiklerinin eskimesi neye yol açar?",
   "options": [
-   "Fren sesine",
+   "Fren sesinin artmasına ve motor gücünün düşmesine",
    "Motor arızasına",
    "Yağmurda görüşün bozulmasına",
    "Lastik aşınmasına"
@@ -12585,7 +12585,7 @@
   "topic": "Periyodik Bakım",
   "q": "Cam suyu haznesine ne konulmalıdır?",
   "options": [
-   "Motor yağı",
+   "Motor yağı veya fren hidroliği, kışın donmaya karşı yeterlidir",
    "Fren hidroliği",
    "Antifriz direkt",
    "Cam suyu veya temiz su (kışın donmaya karşı katkılı)"
@@ -12606,7 +12606,7 @@
   "q": "Ekonomik (yakıt tasarruflu) sürüş için hangisi doğrudur?",
   "options": [
    "Dengeli hız, erken vites büyütme ve gereksiz rölantiden kaçınma",
-   "Ani hızlanma ve sert fren",
+   "Ani hızlanma, sert fren ve yüksek devirde vites büyütme",
    "Sürekli yüksek devir",
    "Sürekli düşük vites yüksek hız"
   ],
@@ -12627,7 +12627,7 @@
   "options": [
    "Tüketimi azaltır",
    "Hız arttıkça tüketim belirgin şekilde artar",
-   "Etkilemez",
+   "Etkilemez, hız arttıkça yakıt tüketimi sabit kalır ve düşer",
    "Sadece dizelde artırır"
   ],
   "answer": 1,
@@ -12645,7 +12645,7 @@
   "topic": "Ekonomik ve Çevreci Sürüş",
   "q": "Gereksiz rölantide (boşta) çalıştırmanın zararı nedir?",
   "options": [
-   "Yoktur",
+   "Zararı yoktur, motor sürekli çalıştıkça aşınmaz ve aküyü şarj eder",
    "Aküyü şarj eder",
    "Yakıt israfı ve gereksiz egzoz salımı",
    "Motoru dinlendirir"
@@ -12686,7 +12686,7 @@
   "q": "Katalizörün (katalitik konvertör) görevi nedir?",
   "options": [
    "Egzoz gazındaki zararlı maddeleri daha az zararlı hale dönüştürmek",
-   "Egzoz sesini artırmak",
+   "Egzoz sesini artırmak ve yakıtı daha hızlı yakmak için kullanılır",
    "Yakıtı temizlemek",
    "Motoru soğutmak"
   ],
@@ -12705,7 +12705,7 @@
   "topic": "Ekonomik ve Çevreci Sürüş",
   "q": "Egzoz emisyon ölçümü yaptırılmayan araçlar hakkında doğru olan nedir?",
   "options": [
-   "Hiçbir yaptırım yoktur",
+   "Hiçbir yaptırım yoktur, ölçüm yalnızca isteğe bağlı bir uygulamadır",
    "Trafikten men edilebilir ve ceza uygulanabilir",
    "Sadece uyarılır",
    "Muayeneden geçer"
@@ -12725,7 +12725,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Dört zamanlı benzinli motorun çevrimi sırası nedir?",
   "options": [
-   "Güç-egzoz-emme-sıkıştırma",
+   "Güç-egzoz-emme-sıkıştırma sırasıyla tek çevrimde gerçekleşir",
    "Sıkıştırma-egzoz-emme-güç",
    "Emme-sıkıştırma-güç (ateşleme)-egzoz",
    "Egzoz-güç-emme-sıkıştırma"
@@ -12745,7 +12745,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Benzinli motor ile dizel motorun ateşleme farkı nedir?",
   "options": [
-   "Fark yok",
+   "Fark yoktur, ikisi de buji ile ateşlenir ve aynı yakıtı kullanır",
    "Benzinlide buji yoktur",
    "Dizelde buji vardır",
    "Benzinlide buji ile kıvılcım, dizelde sıkıştırma ısısıyla kendiliğinden tutuşma"
@@ -12766,7 +12766,7 @@
   "q": "Motorun aşırı ısınmasının (hararetin) olası nedeni nedir?",
   "options": [
    "Soğutma suyu eksikliği, termostat arızası, fan/termik arızası veya radyatör tıkanması",
-   "Fazla antifriz",
+   "Fazla antifriz, temiz hava filtresi ve yeni takılmış lastik",
    "Yeni lastik",
    "Temiz hava filtresi"
   ],
@@ -12785,7 +12785,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Hararet yapan motora yapılması gereken nedir?",
   "options": [
-   "Kapağı hemen açmak",
+   "Radyatör kapağını hemen açıp soğuk su eklemek ve yola devam etmek",
    "Motoru durdurup soğumasını beklemek; radyatör kapağını sıcakken açmamak",
    "Sıcak su eklemek",
    "Gaza basıp devam"
@@ -12806,7 +12806,7 @@
   "q": "Motor yağ seviyesi nasıl ve ne zaman kontrol edilir?",
   "options": [
    "Motor sıcakken ve eğimde",
-   "Göz kararı",
+   "Göz kararı, motor çalışırken ve araç eğimli zeminde yapılır",
    "Sadece serviste",
    "Motor soğuk/durmuş halde, düz zeminde, yağ çubuğuyla"
   ],
@@ -12845,7 +12845,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Hava filtresinin görevi nedir?",
   "options": [
-   "Yakıtı temizlemek",
+   "Yakıttaki tortuyu ve suyu süzüp enjektörleri korumak için",
    "Motora giren havayı toz ve partiküllerden arındırmak",
    "Egzozu temizlemek",
    "Yağı temizlemek"
@@ -12865,7 +12865,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Yakıt filtresinin tıkanmasının belirtisi nedir?",
   "options": [
-   "Hiçbir belirti",
+   "Hiçbir belirti vermez, yalnızca yakıt göstergesi yanlış gösterir",
    "Fren tutmaması",
    "Tekleme, güç kaybı ve rölanti düzensizliği",
    "Farların kararması"
@@ -12885,7 +12885,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Enjeksiyonlu araçta deponun tamamen boşalmasının (yakıtın bitmesinin) ek zararı nedir?",
   "options": [
-   "Hiçbir zararı yok",
+   "Hiçbir zararı yoktur, depo doldurulunca sistem kendini hemen toparlar",
    "Frenlerin iyileşmesi",
    "Motorun güçlenmesi",
    "Yakıt pompasının ve enjeksiyon sisteminin zarar görmesi, hava yapması"
@@ -12906,7 +12906,7 @@
   "q": "Turbo (turboşarj) ne işe yarar?",
   "options": [
    "Egzoz gazı enerjisiyle motora daha fazla hava basarak gücü ve verimi artırır",
-   "Freni güçlendirir",
+   "Freni güçlendirir ve egzoz gazını soğutarak lastik ömrünü uzatır",
    "Yakıtı soğutur",
    "Lastik basar"
   ],
@@ -12925,7 +12925,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Turbolu araç durdurulmadan önce (özellikle uzun yol sonrası) ne yapılması önerilir?",
   "options": [
-   "Hemen kontak kapatmak",
+   "Hemen kontağı kapatmak, turbo yağlaması için fark yaratmaz",
    "Motora kısa süre rölantide çalışma imkânı tanıyıp turbonun soğumasını sağlamak",
    "Gaz köklemek",
    "Vitesi boşa alıp kapatmak"
@@ -12945,7 +12945,7 @@
   "topic": "Soğutma ve Yağlama",
   "q": "Soğutma sistemindeki antifrizin görevi nedir?",
   "options": [
-   "Sadece renk vermek",
+   "Sadece soğutma suyuna renk verip yakıt tüketimini artırmak",
    "Yakıtı artırmak",
    "Soğutma suyunun donmasını ve kaynamasını önlemek, korozyonu engellemek",
    "Motoru temizlemek"
@@ -12965,7 +12965,7 @@
   "topic": "Soğutma ve Yağlama",
   "q": "Soğutma suyu eksikliğinin sonucu nedir?",
   "options": [
-   "Hiçbir şey",
+   "Hiçbir şey olmaz, motor kuru çalışsa da sorunsuz soğur",
    "Lastik şişmesi",
    "Fren tutmaması",
    "Motorun hararet yapması ve ciddi motor hasarı"
@@ -12986,7 +12986,7 @@
   "q": "Radyatör kapağının görevi nedir?",
   "options": [
    "Soğutma sistemini basınçlı tutarak suyun kaynama noktasını yükseltmek",
-   "Sadece kapatmak",
+   "Sadece radyatörü kapatmak, suyun kaynama noktasına etkisi yoktur",
    "Su eklemek",
    "Hava aldırmak"
   ],
@@ -13007,7 +13007,7 @@
   "options": [
    "Yağın berraklaşması",
    "Yağ çubuğunda/kapağında açık kahve-krem renkli köpüklü görünüm (conta yanması şüphesi)",
-   "Yağın kokması",
+   "Yağın kokması, yağ çubuğunda yoğun siyah renk ve motor sesinin azalması",
    "Yağın azalması"
   ],
   "answer": 1,
@@ -13025,7 +13025,7 @@
   "topic": "Elektrik Sistemi ve Akü",
   "q": "Şarj lambası (akü ikazı) seyirde yanarsa ne anlama gelir?",
   "options": [
-   "Akü doluyor",
+   "Akü hızla doluyor, şarj sistemi çok iyi çalışıyor",
    "Farlar yanıyor",
    "Şarj sistemi (alternatör/kayış) arızası var; akü şarj olmuyor",
    "Fren arızası"
@@ -13045,7 +13045,7 @@
   "topic": "Elektrik Sistemi ve Akü",
   "q": "Akü kutup başlarındaki oksitlenmenin (paslanmanın) etkisi ve çözümü nedir?",
   "options": [
-   "Etkisi yok",
+   "Etkisi yoktur; paslanma elektrik akışını artırdığı için uzun yıllar sorun çıkarmaz",
    "Akü atılır",
    "Su dökülür",
    "Temassızlık yapar; gevşetilip temizlenir ve kutup başları koruyucu ile kaplanır"
@@ -13066,7 +13066,7 @@
   "q": "Akü takviyesi (jumper) yapılırken doğru bağlantı sırası nedir?",
   "options": [
    "Önce artı (+) uçlar bağlanır, sonra eksi (-) uçlar; sökerken tersi",
-   "Önce eksi uçlar",
+   "Önce eksi (-) uçlar bağlanır, sonra artı (+) uçlar; sökerken aynı sırayla",
    "Fark etmez",
    "Sadece eksiler"
   ],
@@ -13085,7 +13085,7 @@
   "topic": "Elektrik Sistemi ve Akü",
   "q": "Kışın akünün zayıflamasının nedeni nedir?",
   "options": [
-   "Soğuk aküyü güçlendirir",
+   "Soğuk aküyü güçlendirir ve soğukta marş gücü artar, ömrü uzar",
    "Soğukta akünün kimyasal verimi düşer ve marş gücü azalır",
    "Akü kışın dolar",
    "Soğuktan etkilenmez"
@@ -13105,7 +13105,7 @@
   "topic": "Fren Sistemi",
   "q": "Fren hidroliğinin (fren yağının) görevi nedir?",
   "options": [
-   "Fren balatasını soğutmak",
+   "Fren balatasını soğutup disklerin ısınmasını tamamen önlemek",
    "Motoru yağlamak",
    "Pedal kuvvetini fren merkezlerine kayıpsız iletmek",
    "Direksiyonu yumuşatmak"
@@ -13125,7 +13125,7 @@
   "topic": "Fren Sistemi",
   "q": "Fren hidroliği seviyesinin azalmasının anlamı nedir?",
   "options": [
-   "Normal",
+   "Normal bir durumdur, fren yağı zamanla kendiliğinden eksilir ve sorun yaratmaz",
    "Lastik iniyor",
    "Yakıt bitiyor",
    "Kaçak veya aşınmış balata işareti olabilir; kontrol ve servis gerekir"
@@ -13146,7 +13146,7 @@
   "q": "Fren pedalının 'yumuşaması' (dibe gitmesi) neyin belirtisidir?",
   "options": [
    "Hidrolik sistemde hava/kaçak veya ciddi arıza; derhal servis",
-   "Her şey normal",
+   "Her şey normaldir, pedalın yumuşaması yeni balata takıldığını gösterir",
    "Balata yeni",
    "Disk temiz"
   ],
@@ -13168,7 +13168,7 @@
    "Seyirde yavaşlatmak",
    "Park halindeki aracın hareket etmesini önlemek (ve acil durumlarda yardımcı olmak)",
    "Yakıt tasarrufu",
-   "Far yakmak"
+   "Far yakmak ve aracın hızını seyir halinde yavaşça azaltmak için kullanmak"
   ],
   "answer": 1,
   "explanation": "El freni park halinde aracı sabit tutar; seyirde kullanılmaz.",
@@ -13185,7 +13185,7 @@
   "topic": "Fren Sistemi",
   "q": "Yokuş aşağı uzun inişlerde frenlerin aşırı ısınmasını (fren bayılması) önlemek için ne yapılır?",
   "options": [
-   "Sürekli frene basmak",
+   "Sürekli frene basarak aracı aynı hızda tutmak ve vitesi yükseltmek",
    "Vitesi boşa almak",
    "Düşük vitesle motor freninden yararlanmak ve freni aralıklı/kontrollü kullanmak",
    "Kontağı kapatmak"
@@ -13206,7 +13206,7 @@
   "q": "ABS'nin avantajı nedir?",
   "options": [
    "Duruşu her koşulda kısaltır",
-   "Yakıt azaltır",
+   "Yakıt tüketimini azaltır ve fren mesafesini her zeminde yarıya indirir",
    "Freni güçlendirir",
    "Ani frende tekerlek kilitlenmesini önleyerek direksiyon hâkimiyetini korumayı sağlar"
   ],
@@ -13245,7 +13245,7 @@
   "topic": "Aktarma Organları",
   "q": "Debriyajı gereksiz uzun süre yarım tutmanın (ayak debriyajda beklemek) sonucu nedir?",
   "options": [
-   "Hiçbir şey",
+   "Hiçbir şey olmaz, yarım debriyaj yakıtı azaltarak motoru korur",
    "Debriyaj balatasının erken aşınması (baskı-balata yanması)",
    "Yakıtın azalması",
    "Motorun soğuması"
@@ -13265,7 +13265,7 @@
   "topic": "Aktarma Organları",
   "q": "Otomatik vitesli araçta 'P' (Park) konumu ne işe yarar?",
   "options": [
-   "Sürüş konumu",
+   "Aracın ileri sürüş konumudur ve aracı sürekli hareket halinde tutar",
    "Geri vites",
    "Şanzımanı kilitleyerek park halinde aracı sabit tutar",
    "Boş konum"
@@ -13287,7 +13287,7 @@
   "options": [
    "Gücün ön veya arka tekerleklere iletilmesi; yol tutuş ve davranış karakteri farklıdır",
    "Renk farkı",
-   "Far farkı",
+   "Yalnızca far ve ön tampon tasarımı farklıdır, yol tutuşa etkisi yoktur",
    "Fren farkı"
   ],
   "answer": 0,
@@ -13305,7 +13305,7 @@
   "topic": "Lastikler",
   "q": "Lastik hava basıncının düşük olmasının sonucu nedir?",
   "options": [
-   "Daha iyi yol tutuş",
+   "Daha iyi yol tutuş, daha sessiz sürüş ve daha az yakıt tüketimi",
    "Omuzlardan aşınma, artan yakıt tüketimi, ısınma ve patlama riski",
    "Daha az yuvarlanma",
    "Daha sessiz sürüş"
@@ -13346,7 +13346,7 @@
   "q": "Düzensiz lastik aşınmasının (içten/dıştan yeme) olası nedeni nedir?",
   "options": [
    "Rot (ön düzen) ayarı bozukluğu, balans veya süspansiyon arızası",
-   "Doğru rot ayarı",
+   "Doğru rot ayarı ve doğru lastik basıncı ile yapılan düzenli bakım",
    "Yeni lastik",
    "Doğru basınç"
   ],
@@ -13367,7 +13367,7 @@
   "options": [
    "Sürekli kullanılır",
    "Geçici olarak ve sınırlı hızda kullanılır; en kısa sürede asıl lastik onarılır/değiştirilir",
-   "Hiç kullanılmaz",
+   "Hiç kullanılmaz, her koşulda aracı çektirmek zorunludur, hız sınırı yoktur",
    "Otoyolda hızlı kullanılır"
   ],
   "answer": 1,
@@ -13385,7 +13385,7 @@
   "topic": "Lastikler",
   "q": "M+S ve kar tanesi (3PMSF) işaretli lastik neyi ifade eder?",
   "options": [
-   "Yaz lastiği",
+   "Yaz lastiği ve yarış performansı için uygun yüksek hızlı lastik",
    "Yarış lastiği",
    "Çamur-kar (M+S) ve gerçek kış performansı (3PMSF) onaylı lastik",
    "Ekonomik lastik"
@@ -13405,7 +13405,7 @@
   "topic": "Gösterge ve İkaz Lambaları",
   "q": "Kırmızı ikaz lambaları ne anlama gelir?",
   "options": [
-   "Bilgi",
+   "Yalnızca bilgi verir, sürüşe devam edilebilir ve sorun aciliyet taşımaz",
    "Hatırlatma",
    "Her şey normal",
    "Ciddi tehlike/arıza; hemen durup kontrol gerektirir"
@@ -13426,7 +13426,7 @@
   "q": "Sarı/turuncu ikaz lambaları ne anlama gelir?",
   "options": [
    "Uyarı/arıza bildirimi; en kısa sürede kontrol ettirilmeli",
-   "Acil tehlike",
+   "Acil tehlike vardır, aracı derhal durdurmak ve çekici çağırmak gerekir",
    "Her şey yolunda",
    "Sadece bilgi"
   ],
@@ -13445,7 +13445,7 @@
   "topic": "Gösterge ve İkaz Lambaları",
   "q": "Hava yastığı (airbag) lambasının sürekli yanması ne demektir?",
   "options": [
-   "Sistem hazır",
+   "Sistem hazırdır, lamba hava yastığının sorunsuz çalıştığını gösterir",
    "Hava yastığı sisteminde arıza var; kazada açılmayabilir, servis gerekir",
    "Lambada sorun yok",
    "Yakıt az"
@@ -13466,7 +13466,7 @@
   "q": "Emniyet kemerinin çarpma anındaki görevi nedir?",
   "options": [
    "Yolcuyu koltuğa sabitleyerek araç içi çarpmayı ve araçtan fırlamayı önlemek",
-   "Sadece konfor",
+   "Sadece konfor sağlar, çarpma anında koruyucu bir görevi yoktur",
    "Görünüm",
    "Hiçbiri"
   ],
@@ -13505,7 +13505,7 @@
   "topic": "Güvenlik Sistemleri",
   "q": "Aktif gergili emniyet kemeri (kemer ön gergisi) çarpma anında ne yapar?",
   "options": [
-   "Kemeri gevşetir",
+   "Kemeri gevşetir ve çarpma anında vücudun rahatça hareket etmesini sağlar",
    "Kemeri anında gererek vücudu koltuğa çeker ve ileri savrulmayı azaltır",
    "Airbagı şişirir",
    "Camı açar"
@@ -13525,7 +13525,7 @@
   "topic": "Güvenlik Sistemleri",
   "q": "Kör nokta uyarı sistemi (BSW) ne işe yarar?",
   "options": [
-   "Park eder",
+   "Aracı otomatik park eder ve dar alanlarda direksiyon hareketini yönetir",
    "Hız sabitler",
    "Şerit değiştirirken kör noktadaki aracı sensörle algılayıp sürücüyü uyarır",
    "Far ayarlar"
@@ -13566,7 +13566,7 @@
   "q": "Adaptif hız sabitleyici (ACC) normal cruise control'den nasıl ayrılır?",
   "options": [
    "Öndeki araçla mesafeyi radarla koruyarak hızı otomatik ayarlar",
-   "Ayrılmaz",
+   "Ayrılmaz, ikisi de aynı şekilde yalnızca hızı sabit tutar ve mesafeyi ölçmez",
    "Sadece sesli uyarır",
    "Sadece şehir içinde çalışır"
   ],
@@ -13585,7 +13585,7 @@
   "topic": "Güvenlik Sistemleri",
   "q": "Acil fren destek sistemi (AEB) ne yapar?",
   "options": [
-   "Hiçbir şey",
+   "Hiçbir şey yapmaz, yalnızca yakıt tüketimini ekranda gösterir ve sürücüyü bilgilendirir",
    "Çarpışma riski algıladığında sürücüyü uyarır, gerekirse otomatik fren yapar",
    "Gazı artırır",
    "Korna çalar"
@@ -13605,7 +13605,7 @@
   "topic": "Direksiyon ve Süspansiyon",
   "q": "Direksiyonun sertleşmesinin (zor dönmesinin) olası nedeni nedir?",
   "options": [
-   "Yeni lastik",
+   "Yeni lastik takılması ve doğru lastik basıncı nedeniyle direksiyon sertleşir",
    "Fazla benzin",
    "Direksiyon hidrolik yağı eksikliği/kaçağı veya direksiyon pompası arızası",
    "Temiz cam"
@@ -13625,7 +13625,7 @@
   "topic": "Direksiyon ve Süspansiyon",
   "q": "Direksiyon hidrolik yağının görevi nedir?",
   "options": [
-   "Motoru yağlamak",
+   "Motor parçalarını yağlayıp fren sisteminin etkisini artırmak",
    "Cam temizlemek",
    "Fren yapmak",
    "Direksiyonun hafif ve kolay çevrilmesini sağlamak"
@@ -13646,7 +13646,7 @@
   "q": "Süspansiyon sisteminin görevi nedir?",
   "options": [
    "Yol darbelerini emerek yol tutuş ve konforu sağlamak",
-   "Hızı artırmak",
+   "Hızı artırmak ve motorun çekiş gücünü doğrudan tekerlere iletmek",
    "Yakıtı temizlemek",
    "Motoru soğutmak"
   ],
@@ -13665,7 +13665,7 @@
   "topic": "Direksiyon ve Süspansiyon",
   "q": "Amortisörlerin bozulmasının belirtisi nedir?",
   "options": [
-   "Hiçbir belirti",
+   "Hiçbir belirti vermez, amortisör bozulsa da yol tutuş aynı kalır",
    "Araçta salınım/zıplama, virajda yatma artışı ve düzensiz lastik aşınması",
    "Farların kararması",
    "Motorun susması"
@@ -13685,7 +13685,7 @@
   "topic": "Direksiyon ve Süspansiyon",
   "q": "Rot balans ayarı bozuk aracın belirtisi nedir?",
   "options": [
-   "Hiçbir şey",
+   "Hiçbir şey olmaz, rot balans bozulsa da araç düz gider ve lastikler eşit aşınır",
    "Frenin güçlenmesi",
    "Direksiyonun titremesi, aracın bir yana çekmesi, lastiklerin düzensiz aşınması",
    "Motorun sessizleşmesi"
@@ -13705,7 +13705,7 @@
   "topic": "Aydınlatma ve Farlar",
   "q": "Far ayarının (far yükseklik ayarı) bozuk olmasının sonucu nedir?",
   "options": [
-   "Hiçbir şey",
+   "Hiçbir şey olmaz, far ayarı yalnızca aracın görünümünü etkiler ve sürüşü değiştirmez",
    "Lastik aşınması",
    "Yakıt artışı",
    "Karşıdan gelenleri kamaştırmak veya yolu yetersiz aydınlatmak"
@@ -13726,7 +13726,7 @@
   "q": "Gündüz farı (gündüz sürüş farı - DRL) ne işe yarar?",
   "options": [
    "Aracın gündüz de diğer yol kullanıcıları tarafından fark edilmesini sağlamak",
-   "Yolu aydınlatmak",
+   "Gece yolu aydınlatmak ve karşıdan gelen sürücüyü uyarmak için",
    "Gece aydınlatmak",
    "Süs"
   ],
@@ -13745,7 +13745,7 @@
   "topic": "Aydınlatma ve Farlar",
   "q": "Fren (stop) lambalarının arızalı olmasının riski nedir?",
   "options": [
-   "Hiçbir risk",
+   "Hiçbir risk yoktur, arkadaki sürücü yavaşlamayı zaten sezer",
    "Arkadaki sürücünün fren yapıldığını fark edememesi ve arkadan çarpma riski",
    "Yakıt artışı",
    "Motor ısınması"
@@ -13765,7 +13765,7 @@
   "topic": "Aydınlatma ve Farlar",
   "q": "Sinyal lambasının hızlı yanıp sönmesi genelde neyi gösterir?",
   "options": [
-   "Her şey normal",
+   "Her şey normaldir, sinyal hızlı yanıp sönerek yön değiştirildiğini vurgular",
    "Akünün dolduğunu",
    "O taraftaki sinyal ampulünün arızalı/patlamış olduğunu",
    "Yağın azaldığını"
@@ -13805,7 +13805,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Egzozdan siyah duman gelmesi neyi gösterir?",
   "options": [
-   "Yağ yakma",
+   "Yağ yakma ve segman aşınması; mavi renkte duman çıkar",
    "Zengin karışım (fazla yakıt/az hava); filtre veya enjeksiyon sorunu",
    "Su yakma",
    "Normal çalışma"
@@ -13847,7 +13847,7 @@
   "options": [
    "Kontağı çalıştırmak",
    "Kokuyu önemsememek",
-   "Sigara ile aramak",
+   "Kaçağı çakmak veya sigara ile arayıp kokunun geldiği yeri tespit etmek",
    "Aracı durdurmak, kontağı kapatmak, ateş/kıvılcımdan uzak durmak ve havalandırıp servise götürmek"
   ],
   "answer": 3,
@@ -13885,7 +13885,7 @@
   "topic": "Motor ve Yakıt Sistemi",
   "q": "Elektrikli/hibrid araçlarda turuncu renkli kablolar neyi gösterir?",
   "options": [
-   "Sıradan kablolar",
+   "Sıradan düşük voltaj kabloları olup müdahale edilmesinde sakınca yoktur",
    "Yüksek voltaj hattı; dokunulmamalı ve müdahale edilmemeli",
    "Ses sistemi",
    "Far tesisatı"
@@ -13908,7 +13908,7 @@
    "Sadece benzin",
    "Sadece elektrik",
    "Benzinli motor ve elektrik motorunun birlikte/dönüşümlü çalışması; fren enerjisinin geri kazanılması",
-   "Sadece dizel"
+   "Yalnızca dizel motor ile çalışır ve elektrik motoru yalnızca klima sistemini besler"
   ],
   "answer": 2,
   "explanation": "Hibrid, içten yanmalı + elektrik motorunu birleştirir; frenleme enerjisini aküye geri kazandırır.",
@@ -13926,7 +13926,7 @@
   "q": "Motor yağı ve yağ filtresi genelde ne sıklıkla değiştirilir?",
   "options": [
    "Üreticinin belirlediği km/yıl periyodunda (genelde 10-15 bin km veya yılda bir)",
-   "Hiç",
+   "Hiç değiştirilmez, yalnızca eksilen kadar yağ tamamlanır",
    "5 yılda bir",
    "Sadece arızada"
   ],
@@ -13945,7 +13945,7 @@
   "topic": "Periyodik Bakım",
   "q": "Cam suyu, silecek lastikleri ve far ampullerinin kontrolü hangi bakım kapsamındadır?",
   "options": [
-   "Hiçbir bakımda",
+   "Hiçbir bakımda sürücü sorumluluğu yoktur, tüm kontroller yalnızca yetkili serviste yapılır",
    "Günlük/periyodik görsel kontroller ve basit bakım kapsamında sürücü tarafından yapılabilir",
    "Sadece büyük serviste",
    "Muayenede bakılmaz"
@@ -13965,7 +13965,7 @@
   "topic": "Periyodik Bakım",
   "q": "Fren balatalarının aşınma belirtisi nedir?",
   "options": [
-   "Hiçbir belirti",
+   "Hiçbir belirti vermez, balata bitene kadar fren sorunsuz çalışır",
    "Motor sesi",
    "Fren yaparken cızlama/ıslık sesi, fren mesafesinde uzama ve balata ikaz lambası",
    "Far kararması"
@@ -13985,7 +13985,7 @@
   "topic": "Periyodik Bakım",
   "q": "Triger kayışının kopmasının sonucu nedir?",
   "options": [
-   "Hiçbir şey",
+   "Hiçbir şey olmaz, motor çalışmaya yalnızca daha sessiz devam eder",
    "Sadece ses",
    "Yakıt tasarrufu",
    "Birçok motorda supap-piston çarpmasıyla ağır ve pahalı motor hasarı"
@@ -14007,7 +14007,7 @@
   "options": [
    "Zor çalışma, tekleme, güç kaybı ve artan yakıt tüketimi",
    "Hiçbir belirti",
-   "Fren tutması",
+   "Fren tutması, direksiyonun hafiflemesi ve lastiklerin düzensiz aşınması",
    "Direksiyon hafiflemesi"
   ],
   "answer": 0,
@@ -14025,7 +14025,7 @@
   "topic": "Periyodik Bakım",
   "q": "Yakıt tüketimini artıran faktörler hangisidir?",
   "options": [
-   "Doğru lastik basıncı",
+   "Doğru lastik basıncı, sakin sürüş ve düzenli yapılan periyodik bakım",
    "Düşük lastik basıncı, agresif sürüş, tıkalı filtreler ve gereksiz yük/rölanti",
    "Ekonomik sürüş",
    "Periyodik bakım"
@@ -14045,7 +14045,7 @@
   "topic": "Periyodik Bakım",
   "q": "Kışa girerken yapılması gereken hazırlıklar hangisidir?",
   "options": [
-   "Hiçbir şey",
+   "Hiçbir şey yapmaya gerek yoktur, araç kışa kendiliğinden uyum sağlar",
    "Sadece yıkamak",
    "Antifriz, akü, lastik (kış lastiği), silecek ve cam suyu donmaya karşı kontrol",
    "Sadece boyamak"
@@ -14065,7 +14065,7 @@
   "topic": "Periyodik Bakım",
   "q": "Yaz sıcağında uzun yola çıkarken kontrol edilmesi gerekenler hangisidir?",
   "options": [
-   "Sadece klima",
+   "Sadece klimanın soğutma gücü ve koltuk ısıtma sisteminin çalışması",
    "Sadece koltuk",
    "Sadece müzik sistemi",
    "Soğutma suyu, yağ seviyesi, lastik basıncı (sıcakta artar) ve klima"
@@ -14086,7 +14086,7 @@
   "q": "Araç muayenesinde genel olarak neler kontrol edilir?",
   "options": [
    "Frenler, farlar, lastikler, emisyon, plaka/ruhsat uyumu ve zorunlu ekipman",
-   "Sadece boya",
+   "Sadece aracın boyası, iç temizliği ve koltuk kılıflarının durumu",
    "Sadece iç temizlik",
    "Sadece koltuk kılıfı"
   ],
@@ -14125,7 +14125,7 @@
   "topic": "Periyodik Bakım",
   "q": "Klima gazının azalmasının belirtisi nedir?",
   "options": [
-   "Hiçbir belirti",
+   "Hiçbir belirti vermez, klima gazı eksilse de soğutma performansı değişmez",
    "Motorun ısınması",
    "Klimanın yeterince soğutmaması; gaz kaçağı olabilir, servis gerekir",
    "Frenin tutmaması"
@@ -14145,7 +14145,7 @@
   "topic": "Periyodik Bakım",
   "q": "Araçta anormal seslerin (uğultu, tıkırtı, gıcırtı) değerlendirmesi nedir?",
   "options": [
-   "Önemsenmez",
+   "Önemsenmez, anormal sesler araç eskidikçe doğal olarak ortaya çıkar",
    "Camlar kapatılır",
    "Sadece radyo açılır",
    "Olası bir arızanın erken belirtisidir; kaynağı bulunup giderilmelidir"
@@ -14166,7 +14166,7 @@
   "q": "Rotasyon (lastiklerin yer değiştirmesi) neden yapılır?",
   "options": [
    "Lastiklerin düzenli ve eşit aşınmasını sağlayarak ömrünü uzatmak",
-   "Süs",
+   "Süs amaçlıdır, lastik ömrüne ve aşınma düzenine etkisi bulunmaz",
    "Yakıt için",
    "Ses için"
   ],
