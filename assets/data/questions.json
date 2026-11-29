@@ -168,7 +168,7 @@
    "Levha ile belirtilen sınıra uyar",
    "Kanundaki genel sınıra uyar",
    "İkisinin ortalamasını alır",
-   "Dilediği hızı seçer"
+   "Kanundaki sınırı dikkate almadan istediği hızı seçer"
   ],
   "answer": 0,
   "explanation": "İşaret levhası ile belirlenen hız sınırı, o yol kesimi için geçerlidir ve genel sınırın yerine geçer.",
@@ -268,7 +268,7 @@
    "Araca iyice yaklaşmalıdır",
    "Takip mesafesini korumalıdır",
    "Korna çalarak uyarmalıdır",
-   "Uzun farları açmalıdır"
+   "Uzun farları sürekli açık tutup aracını sağa çekmelidir"
   ],
   "answer": 1,
   "explanation": "Geçiş kararı verilene kadar takip mesafesi korunur; bu mesafe ancak güvenli geçiş başlayınca kısalır.",
@@ -366,7 +366,7 @@
   "q": "İki yönlü yolda öndeki aracı geçerken hangi şerit kullanılır?",
   "options": [
    "Her zaman sağ şerit",
-   "Banket",
+   "Yolun sağındaki banket ve yaya yolu",
    "Karşı yöne ait sol şerit",
    "Bisiklet yolu"
   ],
@@ -387,7 +387,7 @@
   "options": [
    "Mümkün olduğunca yakından geçmelidir",
    "Korna çalıp hızla geçmelidir",
-   "Bankete çıkıp geçmelidir",
+   "Bankete çıkıp yakın mesafeden hızlıca geçmelidir",
    "Güvenli yan mesafe bırakarak geçmelidir"
   ],
   "answer": 3,
@@ -448,7 +448,7 @@
    "Sürücü karar verince",
    "Her zaman 500 metre sonra",
    "Geçme yasağı sonu levhasında veya bir sonraki kavşakta",
-   "Gece saatlerinde"
+   "Yalnızca gece saatlerinde ve görüşün iyi olduğu bölgelerde"
   ],
   "answer": 2,
   "explanation": "Geçme yasağı, yasağın bittiğini gösteren levha veya kavşakla son bulur.",
@@ -466,7 +466,7 @@
   "q": "Geçme sırasında karşı yönden araç gelirse sürücü ne yapmalıdır?",
   "options": [
    "Geçişi hızla tamamlamalıdır",
-   "Bankete çıkmalıdır",
+   "Bankete çıkıp geçişi hızla tamamlamaya çalışmalıdır",
    "Karşıdaki araca selektör yapmalıdır",
    "Geçişten vazgeçip kendi şeridine dönmelidir"
   ],
@@ -487,7 +487,7 @@
   "options": [
    "Aynalardan ve kör noktalardan kontrol edip sinyal vermek",
    "Gaza yüklenmek",
-   "Korna çalmak",
+   "Korna çalıp hızla şeride girmek ve gaza basmak",
    "Farları kapatmak"
   ],
   "answer": 0,
@@ -525,7 +525,7 @@
   "topic": "Kavşak Kuralları",
   "q": "Ana yol - tali yol kavşağında, tali yoldan gelen sürücü ne yapmalıdır?",
   "options": [
-   "Durmadan geçebilir",
+   "Ana yola durmadan girip hızını korumalıdır",
    "Korna çalıp geçmelidir",
    "Ana yoldaki araçlara yol vermelidir",
    "Hızını artırıp geçmelidir"
@@ -547,7 +547,7 @@
   "options": [
    "Sola sinyal verip girmelidir",
    "Hızla girip öne geçmelidir",
-   "Kavşak içinde durmalıdır",
+   "Kavşağa girdikten sonra içeride durup beklemelidir",
    "Kavşak içindeki araçlara yol vermelidir"
   ],
   "answer": 3,
@@ -566,7 +566,7 @@
   "q": "Kavşakta sola dönecek sürücü ne yapmalıdır?",
   "options": [
    "Karşıdan gelen araçlara yol vermelidir",
-   "Durmadan dönebilir",
+   "Karşıdan gelenlere bakmadan durmadan dönebilir",
    "Sağ şeritten dönmelidir",
    "Kavşağın ortasında bekleyemez"
   ],
@@ -587,7 +587,7 @@
   "options": [
    "Sol şeride geçmelidir",
    "Sağ şeride veya sağa yanaşıp sinyal vermelidir",
-   "Hızını artırmalıdır",
+   "Hızını artırıp sol şeritten sağa dönmelidir",
    "Dörtlüleri yakmalıdır"
   ],
   "answer": 1,
@@ -627,7 +627,7 @@
   "options": [
    "Kavşağa girip beklemelidir",
    "Korna çalarak yol açtırmalıdır",
-   "Banketi kullanmalıdır",
+   "Banketi kullanıp kavşağın içinde beklemelidir",
    "Kavşağa girmemeli, kavşak öncesinde beklemelidir"
   ],
   "answer": 3,
@@ -667,7 +667,7 @@
   "options": [
    "Polis aracı",
    "Cankurtaran (ambulans)",
-   "İtfaiye",
+   "İtfaiye ve polis aracı birlikte",
    "Zırhlı para aracı"
   ],
   "answer": 1,
@@ -705,7 +705,7 @@
   "topic": "Geçiş Üstünlüğü",
   "q": "Görev halinde olmayan bir itfaiye aracı hangi kurallara tabidir?",
   "options": [
-   "Her zaman geçiş üstünlüğü vardır",
+   "Her zaman, ikaz lambası olmasa da geçiş üstünlüğü vardır",
    "Kırmızı ışıkta durmak zorunda değildir",
    "Hız sınırına uymak zorunda değildir",
    "Diğer araçlarla aynı trafik kurallarına tabidir"
@@ -747,7 +747,7 @@
   "options": [
    "Korna çalarak uyarmalıdır",
    "Yavaşlayıp gerekirse durarak yol vermelidir",
-   "Normal hızla geçmelidir",
+   "Normal hızla yanından geçip korna ile uyarmalıdır",
    "Yayanın çekilmesini beklemelidir"
   ],
   "answer": 1,
@@ -765,7 +765,7 @@
   "topic": "Geçiş Üstünlüğü",
   "q": "Okul taşıtı durup 'DUR' işaretini açmışsa arkadan gelen sürücü ne yapmalıdır?",
   "options": [
-   "Hızını düşürüp geçmelidir",
+   "Hızını düşürüp dikkatle yanından geçmelidir, durmak gerekmez",
    "Korna çalıp yol istemelidir",
    "Durmalı ve öğrencilerin güvenliğini sağlamalıdır",
    "Karşı şeritten geçmelidir"
@@ -807,7 +807,7 @@
   "options": [
    "Kavşağın boş olduğundan eminse geçebilir",
    "Her durumda geçebilir",
-   "Durmalıdır",
+   "Durup yayaların geçmesini beklemeli, ardından devam etmelidir",
    "Sadece sağa dönebilir"
   ],
   "answer": 0,
@@ -828,7 +828,7 @@
    "Her zaman geçmelidir",
    "Durabilecek mesafedeyse durmalıdır",
    "Hızını artırmalıdır",
-   "Geri gitmelidir"
+   "Geri gidip kavşağa kırmızı yanana kadar girmemelidir"
   ],
   "answer": 1,
   "explanation": "Sarı ışık kırmızıya geçiş uyarısıdır; güvenli durulabilecekse durulur, durmak güvenli değilse dikkatle geçilir.",
@@ -866,7 +866,7 @@
   "q": "Yanıp sönen kırmızı ışık ne anlama gelir?",
   "options": [
    "Sadece toplu taşıma geçebilir",
-   "Serbestçe geçilir",
+   "Normal yeşil ışık gibi serbestçe ve hızla geçilir",
    "Yol kapalıdır, geri dönülür",
    "Dur tabelası gibi durulur, yol açıksa geçilir"
   ],
@@ -907,7 +907,7 @@
   "options": [
    "Işıklı işarete",
    "Trafik görevlisinin işaretine",
-   "Levhalara",
+   "Yoldaki levhalara ve yer işaretlerine uyulur",
    "Sürücü kendi karar verir"
   ],
   "answer": 1,
@@ -968,7 +968,7 @@
    "Ayna ve kör nokta kontrolü yapıp sinyal vermelidir",
    "Hızını artırmalıdır",
    "Korna çalmalıdır",
-   "Fren yapmalıdır"
+   "Hızla fren yapıp şerit değişimine hemen başlamalıdır"
   ],
   "answer": 0,
   "explanation": "Şerit değişiminde önce aynalar ve kör nokta kontrol edilir, sinyal verilir, güvenliyse geçilir.",
@@ -985,7 +985,7 @@
   "topic": "Şerit Kullanımı",
   "q": "Otoyolda sürekli sol şeritte gitmek doğru mudur?",
   "options": [
-   "Evet, hızlıysa sorun yok",
+   "Evet, hızlı gidiyorsa sorun yoktur ve sürekli sol şerit kullanılabilir",
    "Hayır, sol şerit geçme dışında boş bırakılmalıdır",
    "Evet, kamyonlar için serbesttir",
    "Hayır, sol şerit sadece kamyonlar içindir"
@@ -1048,7 +1048,7 @@
    "Şerit değiştirilebilir ve geçme yapılabilir",
    "Geçme yasaktır",
    "Park edilebilir",
-   "Yol sonu"
+   "Yolun sona erdiğini ve geçme yasağı olduğunu"
   ],
   "answer": 0,
   "explanation": "Kesikli çizgi, kurallara uygun şekilde şerit değiştirilebileceğini ve geçme yapılabileceğini gösterir.",
@@ -1065,7 +1065,7 @@
   "topic": "Yol Çizgileri",
   "q": "Sürekli (devamlı) şerit çizgisi ne anlama gelir?",
   "options": [
-   "Geçilebilir",
+   "Güvenliyse üzerinden geçilebilir ve şerit değiştirilebilir",
    "Geçilemez, üzerinden geçmek yasaktır",
    "Sadece gece geçilebilir",
    "Sadece kamyonlar geçemez"
@@ -1085,7 +1085,7 @@
   "topic": "Yol Çizgileri",
   "q": "Yan yana çizilmiş çift sürekli çizgi ne anlama gelir?",
   "options": [
-   "Geçme serbesttir",
+   "Geçme serbesttir, her iki yönde de şerit değiştirilebilir",
    "Sadece bir yön geçemez",
    "Her iki yön için de çizgi üzerinden geçmek yasaktır",
    "Park yasağı vardır"
@@ -1106,7 +1106,7 @@
   "q": "Yavaşlama uyarı çizgileri (taralı alanlar) sürücüye ne bildirir?",
   "options": [
    "Hızlanması gerektiğini",
-   "Park edebileceğini",
+   "Alanda kısa süreli park edebileceğini ve hızını artırabileceğini",
    "Durması gerektiğini",
    "Hızını azaltması gerektiğini"
   ],
@@ -1126,7 +1126,7 @@
   "q": "Üçgen (eşkenar) şeklindeki trafik levhaları genel olarak neyi bildirir?",
   "options": [
    "Tehlike uyarısı",
-   "Bilgi",
+   "Bilgi ve yön gösterme, kesin zorunluluk",
    "Yasaklama",
    "Otopark"
   ],
@@ -1148,7 +1148,7 @@
    "Tehlike uyarısı",
    "Yasaklama ve sınırlama",
    "Bilgi",
-   "Yön"
+   "Yön gösterme ve tali yol bildirimi"
   ],
   "answer": 1,
   "explanation": "Kırmızı halkalı daire levhalar yasaklama ve sınırlama bildirir (hız sınırı, geçme yasağı, giriş yasağı gibi).",
@@ -1208,7 +1208,7 @@
    "Yol yapım, bakım ve onarım çalışması",
    "Otoyol çıkışı",
    "Turistik bölge",
-   "Askeri bölge"
+   "Askeri bölge ve özel geçiş izni gerektiren alan"
   ],
   "answer": 0,
   "explanation": "Turuncu levhalar yol yapım ve bakım çalışmaları ile ilgili geçici uyarılardır.",
@@ -1227,7 +1227,7 @@
   "options": [
    "Hızını artırmasını",
    "Hızını azaltıp ani fren ve manevradan kaçınmasını",
-   "Durmasını",
+   "Ani fren yapıp aracı hemen durdurmasını ve beklemesini",
    "Sadece gündüz dikkat etmesini"
   ],
   "answer": 1,
@@ -1245,7 +1245,7 @@
   "topic": "Trafik İşaret Levhaları",
   "q": "'Dur' levhasında sürücü ne yapmalıdır?",
   "options": [
-   "Yavaşlayıp geçmelidir",
+   "Yavaşlayıp yol boşsa durmadan geçmeli, ardından hızlanmalıdır",
    "Sadece yaya varsa durmalıdır",
    "Tam olarak durmalı, yolu kontrol edip öyle devam etmelidir",
    "Korna çalıp geçmelidir"
@@ -1265,7 +1265,7 @@
   "topic": "Trafik İşaret Levhaları",
   "q": "'Yol ver' levhasında sürücü ne yapmalıdır?",
   "options": [
-   "Mutlaka durmalıdır",
+   "Yol boş olsa bile mutlaka tam olarak durmalı, sonra geçmelidir",
    "Sadece gece uymalıdır",
    "Hızını artırmalıdır",
    "Diğer araçlara yol vermeli, gerekirse durmalıdır"
@@ -1288,7 +1288,7 @@
    "Levhanın olduğu yönden giriş yasak",
    "Her iki yönden giriş yasak",
    "Sadece kamyon giremez",
-   "Sadece gece girilemez"
+   "Yalnızca gece saatlerinde girişin yasak olduğu yol"
   ],
   "answer": 0,
   "explanation": "Bu levha, bulunduğu yönden yola girişin tüm araçlara yasak olduğunu bildirir.",
@@ -1308,7 +1308,7 @@
    "Sadece yayalar girebilir",
    "Her iki yönden tüm taşıt trafiğine kapalıdır",
    "Sadece kamyonlar giremez",
-   "Tek yönlüdür"
+   "Yalnızca tek yönlü ve ticari olmayan trafiğe açıktır"
   ],
   "answer": 1,
   "explanation": "Bu levha yolun iki yönden de tüm taşıtlara kapalı olduğunu bildirir.",
@@ -1446,7 +1446,7 @@
   "q": "Engelli park yerine engelli kartı olmayan bir araç park ederse ne olur?",
   "options": [
    "Trafik cezası uygulanır ve araç çekilebilir",
-   "Bir şey olmaz",
+   "Bir şey olmaz, kısa süreli park edilebilir ve uyarılmaz",
    "Sadece uyarılır",
    "Aracın muayenesi iptal olur"
   ],
@@ -1608,7 +1608,7 @@
    "Süresiz geri alma (psikoteknik değerlendirme sonrası)",
    "4 ay geri alma",
    "Sadece para cezası",
-   "Sadece uyarı"
+   "Sadece yazılı uyarı yapılır ve belge iade edilir"
   ],
   "answer": 0,
   "explanation": "Üçüncü kez doldurmada belge süresiz geri alınır; sürücü psikoteknik değerlendirmeye tabi tutulur.",
@@ -1666,7 +1666,7 @@
   "q": "Emniyet kemeri takmamanın sonuçlarından biri nedir?",
   "options": [
    "Sadece uyarı yazılır",
-   "Araç bağlanır",
+   "Araç bağlanır ve sürücünün belgesi iptal edilir",
    "Ehliyet geri alınır",
    "Para cezası ve ceza puanı uygulanır"
   ],
@@ -1687,7 +1687,7 @@
   "options": [
    "Dikkati dağıtıp tepki süresini uzattığı için",
    "Şebekeyi meşgul ettiği için",
-   "Telefonu bozduğu için",
+   "Aracın elektronik sistemlerini bozup yakıtı artırdığı için",
    "Sadece gürültü yaptığı için"
   ],
   "answer": 0,
@@ -1767,7 +1767,7 @@
   "options": [
    "Otomobil ve kamyonet",
    "Otobüs",
-   "Tır",
+   "Tır ve çekici, yük taşıma amaçlı",
    "Motosiklet (A)"
   ],
   "answer": 0,
@@ -1785,7 +1785,7 @@
   "topic": "Belgeler ve Ehliyet Sınıfları",
   "q": "B sınıfı ehliyetle hangi römork çekilebilir?",
   "options": [
-   "Her türlü römork",
+   "Ağırlığına bakılmaksızın her türlü römork çekilebilir",
    "Azami yüklü ağırlığı 750 kg'ı geçmeyen römork",
    "Römork çekilemez",
    "Sadece tekne römorku"
@@ -1805,7 +1805,7 @@
   "topic": "Belgeler ve Ehliyet Sınıfları",
   "q": "Sürücü belgesi olmadan trafiğe çıkan sürücüye ne uygulanır?",
   "options": [
-   "Sadece uyarı",
+   "Sadece sözlü uyarı yapılır ve araç bağlanmaz",
    "Araç hemen satılır",
    "İdari para cezası uygulanır",
    "Bir şey yapılmaz"
@@ -1847,7 +1847,7 @@
   "options": [
    "İlk üç yaş sonunda, sonrasında her iki yılda bir",
    "İlk yıl sonunda",
-   "Her yıl",
+   "Her yıl düzenli olarak ve ilk yıl sonunda muayene yapılır",
    "Beş yılda bir"
   ],
   "answer": 0,
@@ -1867,7 +1867,7 @@
   "options": [
    "Ön koltukta emniyet kemeriyle",
    "Çocuk bağlama (koltuk) sisteminde",
-   "Yetişkin kucağında",
+   "Yetişkinin kucağında ve emniyet kemeriyle birlikte",
    "Arka koltukta kemersiz"
   ],
   "answer": 1,
@@ -1888,7 +1888,7 @@
    "Yavaşlayıp dikkatle geçmelidir",
    "Korna çalarak yolu açmalıdır",
    "Durup öğrencilerin geçişini beklemelidir",
-   "Hızını sabit tutmalıdır"
+   "Hızını sabit tutup korna ile öğrencileri uyarmalıdır"
   ],
   "answer": 2,
   "explanation": "Okul geçitlerinde öğrencilere yol verilir, gerekirse durulur.",
@@ -1907,7 +1907,7 @@
   "options": [
    "Farları kapatmalıdır",
    "Korna çalıp geçmelidir",
-   "Hızını artırmalıdır",
+   "Hızını artırıp yayanın geçmesini beklemeden geçmelidir",
    "Hızını azaltmalı, yaya varsa durmalıdır"
   ],
   "answer": 3,
@@ -1926,7 +1926,7 @@
   "q": "Gereksiz yere korna çalmak özellikle nerelerde yasaktır?",
   "options": [
    "Hastane, okul ve yerleşim yeri çevrelerinde",
-   "Otoyolda",
+   "Otoyolda ve şehirler arası yollarda her zaman",
    "Köy yollarında",
    "Dağ yollarında"
   ],
@@ -1947,7 +1947,7 @@
   "options": [
    "Sadece görüntü kirliliği",
    "Çevre kirliliği ve trafik güvenliğinin bozulması",
-   "Hiçbir sonucu yoktur",
+   "Hiçbir sonucu yoktur, çöp doğada kendiliğinden yok olur",
    "Sadece belediyeyi ilgilendirir"
   ],
   "answer": 1,
@@ -1985,7 +1985,7 @@
   "topic": "Özel Durumlar",
   "q": "Demiryolu (hemzemin) geçidinde bariyer inmeye başlamışsa sürücü ne yapmalıdır?",
   "options": [
-   "Hızla geçmelidir",
+   "Hızla geçerek bariyerin inmesinden önce geçidi tamamlamalıdır",
    "Korna çalıp geçmelidir",
    "Bariyerin altından geçmelidir",
    "Durmalı ve geçidin açılmasını beklemelidir"
@@ -2027,7 +2027,7 @@
   "options": [
    "Yakın (kısa) farlar yakılır",
    "Durulur veya geri geri gidilir",
-   "Şerit takip edilir",
+   "Şerit takip edilir ve ışıkların açık tutulması gerekir",
    "Hız sınırına uyulur"
   ],
   "answer": 1,
@@ -2048,7 +2048,7 @@
    "Sadece uzun farlar",
    "Sadece park lambaları",
    "Sis farları ve kısa (yakın) farlar",
-   "Far yakılmaz"
+   "Far yakılmaz, çünkü sis ışığı yansıtarak görüşü azaltır"
   ],
   "answer": 2,
   "explanation": "Sisli havada sis farları ile kısa farlar kullanılır; uzun far sis içinde yansıyıp görüşü daha da azaltır.",
@@ -2067,7 +2067,7 @@
   "options": [
    "Karşıdaki araç geçtikten sonra",
    "Sadece şehir içinde",
-   "Hiçbir zaman",
+   "Hiçbir zaman, uzun farlar karşılaşmalarda da açık kalır",
    "Karşıdan gelen araçla karşılaşıldığında"
   ],
   "answer": 3,
@@ -2167,7 +2167,7 @@
   "options": [
    "Motorlu bisiklet (mopet), bisiklet, yaya ve motorsuz taşıtlar",
    "Otomobiller",
-   "Kamyonlar",
+   "Kamyonlar, otobüsler ve hız sınırını aşmayan tüm motorlu taşıtlar",
    "Otobüsler"
   ],
   "answer": 0,
@@ -2248,7 +2248,7 @@
    "Geniş ve güvenli yer seçip diğer araçlara yol vermelidir",
    "Kavşak ortasında durup dönmelidir",
    "Yaya geçidinde dönmelidir",
-   "Tepe üstünde dönmelidir"
+   "Tepe üstünde veya viraj çıkışında hızlıca dönmelidir ve korna çalmalıdır"
   ],
   "answer": 0,
   "explanation": "Dönüş, görüşün açık ve trafiğin güvenli olduğu yerde, diğer araç ve yayalar engellenmeden yapılır.",
@@ -2267,7 +2267,7 @@
   "options": [
    "Evet, kısa mesafe olabilir",
    "Hayır, yük üzerinde yolcu taşınamaz",
-   "Evet, tutunursa",
+   "Evet, yüke sıkıca tutunuyorsa ve hız düşük tutuluyorsa taşınabilir",
    "Evet, gece olabilir"
   ],
   "answer": 1,
@@ -2286,7 +2286,7 @@
   "q": "Yükün karayoluna dökülmesini veya düşmesini önlemek için ne yapılmalıdır?",
   "options": [
    "Sadece dörtlü yakılmalıdır",
-   "Hız artırılmalıdır",
+   "Hız artırılmalı ve yük yola düşse de durulmadan devam edilmelidir",
    "Yük uygun şekilde bağlanmalı ve örtülmelidir",
    "Yükün üzerine biri oturtulmalıdır"
   ],
@@ -2305,7 +2305,7 @@
   "topic": "Yük ve Taşıma",
   "q": "Gabari dışı (aşırı geniş/uzun/ağır) yük taşımak için ne gereklidir?",
   "options": [
-   "Hiçbir şey",
+   "Hiçbir şey gerekmez, yalnızca arkasına kırmızı bayrak asılması yeterlidir",
    "Sadece büyük araç",
    "Sadece reflektör",
    "İlgili kurumlardan özel izin belgesi"
@@ -2328,7 +2328,7 @@
    "Üçgen reflektör",
    "Çekme halatı",
    "Yedek akü",
-   "Çadır"
+   "Çadır ve kamp ocağı, sefer görevi için"
   ],
   "answer": 0,
   "explanation": "Üçgen reflektör, ilk yardım çantası ve yangın söndürme cihazı otomobillerde zorunlu ekipmanlardandır.",
@@ -2386,7 +2386,7 @@
   "q": "Kış lastiği zorunluluğu öncelikle hangi araçları kapsar?",
   "options": [
    "Sadece hususi otomobiller",
-   "Sadece traktörler",
+   "Sadece traktörler ve iş makineleri, yalnızca kış aylarında",
    "Sadece motosikletler",
    "Şehirlerarası yük ve yolcu taşıyan ticari araçlar"
   ],
@@ -2406,7 +2406,7 @@
   "q": "Motor çalıştırılmadan önce yapılması gereken ilk kontrol nedir?",
   "options": [
    "Vitesin boşta ve el freninin çekili olup olmadığı",
-   "Farların açık olup olmadığı",
+   "Farların ve silecek sisteminin açık olup olmadığı, ardından radyo ayarı",
    "Klimanın kapalı olup olmadığı",
    "Radyonun kapalı olup olmadığı"
   ],
@@ -2427,7 +2427,7 @@
   "options": [
    "Sadece ayna ayarı",
    "Koltuk, baş desteği, aynalar ve emniyet kemeri",
-   "Sadece kemer",
+   "Yalnızca koltuk konumu ve kemer; aynalar sürüş esnasında ayarlanır",
    "Sadece koltuk"
   ],
   "answer": 1,
@@ -2446,7 +2446,7 @@
   "q": "Baş desteğinin (başlığın) doğru konumu nedir?",
   "options": [
    "Boyun hizasında",
-   "Omuz hizasında",
+   "Omuz hizasında, boynun alt kısmını destekleyecek biçimde",
    "Başın üst arka kısmı hizasında",
    "Hiç önemli değil"
   ],
@@ -2886,7 +2886,7 @@
   "q": "Özel otomobillerde araç muayene periyodu nasıldır?",
   "options": [
    "İlk 3 yaş sonu ve sonrasında 2 yılda bir",
-   "Her yıl",
+   "Her yıl düzenli olarak, ilk yıl sonundan itibaren",
    "5 yılda bir",
    "Sadece satışta"
   ],
@@ -2908,7 +2908,7 @@
    "Kendi aracımın hasarını",
    "Karşı tarafa verilen zararları",
    "Sürücünün sağlık giderlerini",
-   "Aracın çalınmasını"
+   "Aracın çalınmasını ve sürücünün kendi yaralanmasını"
   ],
   "answer": 1,
   "explanation": "Trafik sigortası karşı tarafa verilen maddi/bedensel zararları limitleri dahilinde karşılar.",
@@ -2925,7 +2925,7 @@
   "topic": "Belgeler ve Ehliyet Sınıfları",
   "q": "Sürücü belgesiz araç kullanmanın yaptırımı nedir?",
   "options": [
-   "Uyarı",
+   "Yalnızca sözlü uyarı yapılır ve araç trafikten men edilmez",
    "Sadece puan",
    "İdari para cezası ve aracın trafikten men edilebilmesi",
    "Yaptırım yok"
@@ -3046,7 +3046,7 @@
   "q": "Alkol testini reddeden sürücüye ne uygulanır?",
   "options": [
    "En ağır alkol cezası ve belgeye 2 yıl el koyma",
-   "Uyarı",
+   "Yalnızca uyarı yapılır ve test sonrası araç serbest bırakılır",
    "Hiçbir şey",
    "Sadece puan"
   ],
@@ -3068,7 +3068,7 @@
    "Öne geçmeye çalışmak",
    "Güvenli şekilde yol vermek",
    "Aynı hızla devam",
-   "Korna çalmak"
+   "Korna çalıp hızını artırarak yoldan uzaklaşmak ve ışık yakmak"
   ],
   "answer": 1,
   "explanation": "Görevli araçlara yol vermek zorunludur.",
@@ -3106,7 +3106,7 @@
   "q": "Dönel kavşakta geçiş üstünlüğü kimdedir?",
   "options": [
    "Kavşağa girende",
-   "Korna çalanda",
+   "Önce korna çalan ve kavşağa hızlı giren araçta",
    "Sağdan gelende",
    "Kavşak içinde dönende"
   ],
@@ -3145,7 +3145,7 @@
   "topic": "Geçiş Üstünlüğü",
   "q": "Sola dönen sürücü kime yol verir?",
   "options": [
-   "Kimseye",
+   "Kimseye yol vermez, çünkü dönüş sırası ona aittir",
    "Karşıdan düz gelen araçlara ve yayalara",
    "Sadece arkadan gelenlere",
    "Sadece bisikletlilere"
@@ -3266,7 +3266,7 @@
   "q": "Park etmenin serbest olduğu yer hangisidir?",
   "options": [
    "Yasak levhası olmayan, görüşü engellemeyen uygun yol kenarı",
-   "Tünel içi",
+   "Tünel içi veya köprü üzerinde, hızlıca yanaşılan yer",
    "Köprü üzeri",
    "Yaya kaldırımı"
   ],
@@ -3285,7 +3285,7 @@
   "topic": "Trafik İşaret Levhaları",
   "q": "Kırmızı üçgen işaretler ne bildirir?",
   "options": [
-   "Yasakları",
+   "Yalnızca yasakları ve hız sınırlamalarını bildirir",
    "İlerideki tehlikeyi ve dikkat gerektiğini",
    "Zorunlu yönü",
    "Park alanını"
@@ -3306,7 +3306,7 @@
   "q": "Kırmızı çemberli yuvarlak levhalar ne bildirir?",
   "options": [
    "Tehlike uyarısı",
-   "Bilgi",
+   "Bilgi ve yönlendirme, kesin yasaklar içermez",
    "Yasak ve kısıtlamalar",
    "Zorunluluk"
   ],
@@ -3325,7 +3325,7 @@
   "topic": "Trafik İşaret Levhaları",
   "q": "Mavi yuvarlak levhalar ne bildirir?",
   "options": [
-   "Yasak",
+   "Yasak ve kısıtlama, sürücüler için",
    "Tehlike",
    "Park yasağı",
    "Zorunluluk/emir"
@@ -3346,7 +3346,7 @@
   "q": "'Dur' (STOP) levhasında sürücü ne yapar?",
   "options": [
    "Tam durup yolu kontrol ettikten sonra geçer",
-   "Yavaşlayıp geçer",
+   "Yavaşlayıp yol boşsa durmadan geçer ve hızlanır",
    "Korna çalıp geçer",
    "Yaya varsa durur"
   ],
@@ -3368,7 +3368,7 @@
    "Mutlaka tam durur",
    "Kavşaktaki araçlara yol verir, gerekirse durur",
    "Hızlanır",
-   "Sollar"
+   "Sağa yanaşıp sollar, öncelik kendisinde kabul edilir"
   ],
   "answer": 1,
   "explanation": "Yol ver levhasında ana yoldakilere yol verilir; gerekirse durulur.",
@@ -3386,7 +3386,7 @@
   "q": "Kesikli eksen çizgisi ne anlama gelir?",
   "options": [
    "Sollama kesin yasak",
-   "Park serbest",
+   "Her koşulda park serbesttir ve yol sonlanır",
    "Kurallara uygun şerit değişimi ve sollama yapılabilir",
    "Duraklama yasak"
   ],
@@ -3407,7 +3407,7 @@
   "options": [
    "Şerit değiştirilebilir",
    "Sadece gece geçerli",
-   "Hız serbest",
+   "Hız serbest, geçiş serbest ve kurallar kaldırılmıştır",
    "Çizgi aşılamaz, öndeki araç geçilemez"
   ],
   "answer": 3,
@@ -3428,7 +3428,7 @@
    "Kendi tarafındaki çizgiye uyar",
    "İki taraf da geçebilir",
    "Sadece sürekliye bakar",
-   "Sadece kesikliye bakar"
+   "Her iki çizgiyi de aynı şekilde sayarak sadece kesikliye bakar"
   ],
   "answer": 0,
   "explanation": "Çift çizgide sürücü kendi şeridindeki çizgiye tabidir; kesikli taraf geçebilir, sürekli taraf geçemez.",
@@ -3447,7 +3447,7 @@
   "options": [
    "Hızlanıp geçmek",
    "Durabiliyorsa durmak, duramıyorsa dikkatle geçmek",
-   "Geri gitmek",
+   "Geri giderek kavşağa girmeden yeşili beklemek",
    "Beklemeden geçmek"
   ],
   "answer": 1,
@@ -3466,7 +3466,7 @@
   "q": "Yeşil ışıkta kavşağa girerken neye dikkat edilir?",
   "options": [
    "Hiçbir şeye; tam yetki vardır",
-   "Korna çalmaya",
+   "Korna çalmaya ve geçiş hızını artırmaya",
    "Kavşağın boş ve geçişin güvenli olduğuna",
    "Hızı artırmaya"
   ],
@@ -3485,7 +3485,7 @@
   "topic": "Işıklı İşaretler",
   "q": "Türkiye'de kırmızı ışıkta sağa dönüş kuralı nedir?",
   "options": [
-   "Her zaman serbest",
+   "Her zaman serbest, her kavşakta ve izin levhası olmadan",
    "Korna ile serbest",
    "Yayaya bakarak serbest",
    "Yeşil ok lambası veya izin levhası varsa serbest"
@@ -3506,7 +3506,7 @@
   "q": "Kavşağa yaklaşırken doğru davranış hangisidir?",
   "options": [
    "Hızı düşürüp geçiş kurallarına göre davranmak",
-   "Hızı artırmak",
+   "Hızı artırıp kavşağı mümkün olduğunca çabuk geçmek",
    "Sürekli korna",
    "Ani şerit değişimi"
   ],
@@ -3527,7 +3527,7 @@
   "options": [
    "Kavşağa girip beklemek",
    "Kavşak dışında bekleyip kavşağı açık tutmak",
-   "Korna ile itmek",
+   "Korna ile uyarıp öndeki aracı ileri çıkmaya zorlamak",
    "Sağından geçmek"
   ],
   "answer": 1,
@@ -3546,7 +3546,7 @@
   "q": "Çok şeritli yolda temel şerit kuralı nedir?",
   "options": [
    "Her zaman sol şerit",
-   "Orta şerit yasak",
+   "Orta şerit yasaktır, yalnızca sağ ve sol şerit kullanılır",
    "Boşken sağ şerit kullanılır; sol şerit geçiş/dönüş içindir",
    "Şerit fark etmez"
   ],
@@ -3567,7 +3567,7 @@
   "options": [
    "Direksiyonu kır, sonra sinyal",
    "Ani frenle gir",
-   "Sadece korna",
+   "Sadece korna çalıp ardından şerit değiştirmek yeterlidir",
    "Ayna kontrolü, sinyal, kör nokta kontrolü, güvenli geçiş"
   ],
   "answer": 3,
@@ -3587,7 +3587,7 @@
   "options": [
    "Kavşak yaklaşımı ve yaya geçitleri",
    "Görüşü açık bölünmüş yol",
-   "Boş otoyol",
+   "Boş otoyol ve görüşün tam olduğu düz yollar",
    "Aydınlık bulvar"
   ],
   "answer": 0,
@@ -3625,7 +3625,7 @@
   "topic": "Geçme (Sollama) Kuralları",
   "q": "Geçilen sürücü ne yapmalıdır?",
   "options": [
-   "Hızlanmak",
+   "Hızlanıp geçen aracın öne geçmesini engellemek",
    "Selektör yapmak",
    "Hızı sabit tutmak, gerekirse yavaşlayıp sağa yanaşmak",
    "Şerit değiştirmek"
@@ -3668,7 +3668,7 @@
    "En az iki katına çıkarılmalı",
    "Aynı kalmalı",
    "Azaltılmalı",
-   "Önemsiz"
+   "Önemsizdir, mesafe yağmurda da aynı kalır ve fark etmez"
   ],
   "answer": 0,
   "explanation": "Islak zeminde fren mesafesi uzar; takip mesafesi iki katına çıkar.",
@@ -3687,7 +3687,7 @@
   "options": [
    "Park lambaları",
    "Sis farları ve kısa huzme",
-   "Uzun huzme",
+   "Uzun huzmeli farlar ve park lambaları",
    "Far gerekmez"
   ],
   "answer": 1,
@@ -3708,7 +3708,7 @@
    "Selektör yapınca",
    "Karşı araç geçince",
    "Karşıdakini kamaştırmadan önce, yaklaşırken",
-   "Hiçbir zaman"
+   "Hiçbir zaman, uzun far açık kalarak yol aydınlatılır"
   ],
   "answer": 2,
   "explanation": "Karşıdan araç gelirken kamaştırma başlamadan uzunlar kısaya alınır.",
@@ -3725,7 +3725,7 @@
   "topic": "Genel Sürüş Kuralları",
   "q": "Emniyet kemeri kimler için zorunludur?",
   "options": [
-   "Sadece sürücü",
+   "Sadece sürücü ve ön koltuk yolcusu için zorunludur",
    "Sadece ön koltuk",
    "Sadece otoyoldakiler",
    "Sürücü ve tüm yolcular"
@@ -3748,7 +3748,7 @@
    "Yaş ve boya uygun çocuk bağlama sistemiyle",
    "Normal kemerle",
    "Kucakta",
-   "Ayakta"
+   "Ayakta ve ön koltuk arasında, tutunarak"
   ],
   "answer": 0,
   "explanation": "150 cm altı çocuklar uygun çocuk koltuğu/bağlama sistemiyle taşınır.",
@@ -3765,7 +3765,7 @@
   "topic": "Genel Sürüş Kuralları",
   "q": "Sürüşte cep telefonu kuralı nedir?",
   "options": [
-   "Serbest",
+   "Serbest, yalnızca hız sınırı üzerinde yasaktır",
    "Elde telefonla konuşma ve mesajlaşma yasak",
    "Sadece mesaj serbest",
    "Sadece otoyolda yasak"
@@ -3788,7 +3788,7 @@
    "Durup beklemek",
    "Geri geri girmek",
    "Yeterli hıza ulaşıp uygun boşluğa sinyalle girmek",
-   "Sollamak"
+   "Hızlanma şeridinde sollama yapmak ve doğrudan girmek"
   ],
   "answer": 2,
   "explanation": "Katılım şeridinde hız uyumlanır, güvenli boşluğa sinyalle girilir.",
@@ -3805,7 +3805,7 @@
   "topic": "Otoyol Kuralları",
   "q": "Otoyolda çıkış kaçırılırsa ne yapılır?",
   "options": [
-   "Geri gitmek",
+   "Güvenli bir yerde geri gidip çıkışa dönmek",
    "Durup beklemek",
    "Ters yönden dönmek",
    "Bir sonraki çıkışa devam etmek"
@@ -3827,7 +3827,7 @@
   "options": [
    "Sollama ve gerektiğinde dönüş",
    "Sürekli seyir",
-   "Park",
+   "Kısa süreli park ve yavaş giden araçlar için",
    "Yavaş gitmek"
   ],
   "answer": 0,
@@ -3866,7 +3866,7 @@
   "q": "Su birikintisine hızla giren araçta oluşan 'suda kızaklama' (aquaplaning) nasıl önlenir?",
   "options": [
    "Hızı artırarak",
-   "Ani frenle",
+   "Ani frenle hızı düşürüp direksiyonu hızla çevirerek",
    "Hızı düşürüp lastik dişlerini uygun tutarak",
    "Direksiyonu sallayarak"
   ],
@@ -3887,7 +3887,7 @@
   "options": [
    "Sert ve ani",
    "Hiç fren yapmadan",
-   "El freniyle",
+   "El freniyle ani ve sert şekilde, vites yükseltilerek",
    "Kademeli ve yumuşak; motor freniyle destekli"
   ],
   "answer": 3,
@@ -3907,7 +3907,7 @@
   "options": [
    "Kayma yönüne doğru yumuşak direksiyon ve gazı bırakma",
    "Kayma yönünün tersine sert direksiyon",
-   "Ani fren",
+   "Ani fren ve direksiyonu zıt yöne sert çevirmek",
    "El freni çekmek"
   ],
   "answer": 0,
@@ -3986,7 +3986,7 @@
   "q": "İlk yardım çantasının araçta bulundurulma amacı nedir?",
   "options": [
    "Kaza anında ilk müdahaleyi yapabilmek",
-   "Süs",
+   "Süs ve aracın görünümünü tamamlamak için",
    "Muayeneden geçmek",
    "Bagajı doldurmak"
   ],
@@ -4046,7 +4046,7 @@
   "q": "Okul geçidinde (öğrenci geçidi) sürücü nasıl davranır?",
   "options": [
    "Normal hızla geçer",
-   "Hızlanıp geçer",
+   "Hızlanıp öğrencilerden önce geçidi tamamlar ve korna çalar",
    "Korna ile geçer",
    "Hızını düşürür, öğrencilere yol verir, gerekirse durur"
   ],
@@ -4067,7 +4067,7 @@
   "options": [
    "Durup yayaya geçiş hakkı verir",
    "Yavaşlayıp geçer",
-   "Korna çalar",
+   "Korna çalıp yayanın hızla geçmesini sağlar ve devam eder",
    "Sağından geçer"
   ],
   "answer": 0,
@@ -4085,7 +4085,7 @@
   "topic": "Çevre ve Toplum",
   "q": "Gereksiz korna kullanımı neye yol açar?",
   "options": [
-   "Hiçbir şeye",
+   "Hiçbir şeye yol açmaz, sürücüler kornaya zamanla alışır",
    "Gürültü kirliliğine ve diğer sürücülerde strese",
    "Yakıt tasarrufuna",
    "Hız artışına"
@@ -4105,7 +4105,7 @@
   "topic": "Çevre ve Toplum",
   "q": "Araçtan yola çöp/atık atmak nasıl değerlendirilir?",
   "options": [
-   "Serbest",
+   "Serbesttir, çöp doğada kendiliğinden yok olur ve ceza gerektirmez",
    "Sadece kırsalda serbest",
    "Çevre kirliliği ve trafik tehlikesi oluşturur; yasaktır",
    "Sadece gece serbest"
@@ -4167,7 +4167,7 @@
   "options": [
    "Büyük olan",
    "Dönüşü ve geri gitmesi daha kolay/güvenli olan",
-   "Lüks olan",
+   "Daha lüks ve daha büyük olan araç yol verir",
    "Önce korna çalan"
   ],
   "answer": 1,
@@ -4247,7 +4247,7 @@
   "options": [
    "Sadece fotoğraf",
    "Sürücü/sürücü adayı sağlık raporu",
-   "İkametgâh",
+   "İkametgâh belgesi ve gelir durumu ile ilgili belge",
    "Diploma aslı"
   ],
   "answer": 1,
@@ -4306,7 +4306,7 @@
   "q": "Araç satıldığında tescil (devir) işlemi ne zaman yapılmalıdır?",
   "options": [
    "Noter satışıyla birlikte ilgili tescil kuruluşuna bildirilerek",
-   "1 yıl içinde",
+   "Bir yıl içinde herhangi bir zamanda ve yalnızca elden verilerek",
    "Hiç gerekmez",
    "Sadece muayenede"
   ],
@@ -4365,7 +4365,7 @@
   "topic": "Trafik İşaret Levhaları",
   "q": "Trafik görevlisinin sağ veya sol kolunu yatay olarak açması ne anlama gelir?",
   "options": [
-   "Dur",
+   "Dur işareti; o yöndeki trafik durmak zorundadır ve bekler",
    "Hızlan",
    "Geri gel",
    "O yöndeki trafiğe 'geç' (yol açık) işareti"
@@ -4388,7 +4388,7 @@
    "Hazır ol; yeşil yanmak üzere",
    "Hemen geç",
    "Arıza var",
-   "Geri git"
+   "Geri git; kırmızı yanık, geçiş yasaktır ve beklenir"
   ],
   "answer": 0,
   "explanation": "Kırmızı+sarı, yeşilin geleceğini bildirir; hareket için hazırlanılır ama beklenir.",
@@ -4427,7 +4427,7 @@
   "options": [
    "Hastane, park yeri, otoyol gibi bilgi ve yönlendirme vermek",
    "Yasak bildirmek",
-   "Tehlike uyarmak",
+   "Tehlike uyarmak ve hız sınırını göstermek için kullanılır",
    "Zorunluluk bildirmek"
   ],
   "answer": 0,
@@ -4468,7 +4468,7 @@
    "Sadece kamyon giremez",
    "Sadece otomobil giremez",
    "Her iki yönden tüm motorlu taşıtlar giremez",
-   "Giriş serbest"
+   "Giriş serbesttir, yalnızca ticari araçlar giremez"
   ],
   "answer": 2,
   "explanation": "Beyaz zeminli kırmızı çember, yolun iki yönden de taşıt trafiğine kapalı olduğunu bildirir.",
@@ -4485,7 +4485,7 @@
   "topic": "Trafik İşaret Levhaları",
   "q": "'Girilmez' levhası (kırmızı zemin, beyaz yatay çizgi) ne anlama gelir?",
   "options": [
-   "Park yasak",
+   "Park yasak, duraklama serbest olan yol bölümüdür",
    "Her araç girebilir",
    "Sadece yaya giremez",
    "Yol tek yön, bu yönden girilemez"
@@ -4508,7 +4508,7 @@
    "Gri/siyah çapraz bantlı 'hız sınırı sonu' levhası",
    "Kırmızı çemberli aynı levha",
    "Mavi kare levha",
-   "Üçgen levha"
+   "Üçgen levha ve kırmızı çerçeveli sınırlama levhası"
   ],
   "answer": 0,
   "explanation": "Hız sınırı sonu, gri zemin üzerine siyah çapraz bantlı levha ile bildirilir.",
@@ -4527,7 +4527,7 @@
   "options": [
    "Bilgi levhası; hızlanır",
    "Tehlike uyarı levhası; yavaşlar ve çocuklara dikkat eder",
-   "Yasak levhası; durur",
+   "Yasak levhası; sürücü durur ve geçmeye devam etmez",
    "Zorunluluk levhası; park eder"
   ],
   "answer": 1,
@@ -4546,7 +4546,7 @@
   "q": "Geçiş üstünlüğü sıralamasında en üstte kim vardır?",
   "options": [
    "Sürücüler",
-   "Yayalar",
+   "Yayalar ve bisikletliler, trafik ışığı olmayan yerde",
    "Görev halindeki ambulans, itfaiye, polis gibi araçlar",
    "Bisikletliler"
   ],
@@ -4567,7 +4567,7 @@
   "options": [
    "Hızını korumalı",
    "Sağa yanaşıp beklemeli",
-   "Korna çalmalı",
+   "Korna çalmalı ve yayalar geçmeden hızla geçmeye çalışmalı",
    "Yavaşlamalı, geçmekte olan yayalara ilk geçiş hakkını vermeli"
   ],
   "answer": 3,
@@ -4588,7 +4588,7 @@
    "Yayalara ilk geçiş hakkı verilir",
    "Öncelik dönüş yapandadır",
    "Korna ile uyarılır",
-   "Yaya bekler"
+   "Yaya bekler, dönen araç hızını koruyarak geçer"
   ],
   "answer": 0,
   "explanation": "Dönüş yapan araçlar, geçmekte olan yayalara ilk geçiş hakkını verir.",
@@ -4605,7 +4605,7 @@
   "topic": "Kavşak Kuralları",
   "q": "Trafik polisi ile trafik ışığı çelişirse hangisine uyulur?",
   "options": [
-   "Işığa",
+   "Işığa uyulur, polisin elle verdiği işaret dikkate alınmaz",
    "Trafik polisine",
    "Levhaya",
    "Hiçbirine"
@@ -4666,7 +4666,7 @@
   "q": "Görüşün azaldığı eğim tepe ve dönemeçlerde yapılması gereken nedir?",
   "options": [
    "Hızı düşürmek, sağa yanaşmak ve sollamamak",
-   "Sollama",
+   "Sollama yaparak hızı artırmak ve çok dikkat etmek",
    "Korna ile hızlı geçmek",
    "Uzun farla beklemek"
   ],
@@ -4705,7 +4705,7 @@
   "topic": "Genel Sürüş Kuralları",
   "q": "Uzun yolculukta yorgunluğu önlemek için önerilen nedir?",
   "options": [
-   "Aralıksız sürmek",
+   "Aralıksız sürmek ve uykuyu önlemek için müzik açmak",
    "Camları kapatıp havasız sürmek",
    "Düzenli molalar vermek (yaklaşık 2 saatte bir)",
    "Enerji içeceğine bel bağlamak"
@@ -4767,7 +4767,7 @@
   "options": [
    "Kendi tutanağını tutup gitmek",
    "112'yi aramak, güvenliği sağlamak ve görevlileri beklemek",
-   "Aracı hemen çektirmek",
+   "Aracı hemen çektirip olay yerini terk etmek ve haber vermemek",
    "Olay yerini değiştirmek"
   ],
   "answer": 1,
@@ -4786,7 +4786,7 @@
   "q": "Kara yolunda hayvanla karşılaşan sürücü ne yapmalıdır?",
   "options": [
    "Korna ile ürkütüp hızla geçmek",
-   "Üzerine sürmek",
+   "Hayvanın üzerine sürmeye devam etmek ve korna çalmak",
    "Yavaşlamak, gerekirse durmak ve hayvanın geçişini beklemek",
    "Selektörle kovalamak"
   ],
