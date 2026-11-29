@@ -13,6 +13,7 @@ class DenemeResult {
     required this.wrong,
     required this.blank,
     this.bySubject = const {},
+    this.mock,
   });
 
   factory DenemeResult.fromJson(Map<String, dynamic> j) => DenemeResult(
@@ -24,6 +25,7 @@ class DenemeResult {
           for (final e in ((j['s'] as Map?) ?? const {}).entries)
             e.key as String: List<int>.from(e.value as List),
         },
+        mock: j['m'] as int?,
       );
 
   final DateTime date;
@@ -33,6 +35,9 @@ class DenemeResult {
 
   /// Per subject key: [correct, wrong, blank].
   final Map<String, List<int>> bySubject;
+
+  /// Numbered mock (Deneme 1..N), or null for a random mock.
+  final int? mock;
 
   /// Ehliyet score out of 100: wrong answers do not cancel correct ones.
   /// Passing is 70.
@@ -47,6 +52,7 @@ class DenemeResult {
         'y': wrong,
         'b': blank,
         's': bySubject,
+        if (mock != null) 'm': mock,
       };
 }
 

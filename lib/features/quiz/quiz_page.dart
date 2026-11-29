@@ -170,6 +170,7 @@ class _QuizPageState extends State<QuizPage> {
         wrong: y,
         blank: widget.questions.length - d - y,
         bySubject: per,
+        mock: int.tryParse(RegExp(r'^Deneme (\d+)$').firstMatch(widget.title)?.group(1) ?? ''),
       ));
     }
     if (!mounted) return;

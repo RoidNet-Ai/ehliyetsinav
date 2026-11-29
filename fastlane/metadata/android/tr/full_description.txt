@@ -9,3 +9,5 @@ Ehliyet Sınavı 2027 ile e-sınava hazırlan: Trafik ve Çevre, İlk Yardım, A
 - Veriler cihazında kalır: hesap yok, kayıt yok, takip yok
 
 Sorular özgündür; resmi sınav soruları değildir.
+
+Ayrıca 20 numaralı deneme: her biri aynı 50 soruyu verir, en iyi puanın kaydedilir.
