@@ -5,6 +5,7 @@ import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../mistakes/mistakes_page.dart';
+import '../glossary/glossary_page.dart';
 import '../plan/plan_page.dart';
 import '../quiz/quiz_page.dart';
 import '../settings/exam_date_flow.dart';
@@ -97,6 +98,23 @@ class HomePage extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           _ResumeCard(store: store, bank: bank),
+          Card(
+            child: ListTile(
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              leading: CircleAvatar(
+                backgroundColor: scheme.primaryContainer,
+                child: Icon(Icons.menu_book_rounded,
+                    color: scheme.onPrimaryContainer),
+              ),
+              title: const Text('Sözlük'),
+              subtitle: const Text('Sık geçen terimlerin kısa açıklamaları'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const GlossaryPage(),
+              )),
+            ),
+          ),
           Card(
             child: ListTile(
               contentPadding:

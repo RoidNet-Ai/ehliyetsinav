@@ -5,6 +5,7 @@ import '../../core/store/progress_store.dart';
 import '../../core/widgets/common.dart';
 import '../mistakes/mistakes_page.dart';
 import '../quiz/quiz_page.dart';
+import 'readiness.dart';
 
 /// Automatic study planner. Local rules only, from the exam date, the
 /// daily goal and the user's own results: no account, no server.
@@ -29,6 +30,7 @@ class PlanPage extends StatelessWidget {
     final subject = Subject.values[today.weekday % Subject.values.length];
     final newQs = fresh.where((q) => q.subject == subject).toList();
     final scheme = Theme.of(context).colorScheme;
+    final readiness = readinessOf(store, bank);
 
     Widget task(IconData icon, String title, String sub, VoidCallback? onTap) =>
         Card(
@@ -133,6 +135,34 @@ class PlanPage extends StatelessWidget {
                       )),
             ),
             const SizedBox(height: 12),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Hazırlık tahmini',
+                        style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 6),
+                    Text('%${readiness.percent}',
+                        key: const Key('readiness_percent'),
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium
+                            ?.copyWith(fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 4),
+                    for (final e in readiness.bySubject.entries)
+                      Text('${e.key.label}: %${e.value}'),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Çözdüğün soruların son sonuçlarına dayanan bir çalışma tahminidir. Gerçek sınav sonucunu öngörmez.',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+                        const SizedBox(height: 12),
             Text(
               'Plan, çözdüğün sorulardan ve sınav tarihinden cihazında hesaplanır. Hatırlatıcıyı Ayarlar bölümünden açabilirsin.',
               style: Theme.of(context).textTheme.bodySmall,
