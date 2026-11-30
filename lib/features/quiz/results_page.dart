@@ -198,7 +198,7 @@ class _ExamBreakdown extends StatelessWidget {
     final w = report.weakest;
     final String head;
     if (ok) {
-      head = 'Geçtin! Baraj 70, tahmini puanın ${report.score.round()}.';
+      head = 'Baraj 70, antrenman puanın ${report.score.round()}.';
     } else {
       final pts = report.missing * 100 / report.total;
       head = 'Baraja ${pts.round()} puan kaldı: ${report.missing} soru daha '

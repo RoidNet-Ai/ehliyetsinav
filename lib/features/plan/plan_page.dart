@@ -141,7 +141,7 @@ class PlanPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Hazırlık tahmini',
+                    Text('Kendi çalışma doğruluğun',
                         style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 6),
                     Text('%${readiness.percent}',
@@ -155,7 +155,7 @@ class PlanPage extends StatelessWidget {
                       Text('${e.key.label}: %${e.value}'),
                     const SizedBox(height: 6),
                     Text(
-                      'Çözdüğün soruların son sonuçlarına dayanan bir çalışma tahminidir. Gerçek sınav sonucunu öngörmez.',
+                      'Çözdüğün soruların son sonuçlarına dayanan bir doğruluk oranıdır. Gerçek sınav sonucunu öngörmez.',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],
