@@ -6,10 +6,13 @@ Prepare for the Turkish driving license e-exam with 839 original questions acros
 - Explanation for every option
 - Review your mistakes and see weak topics
 - Statistics and a daily study plan
-- Everything stays on your device: no account, no sign-up, no tracking
+- Everything stays on your device: no account, no sign-up
 
 Original practice questions - not official exam material.
 
 Plus 20 numbered mock exams: each always gives the same 50 questions, and your best score is kept.
 
 A short study note for every topic (Turkish): read first, then practice.
+
+The app includes Firebase services; see the privacy policy for details.
+Contains ads (Google AdMob), which may use your device advertising ID.
