@@ -17,7 +17,7 @@ class AppConfig {
   static bool get adsEnabled => AdConfig.anyUnitConfigured;
   static bool get iapEnabled => IAPConfig.isConfigured;
   static const bool firebaseEnabled =
-      bool.fromEnvironment('FIREBASE_ENABLED', defaultValue: false);
+      bool.fromEnvironment('FIREBASE_ENABLED', defaultValue: true); // project roidnet-ai-2
 
   // The MEB e-sinav has no single national date: each candidate gets a
   // personal appointment, so the countdown always uses the date the user
