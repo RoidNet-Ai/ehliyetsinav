@@ -14160,7 +14160,7 @@
     "q": "ISOFIX nedir?",
     "options": [
       "Çocuk koltuğunun araç gövdesine doğrudan ve standart bağlanmasını sağlayan bağlantı noktaları",
-      "Yakıt sistemi",
+      "Aracın yakıt sistemini düzenleyen ve emisyon değerlerini dengeleyen elektronik bağlantı noktaları",
       "Fren sistemi",
       "Lastik türü"
     ],
@@ -14201,7 +14201,7 @@
     "topic": "Güvenlik Sistemleri",
     "q": "Kör nokta uyarı sistemi (BSW) ne işe yarar?",
     "options": [
-      "Aracı otomatik park eder ve dar alanlarda direksiyon hareketini yönetir",
+      "Aracı otomatik park eder, dar alanlarda direksiyon hareketini yönetir ve geri görüş sağlar",
       "Hız sabitler",
       "Şerit değiştirirken kör noktadaki aracı sensörle algılayıp sürücüyü uyarır",
       "Far ayarlar"
@@ -14222,7 +14222,7 @@
     "topic": "Güvenlik Sistemleri",
     "q": "Şerit takip/ikaz sistemi (LDW/LKA) ne yapar?",
     "options": [
-      "Şeridi boyar",
+      "Yoldaki şeritleri düzenli olarak boyar ve görünürlüklerini artırmak için bakımlarını yapar",
       "Fren yapar",
       "Hızı sınırlar",
       "İstem dışı şerit sapmalarında sürücüyü uyarır veya hafif direksiyon müdahalesi yapar"
@@ -14348,7 +14348,7 @@
     "topic": "Direksiyon ve Süspansiyon",
     "q": "Amortisörlerin bozulmasının belirtisi nedir?",
     "options": [
-      "Hiçbir belirti vermez, amortisör bozulsa da yol tutuş aynı kalır",
+      "Hiçbir belirti vermez; amortisör bozulsa da yol tutuş ve fren mesafesi aynı kalır",
       "Araçta salınım/zıplama, virajda yatma artışı ve düzensiz lastik aşınması",
       "Farların kararması",
       "Motorun susması"
@@ -14412,7 +14412,7 @@
     "q": "Gündüz farı (gündüz sürüş farı - DRL) ne işe yarar?",
     "options": [
       "Aracın gündüz de diğer yol kullanıcıları tarafından fark edilmesini sağlamak",
-      "Gece yolu aydınlatmak ve karşıdan gelen sürücüyü uyarmak için",
+      "Gece yolu aydınlatmak ve karşıdan gelen sürücüyü korna yerine ışıkla uyarmak için",
       "Gece aydınlatmak",
       "Süs"
     ],
@@ -14432,7 +14432,7 @@
     "topic": "Aydınlatma ve Farlar",
     "q": "Fren (stop) lambalarının arızalı olmasının riski nedir?",
     "options": [
-      "Hiçbir risk yoktur, arkadaki sürücü yavaşlamayı zaten sezer",
+      "Hiçbir risk yoktur; arkadaki sürücü yavaşlamayı araç hareketinden zaten sezer",
       "Arkadaki sürücünün fren yapıldığını fark edememesi ve arkadan çarpma riski",
       "Yakıt artışı",
       "Motor ısınması"
@@ -14474,7 +14474,7 @@
     "topic": "Aydınlatma ve Farlar",
     "q": "Sis farlarının kullanım kuralı nedir?",
     "options": [
-      "Her zaman açık",
+      "Her zaman açık tutulur; görüş koşulları iyi olsa bile karşıdan gelen sürücüleri uyarmak her koşulda daha güvenli sayılır",
       "Hiç kullanılmaz",
       "Gece şehir içinde zorunlu",
       "Sadece sis, yoğun yağış gibi görüşün düştüğü durumlarda; normal havada karşıyı kamaştırdığı için kapalı tutulur"
@@ -14495,7 +14495,7 @@
     "topic": "Motor ve Yakıt Sistemi",
     "q": "Egzozdan siyah duman gelmesi neyi gösterir?",
     "options": [
-      "Yağ yakma ve segman aşınması; mavi renkte duman çıkar",
+      "Yağ yakma ve segman aşınması; bu durumda egzozdan mavi renkte duman çıkar",
       "Zengin karışım (fazla yakıt/az hava); filtre veya enjeksiyon sorunu",
       "Su yakma",
       "Normal çalışma"
@@ -14519,7 +14519,7 @@
       "Süs",
       "Vergi için",
       "Çevre kirliliğini kontrol altında tutmak ve motorun sağlıklı çalıştığını doğrulamak",
-      "Zorunlu değil"
+      "Zorunlu değildir; yalnızca isteyen sürücüler için tavsiye niteliğinde bir kontroldür"
     ],
     "answer": 2,
     "explanation": "Emisyon ölçümü çevre koruması ve motor sağlığı içindir; yaptırılmaması cezalıdır.",
@@ -14539,7 +14539,7 @@
     "options": [
       "Kontağı çalıştırmak",
       "Kokuyu önemsememek",
-      "Kaçağı çakmak veya sigara ile arayıp kokunun geldiği yeri tespit etmek",
+      "Kaçağı çakmak veya sigara alevi ile dikkatlice arayıp kokunun geldiği yeri bir an önce tespit etmek",
       "Aracı durdurmak, kontağı kapatmak, ateş/kıvılcımdan uzak durmak ve havalandırıp servise götürmek"
     ],
     "answer": 3,
@@ -14559,7 +14559,7 @@
     "q": "LPG dönüşümünün yasal şartı nedir?",
     "options": [
       "Yetkili serviste montaj + araç muayenesinde gaz sızdırmazlık kontrolü ve ruhsata işletme",
-      "Herhangi bir yerde yapılabilir",
+      "Herhangi bir yerde, yetki belgesi aranmadan yapılabilir; ruhsata işletme ve muayene gerekmez",
       "Sadece montaj yeterli",
       "Şart yok"
     ],
@@ -14603,7 +14603,7 @@
       "Sadece benzin",
       "Sadece elektrik",
       "Benzinli motor ve elektrik motorunun birlikte/dönüşümlü çalışması; fren enerjisinin geri kazanılması",
-      "Yalnızca dizel motor ile çalışır ve elektrik motoru yalnızca klima sistemini besler"
+      "Yalnızca dizel motor ile çalışır ve elektrik motoru yalnızca klima sistemini besler; fren enerjisi geri kazanılmaz"
     ],
     "answer": 2,
     "explanation": "Hibrid, içten yanmalı + elektrik motorunu birleştirir; frenleme enerjisini aküye geri kazandırır.",
@@ -14622,7 +14622,7 @@
     "q": "Motor yağı ve yağ filtresi genelde ne sıklıkla değiştirilir?",
     "options": [
       "Üreticinin belirlediği km/yıl periyodunda (genelde 10-15 bin km veya yılda bir)",
-      "Hiç değiştirilmez, yalnızca eksilen kadar yağ tamamlanır",
+      "Hiç değiştirilmez; yalnızca eksilen kadar yağ tamamlanır, filtre ömür boyu aynı kalır",
       "5 yılda bir",
       "Sadece arızada"
     ],
@@ -14663,7 +14663,7 @@
     "topic": "Periyodik Bakım",
     "q": "Fren balatalarının aşınma belirtisi nedir?",
     "options": [
-      "Hiçbir belirti vermez, balata bitene kadar fren sorunsuz çalışır",
+      "Hiçbir belirti vermez; balata tamamen bitene kadar fren sistemi sorunsuz çalışır",
       "Motor sesi",
       "Fren yaparken cızlama/ıslık sesi, fren mesafesinde uzama ve balata ikaz lambası",
       "Far kararması"
@@ -14684,7 +14684,7 @@
     "topic": "Periyodik Bakım",
     "q": "Triger kayışının kopmasının sonucu nedir?",
     "options": [
-      "Hiçbir şey olmaz, motor çalışmaya yalnızca daha sessiz devam eder",
+      "Hiçbir şey olmaz; motor çalışmaya yalnızca biraz daha sessiz devam eder",
       "Sadece ses",
       "Yakıt tasarrufu",
       "Birçok motorda supap-piston çarpmasıyla ağır ve pahalı motor hasarı"
@@ -14726,7 +14726,7 @@
     "topic": "Periyodik Bakım",
     "q": "Yakıt tüketimini artıran faktörler hangisidir?",
     "options": [
-      "Doğru lastik basıncı, sakin sürüş ve düzenli yapılan periyodik bakım",
+      "Doğru lastik basıncı, sakin sürüş, düzenli yapılan periyodik bakım ve hafif yük",
       "Düşük lastik basıncı, agresif sürüş, tıkalı filtreler ve gereksiz yük/rölanti",
       "Ekonomik sürüş",
       "Periyodik bakım"
@@ -14747,7 +14747,7 @@
     "topic": "Periyodik Bakım",
     "q": "Kışa girerken yapılması gereken hazırlıklar hangisidir?",
     "options": [
-      "Hiçbir şey yapmaya gerek yoktur, araç kışa kendiliğinden uyum sağlar",
+      "Hiçbir şey yapmaya gerek yoktur; modern araçlar kış koşullarına kendiliğinden uyum sağlar",
       "Sadece yıkamak",
       "Antifriz, akü, lastik (kış lastiği), silecek ve cam suyu donmaya karşı kontrol",
       "Sadece boyamak"
@@ -14768,7 +14768,7 @@
     "topic": "Periyodik Bakım",
     "q": "Yaz sıcağında uzun yola çıkarken kontrol edilmesi gerekenler hangisidir?",
     "options": [
-      "Sadece klimanın soğutma gücü ve koltuk ısıtma sisteminin çalışması",
+      "Sadece klimanın soğutma gücü ve koltuk ısıtma sisteminin sorunsuz çalışması yeterlidir",
       "Sadece koltuk",
       "Sadece müzik sistemi",
       "Soğutma suyu, yağ seviyesi, lastik basıncı (sıcakta artar) ve klima"
@@ -14790,7 +14790,7 @@
     "q": "Araç muayenesinde genel olarak neler kontrol edilir?",
     "options": [
       "Frenler, farlar, lastikler, emisyon, plaka/ruhsat uyumu ve zorunlu ekipman",
-      "Sadece aracın boyası, iç temizliği ve koltuk kılıflarının durumu",
+      "Sadece aracın boyası, iç temizliği, koltuk kılıflarının ve döşemelerin durumu",
       "Sadece iç temizlik",
       "Sadece koltuk kılıfı"
     ],
