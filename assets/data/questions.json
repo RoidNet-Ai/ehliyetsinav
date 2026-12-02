@@ -11829,7 +11829,7 @@
     "q": "İlk yardım eğitimi almış sürücü kazada ne kazanır?",
     "options": [
       "Olay yerinde doğru ve hızlı müdahale ile ölüm ve kalıcı sakatlık riskini azaltma becerisi",
-      "Hiçbir şey",
+      "Doğru müdahale bilgisi ölüm ve kalıcı sakatlık riskini artırır; sürücüye hiçbir pratik kazanç sağlamaz",
       "Para",
       "Ceza indirimi"
     ],
@@ -11933,7 +11933,7 @@
     "topic": "Temel Yaşam Desteği",
     "q": "Kalp masajının amacı nedir?",
     "options": [
-      "Kalbi çalıştırmak",
+      "Kalbi yeniden çalıştırmak ve elektriksel aktivitesini tek başına hemen normale döndürmek",
       "Kalp ve beyne yapay olarak kan pompalanmasını sağlayarak hayati organları canlı tutmak",
       "Nefes aldırmak",
       "Ağrı kesmek"
@@ -11957,7 +11957,7 @@
       "Aracı soğutmak",
       "Tekerlekleri yağlamak",
       "Yakıttan elde edilen enerjiyi hareket enerjisine çevirmek",
-      "Elektrik üretip aküyü şarj ederek farları çalıştırmak"
+      "Elektrik üretip aküyü şarj ederek farları ve tüm elektrikli donanımı çalıştırmak"
     ],
     "answer": 2,
     "explanation": "Motor, yakıtın kimyasal enerjisini mekanik (hareket) enerjisine dönüştürür.",
@@ -12249,7 +12249,7 @@
     "q": "Motor yağının görevi nedir?",
     "options": [
       "Hareketli parçaları yağlamak, sürtünmeyi ve aşınmayı azaltmak",
-      "Yalnızca motoru soğutmak ve yakıt kalitesini artırmak",
+      "Yalnızca motoru soğutmak ve yakıt kalitesini artırarak performansı yükseltmek",
       "Yakıtı temizlemek",
       "Frenleri güçlendirmek"
     ],
@@ -12311,7 +12311,7 @@
     "topic": "Soğutma ve Yağlama",
     "q": "V kayışı (alternatör kayışı) koparsa ne olur?",
     "options": [
-      "Fren tutmaz, direksiyon ağırlaşır ve araç sağa çeker",
+      "Fren tutmaz, direksiyon ağırlaşır ve araç sürekli olarak sağa çeker",
       "Lastik patlar",
       "Direksiyon kilitlenir",
       "Akü şarj olmaz, şarj lambası yanar ve motor hararet yapabilir"
@@ -12333,7 +12333,7 @@
     "q": "Akünün görevi nedir?",
     "options": [
       "Marş motorunu çalıştırmak ve motor dururken elektrikli donanımı beslemek",
-      "Motoru soğutmak ve soğutma suyu devrini sağlamak",
+      "Motoru soğutmak, soğutma suyu devrini sağlamak, harareti önlemek ve radyatörü beslemek",
       "Yakıtı basınçlandırmak",
       "Freni güçlendirmek"
     ],
@@ -12374,7 +12374,7 @@
     "topic": "Elektrik Sistemi ve Akü",
     "q": "Alternatörün (şarj dinamosu) görevi nedir?",
     "options": [
-      "Marşa basıldığında motoru döndürüp yakıtı pompalamak",
+      "Marşa basıldığında motoru döndürüp yakıtı silindirlere pompalamak",
       "Yakıtı pompalamak",
       "Motor çalışırken elektrik üretmek ve aküyü şarj etmek",
       "Motoru soğutmak"
@@ -12458,7 +12458,7 @@
     "topic": "Fren Sistemi",
     "q": "Fren hidroliğinin (yağının) görevi nedir?",
     "options": [
-      "Frenleri soğutup balataları aşınmaya karşı yağlamak",
+      "Frenleri soğutup balataları aşınmaya karşı yağlayarak ömürlerini uzatmak",
       "Balataları yağlamak",
       "Fren pedalındaki kuvveti tekerlek frenlerine iletmek",
       "Silecekleri çalıştırmak"
@@ -12479,7 +12479,7 @@
     "topic": "Fren Sistemi",
     "q": "Fren mesafesi ile hız arasındaki ilişki nedir?",
     "options": [
-      "Hız iki katına çıkarsa fren mesafesi iki katına çıkar",
+      "Hız iki katına çıkarsa fren mesafesi de yaklaşık iki katına çıkar; ilişki doğrusaldır",
       "Hız artınca fren mesafesi azalır",
       "İlişki yoktur",
       "Hız iki katına çıkarsa fren mesafesi yaklaşık dört katına çıkar"
@@ -12585,7 +12585,7 @@
     "q": "Fren balatalarının aşındığının belirtilerinden biri nedir?",
     "options": [
       "Fren sırasında metalik ses ve fren mesafesinin uzaması",
-      "Direksiyon titremesi ve aracın sürekli sola çekmesi",
+      "Direksiyon titremesi, aracın sürekli sola çekmesi ve lastik seslerinin artması",
       "Farların zayıflaması",
       "Motorun hararet yapması"
     ],
@@ -12753,7 +12753,7 @@
     "q": "Şanzımanın (vites kutusu) görevi nedir?",
     "options": [
       "Motor gücünü hız ve yük durumuna göre tekerleklere uygun oranda aktarmak",
-      "Yakıtı temizleyip motorun silindirlerine eşit dağıtmak",
+      "Yakıtı temizleyip motorun silindirlerine eşit olarak dağıtmak ve yanmayı düzenlemek",
       "Motoru soğutmak",
       "Aracı frenlemek"
     ],
@@ -12773,7 +12773,7 @@
     "topic": "Aktarma Organları",
     "q": "Diferansiyelin görevi nedir?",
     "options": [
-      "Frenleri güçlendirip tekerleklerin aynı hızda dönmesini sağlamak",
+      "Frenleri güçlendirip tekerleklerin her koşulda aynı hızda dönmesini sağlamak",
       "Virajlarda iç ve dış tekerleklerin farklı hızlarda dönmesini sağlamak",
       "Motoru şarj etmek",
       "Yakıtı püskürtmek"
@@ -12899,7 +12899,7 @@
     "topic": "Gösterge ve İkaz Lambaları",
     "q": "Motor arıza lambası yanıp sönerek yanarsa ne yapılmalıdır?",
     "options": [
-      "Gaza yüklenip hız artırılarak arızanın kendiliğinden geçmesi beklenmeli",
+      "Gaza yüklenip hız artırılarak ve yüksek devirde gidilerek arızanın kendiliğinden geçmesi beklenmeli",
       "Devam edilmeli",
       "Lamba söndürülmeli",
       "Hız düşürülüp en kısa sürede servise gidilmeli; yüksek devirden kaçınılmalı"
@@ -13025,7 +13025,7 @@
     "topic": "Aydınlatma ve Farlar",
     "q": "Kısa (yakın) farlar ne zaman yakılmalıdır?",
     "options": [
-      "Yalnızca gece yakılır, tünelde ve yağmurda yakmak gerekmez",
+      "Yalnızca gece yakılır; tünelde, yağmurda ve siste yakmak gerekmez",
       "Sadece otoyolda",
       "Gece, tünelde, yağmur-sis gibi görüşün azaldığı her durumda",
       "Sadece şehir dışında"
@@ -13088,7 +13088,7 @@
     "topic": "Aydınlatma ve Farlar",
     "q": "Sis farları ne zaman kullanılmalıdır?",
     "options": [
-      "Her gece ve gündüz sürekli, görüş azalmasa bile açık tutulmalıdır",
+      "Her gece ve gündüz sürekli, görüş azalmasa bile, karşıdan gelenleri uyarmak için açık tutulmalıdır",
       "Sadece sis, yoğun yağış veya kar nedeniyle görüş ciddi ölçüde azaldığında",
       "Gündüz sürekli",
       "Park halinde"
@@ -13130,7 +13130,7 @@
     "topic": "Periyodik Bakım",
     "q": "Periyodik bakımın amacı nedir?",
     "options": [
-      "Yalnızca aracın görünüşünü korumak ve muayeneden kaçmak",
+      "Yalnızca aracın görünüşünü korumak, boyasını parlatmak ve muayeneden kaçmak",
       "Muayeneden kaçmak",
       "Vergi azaltmak",
       "Aracın güvenli, verimli ve uzun ömürlü çalışmasını sağlamak"
@@ -13172,7 +13172,7 @@
     "topic": "Periyodik Bakım",
     "q": "Ön düzen (rot balans) ayarsızlığının belirtileri nelerdir?",
     "options": [
-      "Frenlerin tutmaması, motorun hararet yapması ve yağ lambasının yanması",
+      "Frenlerin tutmaması, motorun hararet yapması, yağ lambasının yanması ve farların zayıflaması",
       "Düz yolda aracın sağa/sola çekmesi, direksiyon titremesi ve lastiklerin düzensiz aşınması",
       "Motorun hararet yapması",
       "Farların zayıflaması"
@@ -13236,7 +13236,7 @@
     "q": "Ekonomik (yakıt tasarruflu) sürüş için hangisi doğrudur?",
     "options": [
       "Dengeli hız, erken vites büyütme ve gereksiz rölantiden kaçınma",
-      "Ani hızlanma, sert fren ve yüksek devirde vites büyütme",
+      "Ani hızlanma, sert fren, yüksek devirde vites büyütme ve uzun rölanti",
       "Sürekli yüksek devir",
       "Sürekli düşük vites yüksek hız"
     ],
@@ -13320,7 +13320,7 @@
     "q": "Katalizörün (katalitik konvertör) görevi nedir?",
     "options": [
       "Egzoz gazındaki zararlı maddeleri daha az zararlı hale dönüştürmek",
-      "Egzoz sesini artırmak ve yakıtı daha hızlı yakmak için kullanılır",
+      "Egzoz sesini artırmak ve yakıtı daha hızlı yakarak motoru güçlendirmek için kullanılır",
       "Yakıtı temizlemek",
       "Motoru soğutmak"
     ],
