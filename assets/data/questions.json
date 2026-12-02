@@ -14810,7 +14810,7 @@
     "topic": "Periyodik Bakım",
     "q": "Uzun süre kullanılmayacak aracın aküsü için ne yapılması önerilir?",
     "options": [
-      "Hiçbir şey",
+      "Hiçbir şey yapmak gerekmez; modern aküler kullanılmadan yıllarca şarjını, kapasitesini ve performansını korur",
       "Akü kutup başı sökülür veya düzenli aralıklarla motor çalıştırılarak/şarj cihazıyla akü korunur",
       "Akü suya batırılır",
       "Akü güneşe konur"
@@ -14852,7 +14852,7 @@
     "topic": "Periyodik Bakım",
     "q": "Araçta anormal seslerin (uğultu, tıkırtı, gıcırtı) değerlendirmesi nedir?",
     "options": [
-      "Önemsenmez, anormal sesler araç eskidikçe doğal olarak ortaya çıkar",
+      "Önemsenmez; anormal sesler araç eskidikçe doğal olarak ortaya çıkar ve kendiliğinden geçer",
       "Camlar kapatılır",
       "Sadece radyo açılır",
       "Olası bir arızanın erken belirtisidir; kaynağı bulunup giderilmelidir"
@@ -14874,7 +14874,7 @@
     "q": "Rotasyon (lastiklerin yer değiştirmesi) neden yapılır?",
     "options": [
       "Lastiklerin düzenli ve eşit aşınmasını sağlayarak ömrünü uzatmak",
-      "Süs amaçlıdır, lastik ömrüne ve aşınma düzenine etkisi bulunmaz",
+      "Süs amaçlıdır; lastik ömrüne, yol tutuşa ve aşınma düzenine hiçbir etkisi bulunmaz",
       "Yakıt için",
       "Ses için"
     ],
@@ -14958,7 +14958,7 @@
     "q": "Trafikte 'öncelik hakkı' ile 'trafik adabı' arasındaki fark nedir?",
     "options": [
       "Öncelik hakkı kuraldır; adaba uygun davranış ise hakkından feragat edip nezaket gösterebilmektir",
-      "İkisi aynıdır",
+      "İkisi aynıdır; trafikte öncelik hakkı ile nezaketli ve adaba uygun davranış arasında hukuken hiçbir fark yoktur",
       "Adab kuralların üstündedir",
       "Kurallar adabın yerine geçer"
     ],
@@ -15021,7 +15021,7 @@
     "q": "Trafikte empati ne demektir?",
     "options": [
       "Hızlı karar vermek",
-      "Diğerlerinden önce gitmek",
+      "Diğer yol kullanıcılarından önce gitmek ve yolda her koşulda önceliği elde tutmak ve kendi hakkını sonuna kadar kullanmak",
       "Kurallara harfiyen uymak",
       "Kendini diğer yol kullanıcısının yerine koyup onun duygu ve ihtiyaçlarını anlamaya çalışmak"
     ],
@@ -15042,7 +15042,7 @@
     "q": "Ambulansa yol veren bir sürücü aslında hangi davranışı göstermektedir?",
     "options": [
       "Hem kurala uyma hem de empati ve yaşam hakkına saygı",
-      "Sadece kurala uyma",
+      "Yalnızca kurala uyma; sürücünün duygusal bir tutumu söz konusu değildir",
       "Zorunluluktan kaçınma",
       "Acelecilik"
     ],
@@ -15167,7 +15167,7 @@
     "topic": "Öfke ve Stres Yönetimi",
     "q": "Trafikte öfkelendiğini hisseden sürücü ne yapmalıdır?",
     "options": [
-      "Öfkesini diğer sürücüden çıkarmalıdır",
+      "Öfkesini diğer sürücüden çıkarmalı, hakkını sonuna kadar aramalı ve asla geri adım atmamalıdır",
       "Hızını artırmalıdır",
       "Derin nefes alıp sakinleşmeye çalışmalı, gerekirse güvenli bir yerde durup dinlenmelidir",
       "Korna çalmalıdır"
@@ -15210,7 +15210,7 @@
     "q": "Öfkeli bir sürücü aracınızın önünü kesip inerse ne yapmalısınız?",
     "options": [
       "Kapıları kilitleyip sakin kalmak, gerekirse 155'i aramak",
-      "İnip tartışmak",
+      "Araçtan inip sürücüyle yüz yüze tartışmak ve hatasını açıkça yüzüne söylemek",
       "Korna çalmak",
       "Aracı üzerine sürmek"
     ],
@@ -15335,7 +15335,7 @@
     "topic": "İletişim",
     "q": "Diğer sürücünün hatasını gördüğümüzde iletişim kurmanın uygun yolu nedir?",
     "options": [
-      "Camdan bağırmak",
+      "Camı açıp yüksek sesle bağırmak ve hatasını herkesin duyacağı şekilde yüzüne karşı söylemek",
       "Aracı sıkıştırmak",
       "Sakin kalmak; gerekirse güvenli bir dille ve zarif işaretlerle uyarmak veya hiç karışmamak",
       "Uzun korna"
@@ -15398,7 +15398,7 @@
     "topic": "Öfke ve Stres Yönetimi",
     "q": "Trafikte öfke (yol öfkesi) kontrolünün ilk adımı nedir?",
     "options": [
-      "Karşılık vermek",
+      "Karşılık vermek; öfkeye öfkeyle yanıt vermek sürücüyü rahatlatır ve gerilimi düşürür",
       "Öfkelendiğini fark edip durmak, derin nefes almak ve karşılık vermemek",
       "Kornaya yüklenmek",
       "Aracı sıkıştırmak"
@@ -15462,7 +15462,7 @@
     "q": "Öfkeli bir sürücünün tacizine maruz kalınca yapılması gereken nedir?",
     "options": [
       "Göz temasından ve karşılıktan kaçınmak, yol vermek/uzaklaşmak; gerekirse güvenli yere çekip polisi aramak",
-      "Aynı şekilde karşılık",
+      "Aynı şekilde karşılık vermek, sürücüye haddini bildirmek ve gerektiğinde aracı durdurup yüzleşmek ve hesap sormak",
       "Camı açıp tartışmak",
       "Aracı durdurup inmek"
     ],
@@ -15503,7 +15503,7 @@
     "topic": "Öfke ve Stres Yönetimi",
     "q": "Trafik sıkışıklığında stresi azaltmak için yapılabilecekler hangisidir?",
     "options": [
-      "Sürekli şerit değiştirmek",
+      "Sürekli şerit değiştirerek en hızlı ilerleyen şeridi bulmaya çalışmak ve boşluklara girerek öne geçmek",
       "Korna çalmak",
       "Erken çıkmak, alternatif rota planlamak, sakinleştirici müzik/nefes egzersizi ve durumu kabullenmek",
       "Öfkeyle sürücüleri suçlamak"
@@ -15587,7 +15587,7 @@
     "topic": "Sorumluluk ve Toplum Bilinci",
     "q": "Yeni ehliyet alan birinin topluma örnek olması için yapması gereken nedir?",
     "options": [
-      "Kuralları esnetmek",
+      "Kuralları duruma göre esnetmek ve pratik çözümler üretebildiğini diğer sürücülere göstermek",
       "Kuralları sadece kurs için öğrenmek",
       "Kurallara ve trafik adabına titizlikle uymak; deneyimli sürücülere de örnek olmak",
       "Riskli sürüşle hava atmak"
@@ -15630,7 +15630,7 @@
     "q": "Uzun yolda yorgun görünen bir sürücüye karşı adabına uygun davranış nedir?",
     "options": [
       "Mesafe korumak ve tahrik etmeden geçmek; hata yapabileceğini öngörerek defansif sürmek",
-      "Sıkıştırmak",
+      "Sıkıştırarak ve yakın takiple sürücüyü hızlanmaya zorlamak, selektörle geçmesini istemek",
       "Selektörle uyarmak",
       "Korna ile hızlandırmak"
     ],
@@ -15671,7 +15671,7 @@
     "topic": "Saygı ve Hoşgörü",
     "q": "Park yeri için iki sürücü aynı anda geldiğinde adabına uygun davranış nedir?",
     "options": [
-      "Yarışmak",
+      "Yarışmak; yere önce ulaşan sürücü park hakkını doğal olarak kazanır ve kullanır",
       "Kapıyı kilitlemek",
       "Önce gelene/öncelikli olana saygı göstermek; tartışmadan uzak durmak",
       "Korna ile sahiplenmek"
@@ -15714,7 +15714,7 @@
     "q": "Korna çalan arkadaki sürücüye empatiyle yaklaşmak ne demektir?",
     "options": [
       "Belki acele bir durumu vardır diyerek sakin kalmak ve güvenliyse yol vermek",
-      "Ona kızmak",
+      "Ona kızmak, aynı şekilde uzun kornayla karşılık vermek ve yavaşlayarak önüne geçmek",
       "Yavaşlayıp cezalandırmak",
       "Camdan el kol hareketi yapmak"
     ],
@@ -15734,7 +15734,7 @@
     "topic": "Empati",
     "q": "Yayaların trafikteki zorluklarını anlamak için sürücünün yapması gereken nedir?",
     "options": [
-      "Umursamamak",
+      "Umursamamak; yayalar zaten yolların kurallarını bilmek ve kendileri dikkat etmek zorundadır",
       "Kendini yayanın yerine koyup görüş, hız ve tepki açısından onları korumak",
       "Hızlanıp geçmek",
       "Korna ile korkutmak"
@@ -15776,7 +15776,7 @@
     "topic": "Empati",
     "q": "Gece köy yolunda karşıdan gelen yaya/bisikletli için sürücü ne düşünmelidir?",
     "options": [
-      "Görmezden gelmek",
+      "Görmezden gelmek; gece köy yolunda yayaların sorumluluğu kendilerinindir",
       "Yakından geçmek",
       "Uzun farla kamaştırmak",
       "Onların zor görüldüğünü ve korunmasız olduğunu düşünüp hızı düşürmek"
@@ -15818,7 +15818,7 @@
     "topic": "Öfke ve Stres Yönetimi",
     "q": "Trafikte tartışmaya girmemek için önerilen strateji nedir?",
     "options": [
-      "Son sözü söylemek",
+      "Son sözü mutlaka söylemek, haklı olduğunu kanıtlamak ve tartışmayı kazanarak bitirmek",
       "Tartışmayı 'kazanmayı' değil güvenliği hedeflemek; gerektiğinde geri adım atmak",
       "Haklı olduğunu kanıtlamak",
       "Kapışmak"
