@@ -16470,7 +16470,7 @@
     "q": "Trafikte özür dilemenin yeri nedir?",
     "options": [
       "Yapılan hatada el işaretiyle özür dilemek gerginliği çözer ve adaba uygundur",
-      "Zayıflık göstergesidir, hatayı kabul etmek sürücünün otoritesini azaltır",
+      "Zayıflık göstergesidir; hatayı kabul etmek sürücünün otoritesini azaltır ve tartışmayı büyütür",
       "Gereksiz",
       "Suç kabulü"
     ],
@@ -16554,7 +16554,7 @@
     "q": "Yaşlı sürücülerin yavaş ve temkinli kullanmasına karşı tutum nedir?",
     "options": [
       "Sabır göstermek; güvenli mesafeden takip edip uygun yerde geçmek",
-      "Korna ve selektörle sıkıştırıp yavaş gittiğini hissettirmek",
+      "Korna ve selektörle sıkıştırıp yavaş gittiğini hissettirmek ve bir an önce geçmek",
       "Selektör",
       "Yakın takip"
     ],
@@ -16574,7 +16574,7 @@
     "topic": "Empati",
     "q": "Bebekli/çocuklu araç kullanan sürücüye karşı davranış nasıl olmalıdır?",
     "options": [
-      "Aracını sıkıştırarak hızlanması için baskı kurmak ve selektör yapmak",
+      "Aracını sıkıştırarak hızlanması için baskı kurmak ve selektör yapmak doğrudur",
       "Anlayışlı olmak; ani hareketler yapabileceğini öngörerek mesafe korumak",
       "Selektör yapmak",
       "Korna çalmak"
@@ -16595,7 +16595,7 @@
     "topic": "İletişim",
     "q": "Trafikte 'tahmin edilebilir' sürücü olmanın önemi nedir?",
     "options": [
-      "Önemsiz",
+      "Önemsizdir; trafikte herkes kendi kararından sorumludur, öngörülebilir olmak diğer sürücüler için hiçbir şey ifade etmez",
       "Yavaşlatır",
       "Diğer sürücülerin doğru karar vermesini sağlar; ani ve beklenmedik hareketler kaza doğurur",
       "Gereksiz"
@@ -16616,7 +16616,7 @@
     "topic": "İletişim",
     "q": "Sinyal vermeden şerit değiştirmenin iletişim açısından değerlendirmesi nedir?",
     "options": [
-      "Normal",
+      "Normaldir; sinyal yalnızca şehir içinde ve kalabalık trafikte gereklidir, otoyolda şerit değiştirirken gerekmez",
       "Küçük hata",
       "Pratik",
       "Diğer sürücülerin karar bilgisini elinden alan, güveni bozan ve kaza riski yaratan davranış"
@@ -16700,7 +16700,7 @@
     "topic": "Öfke ve Stres Yönetimi",
     "q": "Öfke kontrolü için sürüş öncesi alınabilecek tedbir nedir?",
     "options": [
-      "Sinirliyken hemen yola çıkıp öfkeyi hız yaparak atmaya çalışmak",
+      "Sinirliyken hemen yola çıkıp öfkeyi hız yaparak ve sollayarak atmaya çalışmak",
       "Müziği son ses açmak",
       "Hızla çıkmak",
       "Duygusal olarak çok öfkeliyken direksiyona geçmemek; sakinleşince çıkmak"
@@ -16722,7 +16722,7 @@
     "q": "Trafikte yaşanan olumsuz bir olayı kişisel algılamamanın faydası nedir?",
     "options": [
       "Öfkeyi önler; karşıdakinin hatasının sizinle ilgisi olmadığını bilmek sükûneti korur",
-      "Hiçbir fayda",
+      "Hiçbir faydası yoktur; olumsuz olayları kişisel algılamak sürücüyü daha dikkatli yapar",
       "Umursamazlık",
       "Kuralsızlık"
     ],
@@ -16806,7 +16806,7 @@
     "q": "Trafikte 'önce can güvenliği' ilkesi neyi gerektirir?",
     "options": [
       "Programı veya aceleyi değil, her koşulda can güvenliğini öncelemeyi",
-      "Zamanı ve hızı önceleyerek yolculuğu en kısa sürede bitirmeyi",
+      "Zamanı ve hızı önceleyerek yolculuğu her koşulda en kısa sürede bitirmeyi gerektirir",
       "Yarışı",
       "İnatlaşmayı"
     ],
@@ -18007,7 +18007,7 @@
     "q": "Mavi araçla gidiyorsunuz ve arkanızdan turuncu bir araç sizi geçmeye başlıyor. Ne yapmalısınız?",
     "options": [
       "Hızımı artırmadan sağda kalıp gerekirse yavaşlayarak geçişe yardım etmeliyim",
-      "Geçilmemek için hızımı artırıp yarışmalıyım",
+      "Geçilmemek için hızımı artırıp onun önünde kalmaya çalışarak açıkça yarışmalıyım",
       "Sola kayarak geçen aracın yolunu kapatmalıyım",
       "Dörtlüleri yakıp şeridin ortasında durmalıyım"
     ],
@@ -18081,7 +18081,7 @@
         "q": "You drive the blue car and the orange car behind begins to overtake you. What should you do?",
         "options": [
           "Not speed up, stay right and slow slightly to help it pass",
-          "Speed up and race so I am not overtaken",
+          "Speed up and race to stay ahead so the orange car cannot overtake me",
           "Drift left and block the overtaking car",
           "Switch on hazards and stop in the middle of the lane"
         ],
@@ -18091,7 +18091,7 @@
         "q": "تقود السيارة الزرقاء وتبدأ السيارة البرتقالية خلفك بتجاوزك. ماذا تفعل؟",
         "options": [
           "لا أزيد سرعتي وأبقى يميناً وأخفف عند الحاجة لتسهيل التجاوز",
-          "أزيد سرعتي وأسابقها كي لا أُتجاوز",
+          "أزيد سرعتي وأسابقها للبقاء أمامها كي لا تتمكن من تجاوزي",
           "أنحرف يساراً وأسد طريق السيارة المتجاوزة",
           "أشغّل التحذير وأتوقف في منتصف المسار"
         ],
@@ -18285,7 +18285,7 @@
     "q": "Okul geçidi levhasının olduğu yerde kaldırımda çocuklar duruyor. Mavi araçla ne yapmalısınız?",
     "options": [
       "Hızımı düşürüp her an durabilecek şekilde dikkatle ilerlemeliyim",
-      "Çocuklar kaldırımda olduğu için hızımı korumalıyım",
+      "Çocuklar kaldırımda durduğu için hızımı koruyup yoluma devam etmeliyim",
       "Çocukları uyarmak için sürekli korna çalmalıyım",
       "Yolun ortasına yaklaşıp çocuklardan uzaklaşmalıyım"
     ],
@@ -18370,7 +18370,7 @@
         "q": "Children stand on the pavement near a school crossing sign. What should you do in the blue car?",
         "options": [
           "Slow down and proceed ready to stop at any moment",
-          "Keep my speed because the children are on the pavement",
+          "Keep my speed and continue since the children are standing on the sidewalk",
           "Keep sounding the horn to warn the children",
           "Move toward the middle of the road away from them"
         ],
@@ -18380,7 +18380,7 @@
         "q": "يقف أطفال على الرصيف عند علامة عبور مدرسي. ماذا تفعل بالسيارة الزرقاء؟",
         "options": [
           "أخفف السرعة وأتقدم مستعداً للتوقف في أي لحظة",
-          "أحافظ على سرعتي لأن الأطفال على الرصيف",
+          "أحافظ على سرعتي وأواصل طريقي لأن الأطفال واقفون على الرصيف",
           "أطلق البوق باستمرار لتنبيههم",
           "أقترب من منتصف الطريق مبتعداً عنهم"
         ],
@@ -18397,7 +18397,7 @@
     "options": [
       "Yaya hatalı olsa da çarpmamak için yavaşlayıp gerekirse durmalıyım",
       "Yaya geçidi olmadığı için hızımı koruyup geçmeliyim",
-      "Yayaya engel olmak için şeridimde yavaşça yaklaşmalıyım",
+      "Yayaya engel olup caydırmak için şeridimde yavaşça ona doğru yaklaşmalıyım",
       "Yalnızca korna çalıp yayanın kaçmasını beklemeliyim"
     ],
     "answer": 0,
@@ -18458,7 +18458,7 @@
         "options": [
           "Slow down and stop if needed to avoid a collision, even if the pedestrian is wrong",
           "Keep my speed because there is no crossing here",
-          "Edge toward the pedestrian slowly to block the way",
+          "Approach slowly toward the pedestrian in my lane to deter and block them",
           "Only sound the horn and wait for the pedestrian to run"
         ],
         "explanation": "Even if the pedestrian breaks the rules, the driver must slow down and stop if needed to prevent a collision."
@@ -18468,7 +18468,7 @@
         "options": [
           "أخفف السرعة وأتوقف عند الحاجة لتفادي الاصطدام حتى لو أخطأ المشاة",
           "أحافظ على سرعتي لأنه لا يوجد ممر هنا",
-          "أقترب ببطء من المشاة لأسد عليه الطريق",
+          "أقترب ببطء نحو المشاة في مساري لأثنيهم وأمنعهم من العبور",
           "أطلق البوق فقط وأنتظر أن يركض المشاة"
         ],
         "explanation": "حتى لو خالف المشاة القواعد على السائق أن يخفف السرعة ويتوقف عند الحاجة لمنع الاصطدام."
@@ -18683,7 +18683,7 @@
     "q": "Otoyola katılma şeridindesiniz ve ana yolda araçlar akıyor. Mavi araçla ne yapmalısınız?",
     "options": [
       "Hızlanma şeridinde hızımı ayarlayıp uygun boşluğa sinyalle katılmalıyım",
-      "Şeridin başında durup bütün araçların geçmesini beklemeliyim",
+      "Hızlanma şeridinin başında durup ana yoldaki bütün araçların geçmesini beklemeliyim",
       "Hızımı değiştirmeden ana yola dikkat etmeden girmeliyim",
       "Şeridin sonuna kadar yavaş gidip aniden sola dönmeliyim"
     ],
@@ -18752,7 +18752,7 @@
         "q": "You are on the motorway acceleration lane while traffic flows on the main road. What should you do in the blue car?",
         "options": [
           "Match speed in the lane and join a gap with a signal",
-          "Stop at the start of the lane and wait for all cars to pass",
+          "Stop at the start of the acceleration lane and wait until every vehicle on the main road has passed",
           "Enter the main road without changing speed or looking",
           "Crawl to the end of the lane, then turn left suddenly"
         ],
@@ -18762,7 +18762,7 @@
         "q": "أنت في مسار التسارع للطريق السريع والسيارات تتدفق على الطريق الرئيسي. ماذا تفعل بالسيارة الزرقاء؟",
         "options": [
           "أضبط سرعتي في المسار وأنضم إلى فجوة مناسبة مع الإشارة",
-          "أتوقف في بداية المسار وأنتظر مرور كل السيارات",
+          "أتوقف في بداية مسار التسارع وأنتظر حتى تمر جميع المركبات على الطريق الرئيسي",
           "أدخل الطريق الرئيسي دون تغيير السرعة أو النظر",
           "أزحف حتى نهاية المسار ثم أنعطف يساراً فجأة"
         ],
@@ -18778,7 +18778,7 @@
     "q": "Mavi araçla ana yolun sağ şeridinde gidiyorsunuz ve yandaki yoldan turuncu bir araç katılmaya çalışıyor. Ne yapmalısınız?",
     "options": [
       "Güvenliyse sol şeride geçip veya hızımı ayarlayıp katılan araca yer açmalıyım",
-      "Hızlanıp katılan aracın yolunu kapatmalıyım",
+      "Hızlanıp katılan aracın önüne geçerek yolunu kapatmalıyım ve geçmesine izin vermemeliyim",
       "Aniden fren yapıp şeridimde durmalıyım",
       "Korna çalıp sert biçimde sola çekilmeliyim"
     ],
@@ -18847,7 +18847,7 @@
         "q": "You drive in the right lane of the main road and an orange car tries to join from the ramp. What should you do in the blue car?",
         "options": [
           "Move to the left lane if safe or adjust speed to make room",
-          "Speed up and close the gap on the joining car",
+          "Speed up and block the merging car so it cannot enter in front of me",
           "Brake hard and stop in my lane",
           "Sound the horn and swerve left sharply"
         ],
@@ -18857,7 +18857,7 @@
         "q": "تسير في المسار الأيمن من الطريق الرئيسي وتحاول سيارة برتقالية الانضمام من المنحدر. ماذا تفعل بالسيارة الزرقاء؟",
         "options": [
           "أنتقل إلى المسار الأيسر إن كان آمناً أو أعدّل سرعتي لأفسح مجالاً",
-          "أسرّع وأسد الفجوة أمام السيارة المنضمة",
+          "أسرع وأسد طريق السيارة المنضمة حتى لا تدخل أمامي",
           "أكبح بقوة وأتوقف في مساري",
           "أطلق البوق وأنحرف يساراً بحدة"
         ],
@@ -18874,7 +18874,7 @@
     "options": [
       "Ayna ve kör nokta kontrolünden sonra sinyal verip boşluk olunca geçmeliyim",
       "Sinyal verdiğim için hemen sola çıkmalıyım",
-      "Yalnızca iç aynaya bakıp hızlanarak şerit değiştirmeliyim",
+      "Yalnızca iç dikiz aynasına bakıp hızlanarak kör noktayı kontrol etmeden sol şeride geçmeliyim",
       "Soldaki aracın yavaşlamasını bekleyip korna çalmalıyım"
     ],
     "answer": 0,
@@ -18943,7 +18943,7 @@
         "options": [
           "Check mirrors and blind spot, signal and move when there is a gap",
           "Move left at once because I have signalled",
-          "Glance only at the rear-view mirror and speed into the lane",
+          "Check only the inside mirror and accelerate to change lanes without a shoulder check",
           "Wait for the left car to slow and sound the horn"
         ],
         "explanation": "Before changing lanes you check mirrors and blind spot, signal and move only into a safe gap."
@@ -18953,7 +18953,7 @@
         "options": [
           "أتحقق من المرايا والنقطة العمياء وأشير وأنتقل عند وجود فجوة",
           "أنتقل يساراً فوراً لأنني أشرت",
-          "أنظر في المرآة الداخلية فقط وأسرّع إلى المسار",
+          "أنظر إلى المرآة الداخلية فقط وأسرع مغيراً المسار دون فحص النقطة العمياء",
           "أنتظر أن تخفف السيارة اليسرى وأطلق البوق"
         ],
         "explanation": "قبل تغيير المسار تتحقق من المرايا والنقطة العمياء وتشير ولا تنتقل إلا إلى فجوة آمنة."
@@ -19060,7 +19060,7 @@
     "q": "Otoyolda aracınız arızalandı ve mavi araç yolda durdu. Ne yapmalısınız?",
     "options": [
       "Aracı mümkünse sağa, emniyet şeridine çekip dörtlüleri yakmalı ve reflektör koymalıyım",
-      "Aracı şeridin ortasında bırakıp yolda yürümeliyim",
+      "Aracı şeridin ortasında bırakıp yardım bulmak için otoyol kenarında yürüyerek ilerlemeliyim",
       "Dörtlüleri yakmadan hemen aracın altına bakmalıyım",
       "Aracı geri geri sürüp bir önceki çıkışa gitmeliyim"
     ],
@@ -19125,7 +19125,7 @@
         "q": "Your car breaks down on the motorway and the blue car stops on the road. What should you do?",
         "options": [
           "Pull to the right onto the hard shoulder if possible, switch on hazards and place a reflector",
-          "Leave the car in the middle of the lane and walk on the road",
+          "Leave the car in the middle of the lane and walk along the highway to find help",
           "Look under the car at once without turning on the hazards",
           "Reverse to the previous exit"
         ],
@@ -19135,7 +19135,7 @@
         "q": "تعطلت سيارتك على الطريق السريع وتوقفت السيارة الزرقاء في الطريق. ماذا تفعل؟",
         "options": [
           "أسحبها إن أمكن إلى الكتف الأيمن وأشغّل التحذير وأضع عاكساً",
-          "أترك السيارة في منتصف المسار وأمشي على الطريق",
+          "أترك السيارة في منتصف المسار وأمشي على جانب الطريق السريع لطلب المساعدة",
           "أنظر تحت السيارة فوراً دون تشغيل التحذير",
           "أرجع للخلف إلى المخرج السابق"
         ],
@@ -19151,7 +19151,7 @@
     "q": "Otoyoldan çıkacaksınız. Mavi araçla çıkış şeridine yaklaşıyorsunuz. Ne zaman yavaşlamalısınız?",
     "options": [
       "Sinyal verip çıkış şeridine girdikten sonra, o şeritte yavaşlamalıyım",
-      "Ana şeritte aniden fren yapıp sonra şeride girmeliyim",
+      "Ana şeritte aniden sert fren yapıp hızımı düşürdükten sonra çıkış şeridine girmeliyim",
       "Çıkış şeridini geçtikten sonra yavaşlamalıyım",
       "Yavaşlamadan çıkış yoluna yüksek hızla girmeliyim"
     ],
@@ -19220,7 +19220,7 @@
         "q": "You will leave the motorway. You approach the exit lane in the blue car. When should you slow down?",
         "options": [
           "After signalling and entering the exit lane, slowing down in that lane",
-          "Brake suddenly in the main lane and then enter the lane",
+          "Brake hard and suddenly on the main lane first, then move into the exit lane",
           "After passing the exit lane",
           "Without slowing, entering the exit road at high speed"
         ],
@@ -19230,7 +19230,7 @@
         "q": "ستغادر الطريق السريع وتقترب من مسار الخروج بالسيارة الزرقاء. متى تخفف السرعة؟",
         "options": [
           "بعد الإشارة والدخول إلى مسار الخروج وأخفف فيه",
-          "أكبح فجأة في المسار الرئيسي ثم أدخل المسار",
+          "أفرمل بقوة وفجأة في المسار الرئيسي أولاً ثم أنتقل إلى مسار الخروج",
           "بعد أن أتجاوز مسار الخروج",
           "دون تخفيف وأدخل طريق الخروج بسرعة عالية"
         ],
@@ -19424,7 +19424,7 @@
     "options": [
       "Ani fren yapmadan hızımı sabit tutup güvenliyse geçmesine izin vermeliyim",
       "Arkadaki aracı korkutmak için aniden fren yapmalıyım",
-      "Hızı artırıp arkadaki aracı yarışa davet etmeliyim",
+      "Hızı artırıp arkadaki aracı yarışa davet etmeliyim ve aramızdaki farkı açmalıyım",
       "Şerit çizgisinde ilerleyip her iki şeridi kapatmalıyım"
     ],
     "answer": 0,
@@ -19484,7 +19484,7 @@
         "options": [
           "Keep a steady speed without sudden braking and let it pass if safe",
           "Brake suddenly to scare the car behind",
-          "Speed up and race the car behind",
+          "Speed up to open a gap and invite the tailgating car behind me to race",
           "Straddle the lane line and block both lanes"
         ],
         "explanation": "Stay calm with a tailgater, do not brake suddenly and let the car pass if it is safe."
@@ -19494,7 +19494,7 @@
         "options": [
           "أحافظ على سرعة ثابتة دون فرملة مفاجئة وأدعها تتجاوز إن كان آمناً",
           "أفرمل فجأة لأخيف السيارة التي خلفي",
-          "أسرّع وأسابق السيارة الخلفية",
+          "أسرع لفتح مسافة وأدعو السيارة التي تلاصقني من الخلف للسباق",
           "أسير على خط المسار وأسد المسارين"
         ],
         "explanation": "تبقى هادئاً مع من يلتصق بك فلا تفرمل فجأة وتدعه يتجاوز إذا كان آمناً."
@@ -19681,7 +19681,7 @@
     "q": "Önünüzdeki turuncu araç sağa sinyal verip yavaşlıyor. Mavi araçla ne yapmalısınız?",
     "options": [
       "Ben de yavaşlayıp aracın manevrasını tamamlamasına izin vermeliyim",
-      "Hızlanıp aracın sağa dönmeden önce önüne geçmeliyim",
+      "Hızlanıp aracın sağa dönmesinden önce hızla önüne geçmeliyim ve yolunu kesmeliyim",
       "Aracı sağdan geçmek için banketi kullanmalıyım",
       "Yakın takip edip sinyalini görmezden gelmeliyim"
     ],
@@ -19750,7 +19750,7 @@
         "q": "The orange car ahead signals right and slows. What should you do in the blue car?",
         "options": [
           "Slow down too and let it complete its manoeuvre",
-          "Speed up and get in front of it before it turns right",
+          "Speed up and cut ahead of the orange car before it completes its right turn",
           "Use the hard shoulder to pass it on the right",
           "Follow closely and ignore its signal"
         ],
@@ -19760,7 +19760,7 @@
         "q": "السيارة البرتقالية أمامك تشير يميناً وتخفف سرعتها. ماذا تفعل بالسيارة الزرقاء؟",
         "options": [
           "أخفف سرعتي أنا أيضاً وأدعها تكمل مناورتها",
-          "أسرّع وأسبقها قبل أن تنعطف يميناً",
+          "أسرع وأتخطى السيارة البرتقالية قبل أن تكمل انعطافها يميناً",
           "أستخدم الكتف لأتجاوزها من اليمين",
           "ألتصق بها وأتجاهل إشارتها"
         ],
