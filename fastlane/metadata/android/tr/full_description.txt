@@ -6,10 +6,13 @@ Ehliyet Sınavı 2027 ile e-sınava hazırlan: Trafik ve Çevre, İlk Yardım, A
 - Her seçenek için açıklama
 - Yanlışlarını tekrar çöz, zayıf konularını gör
 - İstatistik ve günlük çalışma planı
-- Veriler cihazında kalır: hesap yok, kayıt yok, takip yok
+- Hesap yok, kayıt yok; çalışma verilerin cihazında kalır
 
 Sorular özgündür; resmi sınav soruları değildir.
 
 Ayrıca 20 numaralı deneme: her biri aynı 50 soruyu verir, en iyi puanın kaydedilir.
 
 Her konuda kısa ders notu: önce oku, sonra soruları çöz.
+
+Uygulama Firebase servisleri içerir; ayrıntılar için gizlilik politikasına bakın.
+Reklam içerir (Google AdMob); reklamlar cihaz reklam kimliğinizi kullanabilir.

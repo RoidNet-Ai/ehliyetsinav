@@ -1,23 +1,29 @@
-# ehliyetsinav
+# Ehliyet Sınavı 2027 (ehliyetsinav)
 
-A new Flutter project.
+Original practice app for the Turkish driving licence theory e-exam
+(MEB MTSK e-sınav). On-device question practice; no store publishing or
+workflows run from this repo.
 
-## Getting Started
+- 839 original questions (assets/data/questions.json): Trafik ve Çevre 404,
+  İlk Yardım 195, Araç Tekniği 140, Trafik Adabı 100. Includes 30 animated
+  scenario questions with TR/EN/AR text; the other 809 are Turkish.
+- Mock exam (deneme): 50 questions in 45 minutes, distribution 23 Trafik ve
+  Çevre / 12 İlk Yardım / 9 Araç Tekniği / 6 Trafik Adabı, pass at 70/100,
+  matching the MEB e-Sınav Uygulama Kılavuzu 2026 (Tablo-1; hearing-impaired
+  candidates get +15 minutes in the real exam). 20 numbered fixed mocks plus
+  random mocks, each with 3 scenario questions.
+- Per-option explanations, mistakes review, weak-topic stats, daily study
+  plan, short Turkish study note per topic (assets/data/notes.json).
 
-This project is a starting point for a Flutter application.
+## Monetization (wired)
 
-A few resources to get you started if this is your first Flutter project:
+- Google AdMob (banner, interstitial at natural pauses, app-open) with UMP
+  consent; placeholder unit IDs in config until real ones land. Store text
+  in every locale must disclose ads.
+- RevenueCat purchases: remove_ads and pro_lifetime.
+- Firebase services are included; see the privacy policy.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Notes
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-
-## Numbered mocks
-20 repeatable 50-question mocks (3 animated scenarios each) with best score per mock.
-
-## Ders notları
-Her konu için notes.json (6 madde), maddeler doğrulanmış soru açıklamalarından alınır; test/notes_test.dart bunu denetler.
+- Package: see android/app. Independent study app; questions are original,
+  not official exam material.
