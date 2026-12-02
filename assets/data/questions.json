@@ -15839,7 +15839,7 @@
     "topic": "Öfke ve Stres Yönetimi",
     "q": "Sabah işe geç kalma stresinin sürüşe yansımaması için ne yapılır?",
     "options": [
-      "Hız limitlerini zorlamak",
+      "Hız limitlerini zorlamak ve boşluklardan yararlanarak kaybedilen zamanı telafi etmek",
       "Kırmızı ışıkta geçmek",
       "Erken çıkıp zaman tamponu bırakmak; geç kalındığında da güvenliği öncelemek",
       "Sürekli sollamak"
@@ -15902,7 +15902,7 @@
     "topic": "İletişim",
     "q": "Diğer sürücülerle göz temasının iletişimdeki yeri nedir?",
     "options": [
-      "Hiçbir yeri",
+      "Hiçbir yeri yoktur; trafikte iletişim yalnızca sinyal lambaları, korna ve el işaretleri ile kurulur, göz teması tamamen güvenilmezdir ve önerilmez",
       "Kavşaklarda niyetin anlaşıldığını doğrulamaya yardımcı olabilir; ancak tek başına yeterli veya tahrik amaçlı kullanılmamalı",
       "Tartışma aracı",
       "Zorunlu değil"
@@ -15923,7 +15923,7 @@
     "topic": "Sorumluluk ve Toplum Bilinci",
     "q": "Trafikte gönüllülük ve yardımlaşma örneği hangisidir?",
     "options": [
-      "Kaza yerinde durup izleyerek ve video çekerek yolu trafiğe kapatmak",
+      "Kaza yerinde durup izleyerek ve video çekerek olay yerini trafiğe kapatmak",
       "Video çekmek",
       "Kaza geçiren kişiye güvenli şekilde ilk yardım etmek ve 112'yi aramak",
       "Yolu kapatmak"
@@ -15944,7 +15944,7 @@
     "topic": "Sorumluluk ve Toplum Bilinci",
     "q": "Trafikte genç sürücülere rol model olmak neden önemlidir?",
     "options": [
-      "Değildir",
+      "Önemli değildir; genç sürücüler kuralları yalnızca sınavda ve kurslarda öğrenir, kimseyi örnek almazlar",
       "Sadece ceza almamak için",
       "Sadece kendi çocuğu için",
       "Davranışlar örnek alınır; kurallara uyan yetişkinler güvenli trafik kültürü oluşturur"
@@ -15966,7 +15966,7 @@
     "q": "Araçta çocuk yolcu varken sürücünün örnek davranışı nedir?",
     "options": [
       "Kemer takmak, kurallara uymak ve sakin davranmak; çocuk sürücüyü model alır",
-      "Çocuk uyuyorsa telefonla konuşup yolculuğu kısaltmak için hız yapmak",
+      "Çocuk uyuyorsa telefonla konuşup yolculuğu kısaltmak için hız yapmak uygundur",
       "Hız yapmak",
       "Tartışmak"
     ],
@@ -15986,7 +15986,7 @@
     "topic": "Saygı ve Hoşgörü",
     "q": "Trafikte engelli bireyler için gösterilecek saygı örneği hangisidir?",
     "options": [
-      "Engelli parkına park etmek",
+      "Boş bulduğu engelli parkına kısa süreliğine park etmek ve geçişlerde acele ettirmek",
       "Engelli park yerlerini boş bırakmak, geçişlerde öncelik ve sabır göstermek",
       "Geçiş yapan engelli bireyleri kornayla uyarıp acele ettirmek",
       "Acele ettirmek"
@@ -16050,7 +16050,7 @@
     "q": "Ambulansın siren sesinin duyulduğu anda hissedilmesi gereken yaklaşım nedir?",
     "options": [
       "İçinde birinin hayatı için zamanla yarışıldığı bilinciyle derhal yol verme sorumluluğu",
-      "Rahatsızlık",
+      "Rahatsızlık duymak; siren sesi gürültü kirliliğinden başka bir şey değildir ve dikkate alınmamalıdır",
       "Merak",
       "Kayıtsızlık"
     ],
@@ -16072,7 +16072,7 @@
     "options": [
       "Değildir",
       "Kaza sonrası korku ve stres yaşayabilir; yargılamadan destekleyici yaklaşım gerekir",
-      "Kazadaki hatasını ona tekrar tekrar hatırlatıp suçlu hissettirmek için",
+      "Kazadaki hatasını ona tekrar tekrar hatırlatıp bir daha yapmaması için suçlu hissettirmek",
       "Ders vermek için"
     ],
     "answer": 1,
@@ -16091,7 +16091,7 @@
     "topic": "İletişim",
     "q": "Yolcu ile sürücü arasındaki sağlıklı iletişim nasıl olmalıdır?",
     "options": [
-      "Yolcu sürücüyü sürekli uyarmalı",
+      "Yolcu sürücüyü sürekli uyarmalı, her manevrasına anında müdahale etmeli ve direksiyona dokunmalıdır",
       "Yolcu sürekli konuşmalı",
       "Yolcu sürücünün dikkatini dağıtmamalı; güvenlikle ilgili uyarıları sakin ve kısa yapmalı",
       "Yolcu müdahale etmeli"
@@ -16154,7 +16154,7 @@
     "topic": "Sorumluluk ve Toplum Bilinci",
     "q": "Alkollü bir arkadaşın araç kullanmasını engellemek nasıl bir davranıştır?",
     "options": [
-      "Başkasının özel işine karışmamak, kendi tercihine saygı göstermek",
+      "Başkasının özel işine karışmamak ve kendi tercihine tamamen saygı göstermek gerekir",
       "Hayat kurtaran sorumlu bir davranış; anahtarı almak/alternatif ulaşım sağlamak",
       "Saygısızlık",
       "Gereksiz"
@@ -16175,7 +16175,7 @@
     "topic": "Sorumluluk ve Toplum Bilinci",
     "q": "Trafik adabının topluma kazandırdığı nedir?",
     "options": [
-      "Daha çok ceza, daha yavaş yaşam ve daha pahalı bir ulaşım düzeni",
+      "Daha çok ceza, daha yavaş yaşam, daha pahalı bir ulaşım düzeni ve artan stres",
       "Daha yavaş hayat",
       "Daha az kaza, daha az stres, daha yüksek yaşam kalitesi ve güvenli toplum",
       "Hiçbir şey"
@@ -16196,7 +16196,7 @@
     "topic": "Sorumluluk ve Toplum Bilinci",
     "q": "Trafik kurallarına uymamanın bireysel sonuçları hangisidir?",
     "options": [
-      "Yalnızca idari para cezası ödemek, başka hiçbir sonucu olmaz",
+      "Yalnızca idari para cezası ödemek; bunun dışında ciddi hiçbir hukuki veya kişisel sonucu olmaz",
       "Sadece uyarı",
       "Hiçbir sonuç",
       "Para cezası, ceza puanı, ehliyetin geri alınması, kaza riski ve vicdani sorumluluk"
@@ -16218,7 +16218,7 @@
     "q": "Toplu taşıma araçlarına (otobüs, minibüs) yol vermenin adabı ve nedeni nedir?",
     "options": [
       "Toplu taşıma çok sayıda kişiyi taşır; yol vermek toplumsal faydayı ve akışı destekler",
-      "Yol verilmez",
+      "Yol verilmez; toplu taşıma araçları da herkes gibi sırasını beklemeli ve kurallara uymalıdır",
       "Sadece ceza korkusuyla verilir",
       "Sadece şehir içinde verilir"
     ],
@@ -16259,7 +16259,7 @@
     "topic": "Sorumluluk ve Toplum Bilinci",
     "q": "Sürücünün 'kamu yararı' bilinciyle davranması örneği nedir?",
     "options": [
-      "Ambulansı geçmek",
+      "Ambulansı geçmek, emniyet şeridini boşluk yakaladığında kullanmak ve öndeki aracı sıkıştırarak geçmeye çalışmak",
       "Yol vermeyi reddetmek",
       "Emniyet şeridini boş bırakmak, geçiş üstünlüğüne uymak ve kuralları toplum yararına içselleştirmek",
       "Sadece kendini düşünmek"
@@ -16282,7 +16282,7 @@
     "options": [
       "Sürücüyü cezalandırmak",
       "Trafik oluşturmak",
-      "Devlet için gelir toplamak ve sürücüleri cezalandırmak",
+      "Devlet için gelir toplamak ve kurallara uymayan sürücüleri cezalandırmak",
       "Kurallara uyumu sağlayarak can ve mal güvenliğini korumak"
     ],
     "answer": 3,
@@ -16302,7 +16302,7 @@
     "q": "Trafik adabı açısından çevre bilincine örnek davranış nedir?",
     "options": [
       "Gereksiz rölantiden, gürültüden ve gereksiz araç kullanımından kaçınmak",
-      "Aracı uzun süre rölantide çalışır halde bekletmek ve egzozu açmak",
+      "Aracı uzun süre rölantide çalışır halde bekletmek ve egzoz sesini açmak",
       "Egzozu açmak",
       "Yüksek devir"
     ],
@@ -16322,7 +16322,7 @@
     "topic": "Çevre ve Toplum",
     "q": "Kısa mesafelerde araç yerine yürümek/bisiklet kullanmanın kazandırdığı nedir?",
     "options": [
-      "Zaman kaybı, yorgunluk ve her koşulda daha fazla maliyet",
+      "Zaman kaybı, yorgunluk ve her koşulda daha fazla maliyet ve stres",
       "Daha az emisyon, daha az trafik, sağlık ve ekonomik tasarruf",
       "Hiçbir şey",
       "Daha çok stres"
@@ -16427,7 +16427,7 @@
     "topic": "Saygı ve Hoşgörü",
     "q": "Ticari taksi/dolmuş sürücüsünün yolcuya karşı meslek adabı nedir?",
     "options": [
-      "Yolcuları seçmek, ücreti duruma göre belirlemek ve tartışmak",
+      "Yolcuları seçmek, ücreti duruma göre belirlemek ve pazarlık etmek",
       "Sigara içmek",
       "Saygılı, güvenli ve dürüst hizmet; güzergâh ve ücrette şeffaflık",
       "Tartışmak"
@@ -16448,7 +16448,7 @@
     "topic": "Saygı ve Hoşgörü",
     "q": "Yolcunun şoföre karşı adabı nedir?",
     "options": [
-      "Sürekli yönlendirme yapıp sürücüye emir kipiyle konuşmak",
+      "Sürekli yönlendirme yapıp sürücüye emir kipiyle konuşmak ve kapıyı çarpmak",
       "Kapıyı çarpmak",
       "Emir kipiyle konuşmak",
       "Saygılı olmak, dikkatini dağıtmamak, emniyet kemerini takmak"
