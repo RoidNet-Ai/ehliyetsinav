@@ -13382,7 +13382,7 @@
     "topic": "Motor ve Yakıt Sistemi",
     "q": "Benzinli motor ile dizel motorun ateşleme farkı nedir?",
     "options": [
-      "Fark yoktur, ikisi de buji ile ateşlenir ve aynı yakıtı kullanır",
+      "Fark yoktur; ikisi de buji ile ateşlenir, aynı yakıtı kullanır ve aynı şekilde çalışır",
       "Benzinlide buji yoktur",
       "Dizelde buji vardır",
       "Benzinlide buji ile kıvılcım, dizelde sıkıştırma ısısıyla kendiliğinden tutuşma"
@@ -13404,7 +13404,7 @@
     "q": "Motorun aşırı ısınmasının (hararetin) olası nedeni nedir?",
     "options": [
       "Soğutma suyu eksikliği, termostat arızası, fan/termik arızası veya radyatör tıkanması",
-      "Fazla antifriz, temiz hava filtresi ve yeni takılmış lastik",
+      "Fazla antifriz, temiz hava filtresi, yeni takılmış lastik ve düşük devirde sakin sürüş",
       "Yeni lastik",
       "Temiz hava filtresi"
     ],
@@ -13424,7 +13424,7 @@
     "topic": "Motor ve Yakıt Sistemi",
     "q": "Hararet yapan motora yapılması gereken nedir?",
     "options": [
-      "Radyatör kapağını hemen açıp soğuk su eklemek ve yola devam etmek",
+      "Radyatör kapağını hemen açıp soğuk su eklemek, harareti düşürüp yola aynı hızda devam etmek",
       "Motoru durdurup soğumasını beklemek; radyatör kapağını sıcakken açmamak",
       "Sıcak su eklemek",
       "Gaza basıp devam"
@@ -13467,7 +13467,7 @@
     "q": "Yağ basınç lambası (kırmızı) seyirde yanarsa ne yapılır?",
     "options": [
       "En kısa sürede güvenli şekilde durulur, motor kapatılır ve yağ kontrol edilir; gerekirse çekici çağrılır",
-      "Devam edilir",
+      "Son servise kadar devam edilir; lamba çoğu zaman kendiliğinden söner ve önemli bir arıza belirtisi değildir",
       "Gazlanır",
       "Önemsenmez"
     ],
@@ -13551,7 +13551,7 @@
     "q": "Turbo (turboşarj) ne işe yarar?",
     "options": [
       "Egzoz gazı enerjisiyle motora daha fazla hava basarak gücü ve verimi artırır",
-      "Freni güçlendirir ve egzoz gazını soğutarak lastik ömrünü uzatır",
+      "Freni güçlendirir, egzoz gazını soğutur ve lastik ömrünü belirgin şekilde uzatır",
       "Yakıtı soğutur",
       "Lastik basar"
     ],
@@ -13571,7 +13571,7 @@
     "topic": "Motor ve Yakıt Sistemi",
     "q": "Turbolu araç durdurulmadan önce (özellikle uzun yol sonrası) ne yapılması önerilir?",
     "options": [
-      "Hemen kontağı kapatmak, turbo yağlaması için fark yaratmaz",
+      "Hemen kontağı kapatmak; turbo yağlaması açısından hiçbir fark yaratmaz ve turbonun soğuması gerekmez",
       "Motora kısa süre rölantide çalışma imkânı tanıyıp turbonun soğumasını sağlamak",
       "Gaz köklemek",
       "Vitesi boşa alıp kapatmak"
@@ -13592,7 +13592,7 @@
     "topic": "Soğutma ve Yağlama",
     "q": "Soğutma sistemindeki antifrizin görevi nedir?",
     "options": [
-      "Sadece soğutma suyuna renk verip yakıt tüketimini artırmak",
+      "Sadece soğutma suyuna renk vermek, sızıntıları göstermek ve yakıt tüketimini artırmak",
       "Yakıtı artırmak",
       "Soğutma suyunun donmasını ve kaynamasını önlemek, korozyonu engellemek",
       "Motoru temizlemek"
@@ -13635,7 +13635,7 @@
     "q": "Radyatör kapağının görevi nedir?",
     "options": [
       "Soğutma sistemini basınçlı tutarak suyun kaynama noktasını yükseltmek",
-      "Sadece radyatörü kapatmak, suyun kaynama noktasına etkisi yoktur",
+      "Sadece radyatörü kapatmak; suyun kaynama noktasına ve sistem basıncına etkisi yoktur",
       "Su eklemek",
       "Hava aldırmak"
     ],
@@ -13657,7 +13657,7 @@
     "options": [
       "Yağın berraklaşması",
       "Yağ çubuğunda/kapağında açık kahve-krem renkli köpüklü görünüm (conta yanması şüphesi)",
-      "Yağın kokması, yağ çubuğunda yoğun siyah renk ve motor sesinin azalması",
+      "Yağın kokması, yağ çubuğunda yoğun siyah renk, motor sesinin azalması ve yağ seviyesinin hızla düşmesi",
       "Yağın azalması"
     ],
     "answer": 1,
@@ -13676,7 +13676,7 @@
     "topic": "Elektrik Sistemi ve Akü",
     "q": "Şarj lambası (akü ikazı) seyirde yanarsa ne anlama gelir?",
     "options": [
-      "Akü hızla doluyor, şarj sistemi çok iyi çalışıyor",
+      "Akü hızla doluyor demektir; şarj sistemi çok iyi çalışıyor, endişelenecek bir durum yok",
       "Farlar yanıyor",
       "Şarj sistemi (alternatör/kayış) arızası var; akü şarj olmuyor",
       "Fren arızası"
@@ -13826,7 +13826,7 @@
       "Seyirde yavaşlatmak",
       "Park halindeki aracın hareket etmesini önlemek (ve acil durumlarda yardımcı olmak)",
       "Yakıt tasarrufu",
-      "Far yakmak ve aracın hızını seyir halinde yavaşça azaltmak için kullanmak"
+      "Far yakmak ve aracın hızını seyir halinde yavaşça azaltmak için düzenli olarak kullanmak gerekir"
     ],
     "answer": 1,
     "explanation": "El freni park halinde aracı sabit tutar; seyirde kullanılmaz.",
@@ -13844,7 +13844,7 @@
     "topic": "Fren Sistemi",
     "q": "Yokuş aşağı uzun inişlerde frenlerin aşırı ısınmasını (fren bayılması) önlemek için ne yapılır?",
     "options": [
-      "Sürekli frene basarak aracı aynı hızda tutmak ve vitesi yükseltmek",
+      "Sürekli frene basarak aracı aynı hızda tutmak ve vitesi yükseltip devir düşürmek",
       "Vitesi boşa almak",
       "Düşük vitesle motor freninden yararlanmak ve freni aralıklı/kontrollü kullanmak",
       "Kontağı kapatmak"
@@ -13866,7 +13866,7 @@
     "q": "ABS'nin avantajı nedir?",
     "options": [
       "Duruşu her koşulda kısaltır",
-      "Yakıt tüketimini azaltır ve fren mesafesini her zeminde yarıya indirir",
+      "Yakıt tüketimini azaltır ve fren mesafesini her zemin ve koşulda güvenle yarıya indirir",
       "Freni güçlendirir",
       "Ani frende tekerlek kilitlenmesini önleyerek direksiyon hâkimiyetini korumayı sağlar"
     ],
@@ -13887,7 +13887,7 @@
     "q": "Debriyaj (kavrama) ne işe yarar?",
     "options": [
       "Motor ile şanzıman arasındaki güç aktarımını kesip bağlayarak vites değiştirmeyi ve kalkışı sağlamak",
-      "Fren yapmak",
+      "Fren yapmak; aracı yavaşlatmak ve durdurmak için motora ters kuvvet uygulayan mekanik bir düzenektir",
       "Direksiyonu çevirmek",
       "Far yakmak"
     ],
@@ -13951,7 +13951,7 @@
     "options": [
       "Gücün ön veya arka tekerleklere iletilmesi; yol tutuş ve davranış karakteri farklıdır",
       "Renk farkı",
-      "Yalnızca far ve ön tampon tasarımı farklıdır, yol tutuşa etkisi yoktur",
+      "Yalnızca far ve ön tampon tasarımı farklıdır; yol tutuşa ve sürüş davranışına etkisi yoktur",
       "Fren farkı"
     ],
     "answer": 0,
@@ -13970,7 +13970,7 @@
     "topic": "Lastikler",
     "q": "Lastik hava basıncının düşük olmasının sonucu nedir?",
     "options": [
-      "Daha iyi yol tutuş, daha sessiz sürüş ve daha az yakıt tüketimi",
+      "Daha iyi yol tutuş, daha sessiz sürüş, daha az yakıt tüketimi ve daha uzun lastik ömrü",
       "Omuzlardan aşınma, artan yakıt tüketimi, ısınma ve patlama riski",
       "Daha az yuvarlanma",
       "Daha sessiz sürüş"
@@ -14035,7 +14035,7 @@
     "options": [
       "Sürekli kullanılır",
       "Geçici olarak ve sınırlı hızda kullanılır; en kısa sürede asıl lastik onarılır/değiştirilir",
-      "Hiç kullanılmaz, her koşulda aracı çektirmek zorunludur, hız sınırı yoktur",
+      "Hiç kullanılmaz; her koşulda aracı çektirmek zorunludur ve hız sınırı diye bir kavram söz konusu değildir",
       "Otoyolda hızlı kullanılır"
     ],
     "answer": 1,
@@ -14117,7 +14117,7 @@
     "topic": "Gösterge ve İkaz Lambaları",
     "q": "Hava yastığı (airbag) lambasının sürekli yanması ne demektir?",
     "options": [
-      "Sistem hazırdır, lamba hava yastığının sorunsuz çalıştığını gösterir",
+      "Sistem hazırdır; lamba hava yastığının sorunsuz ve tam kapasite çalıştığını gösterir",
       "Hava yastığı sisteminde arıza var; kazada açılmayabilir, servis gerekir",
       "Lambada sorun yok",
       "Yakıt az"
@@ -14139,7 +14139,7 @@
     "q": "Emniyet kemerinin çarpma anındaki görevi nedir?",
     "options": [
       "Yolcuyu koltuğa sabitleyerek araç içi çarpmayı ve araçtan fırlamayı önlemek",
-      "Sadece konfor sağlar, çarpma anında koruyucu bir görevi yoktur",
+      "Sadece konfor sağlar; çarpma anında koruyucu bir görevi yoktur, yolcuyu sabitlemez",
       "Görünüm",
       "Hiçbiri"
     ],
