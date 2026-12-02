@@ -11135,7 +11135,7 @@
     "topic": "Taşıma Teknikleri",
     "q": "Yaralı taşımada genel ilke nedir?",
     "options": [
-      "Her durumda hızlı taşımak",
+      "Her durumda, hayati tehlike olsun ya da olmasın, yaralıyı olabildiğince hızlı ve hiçbir önlem almadan taşımak gerekir",
       "Sürüklenir",
       "Hayati tehlike yoksa yaralı yerinden oynatılmaz; taşıma gerekiyorsa uygun teknikle ve ekseni korunarak taşınır",
       "Baş aşağı taşınır"
@@ -11157,7 +11157,7 @@
     "q": "Yaralıyı ani tehlikeden (yangın, göçük) uzaklaştırmak için kullanılan acil taşıma nedir?",
     "options": [
       "Sedye",
-      "Sırta alıp koşmak",
+      "Yaralıyı sırta alıp koşarak, boyun ve omurga pozisyonuna bakmadan hızla uzaklaştırmak",
       "Kucakta gezdirmek",
       "Koltuk altından veya ayak bileğinden tutup sürükleme (itfaiyeci yöntemi vb.)"
     ],
@@ -11178,7 +11178,7 @@
     "q": "Temel yaşam desteğinde (TYD) yetişkinde kalp masajı yeri neresi?",
     "options": [
       "Göğüs kemiğinin (sternum) alt yarısının ortası - iki meme arası hattın ortası",
-      "Göğüs kemiğinin üst ucu",
+      "Göğüs kemiğinin üst ucuna, köprücük kemiklerinin hemen altındaki bölgeye bası uygulanır",
       "Karnın üstü",
       "Sol kaburga altı"
     ],
@@ -11264,7 +11264,7 @@
       "Bir elin ayası göğüs ortasına, diğer el üzerine; kollar düz, omuzlar üstte",
       "Parmak uçlarıyla",
       "Yumrukla göğse vurarak ve kollar bükük şekilde",
-      "Tek parmakla göğsün ortasına hızlı ve yüzeysel şekilde bastırarak"
+      "Tek parmakla göğsün ortasına hızlı, yüzeysel ve kısa aralıklarla bastırarak uygulanır"
     ],
     "answer": 0,
     "explanation": "El ayası sternuma konur, diğer el üstüne; kollar gergin, omuz dik üstte olur.",
@@ -11282,7 +11282,7 @@
     "topic": "Temel Yaşam Desteği",
     "q": "Suni solunum verirken ne yapılır?",
     "options": [
-      "Sadece üflenir",
+      "Ağız kapalıyken yalnızca burna üflenir ve göğüs hareketi hiç kontrol edilmez; sürekli ve hızlı şekilde üflenir",
       "Hava yolu açılır (baş geri-çene yukarı), burun kapatılır, göğüs kabaracak kadar 1 saniye üflenir",
       "Ağız açık bırakılır",
       "Sürekli üflenir"
@@ -11324,7 +11324,7 @@
     "topic": "Temel Yaşam Desteği",
     "q": "TYD ne kadar süreyle/koşullarda bırakılır?",
     "options": [
-      "5 dakika sonra",
+      "5 dakika uygulandıktan sonra sonuç alınamazsa tamamen bırakılır ve bir daha hiçbir koşulda tekrar denenmez",
       "Ağlama olunca",
       "1 saat sonra",
       "Yaralı kendi solunumuna kavuşana, sağlık ekibi devralana veya yardımcı fiziksel olarak tükenene kadar"
@@ -11471,7 +11471,7 @@
     "topic": "Solunum Yolu Tıkanıklığı",
     "q": "Tam tıkanıklıkta (kişi konuşamaz, ses çıkaramaz, morarır) ilk müdahale nedir?",
     "options": [
-      "Su içirmek",
+      "Önce bol su içirilerek cismin yutulması ve mideye inmesi sağlanmaya çalışılır ve beklenir",
       "Ayakta bekletmek",
       "Parmakla körlemesine cisim aramak",
       "5 kez sırt vuruşu (kürek kemikleri arası) + gerekirse 5 karın basısı (Heimlich)"
@@ -11493,7 +11493,7 @@
     "q": "Heimlich manevrasında (karın basısı) bası nereye uygulanır?",
     "options": [
       "Göbek ile göğüs kemiği alt ucu arasına, içeri ve yukarı yönde",
-      "Göğüs kemiğine",
+      "Göğüs kemiğinin tam ortasına, iki meme arası hizaya içeri ve yukarı yönde",
       "Kaburga altına",
       "Kasığa"
     ],
@@ -11534,7 +11534,7 @@
     "topic": "Solunum Yolu Tıkanıklığı",
     "q": "Bebekte tam tıkanmada uygulanan teknik nedir?",
     "options": [
-      "Heimlich",
+      "Yetişkindeki gibi karın basısı (Heimlich) uygulanır ve ardından ağız içi parmakla kontrol edilir",
       "Su içirmek",
       "Bebek yüzüstü ön kola yatırılıp 5 sırt vuruşu + çevrilip iki parmakla 5 göğüs basısı",
       "Ayaklarından sallamak"
@@ -11577,7 +11577,7 @@
     "q": "Sıcak çarpmasında (vücut ısısı çok yüksek, cilt sıcak-kuru, bilinç bozuk) ilk yardım nedir?",
     "options": [
       "Kişiyi serin/gölgeli yere almak, giysileri gevşetmek, soğutmak (ıslak bez/serin su) ve 112'yi aramak",
-      "Üzerini örtmek",
+      "Üzeri kalın örtüyle örtülerek vücut ısısının daha da yükselmesi beklenir ve hastaya sıcak içecek verilir",
       "Sıcak içecek vermek",
       "Yürütmek"
     ],
@@ -11597,7 +11597,7 @@
     "topic": "Bilinç Bozuklukları",
     "q": "Güneş çarpmasında (uzun süre güneşte kalma) belirti ve ilk yardım nedir?",
     "options": [
-      "Üşüme; ısıtılır",
+      "Üşüme ve titreme görülür; hasta hemen ısıtılır, kalın giysiler giydirilir ve sıcak bir ortamda uzun süre tutulur",
       "Baş ağrısı, bulantı, ateş, halsizlik; gölgeye alınır, serinletilir, bol sıvı verilir (bilinç açıksa)",
       "Döküntü; kaşınır",
       "Sadece uyku"
@@ -11618,7 +11618,7 @@
     "topic": "Bilinç Bozuklukları",
     "q": "Hipotermide (vücut ısısı 35°C altı) yapılması gereken nedir?",
     "options": [
-      "Hızla sıcak suya sokmak",
+      "Hızla sıcak suya sokmak ve vücudunu kuvvetlice ovarak kan dolaşımını anında hızlandırmak",
       "Hızla koşturmak ve hastaya sıcak içecek vererek ısıtmak",
       "Islak giysileri çıkarmak, kuru örtüyle yavaş ısıtmak ve 112'yi aramak",
       "Alkol içirmek, hastayı sıcak duşa sokmak ve vücudunu hızla ovmak"
@@ -11661,7 +11661,7 @@
     "q": "Sedye yoksa hafif yaralıyı kısa mesafe taşıma yöntemi nedir?",
     "options": [
       "Kucaklama veya iki kurtarıcının el kenetlemesiyle taşıma (koltuk yöntemi)",
-      "Sürüklemek",
+      "Yaralı yerde sürüklenerek, boyun ve omurga ekseni korunmadan hızla ve sarsılarak çekilir",
       "Baş aşağı tutularak omuza alınır ve taşınır",
       "Tek kolundan çekmek"
     ],
@@ -11681,7 +11681,7 @@
     "topic": "Taşıma Teknikleri",
     "q": "İtfaiyeci yöntemiyle taşıma hangi durumda uygundur?",
     "options": [
-      "Omurga kırığında",
+      "Omurga kırığı şüphesi olan her hastada, ekseni koruyamadığı için değil hızlı olduğu için uygulanır",
       "Bilinçsiz veya yürüyemeyen, omurga şüphesi olmayan yaralıyı tek kurtarıcıyla taşımada",
       "Bebekte",
       "Gebede"
@@ -11702,7 +11702,7 @@
     "topic": "Zehirlenme ve Diğer",
     "q": "Alerjik reaksiyonda (kurdeşen, şişme) genel yaklaşım nedir?",
     "options": [
-      "Kaşımak, bölgeye sıcak su dökmek ve hastayı beklemek",
+      "Kaşımak, bölgeye sıcak su dökmek ve reaksiyonun kendiliğinden geçmesini beklemek",
       "Sıcak duş",
       "Tetikleyiciden uzaklaştırmak, izlemek; solunum/yüz şişmesi varsa 112",
       "Tuzlu su içirmek, bölgeye soğuk uygulamak ve hastayı yürütmek"
@@ -11723,7 +11723,7 @@
     "topic": "Zehirlenme ve Diğer",
     "q": "Böcek kaçan kulakta yapılması gereken nedir?",
     "options": [
-      "Kulak çöpüyle çıkarmak",
+      "Kulak çöpüyle veya ince bir cisimle dikkatlice içeri uzanıp böceği çıkarmaya çalışmak",
       "Kulağı tıkamak",
       "Sıcak üflemek",
       "Kulağı yıkayarak/süzdürerek sağlık kuruluşuna başvurmak; körlemesine cisim sokmamak"
@@ -11745,7 +11745,7 @@
     "q": "Göze kimyasal madde kaçmasında ilk yardım nedir?",
     "options": [
       "Gözü bol suyla en az 15 dk, kaçan taraftan diğer göze akıtmayacak şekilde yıkamak",
-      "Gözü ovmak",
+      "Gözü ovarak kimyasalı dağıtmadan çıkarmaya çalışmak ve üzerini hemen sıkıca kapatmak",
       "Gözü kapatıp beklemek",
       "Süt damlatmak"
     ],
@@ -11765,7 +11765,7 @@
     "topic": "Zehirlenme ve Diğer",
     "q": "Göze yabancı cisim (kirpik, toz) kaçtığında ne yapılır?",
     "options": [
-      "Gözü ovarak çıkarmak",
+      "Gözü kuvvetlice ovarak cismin gözyaşıyla dışarı atılmasını sağlamak ve cımbızla almak",
       "Gözü kırpıştırmak/gözyaşıyla akıtmak; çıkmazsa temiz suyla yıkamak, ovuşturmamak",
       "Cımbızla almak",
       "Sürtmek"
@@ -11807,7 +11807,7 @@
     "topic": "Temel İlk Yardım Bilgisi",
     "q": "İlk yardımcının yasal sorumluluğu açısından doğru olan nedir?",
     "options": [
-      "Müdahale eden suçludur",
+      "Kazazedeye müdahale eden herkes, sonuç ne olursa olsun ve ne kadar iyi niyetli olursa olsun hukuken sorumlu tutulur",
       "Sadece doktor yardım eder",
       "Herkes müdahaleden muaf",
       "Kaza geçiren kişiye yardım etmeyen (imkânı varken) sorumlu olur; iyi niyetli ilk yardım hukuken korunur"
