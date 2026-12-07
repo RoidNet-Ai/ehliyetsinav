@@ -96,6 +96,7 @@ jobs:
             adb shell monkey -p com.roidnet.ehliyetsinav --pct-touch 80 --pct-motion 20 150
             sleep 5
             adb shell logcat -d | grep -q 'FATAL EXCEPTION' && { echo "CRASH DETECTED during interaction"; adb shell logcat -d | grep -A25 'FATAL EXCEPTION' | tail -60; exit 1; } || echo "still no fatal crash"
+            adb shell logcat -d | grep -iE 'Fatal signal|am_crash|Force finishing|has died|beginning of crash|am_proc_died|Killing|lowmemory' | tail -15
             adb shell pidof com.roidnet.ehliyetsinav && echo "SMOKE PASS: launch + interaction clean, no fatal crash" || { echo "APP DIED during interaction"; exit 1; }
 
       - name: Upload screenshots
