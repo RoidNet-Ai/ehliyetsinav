@@ -1,18 +1,12 @@
-Prepare for the Turkish driving license e-exam with 839 original questions across Traffic and Environment, First Aid, Vehicle Technique and Traffic Manners.
+Prepare for the Turkish driving licence written exam with original questions.
 
-- Study by topic or mixed questions
-- 50-question mock exam: 45 minutes, real exam format
-- 30 animated scenario questions (TR/EN/AR text), 3 in every mock exam
-- Explanation for every option
-- Review your mistakes and see weak topics
-- Statistics and a daily study plan
-- Everything stays on your device: no account, no sign-up
+800+ questions: Traffic and Environment, First Aid, Engine and Vehicle Technique, Traffic Etiquette. The app interface and questions are in Turkish.
 
-Original practice questions - not official exam material.
+✅ Explained answers and topic notes
+✅ 50-question timed mock exam
+✅ Review your wrong answers
+✅ Works offline, no account
 
-Plus 20 numbered mock exams: each always gives the same 50 questions, and your best score is kept.
+Free to use. Pro removes all ads and unlocks all content.
 
-A short study note for every topic (Turkish): read first, then practice.
-
-The app includes Firebase services; see the privacy policy for details.
-Contains ads (Google AdMob), which may use your device advertising ID.
+Questions are original, not official exam questions. Not affiliated with MEB or ÖSYM. Check official sources for current rules.
