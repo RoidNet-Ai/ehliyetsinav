@@ -45,9 +45,13 @@ void main() {
       await _font('MaterialIcons', [
         '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
       ]);
-      await _font('Roboto', [
-        '/home/sandbox/parity/fonts/NotoSansMerged-Regular.ttf',
-        '/home/sandbox/parity/fonts/NotoSansMerged-Bold.ttf',
+      await _font('Barlow', [
+        'assets/fonts/barlow/Barlow-Regular.ttf',
+        'assets/fonts/barlow/Barlow-Bold.ttf',
+      ]);
+      await _font('Almarai', [
+        'assets/fonts/almarai/Almarai-Regular.ttf',
+        'assets/fonts/almarai/Almarai-Bold.ttf',
       ]);
 
       tester.view.physicalSize = const Size(1290, 2796);
@@ -112,6 +116,18 @@ void main() {
       await tester.tap(find.text('İstatistik'));
       await settle();
       await shoot(); // 6 stats
+      await tester.tap(find.text('Ayarlar'));
+      await settle();
+      await shoot(); // 7 settings
+      await tester.tap(find.text('Ana Sayfa'));
+      await settle();
+      await tester.scrollUntilVisible(
+        find.text('10 karışık soru çöz'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await settle();
+      await shoot(); // 8 home scrolled
     },
   );
 }
