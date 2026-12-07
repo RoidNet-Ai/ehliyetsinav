@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 class AppColors {
   AppColors._();
 
-  static const Color seed = Color(0xFF1F3A8A);
+  static const Color seed = Color(0xFFC62828);
   static const Color amber = Color(0xFFF59E0B);
   static const Color successLight = Color(0xFF166534);
   static const Color successDark = Color(0xFF4ADE80);
@@ -46,7 +46,8 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      fontFamily: 'Roboto',
+      fontFamily: 'Barlow',
+      fontFamilyFallback: const ['Almarai'],
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
@@ -67,8 +68,9 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          textStyle: const TextStyle(
-            fontFamily: 'Roboto',
+          textStyle: TextStyle(
+            fontFamily: 'Barlow',
+            fontFamilyFallback: ['Almarai'],
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
