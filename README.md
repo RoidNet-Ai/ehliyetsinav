@@ -20,8 +20,12 @@ workflows run from this repo.
 - Google AdMob (banner, interstitial at natural pauses, app-open) with UMP
   consent; placeholder unit IDs in config until real ones land. Store text
   in every locale must disclose ads.
-- RevenueCat purchases: remove_ads and pro_lifetime.
-- Firebase services are included; see the privacy policy.
+- RevenueCat purchases (iap_config.dart; RevenueCat has the same four products): pro_weekly, pro_monthly, pro_yearly (subscriptions, entitlement `pro`) and remove_ads (one-time, entitlement `no_ads`, ads only). There is no lifetime product. Free tier: all questions, 1 mock exam per day; Pro lifts the daily limit and removes ads.
+- Firebase: firebase_core, firebase_analytics and firebase_crashlytics are in pubspec.yaml and android/app/google-services.json is present. lib/main.dart initialises Firebase only when built with --dart-define=FIREBASE_ENABLED=true; the CI release workflow does not pass that flag, so current CI builds do not start Firebase. If a build sets the flag, Analytics (app interactions, device/app identifiers) and Crashlytics (crash logs, device info) run.
+
+## Data safety (Play Console declaration inputs)
+- Declare as collected and shared with processors: AdMob (advertising ID, approximate location via IP, app interactions, diagnostics), RevenueCat (purchase history, user ID), and Firebase Analytics/Crashlytics if FIREBASE_ENABLED is ever set (app activity, diagnostics, device IDs). Data is encrypted in transit; no account; user data on device otherwise.
+- Declare ads: yes (listing says so).
 
 ## Notes
 
