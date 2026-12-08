@@ -18,6 +18,12 @@ import '../config/iap_config.dart';
 /// ad_service.dart), trimmed to AdMob-only.
 class AdService {
   static bool _initialized = false;
+
+  /// True only after MobileAds.initialize() completed with consent. Every ad
+  /// load (banner, native, fullscreen) must wait for this; loading before
+  /// SDK init can crash or ANR.
+  static bool _sdkReady = false;
+  static bool get sdkReady => _sdkReady;
   static bool _isAdShowing = false;
   static Future<void>? _initFuture;
   static DateTime? _pausedTime;
@@ -61,14 +67,14 @@ class AdService {
 
   /// Marks that the very first app launch happened. App open ads are never
   /// shown on the first launch (cold-start policy).
+  /// Captured in memory BEFORE the flag is written, so the very first
+  /// session is protected from app-open ads even after background trips.
+  static bool _firstLaunch = true;
+
   static Future<void> markFirstLaunchSeen() async {
     final prefs = await SharedPreferences.getInstance();
+    _firstLaunch = !(prefs.getBool(_launchSeenKey) ?? false);
     await prefs.setBool(_launchSeenKey, true);
-  }
-
-  static Future<bool> _launchSeen() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(_launchSeenKey) ?? false;
   }
   static bool _isPremiumCached = false;
   static bool _isPremiumCacheLoaded = false;
@@ -88,8 +94,11 @@ class AdService {
   static DateTime? _appOpenLoadTime;
 
   static int _interstitialRetryDelay = 2;
+  static int _interstitialFailures = 0;
   static int _rewardedRetryDelay = 2;
+  static int _rewardedFailures = 0;
   static int _appOpenRetryDelay = 2;
+  static int _appOpenFailures = 0;
 
   /// No mobile-ads SDK exists under `flutter test` (or on web): every entry
   /// point no-ops there. The UMP plugin reports missing-channel errors as
@@ -225,6 +234,7 @@ class AdService {
     );
     await MobileAds.instance.updateRequestConfiguration(requestConfig);
     await MobileAds.instance.initialize();
+    _sdkReady = true;
     _loadAppOpen();
     _loadInterstitial();
     _loadRewarded();
@@ -254,9 +264,12 @@ class AdService {
   // ── Loading (with exponential backoff, 2s -> 64s max) ──
 
   static void _loadInterstitial() async {
+    if (!_sdkReady) return;
     if (await isPremiumUser()) return;
     if (AdConfig.interstitialAdUnitId.isEmpty) return;
     if (_isInterstitialLoading || _interstitial != null) return;
+    if (_interstitialFailures >= 5) return; // retry cap: stop hammering
+
     _isInterstitialLoading = true;
     InterstitialAd.load(
       adUnitId: AdConfig.interstitialAdUnitId,
@@ -266,11 +279,14 @@ class AdService {
           _interstitial = ad;
           _isInterstitialLoading = false;
           _interstitialRetryDelay = 2;
+          _interstitialFailures = 0;
         },
         onAdFailedToLoad: (error) {
           _isInterstitialLoading = false;
           _interstitial = null;
+          _interstitialFailures++;
           debugPrint('Interstitial failed: $error');
+          if (_interstitialFailures >= 5) return;
           Future.delayed(
               Duration(seconds: _interstitialRetryDelay), _loadInterstitial);
           _interstitialRetryDelay =
@@ -281,8 +297,11 @@ class AdService {
   }
 
   static void _loadRewarded() async {
+    if (!_sdkReady) return;
     if (await isPremiumUser()) return;
     if (_isRewardedLoading || _rewarded != null) return;
+    if (_rewardedFailures >= 5) return;
+
     _isRewardedLoading = true;
     RewardedAd.load(
       adUnitId: AdConfig.rewardedAdUnitId,
@@ -292,11 +311,14 @@ class AdService {
           _rewarded = ad;
           _isRewardedLoading = false;
           _rewardedRetryDelay = 2;
+          _rewardedFailures = 0;
         },
         onAdFailedToLoad: (error) {
           _isRewardedLoading = false;
           _rewarded = null;
+          _rewardedFailures++;
           debugPrint('Rewarded failed: $error');
+          if (_rewardedFailures >= 5) return;
           Future.delayed(
               Duration(seconds: _rewardedRetryDelay), _loadRewarded);
           _rewardedRetryDelay = (_rewardedRetryDelay * 2).clamp(2, 64);
@@ -306,9 +328,12 @@ class AdService {
   }
 
   static void _loadAppOpen() async {
+    if (!_sdkReady) return;
     if (await isPremiumUser()) return;
     if (AdConfig.appOpenAdUnitId.isEmpty) return;
     if (_isAppOpenLoading || _appOpen != null) return;
+    if (_appOpenFailures >= 5) return;
+
     _isAppOpenLoading = true;
     AppOpenAd.load(
       adUnitId: AdConfig.appOpenAdUnitId,
@@ -319,11 +344,14 @@ class AdService {
           _isAppOpenLoading = false;
           _appOpenLoadTime = DateTime.now();
           _appOpenRetryDelay = 2;
+          _appOpenFailures = 0;
         },
         onAdFailedToLoad: (error) {
           _isAppOpenLoading = false;
           _appOpen = null;
+          _appOpenFailures++;
           debugPrint('AppOpen failed: $error');
+          if (_appOpenFailures >= 5) return;
           Future.delayed(Duration(seconds: _appOpenRetryDelay), _loadAppOpen);
           _appOpenRetryDelay = (_appOpenRetryDelay * 2).clamp(2, 64);
         },
@@ -338,7 +366,7 @@ class AdService {
   static Future<void> showAppOpenAd() async {
     if (isTestEnv) return;
     if (await isPremiumUser() || _isAdShowing) return;
-    if (!await _launchSeen()) return;
+    if (_firstLaunch) return;
     if (!await _underDailyCap(_appopenCountKey, appOpenDailyCap)) return;
     final prefs = await SharedPreferences.getInstance();
     final lastMs = prefs.getInt(_lastAppOpenKey) ?? 0;
@@ -397,6 +425,11 @@ class AdService {
   /// Show an interstitial at a natural transition point. Shows at most
   /// once per [interstitialMinInterval]; otherwise calls [onClosed] at once.
   static void showInterstitial({VoidCallback? onClosed}) async {
+    await init();
+    if (!_sdkReady) {
+      onClosed?.call();
+      return;
+    }
     if (await isPremiumUser() || _isAdShowing) {
       onClosed?.call();
       return;
@@ -446,6 +479,11 @@ class AdService {
     VoidCallback? onFailed,
     VoidCallback? onClosed,
   }) async {
+    await init();
+    if (!_sdkReady) {
+      onFailed?.call();
+      return;
+    }
     if (await isPremiumUser() || _isAdShowing) {
       onFailed?.call();
       return;

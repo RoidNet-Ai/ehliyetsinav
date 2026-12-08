@@ -5,6 +5,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../config/ad_config.dart';
+import '../services/ad_service.dart';
 import '../services/pro_service.dart';
 
 /// Quiz-area native ad, placed below the answer options: clearly labeled
@@ -28,6 +29,16 @@ class _NativeAdCardState extends State<NativeAdCard> {
   void initState() {
     super.initState();
     if (_isTest || ProService.isPro || !AdConfig.hasNative) return;
+    _loadWhenReady();
+  }
+
+  /// Never request an ad before the SDK is initialized with consent:
+  /// loading early can crash or ANR. Waits for AdService.init(), then loads
+  /// only when the SDK is ready.
+  Future<void> _loadWhenReady() async {
+    await AdService.init();
+    if (!mounted || _ad != null) return;
+    if (!AdService.sdkReady || ProService.isPro) return;
     _ad = NativeAd(
       adUnitId: AdConfig.nativeAdUnitId,
       listener: NativeAdListener(
