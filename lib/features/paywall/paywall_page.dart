@@ -301,7 +301,7 @@ class _PaywallPageState extends State<PaywallPage> {
               OutlinedButton(
                 onPressed: _busy ? null : () => _buy(adPack),
                 style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                child: Text('Geliştirmeye destek, tek sefer ${adPack.storeProduct.priceString}'),
+                child: Text('Tüm reklamları kaldır, tek sefer ${adPack.storeProduct.priceString}'),
               ),
             ],
             const SizedBox(height: 12),
@@ -373,7 +373,7 @@ class _Hero extends StatelessWidget {
       case PaywallSource.firstOpen:
         return (
           'Ehliyet sınavı için her şeyin kilidini aç',
-          'Ücretsizde her konudan 20 soru, günde 25 soru ve günde 1 deneme. Pro sınırları kaldırır.'
+          'Ücretsizde her konunun ilk %30\'u (en az 20 soru), günde 50 soru ve günde 1 deneme. Pro sınırları kaldırır.'
         );
       case PaywallSource.settings:
         return (
@@ -441,7 +441,7 @@ class _CompareCard extends StatelessWidget {
     (
       Icons.quiz_rounded,
       'Sorular ve açıklamalar',
-      'Konu başına 20, günde 25',
+      'Konu başına %30 (en az 20), günde 50',
       'Tümü, sınırsız'
     ),
     (Icons.timer_rounded, 'Deneme sınavı', 'Günde 1', 'Sınırsız'),

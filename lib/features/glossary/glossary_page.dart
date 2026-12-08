@@ -81,7 +81,7 @@ class _GlossaryPageState extends State<GlossaryPage> {
                   const Padding(
                     padding: EdgeInsets.only(top: 8),
                     child: Text(
-                      'Genel kavramlardır; resmî metin yerine geçmez. Metinler uygulama ekibince yazılmıştır, ana dili Türkçe olan biri tarafından gözden geçirilmemiştir.',
+                      'Genel kavramlardır; resmî metin yerine geçmez.',
                       style: TextStyle(fontSize: 12),
                     ),
                   ),
