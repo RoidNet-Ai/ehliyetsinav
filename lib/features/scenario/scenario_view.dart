@@ -102,7 +102,7 @@ class _ScenarioViewState extends State<ScenarioView>
             Icon(Icons.directions_car_filled_rounded,
                 size: 18, color: scheme.primary),
             const SizedBox(width: 6),
-            Text('Mavi araç: sizsiniz',
+            Text('Mavi araç: sensin',
                 style: Theme.of(context).textTheme.labelMedium),
           ],
         ),
