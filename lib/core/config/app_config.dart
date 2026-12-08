@@ -11,10 +11,19 @@ class AppConfig {
   static String get packageSuffix =>
       packageName.replaceFirst('com.roidnet.', '');
 
-  /// Free tier: a taste of every topic plus a daily practice cap. Pro opens
-  /// the full bank with no daily limit.
-  static const int freeQuestionsPerTopic = 20;
-  static const int freePracticePerDay = 25;
+  /// Free tier: the first 30% of every topic stays free (at least the first
+  /// 20 questions; the whole topic when it is smaller) plus one full exam of
+  /// daily practice. Pro opens the full bank with no daily limit.
+  static const double freeFractionPerTopic = 0.30;
+  static const int freeMinPerTopic = 20;
+  static int freeCountForTopic(int topicSize) {
+    final byFraction = (topicSize * freeFractionPerTopic).floor();
+    final n = byFraction > freeMinPerTopic ? byFraction : freeMinPerTopic;
+    return n > topicSize ? topicSize : n;
+  }
+
+  /// Daily practice cap for free users: 50 = one full MEB e-sinav.
+  static const int freePracticePerDay = 50;
 
   // Feature flags. Ads and purchases are configured by the owner later.
   // Ads need real units (release) or test units (debug); purchases need
@@ -36,6 +45,9 @@ class AppConfig {
       'https://roidnet.com/links/apps.html?utm_source=$packageSuffix';
 
   static const String supportEmail = 'info@roidnet.com';
+  static const String supportPhone = '+963 933 025 098';
+  static String get whatsapp =>
+      'https://wa.me/963933025098?utm_source=$packageSuffix';
   static const String developerName = 'RoidNet';
   static const String mebUrl = 'https://www.meb.gov.tr';
 

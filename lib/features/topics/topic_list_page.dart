@@ -108,7 +108,9 @@ class _TopicRow extends StatelessWidget {
             topic,
             ProService.isPro
                 ? questions
-                : questions.take(AppConfig.freeQuestionsPerTopic).toList()),
+                : questions
+                    .take(AppConfig.freeCountForTopic(questions.length))
+                    .toList()),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
@@ -153,7 +155,8 @@ class _TopicRow extends StatelessWidget {
                           ProService.isPro
                               ? questions
                               : questions
-                                  .take(AppConfig.freeQuestionsPerTopic)
+                                  .take(AppConfig.freeCountForTopic(
+                                      questions.length))
                                   .toList(),
                         );
                       },

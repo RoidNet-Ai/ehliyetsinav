@@ -201,6 +201,12 @@ class SettingsPage extends StatelessWidget {
                   subtitle: const Text(AppConfig.supportEmail),
                   onTap: () => _open('mailto:${AppConfig.supportEmail}'),
                 ),
+                ListTile(
+                  leading: const Icon(Icons.chat_outlined),
+                  title: const Text('WhatsApp'),
+                  subtitle: const Text(AppConfig.supportPhone),
+                  onTap: () => _open(AppConfig.whatsapp),
+                ),
               ],
             ),
           ),
