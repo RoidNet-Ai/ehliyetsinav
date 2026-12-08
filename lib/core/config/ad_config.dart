@@ -39,8 +39,23 @@ class AdConfig {
           ? 'ca-app-pub-3940256099942544/5575463023'
           : 'ca-app-pub-3940256099942544/9257395921');
 
-  /// No rewarded placement in this app.
-  static String get rewardedAdUnitId => '';
+  /// Rewarded placement (opt-in topic unlock): real ids from CI secrets
+  /// via dart-define; debug builds use Google's test units; empty = off.
+  static const String _prodRewardedAndroid =
+      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
+  static const String _prodRewardedIos =
+      String.fromEnvironment('ADMOB_REWARDED_IOS');
+
+  static String get rewardedAdUnitId {
+    if (_ios) {
+      return _prodRewardedIos.isNotEmpty
+          ? _prodRewardedIos
+          : 'ca-app-pub-3940256099942544/1712485313';
+    }
+    return _prodRewardedAndroid.isNotEmpty
+        ? _prodRewardedAndroid
+        : 'ca-app-pub-3940256099942544/5224354917';
+  }
 
   static bool get anyUnitConfigured =>
       bannerAdUnitId.isNotEmpty ||
