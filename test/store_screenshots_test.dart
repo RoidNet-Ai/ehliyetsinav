@@ -38,7 +38,7 @@ void main() {
         buildNumber: '1',
         buildSignature: '',
       );
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'onboarded': true});
       final sdk =
           Platform.environment['FLUTTER_ROOT'] ??
           '${Platform.environment['HOME']}/flutter';

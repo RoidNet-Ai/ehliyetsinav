@@ -10,7 +10,7 @@ import 'package:ehliyetsinav/core/store/progress_store.dart';
 import 'package:ehliyetsinav/features/plan/plan_page.dart';
 
 Future<(ProgressStore, QuestionBank)> boot() async {
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues({'onboarded': true});
   final prefs = await SharedPreferences.getInstance();
   final bank = await QuestionBank.load(_FileBundle());
   return (ProgressStore(prefs), bank);
@@ -42,6 +42,12 @@ void main() {
     await tester.tap(find.byType(NavigationDestination).at(1));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.textContaining('Tüm Trafik ve Çevre soruları'));
+    await tester.pumpAndSettle();
+    // Free tier: the shuffle-all card is locked and opens the paywall.
+    expect(find.text('Tekrar dene'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.play_circle_outline_rounded).first);
     await tester.pumpAndSettle();
     // Tap option A; it may be right or wrong, both are recorded.
     await tester.tap(find.text('A').first);

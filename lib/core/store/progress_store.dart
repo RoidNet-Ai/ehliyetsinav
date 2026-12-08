@@ -64,6 +64,15 @@ class ProgressStore extends ChangeNotifier {
   }
 
   static const _key = 'progress_v1';
+  static const _onboardedKey = 'onboarded';
+
+  /// First-launch intro pages and the paywall step are done.
+  bool get onboarded => _prefs.getBool(_onboardedKey) ?? false;
+
+  Future<void> completeOnboarding() async {
+    await _prefs.setBool(_onboardedKey, true);
+    notifyListeners();
+  }
   static const _themeKey = 'theme_mode';
   static const _goalKey = 'daily_goal';
   static const _remOnKey = 'reminder_on';
@@ -142,6 +151,7 @@ class ProgressStore extends ChangeNotifier {
   int _answered = 0;
   int _correct = 0;
   final Map<String, int> _daily = {};
+  final Map<String, int> _practiceDaily = {};
 
   /// Spaced review: question id -> [step, dueDayKey]. Wrong answers enter at
   /// step 0 (due tomorrow); each later correct answer moves it to the next
@@ -187,6 +197,9 @@ class ProgressStore extends ChangeNotifier {
 
   int get todayCount => _daily[dayKey(_clock())] ?? 0;
 
+  /// Practice answers today (deneme answers are not counted).
+  int get practiceToday => _practiceDaily[dayKey(_clock())] ?? 0;
+
   /// Consecutive days with activity, ending today or yesterday.
   int get streak {
     var day = DateTime(_clock().year, _clock().month, _clock().day);
@@ -213,12 +226,13 @@ class ProgressStore extends ChangeNotifier {
     ];
   }
 
-  Future<void> record(String id, bool isCorrect) async {
+  Future<void> record(String id, bool isCorrect, {bool exam = false}) async {
     _last[id] = isCorrect;
     _answered++;
     if (isCorrect) _correct++;
     final k = dayKey(_clock());
     _daily[k] = (_daily[k] ?? 0) + 1;
+    if (!exam) _practiceDaily[k] = (_practiceDaily[k] ?? 0) + 1;
     _updateDue(id, isCorrect);
     await _save();
     notifyListeners();
@@ -282,6 +296,7 @@ class ProgressStore extends ChangeNotifier {
   Future<void> reset() async {
     _last.clear();
     _daily.clear();
+    _practiceDaily.clear();
     _denemeler.clear();
     _due.clear();
     _answered = 0;
@@ -300,6 +315,8 @@ class ProgressStore extends ChangeNotifier {
       _answered = j['answered'] as int;
       _correct = j['correct'] as int;
       _daily.addAll((j['daily'] as Map).cast<String, int>());
+      _practiceDaily.addAll(
+          ((j['practiceDaily'] as Map?) ?? const {}).cast<String, int>());
       for (final e in ((j['due'] as Map?) ?? const {}).entries) {
         final v = e.value as List;
         _due[e.key as String] = [v[0] as int, v[1] as String];
@@ -313,6 +330,7 @@ class ProgressStore extends ChangeNotifier {
       // Corrupt data: start clean instead of crashing.
       _last.clear();
       _daily.clear();
+      _practiceDaily.clear();
       _denemeler.clear();
       _answered = 0;
       _correct = 0;
@@ -326,6 +344,7 @@ class ProgressStore extends ChangeNotifier {
           'answered': _answered,
           'correct': _correct,
           'daily': _daily,
+          'practiceDaily': _practiceDaily,
           'due': _due,
           'denemeler': _denemeler.map((e) => e.toJson()).toList(),
         }),

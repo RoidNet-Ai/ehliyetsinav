@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/models/question.dart';
+import '../../core/services/pro_service.dart';
+import '../paywall/paywall_page.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
@@ -39,10 +42,22 @@ class TopicList extends StatelessWidget {
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             leading: Icon(Icons.shuffle_rounded, color: color),
             title: Text('Tüm ${subject.label} soruları'),
-            subtitle: Text('${all.length} soru, karışık sırayla'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => _start(context, '${subject.label}: karışık',
-                List<Question>.of(all)..shuffle()),
+            subtitle: Text(ProService.isPro
+                ? '${all.length} soru, karışık sırayla'
+                : 'Pro ile ${all.length} soru, karışık sırayla'),
+            trailing: Icon(ProService.isPro
+                ? Icons.chevron_right_rounded
+                : Icons.lock_rounded),
+            onTap: () async {
+              if (!ProService.isPro &&
+                  !await PaywallPage.show(context,
+                      source: PaywallSource.locked)) {
+                return;
+              }
+              if (!context.mounted) return;
+              _start(context, '${subject.label}: karışık',
+                  List<Question>.of(all)..shuffle());
+            },
           ),
         ),
         const SectionTitle('Konular'),
@@ -88,7 +103,12 @@ class _TopicRow extends StatelessWidget {
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
-        onTap: () => TopicList._start(context, topic, questions),
+        onTap: () => TopicList._start(
+            context,
+            topic,
+            ProService.isPro
+                ? questions
+                : questions.take(AppConfig.freeQuestionsPerTopic).toList()),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
@@ -127,7 +147,15 @@ class _TopicRow extends StatelessWidget {
                       topic: topic,
                       onPractice: () {
                         Navigator.of(context).pop();
-                        TopicList._start(context, topic, questions);
+                        TopicList._start(
+                          context,
+                          topic,
+                          ProService.isPro
+                              ? questions
+                              : questions
+                                  .take(AppConfig.freeQuestionsPerTopic)
+                                  .toList(),
+                        );
                       },
                     ),
                   ),
