@@ -8,7 +8,6 @@ import 'package:flutter/foundation.dart';
 
 import 'app.dart';
 import 'core/config/app_config.dart';
-import 'core/services/ad_service.dart';
 import 'core/services/pro_service.dart';
 import 'core/models/question.dart';
 import 'core/store/progress_store.dart';
@@ -17,7 +16,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await _initFirebase();
   await ProService.init();
-  await AdService.markFirstLaunchSeen();
   final prefs = await SharedPreferences.getInstance();
   final bank = await QuestionBank.load();
   final store = ProgressStore(prefs);
