@@ -1,3 +1,4 @@
+import '../../core/widgets/native_ad_card.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -332,6 +333,7 @@ class _QuizPageState extends State<QuizPage> {
                       ),
                       const SizedBox(height: 10),
                     ],
+                    const NativeAdCard(),
                     if (_revealed && !_exam) _Explanation(question: _q, chosen: chosen, lang: _lang),
                   ],
                 ),
