@@ -185,7 +185,28 @@ void main() {
     }
 
     final sp = await SharedPreferences.getInstance();
+    // Fixture: a plausible used device, for screenshots only. Never runs in a real install.
+    final _n = DateTime.now();
+    String _d(int ago) {
+      final x = _n.subtract(Duration(days: ago));
+      return '${x.year.toString().padLeft(4, '0')}-${x.month.toString().padLeft(2, '0')}-${x.day.toString().padLeft(2, '0')}';
+    }
     await sp.setBool('onboarded', true);
+    await sp.setInt('daily_goal', 20);
+    await sp.setString('exam_date', _d(-21));
+    await sp.setString('progress_v1', jsonEncode({
+      'last': {'tr001': true, 'tr002': true, 'tr003': true, 'tr004': true, 'tr005': true, 'tr006': true, 'tr007': true, 'tr008': true, 'tr009': true, 'tr010': true, 'tr011': true, 'tr012': true, 'iy001': true, 'iy002': true, 'iy003': true, 'iy004': true, 'iy005': true, 'iy006': true, 'iy007': true, 'iy008': true, 'iy009': true, 'iy010': true, 'iy011': true, 'iy012': true, 'at001': true, 'at002': true, 'at003': true, 'at004': true, 'at005': true, 'at006': true, 'at007': true, 'at008': true, 'at009': true, 'at010': true, 'at011': true, 'at012': true, 'ta001': false, 'ta002': false, 'ta003': false, 'ta004': false, 'ta005': false, 'ta006': false, 'ta007': false, 'ta008': false},
+      'answered': 44,
+      'correct': 36,
+      'daily': {_d(0): 22, _d(1): 18, _d(2): 27, _d(3): 14, _d(4): 21, _d(5): 16, _d(6): 25},
+      'practiceDaily': {_d(0): 22, _d(1): 18},
+      'due': {'ta001': [0, _d(0)], 'ta002': [0, _d(1)], 'ta003': [0, _d(2)], 'ta004': [0, _d(0)], 'ta005': [0, _d(1)]},
+      'denemeler': [
+        {'date': '${_d(1)}T19:20:00.000', 'd': 58, 'y': 8, 'b': 0, 's': {'trafik': [16, 2, 0], 'ilkyardim': [14, 2, 0], 'aracteknigi': [14, 2, 0], 'adap': [14, 2, 0]}, 'm': 4},
+        {'date': '${_d(3)}T19:20:00.000', 'd': 51, 'y': 12, 'b': 4, 's': {'trafik': [15, 3, 1], 'ilkyardim': [12, 3, 1], 'aracteknigi': [12, 3, 1], 'adap': [12, 3, 1]}, 'm': 3},
+        {'date': '${_d(6)}T19:20:00.000', 'd': 44, 'y': 16, 'b': 4, 's': {'trafik': [11, 4, 1], 'ilkyardim': [11, 4, 1], 'aracteknigi': [11, 4, 1], 'adap': [11, 4, 1]}},
+      ],
+    }));
     final bank = await QuestionBank.load();
     runApp(EhliyetApp(store: ProgressStore(sp), bank: bank));
     await pumpFor(t, 7000);
