@@ -4,7 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-
+import 'package:ehliyetsinav/app.dart';
+import 'package:ehliyetsinav/core/models/question.dart';
+import 'package:ehliyetsinav/core/store/progress_store.dart';
 
 Future<void> pumpFor(WidgetTester t, int ms) async {
   for (var i = 0; i < ms ~/ 100; i++) {
