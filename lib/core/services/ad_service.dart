@@ -401,7 +401,9 @@ class AdService {
   static void showAppOpenAdOnResume() {
     if (_pausedTime != null) {
       final elapsed = DateTime.now().difference(_pausedTime!);
-      if (elapsed.inSeconds > 15) {
+      // 30 seconds, the same trip ekpssprep requires: a quick switch (a
+      // notification peek, the app switcher) must not become a full-screen ad.
+      if (elapsed.inSeconds >= 30) {
         showAppOpenAd();
       }
     } else {
