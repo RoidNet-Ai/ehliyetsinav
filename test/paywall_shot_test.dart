@@ -41,7 +41,7 @@ void main() {
             '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf'));
       await icons.load();
 
-      tester.view.physicalSize = const Size(1170, 2532);
+      tester.view.physicalSize = const Size(1170, 3600);
       tester.view.devicePixelRatio = 3.0;
       addTearDown(tester.view.reset);
 
