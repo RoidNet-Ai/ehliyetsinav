@@ -48,6 +48,8 @@ jobs:
               xcrun simctl boot "$UDID" || true
               sleep 40
             fi
+            mkdir -p /tmp/shots/live
+            ( for i in $(seq 1 70); do xcrun simctl io "$UDID" screenshot /tmp/shots/live/${kind}_$i.png >/dev/null 2>&1; sleep 12; done ) &
             perl -e 'alarm 900; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} || {
               echo "RETRY $kind"
               sleep 15
