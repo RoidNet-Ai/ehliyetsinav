@@ -11,12 +11,19 @@ class AppConfig {
   static String get packageSuffix =>
       packageName.replaceFirst('com.roidnet.', '');
 
-  /// Free tier: the first 30% of every topic stays free (at least the first
-  /// 20 questions; the whole topic when it is smaller) plus one full exam of
-  /// daily practice. Pro opens the full bank with no daily limit.
+  /// Free tier: 35% of every topic, rounded and capped at
+  /// [freeQuestionsPerTopic], plus one full exam of daily practice. Pro opens the full bank with no daily limit.
   static const int freeQuestionsPerTopic = 100;
-  static int freeCountForTopic(int topicSize) =>
-      topicSize < freeQuestionsPerTopic ? topicSize : freeQuestionsPerTopic;
+
+  /// Questions a free user may open in a topic of [n] questions: 35% of the
+  /// topic, rounded to the nearest question and capped at
+  /// [freeQuestionsPerTopic]. Integer arithmetic on purpose: (n * 0.35).round()
+  /// turns 10 into 3, because 0.35 is stored as 0.34999... and 3.5 rounds down.
+  static int freeCountForTopic(int n) {
+    if (n <= 0) return 0;
+    final c = (n * 35 + 50) ~/ 100;
+    return c < freeQuestionsPerTopic ? c : freeQuestionsPerTopic;
+  }
 
   /// Daily practice cap for free users: 50 = one full MEB e-sinav.
   static const int freePracticePerDay = 50;

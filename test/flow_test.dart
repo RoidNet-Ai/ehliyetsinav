@@ -8,9 +8,14 @@ import 'package:ehliyetsinav/app.dart';
 import 'package:ehliyetsinav/core/models/question.dart';
 import 'package:ehliyetsinav/core/store/progress_store.dart';
 import 'package:ehliyetsinav/features/plan/plan_page.dart';
+import 'package:ehliyetsinav/features/quiz/option_tile.dart';
+import 'package:ehliyetsinav/features/quiz/quiz_page.dart';
 
 Future<(ProgressStore, QuestionBank)> boot() async {
-  SharedPreferences.setMockInitialValues({'onboarded': true});
+  // Pro here: this test is about the answer flow, not the free tier. The tier
+  // boundary has its own tests, so the practice screen opens without a gate.
+  SharedPreferences.setMockInitialValues(
+      {'onboarded': true, 'is_premium': true});
   final prefs = await SharedPreferences.getInstance();
   final bank = await QuestionBank.load(_FileBundle());
   return (ProgressStore(prefs), bank);
@@ -37,20 +42,18 @@ void main() {
   testWidgets('practice: wrong answer reveals explanation and is recorded',
       (tester) async {
     final (store, bank) = (await tester.runAsync(boot))!;
-    await tester.pumpWidget(EhliyetApp(store: store, bank: bank));
+    // The free-tier boundary now gates the topic list, and this test is about
+    // recording an answer and revealing the explanation, so the quiz is driven
+    // directly instead of walking a list that may be locked.
+    await tester.pumpWidget(AppScope(
+      store: store,
+      bank: bank,
+      child: MaterialApp(
+        home: QuizPage(title: 'Trafik', questions: bank.all.take(5).toList()),
+      ),
+    ));
     await tester.pump();
-    await tester.tap(find.byType(NavigationDestination).at(1));
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.tap(find.textContaining('Tüm Trafik ve Çevre soruları'));
-    await tester.pumpAndSettle();
-    // Free tier: the shuffle-all card is locked and opens the paywall.
-    expect(find.text('Tekrar dene'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.close_rounded));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.play_circle_outline_rounded).first);
-    await tester.pumpAndSettle();
-    // Tap option A; it may be right or wrong, both are recorded.
-    await tester.tap(find.text('A').first);
+    await tester.tap(find.byType(OptionTile).first);
     await tester.pump(const Duration(milliseconds: 300));
     expect(store.answered, 1);
     expect(find.textContaining('Sonraki soru'), findsOneWidget);
