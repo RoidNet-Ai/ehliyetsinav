@@ -11,7 +11,7 @@ on:
 jobs:
   shots:
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -29,23 +29,35 @@ jobs:
           sudo sh -c 'printf "127.0.0.1 googleads.g.doubleclick.net\n127.0.0.1 pagead2.googlesyndication.com\n127.0.0.1 googleads4.g.doubleclick.net\n127.0.0.1 www.googleadservices.com\n127.0.0.1 admob-gmats.uc.r.appspot.com\n127.0.0.1 fundingchoicesmessages.google.com\n127.0.0.1 api.revenuecat.com\n" >> /etc/hosts'
       - name: Launch probe
         run: |
+          set +e
           UDID=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/^ *(.*) \(([0-9A-F-]{36})\).*/\2/')
           echo "udid=$UDID"
           xcrun simctl boot "$UDID" || true
           sleep 25
-          flutter build ios --simulator --debug 2>&1 | tail -8
-          APP=build/ios/iphonesimulator/Runner.app
-          BID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
-          echo "bundle=$BID"
           mkdir -p /tmp/shots/live
-          xcrun simctl install "$UDID" "$APP" || true
-          ( xcrun simctl launch --console-pty "$UDID" "$BID" > /tmp/launch.log 2>&1 & )
-          sleep 45
-          xcrun simctl io "$UDID" screenshot /tmp/shots/live/probe_launch.png || true
-          echo "--- launch log ---"
-          head -100 /tmp/launch.log || true
-          echo "--- os log ---"
-          xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "Runner"' 2>/dev/null | tail -40 || true
+          probe() {
+            NAME=$1; shift
+            echo "=========== PROBE $NAME ==========="
+            flutter build ios --simulator --debug "$@" 2>&1 | tail -6
+            APP=build/ios/iphonesimulator/Runner.app
+            BID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
+            echo "bundle=$BID"
+            xcrun simctl uninstall "$UDID" "$BID" >/dev/null 2>&1
+            xcrun simctl install "$UDID" "$APP" || true
+            ( xcrun simctl launch --console-pty "$UDID" "$BID" > /tmp/launch_$NAME.log 2>&1 & )
+            sleep 40
+            xcrun simctl io "$UDID" screenshot /tmp/shots/live/probe_$NAME.png || true
+            echo "--- launch log $NAME ---"
+            head -200 /tmp/launch_$NAME.log
+            echo "--- os log $NAME ---"
+            xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "Runner"' 2>/dev/null | grep -i -E "error|exception|fatal|crash|assert|abort|terminat" | tail -30
+            echo "--- crash reports $NAME ---"
+            find ~/Library/Logs/DiagnosticReports -name 'Runner*' -newermt '-6 minutes' 2>/dev/null | tail -3 | while read f; do echo "FILE $f"; head -70 "$f"; done
+            xcrun simctl terminate "$UDID" "$BID" >/dev/null 2>&1
+            echo "=========== END $NAME ==========="
+          }
+          probe firebase_on
+          probe firebase_off --dart-define=FIREBASE_ENABLED=false
       - name: Capture
         env:
           LANG_CODE: ${{ github.event.inputs.lang || 'en' }}
@@ -69,10 +81,10 @@ jobs:
             fi
             mkdir -p /tmp/shots/live
             ( for i in $(seq 1 70); do xcrun simctl io "$UDID" screenshot /tmp/shots/live/${kind}_$i.png >/dev/null 2>&1; sleep 12; done ) &
-            perl -e 'alarm 900; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} || {
+            perl -e 'alarm 900; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} --dart-define=FIREBASE_ENABLED=false || {
               echo "RETRY $kind"
               sleep 15
-              perl -e 'alarm 900; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} || echo "FAILED $kind"
+              perl -e 'alarm 900; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} --dart-define=FIREBASE_ENABLED=false || echo "FAILED $kind"
             }
             xcrun simctl shutdown "$UDID" || true
           done
