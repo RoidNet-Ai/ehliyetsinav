@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:ehliyetsinav/main.dart' as app;
+
 
 Future<void> pumpFor(WidgetTester t, int ms) async {
   for (var i = 0; i < ms ~/ 100; i++) {
@@ -184,7 +184,8 @@ void main() {
 
     final sp = await SharedPreferences.getInstance();
     await sp.setBool('onboarded', true);
-    await Future.any([app.main(), Future<void>.delayed(const Duration(seconds: 45))]);
+    final bank = await QuestionBank.load();
+    runApp(EhliyetApp(store: ProgressStore(sp), bank: bank));
     await pumpFor(t, 7000);
 
     for (var k = 0; k < 3; k++) {
