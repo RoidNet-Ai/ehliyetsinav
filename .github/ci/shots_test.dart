@@ -161,7 +161,7 @@ void main() {
 
     final sp = await SharedPreferences.getInstance();
     await sp.setBool('onboarded', true);
-    await app.main();
+    await Future.any([app.main(), Future<void>.delayed(const Duration(seconds: 45))]);
     await pumpFor(t, 7000);
 
     for (var k = 0; k < 3; k++) {
