@@ -27,6 +27,25 @@ jobs:
       - name: Block ad hosts
         run: |
           sudo sh -c 'printf "127.0.0.1 googleads.g.doubleclick.net\n127.0.0.1 pagead2.googlesyndication.com\n127.0.0.1 googleads4.g.doubleclick.net\n127.0.0.1 www.googleadservices.com\n127.0.0.1 admob-gmats.uc.r.appspot.com\n127.0.0.1 fundingchoicesmessages.google.com\n127.0.0.1 api.revenuecat.com\n" >> /etc/hosts'
+      - name: Launch probe
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/^ *(.*) \(([0-9A-F-]{36})\).*/\2/')
+          echo "udid=$UDID"
+          xcrun simctl boot "$UDID" || true
+          sleep 25
+          flutter build ios --simulator --debug 2>&1 | tail -8
+          APP=build/ios/iphonesimulator/Runner.app
+          BID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
+          echo "bundle=$BID"
+          mkdir -p /tmp/shots/live
+          xcrun simctl install "$UDID" "$APP" || true
+          ( xcrun simctl launch --console-pty "$UDID" "$BID" > /tmp/launch.log 2>&1 & )
+          sleep 45
+          xcrun simctl io "$UDID" screenshot /tmp/shots/live/probe_launch.png || true
+          echo "--- launch log ---"
+          head -100 /tmp/launch.log || true
+          echo "--- os log ---"
+          xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "Runner"' 2>/dev/null | tail -40 || true
       - name: Capture
         env:
           LANG_CODE: ${{ github.event.inputs.lang || 'en' }}
