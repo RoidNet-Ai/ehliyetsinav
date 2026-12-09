@@ -18,6 +18,7 @@ import '../config/iap_config.dart';
 /// ad_service.dart), trimmed to AdMob-only.
 class AdService {
   static bool _initialized = false;
+  static bool _premiumOff = false;
 
   /// True only after MobileAds.initialize() completed with consent. Every ad
   /// load (banner, native, fullscreen) must wait for this; loading before
@@ -98,16 +99,22 @@ class AdService {
   /// MobileAds initialization (only after consent, per policy).
   static Future<void> init() {
     if (isTestEnv) return Future.value();
-    _initFuture ??= _doInit();
-    return _initFuture!;
+    if (_sdkReady || _premiumOff) return Future.value();
+    // A failed attempt must not latch: when the SDK did not come up, drop the
+    // memoised future so the next call (any widget's initState, a resume, the
+    // settings screen) tries again instead of returning the dead one.
+    return _initFuture ??= _doInit().whenComplete(() {
+      if (!_sdkReady && !_premiumOff) _initFuture = null;
+    });
   }
 
   static Future<void> _doInit() async {
-    if (_initialized) return;
+    if (_sdkReady || _premiumOff) return;
     try {
       final premium = await isPremiumUser();
       if (premium) {
         debugPrint('Premium user detected. Disabling all ad loading.');
+        _premiumOff = true;
         _initialized = true;
         return;
       }
@@ -124,10 +131,7 @@ class AdService {
             'Consent request update failed: ${error.message}. '
             'Initializing anyway.',
           );
-          final canShow = await ConsentInformation.instance.canRequestAds();
-          if (canShow) {
-            await _initializeMobileAds();
-          }
+          await _initializeAds(0);
           completer.complete();
         },
       );
@@ -151,18 +155,12 @@ class AdService {
           _loadAndShowConsentForm(completer);
         });
       } else {
-        final canShow = await ConsentInformation.instance.canRequestAds();
-        if (canShow) {
-          await _initializeMobileAds();
-        }
+          await _initializeAds(0);
         completer.complete();
       }
     }, (FormError formError) async {
       debugPrint('Consent form load failed: ${formError.message}');
-      final canShow = await ConsentInformation.instance.canRequestAds();
-      if (canShow) {
-        await _initializeMobileAds();
-      }
+      await _initializeAds(0);
       completer.complete();
     });
   }
@@ -211,6 +209,38 @@ class AdService {
   static void setPremiumCached(bool isPremium) {
     _isPremiumCached = isPremium;
     _isPremiumCacheLoaded = true;
+  }
+
+  /// Consent can come back false on the first check (the UMP state is not ready
+  /// yet on a cold start) and a failed SDK init is usually transient. Either one
+  /// used to end ad loading for the whole session, so re-check canRequestAds()
+  /// and retry initialize with backoff; only a successful initialize sets
+  /// _sdkReady, so a failed attempt never latches a "done" flag.
+  static Future<void> _initializeAds(int attempt) async {
+    if (_sdkReady) return;
+    var allowed = false;
+    try {
+      allowed = await ConsentInformation.instance.canRequestAds();
+    } catch (e) {
+      debugPrint('canRequestAds: $e');
+    }
+    if (!allowed) {
+      if (attempt < 4) {
+        await Future<void>.delayed(Duration(seconds: 3 * (attempt + 1)));
+        return _initializeAds(attempt + 1);
+      }
+      debugPrint('Ads: consent not granted after ${attempt + 1} checks');
+      return;
+    }
+    try {
+      await _initializeMobileAds();
+    } catch (e) {
+      debugPrint('MobileAds init failed: $e');
+      if (attempt < 4) {
+        await Future<void>.delayed(Duration(seconds: 3 * (attempt + 1)));
+        return _initializeAds(attempt + 1);
+      }
+    }
   }
 
   static Future<void> _initializeMobileAds() async {
