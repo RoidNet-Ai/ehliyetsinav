@@ -11,6 +11,7 @@ import '../../core/services/ad_service.dart';
 import '../../core/services/pro_service.dart';
 import '../paywall/paywall_page.dart';
 import '../../core/models/question.dart';
+import '../../core/l10n/strings.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
 import 'option_explanations.dart';
@@ -41,6 +42,9 @@ class QuizPage extends StatefulWidget {
 }
 
 class _QuizPageState extends State<QuizPage> {
+  /// The table, in the language the student picked.
+  S get tx => AppScope.sOf(context);
+
   int _index = 0;
   int _bonus = 0;
   final Map<int, int> _chosen = {};
@@ -109,19 +113,18 @@ class _QuizPageState extends State<QuizPage> {
     final choice = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Günlük ücretsiz soru bitti'),
-        content: const Text(
-            'Bugün için ücretsiz soru hakkın doldu. Bir video izleyip 10 soru daha açabilirsin.'),
+        title: Text(tx.t('gunluk_ucretsiz_soru_bitti')),
+        content: Text(tx.t('bugun_icin_ucretsiz_soru_hakkin_doldu_bi')),
         actions: [
           TextButton(
               onPressed: () => Navigator.of(ctx).pop('later'),
-              child: const Text('Şimdi değil')),
+              child: Text(tx.t('simdi_degil'))),
           TextButton(
               onPressed: () => Navigator.of(ctx).pop('pro'),
-              child: const Text('Pro\'yu gör')),
+              child: Text(tx.t('pro_yu_gor'))),
           FilledButton(
               onPressed: () => Navigator.of(ctx).pop('ad'),
-              child: const Text('Video izle, 10 soru daha')),
+              child: Text(tx.t('video_izle_10_soru_daha'))),
         ],
       ),
     );
@@ -136,8 +139,8 @@ class _QuizPageState extends State<QuizPage> {
       onClosed: () async {
         if (!earned) {
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                content: Text('Soru açılmadı: reklam tamamlanmadı.')));
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                content: Text(tx.t('soru_acilmadi_reklam_tamamlanmadi'))));
           }
           return;
         }
@@ -149,8 +152,8 @@ class _QuizPageState extends State<QuizPage> {
       },
       onFailed: () {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Reklam şu anda hazır değil. Birazdan tekrar dene.')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(tx.t('reklam_su_anda_hazir_degil_birazdan_tekr'))));
       },
     );
   }
@@ -195,7 +198,7 @@ class _QuizPageState extends State<QuizPage> {
         context: context,
         builder: (c) => AlertDialog(
           title: const Text('Denemeyi bitir'),
-          content: Text('$blanks soru boş. Yine de bitirmek istiyor musun?'),
+          content: Text(tx.f('bos_soru_uyarisi', {'n': '$blanks'})),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(c, false),
@@ -257,10 +260,10 @@ class _QuizPageState extends State<QuizPage> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Çıkmak istiyor musun?'),
+        title: Text(tx.t('cikmak_istiyor_musun')),
         content: Text(_exam
-            ? 'Denemen kaydedildi. Ana sayfadan kaldığın yerden, süre dahil devam edebilirsin.'
-            : 'Çözdüğün sorular kaydedildi. Ana sayfadan kaldığın yerden devam edebilirsin.'),
+            ? tx.t('deneme_kaydedildi')
+            : tx.t('sorular_kaydedildi')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
@@ -268,7 +271,7 @@ class _QuizPageState extends State<QuizPage> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Çık'),
+            child: Text(tx.t('cik')),
           ),
         ],
       ),
@@ -401,7 +404,7 @@ class _QuizPageState extends State<QuizPage> {
                 canGoBack: _index > 0,
                 onBack: () => setState(() => _index--),
                 primaryLabel: last
-                    ? (_exam ? 'Denemeyi bitir' : 'Sonucu gör')
+                    ? (_exam ? tx.t('denemeyi_bitir') : tx.t('sonucu_gor'))
                     : 'Sonraki soru',
                 primaryEnabled: _exam || _revealed,
                 onPrimary: _next,
@@ -460,8 +463,9 @@ class _Explanation extends StatelessWidget {
         children: [
           Text(
             right
-                ? 'Doğru!'
-                : 'Yanlış. Doğru cevap: ${Question.letters[question.answer]}',
+                ? AppScope.sOf(context).t('dogru')
+                : AppScope.sOf(context)
+                    .f('yanlis_dogru_cevap', {'l': Question.letters[question.answer]}),
             style: Theme.of(context)
                 .textTheme
                 .titleMedium
@@ -516,7 +520,7 @@ class _BottomBar extends StatelessWidget {
           children: [
             if (exam && canGoBack) ...[
               IconButton.outlined(
-                tooltip: 'Önceki soru',
+                tooltip: AppScope.sOf(context).t('onceki_soru'),
                 onPressed: onBack,
                 icon: const Icon(Icons.arrow_back_rounded),
               ),

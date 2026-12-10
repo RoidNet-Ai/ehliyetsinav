@@ -21,6 +21,12 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'sonraki_soru': 'Sonraki soru',
+  'yanlis': 'Yanlış.',
+  'dogru': 'Doğru!',
+  'sonucu_gor': 'Sonucu gör',
+  'sorular_kaydedildi': 'Çözdüğün sorular kaydedildi. Ana sayfadan kaldığın yerden devam edebilirsin.',
+  'deneme_kaydedildi': 'Denemen kaydedildi. Ana sayfadan kaldığın yerden, süre dahil devam edebilirsin.',
   'tum_sorulari_cozdun': 'Tüm soruları en az bir kez çözdün. Şimdi yanlışlarına ve zayıf konularına dön.',
   'su_an_yanlis_yok': 'Şu an yanlış sorun yok',
   'tekrar_yanlislarim': 'Tekrar: Yanlışlarım',
@@ -160,6 +166,12 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'sonraki_soru': 'السؤال التالي',
+  'yanlis': 'خطأ.',
+  'dogru': 'صحيح!',
+  'sonucu_gor': 'اعرض النتيجة',
+  'sorular_kaydedildi': 'تم حفظ الأسئلة التي حللتها. يمكنك المتابعة من حيث توقفت من الصفحة الرئيسية.',
+  'deneme_kaydedildi': 'تم حفظ اختبارك. يمكنك المتابعة من حيث توقفت من الصفحة الرئيسية، مع الوقت.',
   'tum_sorulari_cozdun': 'لقد حللت كل الأسئلة مرة على الأقل. عد الآن إلى أخطائك ومواضيعك الضعيفة.',
   'su_an_yanlis_yok': 'لا توجد أخطاء الآن',
   'tekrar_yanlislarim': 'مراجعة: أخطائي',
@@ -298,6 +310,12 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'sonraki_soru': 'Next question',
+  'yanlis': 'Wrong.',
+  'dogru': 'Correct!',
+  'sonucu_gor': 'See the result',
+  'sorular_kaydedildi': 'The questions you answered are saved. You can carry on from the home screen where you stopped.',
+  'deneme_kaydedildi': 'Your exam is saved. You can carry on from the home screen where you stopped, timer included.',
   'tum_sorulari_cozdun': 'You have solved every question at least once. Now go back to your mistakes and weak topics.',
   'su_an_yanlis_yok': 'No mistakes right now',
   'tekrar_yanlislarim': 'Review: my mistakes',
@@ -436,6 +454,7 @@ const kEn = <String, String>{
 
 /// Turkish formatted lines: {placeholders} are filled by S.f.
 const kTrFmt = <String, String>{
+  'yanlis_dogru_cevap': 'Yanlış. Doğru cevap: {l}',
   'yanlis_soru_bekliyor': '{n} soru seni bekliyor',
   'yeni_sorular_baslik': '{s}: yeni sorular',
   'yeni_sorular': '{n} yeni soru',
@@ -476,6 +495,7 @@ const kTrFmt = <String, String>{
 
 /// Arabic formatted lines.
 const kArFmt = <String, String>{
+  'yanlis_dogru_cevap': 'خطأ. الإجابة الصحيحة: {l}',
   'yanlis_soru_bekliyor': '{n} سؤال في انتظارك',
   'yeni_sorular_baslik': '{s}: أسئلة جديدة',
   'yeni_sorular': '{n} سؤال جديد',
@@ -516,6 +536,7 @@ const kArFmt = <String, String>{
 
 /// English formatted lines.
 const kEnFmt = <String, String>{
+  'yanlis_dogru_cevap': 'Wrong. Correct answer: {l}',
   'yanlis_soru_bekliyor': '{n} questions waiting',
   'yeni_sorular_baslik': '{s}: new questions',
   'yeni_sorular': '{n} new questions',
