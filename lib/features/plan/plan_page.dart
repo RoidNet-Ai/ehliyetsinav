@@ -16,6 +16,7 @@ class PlanPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
+    final tx = AppScope.sOf(context);
     final bank = AppScope.bankOf(context);
     final today = now ?? DateTime.now();
     final exam = store.examDate;
@@ -54,7 +55,7 @@ class PlanPage extends StatelessWidget {
         ));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Çalışma planın')),
+      appBar: AppBar(title: Text(tx.t('calisma_planin'))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -65,7 +66,10 @@ class PlanPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(days == null ? 'Sınav tarihini ana sayfadan seç' : 'Sınava $days gün var',
+                    Text(
+                        days == null
+                            ? tx.t('sinav_tarihi_ana_sayfa')
+                            : tx.f('sinava_gun_var', {'d': '$days'}),
                         style: Theme.of(context)
                             .textTheme
                             .titleLarge
@@ -73,8 +77,12 @@ class PlanPage extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       fresh.isEmpty
-                          ? 'Tüm soruları en az bir kez çözdün. Şimdi yanlışlarına ve zayıf konularına dön.'
-                          : 'Henüz çözmediğin ${fresh.length} soru var. Hepsini bitirmek için günde yaklaşık $needed soru yeter. Günlük hedefin: $goal.',
+                          ? tx.t('tum_sorulari_cozdun')
+                          : tx.f('kalan_soru_plani', {
+                              'f': '${fresh.length}',
+                              'n': '$needed',
+                              'g': '$goal',
+                            }),
                     ),
                     const SizedBox(height: 12),
                     ProgressBar(
@@ -84,19 +92,21 @@ class PlanPage extends StatelessWidget {
                       color: scheme.primary,
                     ),
                     const SizedBox(height: 6),
-                    Text('Bugün ${store.todayCount} / $goal soru',
+                    Text(
+                        tx.f('bugun_soru',
+                            {'d': '${store.todayCount}', 'g': '$goal'}),
                         style: Theme.of(context).textTheme.bodySmall),
                   ],
                 ),
               ),
             ),
-            const SectionTitle('Bugünün görevleri'),
+            SectionTitle(tx.t('bugunun_gorevleri')),
             if (weak.isNotEmpty)
               for (final w in weak) ...[
                 task(
                   Icons.trending_up_rounded,
-                  'Zayıf konu: ${w.$2}',
-                  '%${(w.$3 * 100).round()} doğru, 10 soru çöz',
+                  tx.f('zayif_konu', {'s': w.$2}),
+                  tx.f('zayif_konu_satiri', {'p': '${(w.$3 * 100).round()}'}),
                   () => open(
                       w.$2,
                       (List<Question>.of(bank.ofTopic(w.$1, w.$2))..shuffle())
@@ -106,28 +116,29 @@ class PlanPage extends StatelessWidget {
                 const SizedBox(height: 8),
               ]
             else ...[
-              task(Icons.trending_up_rounded, 'Zayıf konu bulunamadı',
-                  'Birkaç soru çözünce planın kişiselleşir', null),
+              task(Icons.trending_up_rounded, tx.t('zayif_konu_bulunamadi'),
+                  tx.t('plan_kisisellesir'), null),
               const SizedBox(height: 8),
             ],
             task(
               Icons.explore_rounded,
-              'Yeni konu: ${subject.label}',
+              tx.f('yeni_konu', {'s': subject.label}),
               newQs.isEmpty
-                  ? 'Bu dersin tüm soruları çözüldü'
-                  : '${newQs.length < 10 ? newQs.length : 10} yeni soru',
+                  ? tx.t('dersin_tum_sorulari_cozuldu')
+                  : tx.f('yeni_sorular',
+                      {'n': '${newQs.length < 10 ? newQs.length : 10}'}),
               newQs.isEmpty
                   ? null
-                  : () => open('${subject.label}: yeni sorular',
+                  : () => open(tx.f('yeni_sorular_baslik', {'s': subject.label}),
                       (newQs..shuffle()).take(10).toList()),
             ),
             const SizedBox(height: 8),
             task(
               Icons.replay_rounded,
-              'Tekrar: Yanlışlarım',
+              tx.t('tekrar_yanlislarim'),
               mistakes == 0
-                  ? 'Şu an yanlış sorun yok'
-                  : '$mistakes soru seni bekliyor',
+                  ? tx.t('su_an_yanlis_yok')
+                  : tx.f('yanlis_soru_bekliyor', {'n': '$mistakes'}),
               mistakes == 0
                   ? null
                   : () => Navigator.of(context).push(MaterialPageRoute<void>(
@@ -141,7 +152,7 @@ class PlanPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Kendi çalışma doğruluğun',
+                    Text(tx.t('kendi_calisma_dogrulugun'),
                         style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 6),
                     Text('%${readiness.percent}',
@@ -155,7 +166,7 @@ class PlanPage extends StatelessWidget {
                       Text('${e.key.label}: %${e.value}'),
                     const SizedBox(height: 6),
                     Text(
-                      'Çözdüğün soruların son sonuçlarına dayanan bir doğruluk oranıdır. Gerçek sınav sonucunu öngörmez.',
+                      tx.t('cozdugun_sorularin_son_sonuclarina_dayan'),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],
@@ -164,7 +175,7 @@ class PlanPage extends StatelessWidget {
             ),
                         const SizedBox(height: 12),
             Text(
-              'Plan, çözdüğün sorulardan ve sınav tarihinden cihazında hesaplanır. Hatırlatıcıyı Ayarlar bölümünden açabilirsin.',
+              tx.t('plan_cozdugun_sorulardan_ve_sinav_tarihi'),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],

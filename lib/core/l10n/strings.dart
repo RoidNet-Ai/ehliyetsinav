@@ -21,6 +21,14 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'tum_sorulari_cozdun': 'Tüm soruları en az bir kez çözdün. Şimdi yanlışlarına ve zayıf konularına dön.',
+  'su_an_yanlis_yok': 'Şu an yanlış sorun yok',
+  'tekrar_yanlislarim': 'Tekrar: Yanlışlarım',
+  'dersin_tum_sorulari_cozuldu': 'Bu dersin tüm soruları çözüldü',
+  'plan_kisisellesir': 'Birkaç soru çözünce planın kişiselleşir',
+  'zayif_konu_bulunamadi': 'Zayıf konu bulunamadı',
+  'bugunun_gorevleri': 'Bugünün görevleri',
+  'sinav_tarihi_ana_sayfa': 'Sınav tarihini ana sayfadan seç',
   'uygulama': 'Uygulama',
   'dil_aciklama': 'Uygulama dili. Sorular Türkçe kalır.',
   'dil': 'Dil',
@@ -152,6 +160,14 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'tum_sorulari_cozdun': 'لقد حللت كل الأسئلة مرة على الأقل. عد الآن إلى أخطائك ومواضيعك الضعيفة.',
+  'su_an_yanlis_yok': 'لا توجد أخطاء الآن',
+  'tekrar_yanlislarim': 'مراجعة: أخطائي',
+  'dersin_tum_sorulari_cozuldu': 'تم حل كل أسئلة هذا الدرس',
+  'plan_kisisellesir': 'تصبح خطتك خاصة بك بعد حل بعض الأسئلة',
+  'zayif_konu_bulunamadi': 'لم يُعثر على موضوع ضعيف',
+  'bugunun_gorevleri': 'مهام اليوم',
+  'sinav_tarihi_ana_sayfa': 'اختر تاريخ الامتحان من الصفحة الرئيسية',
   'uygulama': 'التطبيق',
   'dil_aciklama': 'لغة التطبيق. تبقى الأسئلة بالتركية.',
   'dil': 'اللغة',
@@ -282,6 +298,14 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'tum_sorulari_cozdun': 'You have solved every question at least once. Now go back to your mistakes and weak topics.',
+  'su_an_yanlis_yok': 'No mistakes right now',
+  'tekrar_yanlislarim': 'Review: my mistakes',
+  'dersin_tum_sorulari_cozuldu': 'Every question in this subject is solved',
+  'plan_kisisellesir': 'Your plan becomes personal once you solve a few questions',
+  'zayif_konu_bulunamadi': 'No weak topic found',
+  'bugunun_gorevleri': 'Today\'s tasks',
+  'sinav_tarihi_ana_sayfa': 'Choose the exam date on the home screen',
   'uygulama': 'App',
   'dil_aciklama': 'The app\'s language. The questions stay in Turkish.',
   'dil': 'Language',
@@ -412,6 +436,14 @@ const kEn = <String, String>{
 
 /// Turkish formatted lines: {placeholders} are filled by S.f.
 const kTrFmt = <String, String>{
+  'yanlis_soru_bekliyor': '{n} soru seni bekliyor',
+  'yeni_sorular_baslik': '{s}: yeni sorular',
+  'yeni_sorular': '{n} yeni soru',
+  'yeni_konu': 'Yeni konu: {s}',
+  'zayif_konu_satiri': '%{p} doğru, 10 soru çöz',
+  'zayif_konu': 'Zayıf konu: {s}',
+  'kalan_soru_plani': 'Henüz çözmediğin {f} soru var. Hepsini bitirmek için günde yaklaşık {n} soru yeter. Günlük hedefin: {g}.',
+  'sinava_gun_var': 'Sınava {d} gün var',
   'hakkinda_metni': 'Sorular ve açıklamalar bu uygulama için özgün olarak hazırlanmıştır. Sınav yapısı MEB e-sınav düzenine dayanır. Bu uygulama MEB veya herhangi bir kurumla bağlantılı değildir. Resmî duyurular için {url} adresine bak.',
   'paylas_metni': '{app}: Trafik, İlk Yardım, Araç Tekniği ve Trafik Adabı soruları, açıklamalı çözümler ve deneme. {url}',
   'sinav_tarihi_ek': '{d}, senin girdiğin tarih',
@@ -444,6 +476,14 @@ const kTrFmt = <String, String>{
 
 /// Arabic formatted lines.
 const kArFmt = <String, String>{
+  'yanlis_soru_bekliyor': '{n} سؤال في انتظارك',
+  'yeni_sorular_baslik': '{s}: أسئلة جديدة',
+  'yeni_sorular': '{n} سؤال جديد',
+  'yeni_konu': 'موضوع جديد: {s}',
+  'zayif_konu_satiri': '%{p} صحيح، حل 10 أسئلة',
+  'zayif_konu': 'موضوع ضعيف: {s}',
+  'kalan_soru_plani': 'بقي {f} سؤالاً لم تحله. تكفي نحو {n} سؤالاً في اليوم لإنهائها. هدفك اليومي: {g}.',
+  'sinava_gun_var': 'بقي {d} يوم على الامتحان',
   'hakkinda_metni': 'الأسئلة والشروح أُعدّت خصيصاً لهذا التطبيق. بنية الامتحان تتبع نظام e-sınav في MEB. هذا التطبيق غير مرتبط بـ MEB أو أي جهة رسمية. راجع {url} للبيانات الرسمية.',
   'paylas_metni': '{app}: أسئلة المرور والإسعافات الأولية وتقنية المركبة وأدب المرور، حلول مشروحة واختبارات تجريبية. {url}',
   'sinav_tarihi_ek': '{d}، التاريخ الذي أدخلته',
@@ -476,6 +516,14 @@ const kArFmt = <String, String>{
 
 /// English formatted lines.
 const kEnFmt = <String, String>{
+  'yanlis_soru_bekliyor': '{n} questions waiting',
+  'yeni_sorular_baslik': '{s}: new questions',
+  'yeni_sorular': '{n} new questions',
+  'yeni_konu': 'New topic: {s}',
+  'zayif_konu_satiri': '{p}% right, solve 10 questions',
+  'zayif_konu': 'Weak topic: {s}',
+  'kalan_soru_plani': '{f} questions are still unsolved. About {n} a day is enough to finish them. Your daily goal: {g}.',
+  'sinava_gun_var': '{d} days to the exam',
   'hakkinda_metni': 'The questions and explanations were written for this app. The exam structure follows the MEB e-sınav format. This app is not connected to MEB or any other body. For official notices see {url}.',
   'paylas_metni': '{app}: traffic, first aid, vehicle technique and road etiquette questions, explained answers and mock exams. {url}',
   'sinav_tarihi_ek': '{d}, the date you entered',
