@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../../core/l10n/strings.dart';
+import '../../core/store/progress_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -75,6 +78,9 @@ class PaywallPage extends StatefulWidget {
 }
 
 class _PaywallPageState extends State<PaywallPage> {
+  /// The table, in the language the student picked.
+  S get tx => AppScope.sOf(context);
+
   Offering? _plans;
   Offering? _adRemoval;
   Offering? _welcome;
@@ -170,7 +176,9 @@ class _PaywallPageState extends State<PaywallPage> {
     if (!mounted) return;
     setState(() => _busy = false);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(ok ? 'Satın alımların geri yüklendi' : 'Geri yüklenecek satın alım bulunamadı'),
+      content: Text(ok
+          ? AppScope.sOf(context).t('geri_yuklendi')
+          : AppScope.sOf(context).t('geri_yuklenecek_yok')),
     ));
     if (ok) Navigator.of(context).pop();
   }
@@ -178,13 +186,13 @@ class _PaywallPageState extends State<PaywallPage> {
   String _periodNote(Package p) {
     switch (p.packageType) {
       case PackageType.weekly:
-        return 'haftada bir yenilenir';
+        return AppScope.sOf(context).t('haftada_bir_yenilenir');
       case PackageType.monthly:
-        return 'ayda bir yenilenir';
+        return AppScope.sOf(context).t('ayda_bir_yenilenir');
       case PackageType.annual:
-        return 'yılda bir yenilenir';
+        return AppScope.sOf(context).t('yilda_bir_yenilenir');
       case PackageType.lifetime:
-        return 'tek seferlik ödeme, yenilenmez';
+        return AppScope.sOf(context).t('tek_seferlik_odeme');
       default:
         return '';
     }
@@ -193,13 +201,13 @@ class _PaywallPageState extends State<PaywallPage> {
   String _title(Package p) {
     switch (p.packageType) {
       case PackageType.weekly:
-        return 'Haftalık';
+        return AppScope.sOf(context).t('haftalik');
       case PackageType.monthly:
-        return 'Aylık';
+        return AppScope.sOf(context).t('aylik');
       case PackageType.annual:
-        return 'Yıllık';
+        return AppScope.sOf(context).t('yillik');
       case PackageType.lifetime:
-        return 'Ömür boyu';
+        return AppScope.sOf(context).t('omur_boyu');
       default:
         return p.storeProduct.title;
     }
@@ -207,6 +215,7 @@ class _PaywallPageState extends State<PaywallPage> {
 
   @override
   Widget build(BuildContext context) {
+    final tx = AppScope.sOf(context);
     final scheme = Theme.of(context).colorScheme;
     final src =
         widget.source == PaywallSource.welcome ? _welcome : _plans;
@@ -237,11 +246,11 @@ class _PaywallPageState extends State<PaywallPage> {
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
           children: [
             if (widget.source == PaywallSource.welcome)
-              const Padding(
-                padding: EdgeInsets.only(bottom: 10),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
                 child: Chip(
-                  avatar: Icon(Icons.local_offer_rounded, size: 18),
-                  label: Text('Tek seferlik hoş geldin teklifi'),
+                  avatar: const Icon(Icons.local_offer_rounded, size: 18),
+                  label: Text(tx.t('tek_seferlik_hos_geldin_teklifi')),
                 ),
               ),
             _Hero(source: widget.source),
@@ -256,16 +265,14 @@ class _PaywallPageState extends State<PaywallPage> {
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      const Text(
-                        'Planlar şu an yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.',
-                      ),
+                      Text(tx.t('planlar_su_an_yuklenemedi_internet_bagla')),
                       const SizedBox(height: 8),
                       OutlinedButton(
                         onPressed: () {
                           setState(() => _loading = true);
                           _load();
                         },
-                        child: const Text('Tekrar dene'),
+                        child: Text(tx.t('tekrar_dene')),
                       ),
                     ],
                   ),
@@ -326,17 +333,18 @@ class _PaywallPageState extends State<PaywallPage> {
               OutlinedButton(
                 onPressed: _busy ? null : () => _buy(adPack),
                 style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                child: Text('Tüm reklamları kaldır, tek sefer ${adPack.storeProduct.priceString}'),
+                child: Text(tx.f('reklam_paketi',
+                    {'p': adPack.storeProduct.priceString})),
               ),
             ],
             const SizedBox(height: 12),
             TextButton(
               onPressed: _close,
-              child: const Text('Şimdi değil, ücretsiz devam et'),
+              child: Text(tx.t('simdi_degil_ucretsiz_devam_et')),
             ),
             TextButton(
               onPressed: _busy ? null : _restore,
-              child: const Text('Satın alımları geri yükle'),
+              child: Text(tx.t('satin_alimlari_geri_yukle')),
             ),
             const SizedBox(height: 8),
             Text(
@@ -356,12 +364,12 @@ class _PaywallPageState extends State<PaywallPage> {
                 TextButton(
                   onPressed: () => launchUrl(Uri.parse(AppConfig.termsOfUseUrl),
                       mode: LaunchMode.externalApplication),
-                  child: const Text('Kullanım Koşulları'),
+                  child: Text(tx.t('kullanim_kosullari')),
                 ),
                 TextButton(
                   onPressed: () => launchUrl(Uri.parse(AppConfig.privacyPolicyUrl),
                       mode: LaunchMode.externalApplication),
-                  child: const Text('Gizlilik Politikası'),
+                  child: Text(tx.t('gizlilik_politikasi')),
                 ),
               ],
             ),
@@ -378,44 +386,45 @@ class _Hero extends StatelessWidget {
   const _Hero({required this.source});
   final PaywallSource source;
 
-  (String, String) get _copy {
+  (String, String) _copyFor(S tx) {
     switch (source) {
       case PaywallSource.limit:
         return (
-          'Bugünkü ücretsiz denemeni kullandın',
-          'Pro ile istediğin kadar mini deneme çöz, netlerini her gün yükselt.'
+          tx.t('bugunku_ucretsiz_deneme'),
+          tx.t('pro_ile_deneme')
         );
       case PaywallSource.result:
         return (
-          'Bir sonraki denemeye hazır mısın?',
-          'Pro ile sınırsız deneme çöz, yanlışlarından antrenman yap.'
+          tx.t('sonraki_denemeye_hazir'),
+          tx.t('pro_ile_sinirsiz_deneme')
         );
       case PaywallSource.locked:
         return (
-          'Yanlışlarını Pro ile temizle',
-          'Yanlış yaptığın soruları tekrar çöz, zayıf noktalarını kapat.'
+          tx.t('yanlislarini_temizle'),
+          tx.t('yanlislari_tekrar_coz')
         );
       case PaywallSource.firstOpen:
         return (
-          'Ehliyet sınavı için her şeyin kilidini aç',
-          'Ücretsizde her konunun ilk %30\'u (en az 20 soru), günde 50 soru ve günde 1 deneme. Pro sınırları kaldırır.'
+          tx.t('kilidi_ac'),
+          tx.t('ucretsiz_sinirlar')
         );
       case PaywallSource.settings:
         return (
-          'Ehliyet Sınavı 2027 Pro',
+          tx.t('pro_baslik'),
           'Sınırsız deneme, yanlışlarından antrenman ve tüm reklamları kaldırma.'
         );
       case PaywallSource.welcome:
         return (
-          'Sana özel tek seferlik fiyat',
-          'Hoş geldin indirimi yalnızca bir kez sunulur. Fiyatlar mağazadan alınır.'
+          tx.t('sana_ozel_fiyat'),
+          tx.t('hos_geldin_indirimi')
         );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final (title, sub) = _copy;
+    final tx = AppScope.sOf(context);
+    final (title, sub) = _copyFor(tx);
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
       decoration: BoxDecoration(
@@ -462,24 +471,26 @@ class _Hero extends StatelessWidget {
 class _CompareCard extends StatelessWidget {
   const _CompareCard();
 
-  static const _rows = <(IconData, String, String, String)>[
+  static List<(IconData, String, String, String)> _rowsOf(S tx) =>
+      <(IconData, String, String, String)>[
     (
       Icons.quiz_rounded,
-      'Sorular ve açıklamalar',
-      'Konu başına %30 (en az 20), günde 50',
-      'Tümü, sınırsız'
+      tx.t('sorular_ve_aciklamalar'),
+      tx.t('konu_basina_yuzde'),
+      tx.t('tumu_sinirsiz')
     ),
-    (Icons.timer_rounded, 'Deneme sınavı', 'Günde 1', 'Sınırsız'),
-    (Icons.replay_rounded, 'Yanlışlarımdan tekrar', 'Kilitli', 'Açık'),
-    (Icons.block_rounded, 'Reklamlar', 'Var', 'Tüm reklamlar kalkar'),
+    (Icons.timer_rounded, tx.t('deneme_sinavi'), tx.t('gunde_bir'), tx.t('sinirsiz')),
+    (Icons.replay_rounded, tx.t('yanlislarimdan_tekrar'), tx.t('kilitli'), tx.t('acik')),
+    (Icons.block_rounded, tx.t('reklamlar'), tx.t('var'), tx.t('tum_reklamlar_kalkar')),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final tx = AppScope.sOf(context);
     final scheme = Theme.of(context).colorScheme;
     return Column(
       children: [
-        for (final r in _rows)
+        for (final r in _rowsOf(tx))
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Row(
