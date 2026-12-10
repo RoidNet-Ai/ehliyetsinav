@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -165,6 +166,62 @@ Offset? midRow(WidgetTester t) {
 }
 
 
+// The shell's own tab, found by its icon inside the bottom strip. The topic rows
+// carry the same book icon in the content area, so the strip is what tells them
+// apart.
+Offset? navIconOf(WidgetTester t, IconData icon) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  for (final e in find.byType(Icon).evaluate()) {
+    final w = e.widget as Icon;
+    if (w.icon != icon) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy > size.height * 0.86) return c;
+    } catch (_) {}
+  }
+  return null;
+}
+
+// The book icon of a first-aid topic row. Which topics are first aid is read
+// from the app's own notes file, not from a list kept here, so a renamed topic
+// cannot leave this step hunting for a row that no longer exists under that
+// name. First aid is the subject whose notes screen carries the disclaimer.
+Future<Offset?> firstAidBookIcon(WidgetTester t) async {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  Set<String> names;
+  try {
+    final raw = await rootBundle.loadString('assets/data/notes.json');
+    final m = jsonDecode(raw) as Map<String, dynamic>;
+    names = {
+      for (final e in m.entries)
+        if ((e.value as Map<String, dynamic>)['subject'] == 'ilkyardim') e.key
+    };
+  } catch (err) {
+    debugPrint('NOTE notes: could not read the notes file ($err)');
+    return null;
+  }
+  for (final e in find.byType(Text).evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+    if (!names.contains(s)) continue;
+    Offset? row;
+    try { row = t.getCenter(find.byElementPredicate((x) => x == e)); } catch (_) { continue; }
+    Offset? best;
+    var bestD = 1e9;
+    for (final ie in find.byType(Icon).evaluate()) {
+      final iw = ie.widget as Icon;
+      if (iw.icon != Icons.menu_book_rounded) continue;
+      Offset? ic;
+      try { ic = t.getCenter(find.byElementPredicate((x) => x == ie)); } catch (_) { continue; }
+      if (ic.dy > size.height * 0.86) continue;
+      final d = (ic.dy - row.dy).abs();
+      if (d < bestD) { bestD = d; best = ic; }
+    }
+    if (best != null && bestD < 60) return best;
+  }
+  return null;
+}
+
 const _cta = [
   'mock exam', 'exam simulator', 'full exam', 'practice test', 'deneme s\u0131nav\u0131',
   'quick', 'flashcards', 'quiz', 'study plan', '\u00e7al\u0131\u015fma plan\u0131',
@@ -327,6 +384,39 @@ void main() {
     }
     await t.tapAt(home);
     await pumpFor(t, 2000);
+    if (n < 9) {
+      // The notes screen hangs off the book icon on a topic row, which the tab
+      // loop never opens. It is walked on a first-aid row because that is the
+      // row whose notes carry the disclaimer banner.
+      final konular = navIconOf(t, Icons.menu_book_outlined) ??
+          navIconOf(t, Icons.menu_book_rounded);
+      if (konular == null) {
+        debugPrint('NOTE notes: the shell shows no Konular tab, so the notes screen is not reached');
+      } else {
+        await t.tapAt(konular);
+        await pumpFor(t, 2500);
+        var book = await firstAidBookIcon(t);
+        for (var i = 0; i < 10 && book == null; i++) {
+          final list = find.byType(Scrollable);
+          if (list.evaluate().isEmpty) break;
+          await t.drag(list.first, const Offset(0, -380));
+          await pumpFor(t, 900);
+          book = await firstAidBookIcon(t);
+        }
+        if (book == null) {
+          debugPrint('NOTE notes: no first-aid topic row was reached after scrolling the list');
+        } else {
+          debugPrint('STEP notes');
+          await t.tapAt(book);
+          await pumpFor(t, 2500);
+          await shotScreen('notes');
+          await t.binding.handlePopRoute();
+          await pumpFor(t, 1500);
+        }
+        await t.tapAt(home);
+        await pumpFor(t, 2000);
+      }
+    }
     final sc = find.byType(Scrollable);
     var extent = 0.0;
     var before = 0.0;
