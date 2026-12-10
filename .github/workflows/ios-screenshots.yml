@@ -55,9 +55,12 @@ jobs:
             # builds for six, so 900 seconds killed attempt one on every machine
             # that started cold: a guaranteed lost attempt, not a hang guard. The
             # alarm is now well above a slow-but-healthy build.
+            # The capture rule is one script, shared by every repo and pinned by
+            # its sha256 in test/capture_rule_test.dart. Do not inline a copy here.
+            . scripts/capture_done.sh
             run_capture() {
               local tag=$1
-              perl -e 'alarm 2400; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" \
+              perl -e "alarm $CAPTURE_ALARM_SECONDS; exec @ARGV" flutter test integration_test/shots_test.dart -d "$UDID" \
                 --reporter expanded \
                 --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} \
                 --dart-define=SHOT_LANG=${LANG_CODE} \
@@ -69,10 +72,19 @@ jobs:
               echo "capture $kind ($tag): flutter test exit=$st, manifest frames=$frames"
               return $st
             }
+            SET=/tmp/shots/${kind}_${LANG_CODE}
             if ! run_capture first; then
-              echo "::warning::capture failed for $kind; retrying once"
-              sleep 15
-              run_capture retry || { echo "::error::capture failed for $kind on both attempts"; exit 1; }
+              if capture_done "$SET"; then
+                echo "::warning::flutter test exited non-zero for $kind after a complete capture; keeping the set the walker wrote"
+              else
+                echo "::warning::capture attempt 1 of 2 failed for $kind"
+                sleep 15
+                run_capture retry || true
+                if ! capture_done "$SET"; then
+                  echo "::error::capture produced no complete set for $kind"
+                  exit 1
+                fi
+              fi
             fi
             xcrun simctl shutdown "$UDID" || true
           done

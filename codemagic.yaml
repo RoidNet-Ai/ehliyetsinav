@@ -34,19 +34,9 @@ workflows:
           PHONE=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/^ *(.*) \(([0-9A-F-]{36})\).*/\2/')
           PAD=$(xcrun simctl list devices available | grep -E "iPad Pro 13" | tail -1 | sed -E 's/^ *(.*) \(([0-9A-F-]{36})\).*/\2/')
           echo "phone=$PHONE pad=$PAD locales=$SHOT_LOCALES devices=$SHOT_DEVICES"
-          # A capture is done when the walker wrote a complete manifest. The test's own
-          # teardown can fail after a full set, because flutter test terminates the app
-          # on the simulator and that exits non-zero when the app has already gone. The
-          # frames decide, not the exit code; tool/verify_shots.sh still owns the real
-          # floor and checks the set in the next step.
-          captured() {
-            m="$1/manifest.txt"
-            [ -f "$m" ] || return 1
-            [ "$(grep -c '^/' "$m")" -ge 5 ] || return 1
-            grep '^/' "$m" > /tmp/manifest_paths.txt || true
-            while read -r f _; do [ -f "$f" ] || return 1; done < /tmp/manifest_paths.txt
-            return 0
-          }
+          # The capture rule is one script, shared by every repo and pinned by its
+          # sha256 in test/capture_rule_test.dart. Do not inline a copy here.
+          . scripts/capture_done.sh
           for LANG_CODE in $SHOT_LOCALES; do
             case "$LANG_CODE" in ar) LOC=ar_SA;; tr) LOC=tr_TR;; *) LOC=en_US;; esac
             for entry in "phone:$PHONE" "pad:$PAD"; do
@@ -67,20 +57,20 @@ workflows:
               attempt=0
               while [ "$attempt" -lt 2 ]; do
                 attempt=$((attempt + 1))
-                if perl -e 'alarm 1200; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" \
+                if perl -e "alarm $CAPTURE_ALARM_SECONDS; exec @ARGV" flutter test integration_test/shots_test.dart -d "$UDID" \
                   --dart-define=SHOT_DIR="$DIR" \
                   --dart-define=SHOT_LANG="$LANG_CODE" \
                   --dart-define=FIREBASE_ENABLED=false; then
                   break
                 fi
-                if captured "$DIR"; then
+                if capture_done "$DIR"; then
                   echo "::warning::flutter test exited non-zero for $kind $LANG_CODE after a complete capture; keeping the set the walker wrote"
                   break
                 fi
                 echo "::warning::capture attempt $attempt of 2 failed for $kind $LANG_CODE"
                 sleep 15
               done
-              if ! captured "$DIR"; then
+              if ! capture_done "$DIR"; then
                 echo "::error::capture produced no complete set for $kind $LANG_CODE"
                 exit 1
               fi
