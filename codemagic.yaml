@@ -8,7 +8,10 @@ workflows:
       xcode: latest
       vars:
         # Space separated. en, ar, tr. Keep this short: every locale is a full pass.
-        SHOT_LOCALES: "tr"
+        # Space separated. en, ar, tr. Every locale is a full pass.
+        # English must come first: its pass writes tool/shot_baseline_en.txt inside
+        # this run, and the Arabic pass is compared against it. Do not reorder.
+        SHOT_LOCALES: "en ar"
         # both, phone or pad
         SHOT_DEVICES: "both"
     scripts:
@@ -50,7 +53,7 @@ workflows:
               perl -e 'alarm 900; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" \
                 --dart-define=SHOT_DIR="$SHOTS/${kind}_${LANG_CODE}" \
                 --dart-define=SHOT_LANG="$LANG_CODE" \
-                --dart-define=FIREBASE_ENABLED=false || echo "capture exited nonzero for $kind $LANG_CODE"
+                --dart-define=FIREBASE_ENABLED=false
               xcrun simctl shutdown "$UDID" || true
             done
           done
