@@ -74,6 +74,7 @@ class _AppShellState extends State<AppShell> {
     if (!store.onboarded) {
       return OnboardingPage(onDone: store.completeOnboarding);
     }
+    final tx = AppScope.sOf(context);
     final pages = [
       HomePage(onOpenTab: _goTo),
       const TopicsPage(),
@@ -98,9 +99,9 @@ class _AppShellState extends State<AppShell> {
         _lastBack = now;
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(const SnackBar(
-            content: Text('Çıkmak için tekrar geri bas'),
-            duration: Duration(seconds: 2),
+          ..showSnackBar(SnackBar(
+            content: Text(AppScope.sOf(context).t('cikmak_icin_tekrar_geri_bas')),
+            duration: const Duration(seconds: 2),
           ));
       },
       child: Scaffold(
@@ -111,31 +112,31 @@ class _AppShellState extends State<AppShell> {
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tab,
           onDestinationSelected: _goTo,
-          destinations: const [
+          destinations: [
             NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded),
-              label: 'Ana Sayfa',
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home_rounded),
+              label: tx.t('ana_sayfa_kisa'),
             ),
             NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined),
-              selectedIcon: Icon(Icons.menu_book_rounded),
-              label: 'Konular',
+              icon: const Icon(Icons.menu_book_outlined),
+              selectedIcon: const Icon(Icons.menu_book_rounded),
+              label: tx.t('konular'),
             ),
             NavigationDestination(
-              icon: Icon(Icons.timer_outlined),
-              selectedIcon: Icon(Icons.timer_rounded),
-              label: 'Deneme',
+              icon: const Icon(Icons.timer_outlined),
+              selectedIcon: const Icon(Icons.timer_rounded),
+              label: tx.t('deneme_kisa'),
             ),
             NavigationDestination(
-              icon: Icon(Icons.insights_outlined),
-              selectedIcon: Icon(Icons.insights_rounded),
-              label: 'İstatistik',
+              icon: const Icon(Icons.insights_outlined),
+              selectedIcon: const Icon(Icons.insights_rounded),
+              label: tx.t('istatistik'),
             ),
             NavigationDestination(
-              icon: Icon(Icons.settings_outlined),
-              selectedIcon: Icon(Icons.settings_rounded),
-              label: 'Ayarlar',
+              icon: const Icon(Icons.settings_outlined),
+              selectedIcon: const Icon(Icons.settings_rounded),
+              label: tx.t('ayarlar'),
             ),
           ],
         ),

@@ -21,6 +21,9 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'deneme_kisa': 'Deneme',
+  'ana_sayfa_kisa': 'Ana Sayfa',
+  'ilk_yardim_uyarisi': 'İlk yardım içeriği sınav hazırlığı içindir, tıbbi tavsiye değildir.',
   'ilk_denemeni_coz': 'Henüz deneme çözmedin. İlk denemeni çöz, puanların burada görünsün.',
   'deneme_kurallari_soru': '{n} soru: 23 Trafik, 12 İlk Yardım, 9 Araç Tekniği, 6 Trafik Adabı',
   'numarali_denemeler': 'Numaralı denemeler',
@@ -176,6 +179,9 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'deneme_kisa': 'اختبار',
+  'ana_sayfa_kisa': 'الرئيسية',
+  'ilk_yardim_uyarisi': 'محتوى الإسعافات الأولية للتحضير للامتحان، وليس نصيحة طبية.',
   'ilk_denemeni_coz': 'لم تحل أي اختبار تجريبي بعد. ابدأ أول اختبار لتظهر نتائجك هنا.',
   'deneme_kurallari_soru': '{n} سؤالاً: 23 مرور، 12 إسعافات أولية، 9 تقنية مركبة، 6 أدب مرور',
   'numarali_denemeler': 'اختبارات مرقّمة',
@@ -330,6 +336,9 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'deneme_kisa': 'Exam',
+  'ana_sayfa_kisa': 'Home',
+  'ilk_yardim_uyarisi': 'The first-aid content is for exam preparation, not medical advice.',
   'ilk_denemeni_coz': 'You have not taken a mock exam yet. Take the first one and your scores appear here.',
   'deneme_kurallari_soru': '{n} questions: 23 traffic, 12 first aid, 9 vehicle technique, 6 road etiquette',
   'numarali_denemeler': 'Numbered mock exams',

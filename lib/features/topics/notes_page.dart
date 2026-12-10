@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/store/progress_store.dart';
+
 /// Short study notes of one topic. Points come from the explanations of the
 /// reviewed question bank, so notes and answers never disagree.
 class TopicNotes {
@@ -80,7 +82,7 @@ class NotesPage extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: onPractice,
                   icon: const Icon(Icons.play_arrow_rounded),
-                  label: const Text('Bu konuda soru çöz'),
+                  label: Text(AppScope.sOf(context).t('bu_konuda_soru_coz')),
                 ),
                 if (TopicNotes.isFirstAid(topic))
                   Container(
@@ -99,8 +101,7 @@ class NotesPage extends StatelessWidget {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            'İlk yardım içeriği sınav hazırlığı içindir, '
-                            'tıbbi tavsiye değildir.',
+                            AppScope.sOf(context).t('ilk_yardim_uyarisi'),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
