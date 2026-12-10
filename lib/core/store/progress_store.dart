@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/strings.dart';
 import '../models/question.dart';
 
 /// One finished deneme sinavi.
@@ -71,6 +72,22 @@ class ProgressStore extends ChangeNotifier {
 
   Future<void> completeOnboarding() async {
     await _prefs.setBool(_onboardedKey, true);
+    notifyListeners();
+  }
+  static const _langKey = 'app_lang';
+  /// The language the UI is drawn in. Turkish until the student picks another
+  /// one, and Turkish again if the stored value is not a language this build
+  /// knows, so a downgrade can never leave the app with no text at all.
+  AppLang get lang {
+    final stored = _prefs.getString(_langKey);
+    for (final l in AppLang.values) {
+      if (l.name == stored) return l;
+    }
+    return AppLang.tr;
+  }
+
+  Future<void> setLang(AppLang l) async {
+    await _prefs.setString(_langKey, l.name);
     notifyListeners();
   }
   static const _themeKey = 'theme_mode';

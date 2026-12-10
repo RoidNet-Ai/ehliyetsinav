@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ehliyetsinav/core/models/question.dart';
+import 'package:ehliyetsinav/core/l10n/strings.dart';
 import 'package:ehliyetsinav/core/store/progress_store.dart';
 
 void main() {
@@ -124,5 +125,17 @@ void main() {
     expect(again.session!['left'], 900);
     await again.clearSession();
     expect(again.session, isNull);
+  });
+
+  test('the language starts as Turkish, sticks, and refuses an unknown one', () async {
+    final s = await make();
+    expect(s.lang, AppLang.tr, reason: 'Turkish is the default');
+    await s.setLang(AppLang.ar);
+    expect(s.lang, AppLang.ar);
+    final again = ProgressStore(await SharedPreferences.getInstance(), clock: () => now);
+    expect(again.lang, AppLang.ar, reason: 'the pick survives a restart');
+    SharedPreferences.setMockInitialValues({'app_lang': 'zz'});
+    final odd = ProgressStore(await SharedPreferences.getInstance(), clock: () => now);
+    expect(odd.lang, AppLang.tr, reason: 'an unknown stored value falls back to Turkish');
   });
 }

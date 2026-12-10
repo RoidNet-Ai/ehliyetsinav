@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/config/app_config.dart';
+import 'core/l10n/strings.dart';
 import 'core/models/question.dart';
 import 'core/store/progress_store.dart';
 import 'core/theme/app_theme.dart';
@@ -32,8 +33,8 @@ class EhliyetApp extends StatelessWidget {
           theme: AppTheme.build(Brightness.light),
           darkTheme: AppTheme.build(Brightness.dark),
           themeMode: AppScope.of(context).themeMode,
-          locale: const Locale('tr', 'TR'),
-          supportedLocales: const [Locale('tr', 'TR')],
+          locale: Locale(AppScope.of(context).lang.name),
+          supportedLocales: [for (final l in AppLang.values) Locale(l.name)],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           home: const AppShell(),
         ),
