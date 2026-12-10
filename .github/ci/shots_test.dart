@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:ehliyetsinav/app.dart';
+import 'package:ehliyetsinav/main.dart' as app;
 import 'package:ehliyetsinav/core/models/question.dart';
 import 'package:ehliyetsinav/core/store/progress_store.dart';
 
@@ -209,6 +210,7 @@ void main() {
         {'date': '${_d(6)}T19:20:00.000', 'd': 44, 'y': 16, 'b': 7, 's': {'trafik': [11, 4, 1], 'ilkyardim': [11, 4, 1], 'aracteknigi': [11, 4, 1], 'adap': [11, 4, 1]}},
       ],
     }));
+    await Future.any([app.main(), Future<void>.delayed(const Duration(seconds: 45))]);
     await pumpFor(t, 7000);
 
     for (var k = 0; k < 3; k++) {
