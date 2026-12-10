@@ -182,6 +182,23 @@ Offset? navIconOf(WidgetTester t, IconData icon) {
   return null;
 }
 
+// A subject card on the Konular tab, matched on a fragment of its label so the
+// dotted capital in "İlk Yardım" cannot break the match.
+Offset? subjectCard(WidgetTester t, String fragment) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  for (final e in find.byType(Text).evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim().toLowerCase();
+    if (!s.contains(fragment)) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.12 || c.dy > size.height * 0.9) continue;
+      return c;
+    } catch (_) {}
+  }
+  return null;
+}
+
 // The book icon of a first-aid topic row. Which topics are first aid is read
 // from the app's own notes file, not from a list kept here, so a renamed topic
 // cannot leave this step hunting for a row that no longer exists under that
@@ -395,6 +412,17 @@ void main() {
       } else {
         await t.tapAt(konular);
         await pumpFor(t, 2500);
+        // The Konular tab lists subjects, not topics; the notes screen hangs off
+        // a topic row inside a subject. First aid is the subject whose notes
+        // carry the disclaimer banner.
+        final subj = subjectCard(t, 'yard');
+        if (subj != null) {
+          debugPrint('STEP subject');
+          await t.tapAt(subj);
+          await pumpFor(t, 2500);
+        } else {
+          debugPrint('NOTE notes: no first-aid subject card on the Konular tab');
+        }
         var book = await firstAidBookIcon(t);
         for (var i = 0; i < 10 && book == null; i++) {
           final list = find.byType(Scrollable);
