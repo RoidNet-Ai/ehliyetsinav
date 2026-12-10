@@ -168,7 +168,7 @@ const kTr = <String, String>{
   'plan_cozdugun_sorulardan_ve_sinav_tarihi': 'Plan, çözdüğün sorulardan ve sınav tarihinden cihazında hesaplanır. Hatırlatıcıyı Ayarlar bölümünden açabilirsin.',
   'planlar_su_an_yuklenemedi_internet_bagla': 'Planlar şu an yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.',
   'pro': 'Pro',
-  'pro_yu_gor': 'Pro\\\'yu gör',
+  'pro_yu_gor': 'Pro\'yu gör',
   'reklam': 'Reklam',
   'reklam_gizlilik_secenekleri': 'Reklam gizlilik seçenekleri',
   'reklam_izle': 'Reklam izle',

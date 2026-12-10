@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:ehliyetsinav/core/l10n/strings.dart';
+
 /// The interface reads every word from the table in lib/core/l10n/strings.dart.
 ///
 /// Under the localisation decision the *content* stays Turkish on purpose:
@@ -82,5 +84,25 @@ void main() {
     const widget = "Text('Ayarları kaydet'),";
     expect(turkishLiterals(widget), isNotEmpty);
     expect(turkishLiterals("Text(AppScope.sOf(context).t('ayarlar')),"), isEmpty);
+  });
+
+  test('no table value carries a backslash from a bad escape', () {
+    // The byte-identity audit found one: 'Pro\'yu gör' had been written with a
+    // doubled backslash, which renders a stray character on screen.
+    final maps = <String, Map<String, String>>{
+      'kTr': kTr,
+      'kAr': kAr,
+      'kEn': kEn,
+      'kTrFmt': kTrFmt,
+      'kArFmt': kArFmt,
+      'kEnFmt': kEnFmt,
+    };
+    final bad = <String>[];
+    for (final e in maps.entries) {
+      for (final v in e.value.entries) {
+        if (v.value.contains('\\')) bad.add('${e.key}[${v.key}] = ${v.value}');
+      }
+    }
+    expect(bad, isEmpty, reason: bad.join('\n'));
   });
 }
