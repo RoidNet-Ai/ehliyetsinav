@@ -219,7 +219,7 @@ class SettingsPage extends StatelessWidget {
                   title: Text(tx.t('arkadaslarinla_paylas')),
                   onTap: () => SharePlus.instance.share(ShareParams(
                     text: tx.f('paylas_metni', {
-                      'app': AppConfig.appName,
+                      'app': tx.t('ehliyet_sinavi_2027'),
                       'url': AppConfig.playStoreUrl,
                     }),
                   )),
@@ -301,8 +301,8 @@ class SettingsPage extends StatelessWidget {
                     future: PackageInfo.fromPlatform(),
                     builder: (c, s) => Text(
                       s.hasData
-                          ? '${AppConfig.appName} ${s.data!.version}'
-                          : AppConfig.appName,
+                          ? '${tx.t('ehliyet_sinavi_2027')} ${s.data!.version}'
+                          : tx.t('ehliyet_sinavi_2027'),
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
                   ),

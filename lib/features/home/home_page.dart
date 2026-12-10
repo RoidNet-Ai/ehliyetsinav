@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/models/question.dart';
-import '../../core/config/app_config.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
@@ -36,7 +35,9 @@ class HomePage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
           Text(
-            AppConfig.appName,
+            // The localized title, so the header follows the listing of the
+            // language the student picked instead of one fixed name.
+            tx.t('ehliyet_sinavi_2027'),
             style: Theme.of(context)
                 .textTheme
                 .headlineSmall
