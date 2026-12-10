@@ -21,6 +21,14 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'ileri': 'İleri',
+  'basla': 'Başla',
+  'onb_deneme_detay': 'Günde bir ücretsiz deneme sınavı. Sonuçların ve yanlışların kaydedilir.',
+  'onb_deneme': 'Denemelerle sınava hazırlan',
+  'onb_konu_detay': 'Trafik ve Çevre, İlk Yardım, Araç Tekniği ve Trafik Adabı: her soru açıklamalı. Ücretsiz başla, Pro ile tüm bankayı aç.',
+  'onb_konu_konu': 'Konu konu çalış',
+  'onb_plan_detay': 'Geri sayım ve günlük hedefin her zaman önünde. Bugün ne çözeceğini plan sayfası söyler.',
+  'onb_plan_hazir': 'Sınav gününe kadar planın hazır',
   'baslamadin': 'Başlamadın',
   'konulari': 'konuları',
   'son_yedi_gun': 'Son 7 gün',
@@ -132,6 +140,14 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'ileri': 'التالي',
+  'basla': 'ابدأ',
+  'onb_deneme_detay': 'اختبار تجريبي مجاني واحد كل يوم. تُحفظ نتائجك وأخطاؤك.',
+  'onb_deneme': 'استعد للامتحان باختبارات تجريبية',
+  'onb_konu_detay': 'المرور والبيئة، الإسعافات الأولية، تقنية المركبة، وأدب المرور: كل سؤال بشرحه. ابدأ مجاناً، وافتح البنك كله مع Pro.',
+  'onb_konu_konu': 'ادرس موضوعاً موضوعاً',
+  'onb_plan_detay': 'العدّ التنازلي وهدفك اليومي أمامك دائماً. صفحة الخطة تخبرك بما تحله اليوم.',
+  'onb_plan_hazir': 'خطتك جاهزة حتى يوم الامتحان',
   'baslamadin': 'لم تبدأ',
   'konulari': 'مواضيع',
   'son_yedi_gun': 'آخر 7 أيام',
@@ -242,6 +258,14 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'ileri': 'Next',
+  'basla': 'Start',
+  'onb_deneme_detay': 'One free mock exam a day. Your results and mistakes are saved.',
+  'onb_deneme': 'Get exam-ready with mock exams',
+  'onb_konu_detay': 'Traffic and environment, first aid, vehicle technique and road etiquette: every question explained. Start free, open the whole bank with Pro.',
+  'onb_konu_konu': 'Study topic by topic',
+  'onb_plan_detay': 'The countdown and your daily goal are always in front of you. The plan page tells you what to solve today.',
+  'onb_plan_hazir': 'Your plan is ready up to exam day',
   'baslamadin': 'Not started',
   'konulari': 'topics',
   'son_yedi_gun': 'Last 7 days',

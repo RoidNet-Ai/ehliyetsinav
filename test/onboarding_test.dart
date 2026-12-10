@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ehliyetsinav/core/models/question.dart';
+import 'package:ehliyetsinav/core/store/progress_store.dart';
 import 'package:ehliyetsinav/core/theme/app_theme.dart';
 import 'package:ehliyetsinav/features/onboarding/onboarding_page.dart';
 
@@ -10,9 +13,15 @@ void main() {
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
     var done = false;
-    await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.build(Brightness.light),
-      home: OnboardingPage(onDone: () => done = true),
+    SharedPreferences.setMockInitialValues({});
+    final store = ProgressStore(await SharedPreferences.getInstance());
+    await tester.pumpWidget(AppScope(
+      store: store,
+      bank: QuestionBank(const []),
+      child: MaterialApp(
+        theme: AppTheme.build(Brightness.light),
+        home: OnboardingPage(onDone: () => done = true),
+      ),
     ));
     await tester.pumpAndSettle();
     expect(find.text('Sınav gününe kadar planın hazır'), findsOneWidget);

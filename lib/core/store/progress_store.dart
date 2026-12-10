@@ -384,7 +384,13 @@ class AppScope extends InheritedNotifier<ProgressStore> {
 
   /// The text for the language the student picked, for any widget below the
   /// scope. One call site per screen, then the screen reads s.t(...) and s.f(...).
-  static S sOf(BuildContext context) => S(AppScope.of(context).lang);
+  /// Turkish when there is no scope above the widget: a page pumped on its own,
+  /// as the widget tests do, still draws words instead of throwing. Inside the
+  /// app the scope is always there, because MaterialApp is built under it.
+  static S sOf(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
+    return S(scope?.notifier?.lang ?? AppLang.tr);
+  }
 
   static QuestionBank bankOf(BuildContext context) =>
       context.getInheritedWidgetOfExactType<AppScope>()!.bank;
