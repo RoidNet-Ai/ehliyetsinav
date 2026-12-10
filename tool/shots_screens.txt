@@ -1,12 +1,12 @@
-# Screens this app's walker emits, one per line. tool/verify_shots.sh requires
-# every manifest id to be listed here, and refuses a run that stops walking one.
-# The walker numbers its tabs; the table names the family once as "tab".
-# main, tab and scroll are the screens every walker reaches. cta, detail and
-# answer depend on what the screen offers, so they are optional: they arrive here
-# when a run reaches them and leave when it does not.
-# tool/verify_shots.sh rewrites this file with the coarse hash of each screen on
-# an English run.
+# Screens this capture walks, with the coarse hash each one produces.
 # package: com.roidnet.ehliyetsinav
-main
-tab
-scroll
+# Written by tool/verify_shots.sh on an English run. English manifests are checked
+# against it. Translated frames are not: different text and a mirrored layout change
+# the pixels, so a comparison with this table would refuse every translated pass.
+main 46f540f30b038fc17ac923030ad6d26e531292aad61cc15c598da9e4e2a8e93d
+notes c9bcc61576ad4a116521a53b4b7302349b7dd62b064a5ce0e7cd9e6c3ccfd870
+scroll 64359ecdce7eb4debdc173503c8e7a0c883768f48c001f05e4f69946c2ed0001
+tab1 6403882818e852bef85d0d5198a89cfc15a4e1df0ec71324687e9969d452b280
+tab2 a91e9bf523c8445561ae8120db57a5dba178f23b5a8fed8a0c5711ef37ff16c5
+tab3 d13531c07f55473420686605a04617b053a4d9d15e593ee643a0f964af1b7e34
+tab4 99744a0f0c439d4895cbdbae9a7843b9710fd28e9622452d39887455f4f80d35
