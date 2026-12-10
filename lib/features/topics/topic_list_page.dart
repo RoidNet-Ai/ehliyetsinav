@@ -6,6 +6,7 @@ import '../../core/services/ad_service.dart';
 import '../../core/models/question.dart';
 import '../../core/services/pro_service.dart';
 import '../paywall/paywall_page.dart';
+import '../../core/l10n/strings.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
@@ -104,6 +105,7 @@ class TopicList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
+    final tx = AppScope.sOf(context);
     final bank = AppScope.bankOf(context);
     final color = AppColors.subjectColor(context, subject);
     final all = bank.ofSubject(subject);
@@ -126,7 +128,7 @@ class TopicList extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Ücretsiz $freeTotal soru · Pro ile $paidTotal soru',
+                    tx.f('ucretsiz_vs_pro', {'f': '$freeTotal', 'p': '$paidTotal'}),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
@@ -138,10 +140,10 @@ class TopicList extends StatelessWidget {
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             leading: Icon(Icons.shuffle_rounded, color: color),
-            title: Text('Tüm ${subject.label} soruları'),
+            title: Text(tx.f('tum_konu_sorulari', {'s': subject.label})),
             subtitle: Text(ProService.isPro
-                ? '${all.length} soru, karışık sırayla'
-                : 'Pro ile ${all.length} soru, karışık sırayla'),
+                ? tx.f('sorular_karisik', {'n': '${all.length}'})
+                : tx.f('pro_ile_sorular_karisik', {'n': '${all.length}'})),
             trailing: Icon(ProService.isPro
                 ? Icons.chevron_right_rounded
                 : Icons.lock_rounded),
@@ -152,7 +154,7 @@ class TopicList extends StatelessWidget {
                 return;
               }
               if (!context.mounted) return;
-              _start(context, '${subject.label}: karışık',
+              _start(context, tx.f('karisik_baslik', {'s': subject.label}),
                   List<Question>.of(all)..shuffle());
             },
           ),
@@ -199,6 +201,9 @@ class _TopicRow extends StatefulWidget {
 }
 
 class _TopicRowState extends State<_TopicRow> {
+  /// The table, in the language the student picked.
+  S get tx => AppScope.sOf(context);
+
   int _unlocked = 0;
   int _videosLeft = AdTopicUnlocks.kAdGrantsPerTopicPerDay;
 
@@ -234,8 +239,8 @@ class _TopicRowState extends State<_TopicRow> {
         AdTopicUnlocks.roomFor(widget.questions.length - _base, _unlocked) <=
             0) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Bugünlük bonus bitti, gece yarısı yenilenir.')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(tx.t('bugunluk_bonus_bitti_gece_yarisi_yenilen'))));
       }
       return;
     }
@@ -245,8 +250,8 @@ class _TopicRowState extends State<_TopicRow> {
       onClosed: () async {
         if (!earned) {
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                content: Text('Soru açılmadı: reklam tamamlanmadı.')));
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                content: Text(tx.t('soru_acilmadi_reklam_tamamlanmadi'))));
           }
           return;
         }
@@ -256,13 +261,13 @@ class _TopicRowState extends State<_TopicRow> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(granted > 0
-                ? 'Bu konuda $granted soru daha açıldı, bugün için.'
-                : 'Bu konunun tüm soruları bugün için açık.')));
+                ? tx.f('konuda_acilan_soru', {'n': '$granted'})
+                : tx.t('konunun_tum_sorulari_acik'))));
       },
       onFailed: () async {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Reklam şu anda hazır değil. Birazdan tekrar dene.')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(tx.t('reklam_su_anda_hazir_degil_birazdan_tekr'))));
       },
     );
   }
@@ -276,13 +281,15 @@ class _TopicRowState extends State<_TopicRow> {
     final choice = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Konu kilitli'),
-        content: Text(
-            'İlk $freeCount soru ücretsiz. Bugünlük $kAdQuestionsPerVideo soru daha açmak için kısa bir reklam izleyebilir ya da Pro\'ya geçebilirsin.'),
+        title: Text(tx.t('konu_kilitli')),
+        content: Text(tx.f('ilk_ucretsiz_aciklama', {
+          'f': '$freeCount',
+          'a': '$kAdQuestionsPerVideo',
+        })),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop('free'),
-            child: Text('Ücretsiz başla ($freeCount soru)'),
+            child: Text(tx.f('ucretsiz_basla', {'n': '$freeCount'})),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop('pro'),
@@ -290,7 +297,7 @@ class _TopicRowState extends State<_TopicRow> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop('ad'),
-            child: const Text('Reklam izle'),
+            child: Text(tx.t('reklam_izle')),
           ),
         ],
       ),
@@ -315,7 +322,9 @@ class _TopicRowState extends State<_TopicRow> {
         .length;
     final showBoundary = !ProService.isPro && _locked > 0;
     final freeSuffix =
-        ProService.isPro ? '' : ' · ilk $_freeLimit ücretsiz';
+        ProService.isPro
+          ? ''
+          : ' · ${tx.f('ilk_ucretsiz_kisa', {'n': '$_freeLimit'})}';
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -337,7 +346,11 @@ class _TopicRowState extends State<_TopicRow> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '$done / ${widget.questions.length} doğru$freeSuffix',
+                      tx.f('dogru_orani_satiri', {
+            'r': '$done',
+            't': '${widget.questions.length}',
+          }) +
+              freeSuffix,
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(height: 8),
@@ -384,7 +397,7 @@ class _TopicRowState extends State<_TopicRow> {
                               )
                             else
                               Text(
-                                'Bugünlük bonus bitti',
+                                tx.t('bugunluk_bonus_bitti'),
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall

@@ -21,6 +21,8 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'deneme_kurallari_soru': '{n} soru: 23 Trafik, 12 İlk Yardım, 9 Araç Tekniği, 6 Trafik Adabı',
+  'numarali_denemeler': 'Numaralı denemeler',
   'bos_birakildi': 'Boş bırakıldı',
   'yanlis_ve_bos_sorular': 'Yanlış ve boş sorular',
   'bos': 'Boş',
@@ -173,6 +175,8 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'deneme_kurallari_soru': '{n} سؤالاً: 23 مرور، 12 إسعافات أولية، 9 تقنية مركبة، 6 أدب مرور',
+  'numarali_denemeler': 'اختبارات مرقّمة',
   'bos_birakildi': 'تُرك فارغاً',
   'yanlis_ve_bos_sorular': 'الأسئلة الخطأ والفارغة',
   'bos': 'فارغ',
@@ -324,6 +328,8 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'deneme_kurallari_soru': '{n} questions: 23 traffic, 12 first aid, 9 vehicle technique, 6 road etiquette',
+  'numarali_denemeler': 'Numbered mock exams',
   'bos_birakildi': 'Left blank',
   'yanlis_ve_bos_sorular': 'Wrong and blank questions',
   'bos': 'Blank',
@@ -475,6 +481,18 @@ const kEn = <String, String>{
 
 /// Turkish formatted lines: {placeholders} are filled by S.f.
 const kTrFmt = <String, String>{
+  'ilk_ucretsiz_kisa': 'ilk {n} ücretsiz',
+  'pro_ile_sorular_karisik': 'Pro ile {n} soru, karışık sırayla',
+  'sorular_karisik': '{n} soru, karışık sırayla',
+  'karisik_baslik': '{s}: karışık',
+  'konunun_tum_sorulari_acik': 'Bu konunun tüm soruları bugün için açık.',
+  'konuda_acilan_soru': 'Bu konuda {n} soru daha açıldı, bugün için.',
+  'deneme_baslik': 'Deneme {n}',
+  'deneme_kural_ucretsiz': 'Ücretsizde günde 1 deneme, Pro ile sınırsız',
+  'deneme_kural_aciklama': 'Cevaplar sınav bitince açıklamalarıyla gösterilir',
+  'deneme_kural_puan': 'Yanlışlar doğruyu götürmez; geçme puanı 70',
+  'deneme_kural_soru': '{n} soru: 23 Trafik, 12 İlk Yardım, 9 Araç Tekniği, 6 Trafik Adabı',
+  'deneme_dakika': '{n} dakika süre',
   'en_cok_kaybedilen_ders': 'En çok puan kaybettiğin ders: {s} ({p} puan). Önce bu dersi çalış.',
   'baraja_kalan': 'Baraja {p} puan kaldı: {m} soru daha doğru yapmalıydın (en az {n} doğru gerekir).',
   'antrenman_puani': 'Baraj 70, antrenman puanın {s}.',
@@ -520,6 +538,18 @@ const kTrFmt = <String, String>{
 
 /// Arabic formatted lines.
 const kArFmt = <String, String>{
+  'ilk_ucretsiz_kisa': 'أول {n} مجاناً',
+  'pro_ile_sorular_karisik': '{n} سؤالاً مع Pro بترتيب مختلط',
+  'sorular_karisik': '{n} سؤالاً بترتيب مختلط',
+  'karisik_baslik': '{s}: مختلط',
+  'konunun_tum_sorulari_acik': 'كل أسئلة هذا الموضوع مفتوحة لليوم.',
+  'konuda_acilan_soru': 'تم فتح {n} أسئلة أخرى في هذا الموضوع لليوم.',
+  'deneme_baslik': 'اختبار {n}',
+  'deneme_kural_ucretsiz': 'اختبار واحد يومياً مجاناً، وبلا حد مع Pro',
+  'deneme_kural_aciklama': 'تُعرض الإجابات مع شروحها بعد انتهاء الاختبار',
+  'deneme_kural_puan': 'الأخطاء لا تُنقص من الصحيح؛ درجة النجاح 70',
+  'deneme_kural_soru': '{n} سؤالاً: 23 مرور، 12 إسعافات أولية، 9 تقنية مركبة، 6 أدب مرور',
+  'deneme_dakika': '{n} دقيقة',
   'en_cok_kaybedilen_ders': 'الدرس الذي خسرت فيه أكبر عدد من النقاط: {s} ({p} نقطة). ابدأ بهذا الدرس.',
   'baraja_kalan': 'بقي {p} نقطة للحد: كان عليك حل {m} أسئلة أخرى بشكل صحيح (الحد الأدنى {n} صحيحة).',
   'antrenman_puani': 'الحد 70، ونتيجتك في التمرين {s}.',
@@ -565,6 +595,18 @@ const kArFmt = <String, String>{
 
 /// English formatted lines.
 const kEnFmt = <String, String>{
+  'ilk_ucretsiz_kisa': 'first {n} free',
+  'pro_ile_sorular_karisik': '{n} questions with Pro, in mixed order',
+  'sorular_karisik': '{n} questions in mixed order',
+  'karisik_baslik': '{s}: mixed',
+  'konunun_tum_sorulari_acik': 'Every question in this topic is open for today.',
+  'konuda_acilan_soru': '{n} more questions opened in this topic, for today.',
+  'deneme_baslik': 'Mock exam {n}',
+  'deneme_kural_ucretsiz': 'One exam a day free, unlimited with Pro',
+  'deneme_kural_aciklama': 'Answers are shown with their explanations when the exam ends',
+  'deneme_kural_puan': 'Wrong answers do not cancel right ones; the pass mark is 70',
+  'deneme_kural_soru': '{n} questions: 23 traffic, 12 first aid, 9 vehicle technique, 6 road etiquette',
+  'deneme_dakika': '{n} minutes',
   'en_cok_kaybedilen_ders': 'The subject you lose the most marks on: {s} ({p} points). Study it first.',
   'baraja_kalan': '{p} points short of the pass mark: you needed {m} more correct (at least {n} correct).',
   'antrenman_puani': 'The pass mark is 70; your practice score is {s}.',
