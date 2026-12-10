@@ -55,6 +55,21 @@ void main() {
             '${offenders.join('\n')}');
   });
 
+  test('the exempt set is exactly the five files decided on', () {
+    // Pinned on purpose: a sixth exemption has to be a deliberate edit to this
+    // list, with its reason, in a diff a reviewer can see.
+    expect(_exempt.keys.toSet(), {
+      'assets/data/questions.json',
+      'assets/data/notes.json',
+      'lib/core/content/glossary_tr.dart',
+      'lib/core/answer_layout.dart',
+      'lib/core/config/app_config.dart',
+    });
+    for (final e in _exempt.entries) {
+      expect(e.value.trim(), isNotEmpty, reason: '${e.key} has no reason');
+    }
+  });
+
   test('every exempt file still exists', () {
     for (final path in _exempt.keys) {
       expect(File(path).existsSync(), isTrue, reason: '$path is exempt but gone');
