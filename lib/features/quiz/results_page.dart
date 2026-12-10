@@ -240,7 +240,7 @@ class _ExamBreakdown extends StatelessWidget {
                 child: Row(children: [
                   Expanded(
                     flex: 5,
-                    child: Text(l.subject.label, style: theme.bodyMedium),
+                    child: Text(l.subject.label(tx), style: theme.bodyMedium),
                   ),
                   Expanded(
                     flex: 4,
@@ -265,7 +265,7 @@ class _ExamBreakdown extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 tx.f('en_cok_kaybedilen_ders', {
-                  's': w.subject.label,
+                  's': w.subject.label(tx),
                   'p': '${report.lost(w).round()}',
                 }),
                 style: theme.bodySmall,

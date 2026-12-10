@@ -108,7 +108,7 @@ class StatsPage extends StatelessWidget {
             ),
           ),
           for (final s in Subject.values) ...[
-            SectionTitle(tx.f('konu_listesi', {'s': s.label})),
+            SectionTitle(tx.f('konu_listesi', {'s': s.label(tx)})),
             for (final topic in bank.topics(s)) ...[
               _TopicStat(
                 topic: topic,
@@ -188,7 +188,7 @@ class _NetRow extends StatelessWidget {
           children: [
             SizedBox(
               width: 96,
-              child: Text(subject.label,
+              child: Text(subject.label(AppScope.sOf(context)),
                   style: const TextStyle(fontWeight: FontWeight.w800)),
             ),
             Expanded(

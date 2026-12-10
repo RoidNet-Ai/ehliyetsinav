@@ -5,6 +5,8 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../l10n/strings.dart';
+
 /// Local-only daily study reminder. No server; permission is requested only
 /// when the user turns the reminder on.
 class ReminderService {
@@ -56,7 +58,9 @@ class ReminderService {
     }
   }
 
-  Future<void> scheduleDaily(int minutesSinceMidnight, int dailyGoal) async {
+  Future<void> scheduleDaily(int minutesSinceMidnight, int dailyGoal,
+      [AppLang lang = AppLang.tr]) async {
+    final tx = S(lang);
     await _ensureReady();
     if (!_ready) return;
     try {
@@ -66,14 +70,14 @@ class ReminderService {
       if (!when.isAfter(now)) when = when.add(const Duration(days: 1));
       await _plugin.zonedSchedule(
         id: _dailyId,
-        title: 'Bugünün ehliyet planı hazır',
-        body: 'Günlük hedefin $dailyGoal soru. Yanlışlarını tekrar etmeyi unutma.',
+        title: tx.t('hatirlatici_baslik'),
+        body: tx.f('hatirlatici_govde', {'n': '$dailyGoal'}),
         scheduledDate: when,
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             'daily_reminder',
-            'Günlük çalışma hatırlatıcısı',
-            channelDescription: 'Günde bir kez çalışma ve tekrar hatırlatması.',
+            tx.t('hatirlatici_kanal'),
+            channelDescription: tx.t('hatirlatici_kanal_aciklama'),
             importance: Importance.defaultImportance,
           ),
           iOS: DarwinNotificationDetails(),

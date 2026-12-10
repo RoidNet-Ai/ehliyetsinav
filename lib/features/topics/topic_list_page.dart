@@ -20,7 +20,7 @@ class TopicListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(subject.label)),
+        appBar: AppBar(title: Text(subject.label(AppScope.sOf(context)))),
         body: SafeArea(child: TopicList(subject: subject)),
       );
 }
@@ -140,7 +140,7 @@ class TopicList extends StatelessWidget {
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             leading: Icon(Icons.shuffle_rounded, color: color),
-            title: Text(tx.f('tum_konu_sorulari', {'s': subject.label})),
+            title: Text(tx.f('tum_konu_sorulari', {'s': subject.label(tx)})),
             subtitle: Text(ProService.isPro
                 ? tx.f('sorular_karisik', {'n': '${all.length}'})
                 : tx.f('pro_ile_sorular_karisik', {'n': '${all.length}'})),
@@ -154,7 +154,7 @@ class TopicList extends StatelessWidget {
                 return;
               }
               if (!context.mounted) return;
-              _start(context, tx.f('karisik_baslik', {'s': subject.label}),
+              _start(context, tx.f('karisik_baslik', {'s': subject.label(tx)}),
                   List<Question>.of(all)..shuffle());
             },
           ),

@@ -10,7 +10,7 @@ Future<void> pickExamDate(BuildContext context, ProgressStore store) async {
   final now = DateTime.now();
   final d = await showDatePicker(
     context: context,
-    helpText: 'Sınav tarihini seç',
+    helpText: AppScope.sOf(context).t('sinav_tarihini_sec'),
     initialDate: now.add(const Duration(days: 30)),
     firstDate: now,
     lastDate: DateTime(now.year + 2, 12, 31),

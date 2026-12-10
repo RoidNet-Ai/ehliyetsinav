@@ -341,7 +341,7 @@ class _QuizPageState extends State<QuizPage> {
                       spacing: 8,
                       children: [
                         Chip(
-                          label: Text(_q.subject.label),
+                          label: Text(_q.subject.label(AppScope.sOf(context))),
                           visualDensity: VisualDensity.compact,
                           side: BorderSide.none,
                           backgroundColor: scheme.secondaryContainer,

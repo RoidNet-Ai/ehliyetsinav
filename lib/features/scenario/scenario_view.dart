@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/store/progress_store.dart';
+
 /// Original animated road scenario. The scene is plain data (road kind,
 /// signs, actors with paths), drawn with a CustomPainter. Coordinates are
 /// 0..100 on both axes; the view is square.
@@ -102,7 +104,7 @@ class _ScenarioViewState extends State<ScenarioView>
             Icon(Icons.directions_car_filled_rounded,
                 size: 18, color: scheme.primary),
             const SizedBox(width: 6),
-            Text('Mavi araç: sensin',
+            Text(AppScope.sOf(context).t('mavi_arac_sensin'),
                 style: Theme.of(context).textTheme.labelMedium),
           ],
         ),

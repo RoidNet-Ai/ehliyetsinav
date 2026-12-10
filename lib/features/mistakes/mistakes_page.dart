@@ -87,7 +87,7 @@ class MistakesPage extends StatelessWidget {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          subtitle: Text('${q.subject.label} · ${q.topic}'),
+                          subtitle: Text('${q.subject.label(AppScope.sOf(context))} · ${q.topic}'),
                         ),
                       ),
                     ),

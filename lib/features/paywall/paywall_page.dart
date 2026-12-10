@@ -348,13 +348,7 @@ class _PaywallPageState extends State<PaywallPage> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse '
-              'seçtiğin süreyle ve aynı ücretle otomatik yenilenir. Ödeme, satın '
-              'alma onayında Apple Kimliği veya Google Play hesabından tahsil edilir. '
-              'Aboneliği istediğin zaman mağaza hesabının abonelik ayarlarından '
-              '(Google Play: Ödemeler ve abonelikler; App Store: Apple Kimliği, Abonelikler) '
-              'iki dokunuşla iptal edebilirsin; iptal edersen dönem sonuna kadar Pro kalır. Geliştirmeye destek paketi tek seferlik '
-              'bir satın alımdır ve yenilenmez.',
+              tx.t('abonelik_yenileme_kosullari'),
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 8),
@@ -411,7 +405,7 @@ class _Hero extends StatelessWidget {
       case PaywallSource.settings:
         return (
           tx.t('pro_baslik'),
-          'Sınırsız deneme, yanlışlarından antrenman ve tüm reklamları kaldırma.'
+          tx.t('pro_ayarlar_alt')
         );
       case PaywallSource.welcome:
         return (

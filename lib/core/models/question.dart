@@ -3,19 +3,23 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../answer_layout.dart';
+import '../l10n/strings.dart';
 
 enum Subject {
-  trafik('trafik', 'Trafik ve Çevre'),
-  ilkyardim('ilkyardim', 'İlk Yardım'),
-  aracteknigi('aracteknigi', 'Araç Tekniği'),
-  adap('adap', 'Trafik Adabı');
+  trafik('trafik'),
+  ilkyardim('ilkyardim'),
+  aracteknigi('aracteknigi'),
+  adap('adap');
 
-  const Subject(this.key, this.label);
+  const Subject(this.key);
   final String key;
-  final String label;
 
   static Subject fromKey(String key) =>
       Subject.values.firstWhere((s) => s.key == key);
+
+  /// The subject name as the student's language writes it; the enum keeps only
+  /// the key, so the label can never drift from the table.
+  String label(S tx) => tx.t('ders_$key');
 }
 
 class Question {

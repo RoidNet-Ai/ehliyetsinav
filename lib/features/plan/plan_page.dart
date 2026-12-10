@@ -122,14 +122,14 @@ class PlanPage extends StatelessWidget {
             ],
             task(
               Icons.explore_rounded,
-              tx.f('yeni_konu', {'s': subject.label}),
+              tx.f('yeni_konu', {'s': subject.label(tx)}),
               newQs.isEmpty
                   ? tx.t('dersin_tum_sorulari_cozuldu')
                   : tx.f('yeni_sorular',
                       {'n': '${newQs.length < 10 ? newQs.length : 10}'}),
               newQs.isEmpty
                   ? null
-                  : () => open(tx.f('yeni_sorular_baslik', {'s': subject.label}),
+                  : () => open(tx.f('yeni_sorular_baslik', {'s': subject.label(tx)}),
                       (newQs..shuffle()).take(10).toList()),
             ),
             const SizedBox(height: 8),
@@ -163,7 +163,7 @@ class PlanPage extends StatelessWidget {
                             ?.copyWith(fontWeight: FontWeight.w900)),
                     const SizedBox(height: 4),
                     for (final e in readiness.bySubject.entries)
-                      Text('${e.key.label}: %${e.value}'),
+                      Text('${e.key.label(tx)}: %${e.value}'),
                     const SizedBox(height: 6),
                     Text(
                       tx.t('cozdugun_sorularin_son_sonuclarina_dayan'),

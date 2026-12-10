@@ -3,6 +3,8 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
+
+import '../store/progress_store.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -188,7 +190,7 @@ class AdService {
     }, (FormError formError) {
       debugPrint('Revocation form load error: ${formError.message}');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gizlilik seçenekleri yüklenemedi.')),
+        SnackBar(content: Text(AppScope.sOf(context).t('gizlilik_secenekleri_yuklenemedi'))),
       );
     });
   }

@@ -215,6 +215,15 @@ const kTr = <String, String>{
   'istatistik': 'İstatistik',
   'simdi_degil': 'Şimdi değil',
   'simdi_degil_ucretsiz_devam_et': 'Şimdi değil, ücretsiz devam et',
+  'abonelik_yenileme_kosullari': 'Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse seçtiğin süreyle ve aynı ücretle otomatik yenilenir. Ödeme, satın alma onayında Apple Kimliği veya Google Play hesabından tahsil edilir. Aboneliği istediğin zaman mağaza hesabının abonelik ayarlarından (Google Play: Ödemeler ve abonelikler; App Store: Apple Kimliği, Abonelikler) iki dokunuşla iptal edebilirsin; iptal edersen dönem sonuna kadar Pro kalır. Geliştirmeye destek paketi tek seferlik bir satın alımdır ve yenilenmez.',
+  'pro_ayarlar_alt': 'Sınırsız deneme, yanlışlarından antrenman ve tüm reklamları kaldırma.',
+  'ders_trafik': 'Trafik ve Çevre',
+  'ders_ilkyardim': 'İlk Yardım',
+  'ders_aracteknigi': 'Araç Tekniği',
+  'ders_adap': 'Trafik Adabı',
+  'hatirlatici_baslik': 'Bugünün ehliyet planı hazır',
+  'hatirlatici_kanal': 'Günlük çalışma hatırlatıcısı',
+  'hatirlatici_kanal_aciklama': 'Günde bir kez çalışma ve tekrar hatırlatması.',
 };
 
 /// Arabic. Written as UI text, not translated word for word.
@@ -414,6 +423,15 @@ const kAr = <String, String>{
   'istatistik': 'الإحصاءات',
   'simdi_degil': 'ليس الآن',
   'simdi_degil_ucretsiz_devam_et': 'ليس الآن، تابع مجاناً',
+  'abonelik_yenileme_kosullari': 'يتجدّد الاشتراك تلقائيًا للمدة التي اخترتها وبالسعر نفسه ما لم تُلغِه قبل انتهاء المدة بـ24 ساعة على الأقل. يُخصم المبلغ من حساب Apple ID أو Google Play عند تأكيد الشراء. يمكنك الإلغاء في أي وقت من إعدادات الاشتراكات في حساب المتجر (Google Play: المدفوعات والاشتراكات؛ App Store: Apple ID، الاشتراكات)؛ وإذا ألغيت يبقى Pro حتى نهاية المدة. حزمة دعم المطوّر عملية شراء لمرة واحدة ولا تتجدّد.',
+  'pro_ayarlar_alt': 'اختبارات تجريبية غير محدودة، وتدرّب على أخطائك، وإزالة كل الإعلانات.',
+  'ders_trafik': 'المرور والبيئة',
+  'ders_ilkyardim': 'الإسعافات الأولية',
+  'ders_aracteknigi': 'تقنية المركبة',
+  'ders_adap': 'أدب المرور',
+  'hatirlatici_baslik': 'خطة رخصة القيادة لليوم جاهزة',
+  'hatirlatici_kanal': 'تذكير الدراسة اليومي',
+  'hatirlatici_kanal_aciklama': 'تذكير واحد يوميًا بالدراسة والمراجعة.',
 };
 
 /// English.
@@ -612,6 +630,15 @@ const kEn = <String, String>{
   'istatistik': 'Statistics',
   'simdi_degil': 'Not now',
   'simdi_degil_ucretsiz_devam_et': 'Not now, continue free',
+  'abonelik_yenileme_kosullari': 'The subscription renews automatically for the period you chose, at the same price, unless you cancel at least 24 hours before the period ends. Payment is charged to your Apple ID or Google Play account when you confirm the purchase. You can cancel at any time in your store account\'s subscription settings (Google Play: Payments and subscriptions; App Store: Apple ID, Subscriptions); if you cancel, Pro stays until the end of the period. The developer support pack is a one-time purchase and does not renew.',
+  'pro_ayarlar_alt': 'Unlimited mock exams, practice on your mistakes, and all ads removed.',
+  'ders_trafik': 'Traffic and Environment',
+  'ders_ilkyardim': 'First Aid',
+  'ders_aracteknigi': 'Vehicle Technique',
+  'ders_adap': 'Traffic Etiquette',
+  'hatirlatici_baslik': 'Today\'s licence plan is ready',
+  'hatirlatici_kanal': 'Daily study reminder',
+  'hatirlatici_kanal_aciklama': 'One study and review reminder a day.',
 };
 
 /// Turkish formatted lines: {placeholders} are filled by S.f.
@@ -674,6 +701,7 @@ const kTrFmt = <String, String>{
   'soru_no_baslik': '{n}. {s}',
   'her_gun_saat': 'Her gün {t}',
   'reklam_paketi': 'Tüm reklamları kaldır, tek sefer {p}',
+  'hatirlatici_govde': 'Günlük hedefin {n} soru. Yanlışlarını tekrar etmeyi unutma.',
 };
 
 /// Arabic formatted lines.
@@ -736,6 +764,7 @@ const kArFmt = <String, String>{
   'soru_no_baslik': '{n}. {s}',
   'her_gun_saat': 'كل يوم {t}',
   'reklam_paketi': 'إزالة كل الإعلانات، دفعة واحدة {p}',
+  'hatirlatici_govde': 'هدفك اليومي {n} سؤالًا. لا تنسَ مراجعة أخطائك.',
 };
 
 /// English formatted lines.
@@ -798,6 +827,7 @@ const kEnFmt = <String, String>{
   'soru_no_baslik': '{n}. {s}',
   'her_gun_saat': 'Every day at {t}',
   'reklam_paketi': 'Remove all ads, one payment of {p}',
+  'hatirlatici_govde': 'Your daily goal is {n} questions. Remember to review your mistakes.',
 };
 
 class S {

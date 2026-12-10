@@ -289,7 +289,7 @@ class _SubjectCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      subject.label,
+                      subject.label(tx),
                       style: Theme.of(context)
                           .textTheme
                           .titleMedium

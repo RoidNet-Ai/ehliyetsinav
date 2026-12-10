@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/models/question.dart';
+import '../../core/store/progress_store.dart';
 import 'topic_list_page.dart';
 
 /// "Konular" tab: subject switch plus topic list.
@@ -39,7 +40,9 @@ class _TopicsPageState extends State<TopicsPage> {
               showSelectedIcon: false,
               segments: [
                 for (final s in Subject.values)
-                  ButtonSegment(value: s, label: Text(s.label)),
+                  ButtonSegment(
+                      value: s,
+                      label: Text(s.label(AppScope.sOf(context)))),
               ],
               selected: {_subject},
               onSelectionChanged: (v) => setState(() => _subject = v.first),
