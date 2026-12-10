@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ehliyetsinav/core/models/question.dart';
 import 'package:ehliyetsinav/core/store/progress_store.dart';
-import 'package:ehliyetsinav/features/glossary/glossary_page.dart';
+import 'package:ehliyetsinav/core/content/glossary_tr.dart';
 import 'package:ehliyetsinav/features/plan/readiness.dart';
 
 Question q(String id, Subject s) => Question(

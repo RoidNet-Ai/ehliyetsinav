@@ -21,6 +21,9 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'tekrar_coz': 'Tekrar çöz',
+  'tekrar_coz_pro': 'Tekrar çöz (Pro)',
+
   '10_karisik_soru_coz': '10 karışık soru çöz',
   '50_soru_45_dakika_gercek_sinav_duzeninde': '50 soru, 45 dakika, gerçek sınav düzeninde',
   'ar': 'AR',
@@ -123,7 +126,11 @@ const kTr = <String, String>{
 };
 
 /// Arabic. Written as UI text, not translated word for word.
+/// Arabic.
 const kAr = <String, String>{
+  'tekrar_coz': 'أعد الحل',
+  'tekrar_coz_pro': 'أعد الحل (Pro)',
+
   '10_karisik_soru_coz': 'حلّ 10 أسئلة متنوعة',
   '50_soru_45_dakika_gercek_sinav_duzeninde': '50 سؤالاً، 45 دقيقة، بنظام الامتحان الحقيقي',
   'ar': 'AR',
@@ -227,6 +234,9 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'tekrar_coz': 'Solve again',
+  'tekrar_coz_pro': 'Solve again (Pro)',
+
   '10_karisik_soru_coz': 'Solve 10 mixed questions',
   '50_soru_45_dakika_gercek_sinav_duzeninde': '50 questions, 45 minutes, real exam layout',
   'ar': 'AR',

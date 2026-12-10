@@ -382,6 +382,10 @@ class AppScope extends InheritedNotifier<ProgressStore> {
   static ProgressStore of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
 
+  /// The text for the language the student picked, for any widget below the
+  /// scope. One call site per screen, then the screen reads s.t(...) and s.f(...).
+  static S sOf(BuildContext context) => S(AppScope.of(context).lang);
+
   static QuestionBank bankOf(BuildContext context) =>
       context.getInheritedWidgetOfExactType<AppScope>()!.bank;
 }

@@ -12,6 +12,7 @@ class MistakesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
+    final s = AppScope.sOf(context);
     final bank = AppScope.bankOf(context);
     final ids = store.mistakeIds;
     final qs = <Question>[
@@ -19,7 +20,7 @@ class MistakesPage extends StatelessWidget {
         if (bank.byId(id) != null) bank.byId(id)!,
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('Yanlışlarım')),
+      appBar: AppBar(title: Text(s.t('yanlislarim'))),
       body: SafeArea(
         child: qs.isEmpty
             ? Center(
@@ -33,12 +34,12 @@ class MistakesPage extends StatelessWidget {
                           color: Theme.of(context).colorScheme.primary),
                       const SizedBox(height: 16),
                       Text(
-                        'Yanlış sorun yok',
+                        s.t('yanlis_sorun_yok'),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
-                      const Text(
-                        'Yanlış yaptığın sorular burada toplanır. Doğru çözünce listeden çıkar.',
+                      Text(
+                        s.t('yanlis_yaptigin_sorular_burada_toplanir'),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -48,7 +49,7 @@ class MistakesPage extends StatelessWidget {
             : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  Text('${qs.length} soru seni bekliyor',
+                  Text(s.f('sorular_seni_bekliyor', {'n': '${qs.length}'}),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 12),
                   FilledButton.icon(
@@ -62,7 +63,7 @@ class MistakesPage extends StatelessWidget {
                       Navigator.of(context).pushReplacement(
                         MaterialPageRoute<void>(
                           builder: (_) => QuizPage(
-                            title: 'Yanlışlarım',
+                            title: s.t('yanlislarim'),
                             questions: qs,
                           ),
                         ),
@@ -72,8 +73,8 @@ class MistakesPage extends StatelessWidget {
                         ? Icons.replay_rounded
                         : Icons.lock_rounded),
                     label: Text(ProService.isPro
-                        ? 'Tekrar çöz'
-                        : 'Tekrar çöz (Pro)'),
+                        ? s.t('tekrar_coz')
+                        : s.t('tekrar_coz_pro')),
                   ),
                   const SizedBox(height: 16),
                   for (final q in qs)
