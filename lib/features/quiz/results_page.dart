@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/models/question.dart';
+import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../../core/services/ad_service.dart';
@@ -24,6 +25,7 @@ class ResultsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tx = AppScope.sOf(context);
     var d = 0, y = 0;
     final review = <int>[];
     for (var i = 0; i < questions.length; i++) {
@@ -42,7 +44,7 @@ class ResultsPage extends StatelessWidget {
     final net = total == 0 ? 0.0 : d * 100 / total;
     final ratio = questions.isEmpty ? 0.0 : d / questions.length;
     return Scaffold(
-      appBar: AppBar(title: const Text('Sonuç')),
+      appBar: AppBar(title: Text(tx.t('sonuc'))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -62,7 +64,7 @@ class ResultsPage extends StatelessWidget {
                           .displaySmall
                           ?.copyWith(fontWeight: FontWeight.w900),
                     ),
-                    Text(exam ? 'puan' : 'doğru'),
+                    Text(exam ? tx.t('puan') : tx.t('dogru_kisa')),
                     const SizedBox(height: 14),
                     ProgressBar(
                       value: ratio,
@@ -72,15 +74,16 @@ class ResultsPage extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _Count('Doğru', d, AppColors.success(context)),
-                        _Count('Yanlış', y, AppColors.error(context)),
-                        _Count('Boş', blank, Theme.of(context).colorScheme.outline),
+                        _Count(tx.t('dogru_buyuk'), d, AppColors.success(context)),
+                        _Count(tx.t('yanlis_buyuk'), y, AppColors.error(context)),
+                        _Count(tx.t('bos'), blank,
+                            Theme.of(context).colorScheme.outline),
                       ],
                     ),
                     if (exam) ...[
                       const SizedBox(height: 12),
                       Text(
-                        'Yanlışlar doğruyu götürmez, geçme puanı 70',
+                        tx.t('yanlislar_dogruyu_goturmez_gecme_puani_7'),
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
@@ -90,7 +93,7 @@ class ResultsPage extends StatelessWidget {
             ),
             if (exam) _ExamBreakdown(report: ExamReport.of(questions, chosen)),
             if (review.isNotEmpty) ...[
-              const SectionTitle('Yanlış ve boş sorular'),
+              SectionTitle(tx.t('yanlis_ve_bos_sorular')),
               for (final i in review)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
@@ -101,9 +104,9 @@ class ResultsPage extends StatelessWidget {
                   ),
                 ),
             ] else
-              const Padding(
-                padding: EdgeInsets.only(top: 24),
-                child: Center(child: Text('Hepsi doğru. Harika!')),
+              Padding(
+                padding: const EdgeInsets.only(top: 24),
+                child: Center(child: Text(tx.t('hepsi_dogru_harika'))),
               ),
             const SizedBox(height: 12),
             FilledButton(
@@ -156,6 +159,7 @@ class _ReviewTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
     final stem = question.text.split('\n\n').last;
+    final tx = AppScope.sOf(context);
     return Card(
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -166,13 +170,16 @@ class _ReviewTile extends StatelessWidget {
           title: Text('$number. $stem', maxLines: 2, overflow: TextOverflow.ellipsis),
           subtitle: Text(
             chosen == null
-                ? 'Boş bırakıldı'
-                : 'Senin cevabın: ${Question.letters[chosen!]}',
+                ? tx.t('bos_birakildi')
+                : tx.f('senin_cevabin', {'l': Question.letters[chosen!]}),
             style: theme.bodySmall,
           ),
           children: [
             Text(
-              'Doğru cevap: ${Question.letters[question.answer]}) ${question.options[question.answer]}',
+              tx.f('dogru_cevap', {
+                'l': Question.letters[question.answer],
+                't': question.options[question.answer],
+              }),
               style: theme.bodyLarge?.copyWith(
                 fontWeight: FontWeight.w700,
                 color: AppColors.success(context),
@@ -199,12 +206,16 @@ class _ExamBreakdown extends StatelessWidget {
     final color = ok ? AppColors.success(context) : AppColors.error(context);
     final w = report.weakest;
     final String head;
+    final tx = AppScope.sOf(context);
     if (ok) {
-      head = 'Baraj 70, antrenman puanın ${report.score.round()}.';
+      head = tx.f('antrenman_puani', {'s': '${report.score.round()}'});
     } else {
       final pts = report.missing * 100 / report.total;
-      head = 'Baraja ${pts.round()} puan kaldı: ${report.missing} soru daha '
-          'doğru yapmalıydın (en az ${report.neededCorrect} doğru gerekir).';
+      head = tx.f('baraja_kalan', {
+        'p': '${pts.round()}',
+        'm': '${report.missing}',
+        'n': '${report.neededCorrect}',
+      });
     }
     return Card(
       key: const Key('exam_breakdown'),
@@ -253,8 +264,10 @@ class _ExamBreakdown extends StatelessWidget {
             if (w != null) ...[
               const SizedBox(height: 4),
               Text(
-                'En çok puan kaybettiğin ders: ${w.subject.label} '
-                '(${report.lost(w).round()} puan). Önce bu dersi çalış.',
+                tx.f('en_cok_kaybedilen_ders', {
+                  's': w.subject.label,
+                  'p': '${report.lost(w).round()}',
+                }),
                 style: theme.bodySmall,
               ),
             ],

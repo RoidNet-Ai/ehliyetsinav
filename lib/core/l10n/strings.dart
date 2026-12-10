@@ -21,6 +21,13 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'bos_birakildi': 'Boş bırakıldı',
+  'yanlis_ve_bos_sorular': 'Yanlış ve boş sorular',
+  'bos': 'Boş',
+  'yanlis_buyuk': 'Yanlış',
+  'dogru_buyuk': 'Doğru',
+  'dogru_kisa': 'doğru',
+  'puan': 'puan',
   'sonraki_soru': 'Sonraki soru',
   'yanlis': 'Yanlış.',
   'dogru': 'Doğru!',
@@ -166,6 +173,13 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'bos_birakildi': 'تُرك فارغاً',
+  'yanlis_ve_bos_sorular': 'الأسئلة الخطأ والفارغة',
+  'bos': 'فارغ',
+  'yanlis_buyuk': 'خطأ',
+  'dogru_buyuk': 'صحيح',
+  'dogru_kisa': 'صحيح',
+  'puan': 'نقطة',
   'sonraki_soru': 'السؤال التالي',
   'yanlis': 'خطأ.',
   'dogru': 'صحيح!',
@@ -310,6 +324,13 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'bos_birakildi': 'Left blank',
+  'yanlis_ve_bos_sorular': 'Wrong and blank questions',
+  'bos': 'Blank',
+  'yanlis_buyuk': 'Wrong',
+  'dogru_buyuk': 'Right',
+  'dogru_kisa': 'right',
+  'puan': 'points',
   'sonraki_soru': 'Next question',
   'yanlis': 'Wrong.',
   'dogru': 'Correct!',
@@ -454,6 +475,10 @@ const kEn = <String, String>{
 
 /// Turkish formatted lines: {placeholders} are filled by S.f.
 const kTrFmt = <String, String>{
+  'en_cok_kaybedilen_ders': 'En çok puan kaybettiğin ders: {s} ({p} puan). Önce bu dersi çalış.',
+  'baraja_kalan': 'Baraja {p} puan kaldı: {m} soru daha doğru yapmalıydın (en az {n} doğru gerekir).',
+  'antrenman_puani': 'Baraj 70, antrenman puanın {s}.',
+  'senin_cevabin': 'Senin cevabın: {l}',
   'yanlis_dogru_cevap': 'Yanlış. Doğru cevap: {l}',
   'yanlis_soru_bekliyor': '{n} soru seni bekliyor',
   'yeni_sorular_baslik': '{s}: yeni sorular',
@@ -495,6 +520,10 @@ const kTrFmt = <String, String>{
 
 /// Arabic formatted lines.
 const kArFmt = <String, String>{
+  'en_cok_kaybedilen_ders': 'الدرس الذي خسرت فيه أكبر عدد من النقاط: {s} ({p} نقطة). ابدأ بهذا الدرس.',
+  'baraja_kalan': 'بقي {p} نقطة للحد: كان عليك حل {m} أسئلة أخرى بشكل صحيح (الحد الأدنى {n} صحيحة).',
+  'antrenman_puani': 'الحد 70، ونتيجتك في التمرين {s}.',
+  'senin_cevabin': 'إجابتك: {l}',
   'yanlis_dogru_cevap': 'خطأ. الإجابة الصحيحة: {l}',
   'yanlis_soru_bekliyor': '{n} سؤال في انتظارك',
   'yeni_sorular_baslik': '{s}: أسئلة جديدة',
@@ -536,6 +565,10 @@ const kArFmt = <String, String>{
 
 /// English formatted lines.
 const kEnFmt = <String, String>{
+  'en_cok_kaybedilen_ders': 'The subject you lose the most marks on: {s} ({p} points). Study it first.',
+  'baraja_kalan': '{p} points short of the pass mark: you needed {m} more correct (at least {n} correct).',
+  'antrenman_puani': 'The pass mark is 70; your practice score is {s}.',
+  'senin_cevabin': 'Your answer: {l}',
   'yanlis_dogru_cevap': 'Wrong. Correct answer: {l}',
   'yanlis_soru_bekliyor': '{n} questions waiting',
   'yeni_sorular_baslik': '{s}: new questions',
