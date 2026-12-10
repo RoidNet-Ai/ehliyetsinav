@@ -19,7 +19,14 @@ import 'package:ehliyetsinav/features/quiz/quiz_page.dart';
 import 'package:ehliyetsinav/features/quiz/results_page.dart';
 
 /// Real app screens rendered with the real widgets and fonts.
-/// Run: flutter test --tags screenshots   (writes to /tmp/yks_shots)
+/// Run: flutter test --tags screenshots
+///
+/// The pass draws the language in SHOT_LANG (default tr) and writes to
+/// build/store_shots/<lang>/. The app reads its language from app_lang, so the
+/// seed has to carry it: without that key every pass draws the Turkish default
+/// and an Arabic compose ends up with Turkish screens under Arabic captions.
+const shotLang = String.fromEnvironment('SHOT_LANG', defaultValue: 'tr');
+const _knownLangs = ['tr', 'ar', 'en'];
 
 class _FileBundle extends CachingAssetBundle {
   @override
@@ -28,6 +35,18 @@ class _FileBundle extends CachingAssetBundle {
 }
 
 Future<void> _loadFonts() async {
+  // The theme draws Barlow with Almarai as the fallback, so an Arabic pass
+  // needs Almarai loaded or every Arabic glyph comes out as a box.
+  for (final (family, paths) in [
+    ('Barlow', ['assets/fonts/barlow/Barlow-Regular.ttf', 'assets/fonts/barlow/Barlow-Bold.ttf']),
+    ('Almarai', ['assets/fonts/almarai/Almarai-Regular.ttf', 'assets/fonts/almarai/Almarai-ExtraBold.ttf']),
+  ]) {
+    final loader = FontLoader(family);
+    for (final p in paths) {
+      loader.addFont(Future.value(ByteData.sublistView(await File(p).readAsBytes())));
+    }
+    await loader.load();
+  }
   final inter = await File('test/fonts/InterVariable.ttf').readAsBytes();
   await (FontLoader('Roboto')..addFont(Future.value(ByteData.sublistView(inter))))
       .load();
@@ -37,7 +56,7 @@ Future<void> _loadFonts() async {
       .load();
 }
 
-Map<String, Object> _seed(QuestionBank bank) {
+Map<String, Object> _seed(QuestionBank bank, String lang) {
   final now = DateTime.now();
   final last = <String, bool>{};
   var i = 0;
@@ -53,6 +72,7 @@ Map<String, Object> _seed(QuestionBank bank) {
   }
   return {
     'onboarded': true,
+    'app_lang': lang,
     'progress_v1': jsonEncode({
       'last': last,
       'answered': 99,
@@ -74,20 +94,44 @@ Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 3);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    final dir = Directory('/tmp/ehliyet_shots')..createSync(recursive: true);
+    final dir = Directory('build/store_shots/$shotLang')..createSync(recursive: true);
     await File('${dir.path}/$name.png').writeAsBytes(data!.buffer.asUint8List());
   });
 }
 
+final _arabic = RegExp(r'[\u0600-\u06FF]');
+
+/// A pass that asked for a language and drew another one has failed. This is
+/// the check that would have caught a Turkish render under Arabic captions.
+void expectShotLanguage(WidgetTester tester, String lang) {
+  final onScreen = find
+      .byType(Text)
+      .evaluate()
+      .map((e) => (e.widget as Text).data ?? '')
+      .join(' ');
+  if (lang == 'ar') {
+    expect(_arabic.hasMatch(onScreen), isTrue,
+        reason: 'SHOT_LANG=ar but nothing Arabic is on screen; the pass drew '
+            'the default language');
+  } else {
+    expect(_arabic.hasMatch(onScreen), isFalse,
+        reason: 'SHOT_LANG=$lang but Arabic is on screen');
+  }
+}
+
 void main() {
   testWidgets('store screenshots', (tester) async {
+    if (!_knownLangs.contains(shotLang)) {
+      throw ArgumentError('SHOT_LANG=$shotLang is not a language this app '
+          'draws; use tr, ar or en');
+    }
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
     final (store, bank) = (await tester.runAsync(() async {
       await _loadFonts();
       final bank = await QuestionBank.load(_FileBundle());
-      SharedPreferences.setMockInitialValues(_seed(bank));
+      SharedPreferences.setMockInitialValues(_seed(bank, shotLang));
       return (ProgressStore(await SharedPreferences.getInstance()), bank);
     }))!;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -123,6 +167,7 @@ void main() {
     // Tabs
     await show(const AppShell());
     await _shot(tester, key, '01_home');
+    expectShotLanguage(tester, shotLang);
     await tester.tap(findNav(1));
     await tester.pumpAndSettle();
     await _shot(tester, key, '02_topics');
