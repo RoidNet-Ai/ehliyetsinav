@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/config/app_config.dart';
 import 'core/l10n/strings.dart';
 import 'core/models/question.dart';
 import 'core/store/progress_store.dart';
@@ -28,7 +27,9 @@ class EhliyetApp extends StatelessWidget {
       bank: bank,
       child: Builder(
         builder: (context) => MaterialApp(
-          title: AppConfig.appName,
+          // The OS-level name, so the recents card follows the header instead of
+          // one fixed Turkish constant in every locale.
+          title: AppScope.sOf(context).t('ehliyet_sinavi_2027'),
           debugShowCheckedModeBanner: false,
           theme: AppTheme.build(Brightness.light),
           darkTheme: AppTheme.build(Brightness.dark),
