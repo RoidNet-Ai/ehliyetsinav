@@ -1,5 +1,9 @@
-# package: com.roidnet.ehliyetsinav
 # Coarse 16x16 hashes of the English capture frames.
-# Written by tool/verify_shots.sh on an English run and committed here so a
-# non-English pass can be checked. Empty on purpose until that run happens:
-# the guard fails a non-English pass that has nothing to compare against.
+# package: com.roidnet.ehliyetsinav
+# Written by tool/verify_shots.sh. Commit it so a non-English pass can be checked.
+19b16dd30255b05600a30e22f72dd1e482b0de6afbc3cc312a0035f0004db0b7
+361186c48893e077f39cf07ecb1414078b16c4195c7f77287d76ff8cea3356d3
+3648c05fec516aa2ec2f5bd9782f032a96c68747faf0b8dc29c424913fea401a
+4f37e0c171a4078f034fd148f40e21ebbe102a21a022faea71f103493a8dd5b4
+72eee19eefdd413f199d78d89a127908c9ff0cf76d14b86d7a3ff66887433af3
+b29944e42c4ba561d8a9ef5ffb92de3e149fcd0b6aa6e81a6b6a59514f8d634a
