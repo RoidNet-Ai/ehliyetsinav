@@ -119,7 +119,6 @@ const kTr = <String, String>{
   '10_karisik_soru_coz': '10 karışık soru çöz',
   '50_soru_45_dakika_gercek_sinav_duzeninde': '50 soru, 45 dakika, gerçek sınav düzeninde',
   'ar': 'AR',
-  'abonelik_donem_bitiminden_en_az_24_saat': 'Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse ',
   'ana_sayfa': 'Ana Sayfa',
   'arkadaslarinla_paylas': 'Arkadaşlarınla paylaş',
   'ayarlar': 'Ayarlar',
@@ -178,7 +177,6 @@ const kTr = <String, String>{
   'sistem': 'Sistem',
   'sonuc': 'Sonuç',
   'soru_acilmadi_reklam_tamamlanmadi': 'Soru açılmadı: reklam tamamlanmadı.',
-  'sorular_ve_aciklamalar_bu_uygulama_icin': 'Sorular ve açıklamalar bu uygulama için özgün olarak hazırlanmıştır. ',
   'sozluk': 'Sözlük',
   'sifirla': 'Sıfırla',
   'sik_gecen_terimlerin_kisa_aciklamalari': 'Sık geçen terimlerin kısa açıklamaları',
@@ -211,7 +209,6 @@ const kTr = <String, String>{
   'cozulen_soru': 'çözülen soru',
   'ilerleme_sifirlansin_mi': 'İlerleme sıfırlansın mı?',
   'ilerlemeyi_sifirla': 'İlerlemeyi sıfırla',
-  'ilk_yardim_icerigi_sinav_hazirligi_icind': 'İlk yardım içeriği sınav hazırlığı içindir, ',
   'istatistik': 'İstatistik',
   'simdi_degil': 'Şimdi değil',
   'simdi_degil_ucretsiz_devam_et': 'Şimdi değil, ücretsiz devam et',
@@ -328,7 +325,6 @@ const kAr = <String, String>{
   '10_karisik_soru_coz': 'حلّ 10 أسئلة متنوعة',
   '50_soru_45_dakika_gercek_sinav_duzeninde': '50 سؤالاً، 45 دقيقة، بنظام الامتحان الحقيقي',
   'ar': 'AR',
-  // TODO: abonelik_donem_bitiminden_en_az_24_saat - its Turkish text is a sentence fragment joined to another
   'ana_sayfa': 'الرئيسية',
   'arkadaslarinla_paylas': 'شارك مع أصدقائك',
   'ayarlar': 'الإعدادات',
@@ -387,7 +383,6 @@ const kAr = <String, String>{
   'sistem': 'النظام',
   'sonuc': 'النتيجة',
   'soru_acilmadi_reklam_tamamlanmadi': 'لم يُفتح السؤال: الإعلان لم يكتمل.',
-  // TODO: sorular_ve_aciklamalar_bu_uygulama_icin - its Turkish text is a sentence fragment joined to another
   'sozluk': 'المعجم',
   'sifirla': 'تصفير',
   'sik_gecen_terimlerin_kisa_aciklamalari': 'شرح مختصر للمصطلحات الشائعة',
@@ -420,7 +415,6 @@ const kAr = <String, String>{
   'cozulen_soru': 'سؤال محلول',
   'ilerleme_sifirlansin_mi': 'هل تريد تصفير التقدم؟',
   'ilerlemeyi_sifirla': 'تصفير التقدم',
-  // TODO: ilk_yardim_icerigi_sinav_hazirligi_icind - its Turkish text is a sentence fragment joined to another
   'istatistik': 'الإحصاءات',
   'simdi_degil': 'ليس الآن',
   'simdi_degil_ucretsiz_devam_et': 'ليس الآن، تابع مجاناً',
@@ -536,7 +530,6 @@ const kEn = <String, String>{
   '10_karisik_soru_coz': 'Solve 10 mixed questions',
   '50_soru_45_dakika_gercek_sinav_duzeninde': '50 questions, 45 minutes, real exam layout',
   'ar': 'AR',
-  // TODO: abonelik_donem_bitiminden_en_az_24_saat - its Turkish text is a sentence fragment joined to another
   'ana_sayfa': 'Home',
   'arkadaslarinla_paylas': 'Share with friends',
   'ayarlar': 'Settings',
@@ -595,7 +588,6 @@ const kEn = <String, String>{
   'sistem': 'System',
   'sonuc': 'Result',
   'soru_acilmadi_reklam_tamamlanmadi': 'The question did not open: the ad was not completed.',
-  // TODO: sorular_ve_aciklamalar_bu_uygulama_icin - its Turkish text is a sentence fragment joined to another
   'sozluk': 'Glossary',
   'sifirla': 'Reset',
   'sik_gecen_terimlerin_kisa_aciklamalari': 'Short explanations of common terms',
@@ -628,7 +620,6 @@ const kEn = <String, String>{
   'cozulen_soru': 'question solved',
   'ilerleme_sifirlansin_mi': 'Reset your progress?',
   'ilerlemeyi_sifirla': 'Reset progress',
-  // TODO: ilk_yardim_icerigi_sinav_hazirligi_icind - its Turkish text is a sentence fragment joined to another
   'istatistik': 'Statistics',
   'simdi_degil': 'Not now',
   'simdi_degil_ucretsiz_devam_et': 'Not now, continue free',
