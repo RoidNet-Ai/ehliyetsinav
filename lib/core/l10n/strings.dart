@@ -328,6 +328,87 @@ const kEn = <String, String>{
   'simdi_degil_ucretsiz_devam_et': 'Not now, continue free',
 };
 
+/// Turkish formatted lines: {placeholders} are filled by S.f.
+const kTrFmt = <String, String>{
+  'sorular_seni_bekliyor': '{n} soru seni bekliyor',
+  'sorular_tekrar_zamani': '{n} soru tekrar zamanı geldi',
+  'dogru_yanlis_bos': '{c} doğru, {w} yanlış, {b} boş',
+  'net_satiri': '{n} net',
+  'soru_sayaci': 'Soru {i} / {t}',
+  'secenek_satiri': 'Seçenek {l}: {t}',
+  'dogru_cevap': 'Doğru cevap: {l}) {t}',
+  'bos_soru_uyarisi': '{n} soru boş. Yine de bitirmek istiyor musun?',
+  'kilitli_soru': '{n} soru kilitli',
+  'cozulen_dogru': '{d} / {t} soru doğru çözüldü',
+  'bonus_soru': '+{n} soru',
+  'tum_konu_sorulari': 'Tüm {s} soruları',
+  'ucretsiz_vs_pro': 'Ücretsiz {f} soru · Pro ile {p} soru',
+  'ucretsiz_basla': 'Ücretsiz başla ({n} soru)',
+  'ilk_ucretsiz_aciklama': 'İlk {f} soru ücretsiz. Bugünlük {a} soru daha açmak için kısa bir reklam izleyebilir ya da Pro\'ya geçebilirsin.',
+  'bugun_soru': 'Bugün {d} / {g} soru',
+  'plan_bugun': 'Bugün {d} / {g} soru, sınav tarihine göre otomatik',
+  'konu_puan': '{s}: %{p}',
+  'ders_kaybi': 'En çok puan kaybettiğin ders: {s}',
+  'deneme_puan': '{c}/{t}  -{l} puan',
+  'soru_no_baslik': '{n}. {s}',
+  'her_gun_saat': 'Her gün {t}',
+  'reklam_paketi': 'Tüm reklamları kaldır, tek sefer {p}',
+};
+
+/// Arabic formatted lines.
+const kArFmt = <String, String>{
+  'sorular_seni_bekliyor': '{n} سؤالاً في انتظارك',
+  'sorular_tekrar_zamani': 'حان وقت مراجعة {n} سؤالاً',
+  'dogru_yanlis_bos': '{c} صحيح، {w} خطأ، {b} فارغ',
+  'net_satiri': '{n} صافي',
+  'soru_sayaci': 'السؤال {i} / {t}',
+  'secenek_satiri': 'الخيار {l}: {t}',
+  'dogru_cevap': 'الإجابة الصحيحة: {l}) {t}',
+  'bos_soru_uyarisi': '{n} سؤالاً فارغ. هل تريد الإنهاء على أي حال؟',
+  'kilitli_soru': '{n} سؤال مقفل',
+  'cozulen_dogru': 'تم حل {d} من {t} بشكل صحيح',
+  'bonus_soru': '+{n} سؤال',
+  'tum_konu_sorulari': 'كل أسئلة {s}',
+  'ucretsiz_vs_pro': '{f} سؤالاً مجاناً · {p} سؤالاً مع Pro',
+  'ucretsiz_basla': 'ابدأ مجاناً ({n} سؤالاً)',
+  'ilk_ucretsiz_aciklama': 'أول {f} سؤال مجاناً. لفتح {a} أسئلة أخرى اليوم شاهد إعلاناً قصيراً أو انتقل إلى Pro.',
+  'bugun_soru': 'اليوم {d} / {g} سؤالاً',
+  'plan_bugun': 'اليوم {d} / {g} سؤالاً، تلقائياً حسب تاريخ الامتحان',
+  'konu_puan': '{s}: %{p}',
+  'ders_kaybi': 'الدرس الذي خسرت فيه أكبر عدد من النقاط: {s}',
+  'deneme_puan': '{c}/{t}  -{l} نقطة',
+  'soru_no_baslik': '{n}. {s}',
+  'her_gun_saat': 'كل يوم {t}',
+  'reklam_paketi': 'إزالة كل الإعلانات، دفعة واحدة {p}',
+};
+
+/// English formatted lines.
+const kEnFmt = <String, String>{
+  'sorular_seni_bekliyor': '{n} questions waiting for you',
+  'sorular_tekrar_zamani': 'Time to review {n} questions',
+  'dogru_yanlis_bos': '{c} right, {w} wrong, {b} blank',
+  'net_satiri': '{n} net',
+  'soru_sayaci': 'Question {i} / {t}',
+  'secenek_satiri': 'Option {l}: {t}',
+  'dogru_cevap': 'Correct answer: {l}) {t}',
+  'bos_soru_uyarisi': '{n} questions are blank. Finish anyway?',
+  'kilitli_soru': '{n} questions locked',
+  'cozulen_dogru': '{d} of {t} answered correctly',
+  'bonus_soru': '+{n} questions',
+  'tum_konu_sorulari': 'All {s} questions',
+  'ucretsiz_vs_pro': '{f} questions free · {p} with Pro',
+  'ucretsiz_basla': 'Start free ({n} questions)',
+  'ilk_ucretsiz_aciklama': 'The first {f} questions are free. To open {a} more today, watch a short ad or move to Pro.',
+  'bugun_soru': 'Today {d} / {g} questions',
+  'plan_bugun': 'Today {d} / {g} questions, set automatically from your exam date',
+  'konu_puan': '{s}: %{p}',
+  'ders_kaybi': 'The subject you lose the most marks on: {s}',
+  'deneme_puan': '{c}/{t}  -{l} points',
+  'soru_no_baslik': '{n}. {s}',
+  'her_gun_saat': 'Every day at {t}',
+  'reklam_paketi': 'Remove all ads, one payment of {p}',
+};
+
 class S {
   const S(this.lang);
 
@@ -345,5 +426,22 @@ class S {
       case AppLang.tr:
         return kTr[key] ?? key;
     }
+  }
+
+  /// A formatted line: [key] names a template whose {placeholders} are filled
+  /// from [args]. A missing argument leaves its placeholder in place rather
+  /// than dropping the word, so the gap shows up in a test instead of in a
+  /// sentence that quietly lost its number.
+  String f(String key, Map<String, String> args) {
+    final table = switch (lang) {
+      AppLang.ar => kArFmt,
+      AppLang.en => kEnFmt,
+      AppLang.tr => kTrFmt,
+    };
+    var out = table[key] ?? kTrFmt[key] ?? key;
+    for (final e in args.entries) {
+      out = out.replaceAll('{${e.key}}', e.value);
+    }
+    return out;
   }
 }
