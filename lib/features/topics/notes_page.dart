@@ -6,6 +6,11 @@ import 'package:material_ui/material_ui.dart';
 /// Short study notes of one topic. Points come from the explanations of the
 /// reviewed question bank, so notes and answers never disagree.
 class TopicNotes {
+  /// The bank's subject id for first aid, matched exactly. The subject is a
+  /// fixed id from notes.json, not a display string, so no case folding is
+  /// involved and a dotted İ can never break the match.
+  static const String firstAidSubject = 'ilkyardim';
+
   static Map<String, List<String>>? _cache;
   static Set<String> _firstAid = const <String>{};
 
@@ -16,9 +21,7 @@ class TopicNotes {
     final m = jsonDecode(raw) as Map<String, dynamic>;
     _firstAid = {
       for (final e in m.entries)
-        if (((e.value as Map<String, dynamic>)['subject'] as String? ?? '')
-            .toLowerCase()
-            .contains('ilk'))
+        if ((e.value as Map<String, dynamic>)['subject'] == firstAidSubject)
           e.key,
     };
     return _cache = {
