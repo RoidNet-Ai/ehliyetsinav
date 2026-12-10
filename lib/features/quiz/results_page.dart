@@ -114,7 +114,7 @@ class ResultsPage extends StatelessWidget {
                 Navigator.of(context).pop();
                 if (exam) AdService.showInterstitial();
               },
-              child: const Text('Tamam'),
+              child: Text(tx.t('tamam')),
             ),
           ],
         ),

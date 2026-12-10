@@ -91,7 +91,7 @@ class _ScenarioViewState extends State<ScenarioView>
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(
-              tooltip: 'Tekrar oynat',
+              tooltip: AppScope.sOf(context).t('tekrar_oynat'),
               onPressed: _replay,
               icon: const Icon(Icons.replay_rounded),
             ),

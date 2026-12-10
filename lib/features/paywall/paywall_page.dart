@@ -325,7 +325,7 @@ class _PaywallPageState extends State<PaywallPage> {
                     ? const SizedBox(
                         height: 20, width: 20,
                         child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('Devam et'),
+                    : Text(tx.t('devam_et')),
               ),
             ],
             if (adPack != null) ...[

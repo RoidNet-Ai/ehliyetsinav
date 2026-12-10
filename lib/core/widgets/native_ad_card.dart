@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../config/ad_config.dart';
 import '../services/ad_service.dart';
+import '../store/progress_store.dart';
 import '../services/pro_service.dart';
 
 /// Quiz-area native ad, placed below the answer options: clearly labeled
@@ -74,7 +75,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Reklam',
+            AppScope.sOf(context).t('reklam'),
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),

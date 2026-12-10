@@ -55,7 +55,7 @@ class NotesPage extends StatelessWidget {
             return ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
-                Text('Ders notu',
+                Text(AppScope.sOf(context).t('ders_notu'),
                     style: Theme.of(context)
                         .textTheme
                         .titleMedium

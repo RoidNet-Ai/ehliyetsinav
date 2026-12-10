@@ -213,17 +213,17 @@ class _QuizPageState extends State<QuizPage> {
       final ok = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: const Text('Denemeyi bitir'),
+          title: Text(tx.t('denemeyi_bitir')),
           content: Text(tx.f('bos_soru_uyarisi', {'n': '$blanks'})),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(c, false),
-              child: const Text('Devam et'),
+              child: Text(tx.t('devam_et')),
             ),
             FilledButton(
               style: FilledButton.styleFrom(minimumSize: const Size(100, 44)),
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Bitir'),
+              child: Text(tx.t('bitir')),
             ),
           ],
         ),
@@ -421,7 +421,7 @@ class _QuizPageState extends State<QuizPage> {
                 onBack: () => setState(() => _index--),
                 primaryLabel: last
                     ? (_exam ? tx.t('denemeyi_bitir') : tx.t('sonucu_gor'))
-                    : 'Sonraki soru',
+                    : tx.t('sonraki_soru'),
                 primaryEnabled: _exam || _revealed,
                 onPrimary: _next,
                 onFinishEarly: _exam && !last ? _finish : null,
@@ -550,7 +550,7 @@ class _BottomBar extends StatelessWidget {
             ),
             if (onFinishEarly != null) ...[
               const SizedBox(width: 10),
-              TextButton(onPressed: onFinishEarly, child: const Text('Bitir')),
+              TextButton(onPressed: onFinishEarly, child: Text(AppScope.sOf(context).t('bitir'))),
             ],
           ],
         ),

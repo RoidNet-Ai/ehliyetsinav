@@ -424,7 +424,7 @@ class _TopicRowState extends State<_TopicRow> {
               ),
               const SizedBox(width: 8),
               IconButton(
-                tooltip: 'Ders notu',
+                tooltip: tx.t('ders_notu'),
                 icon: const Icon(Icons.menu_book_rounded),
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
