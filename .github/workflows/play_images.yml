@@ -1,6 +1,17 @@
 name: Play images (per-locale)
+
 on:
   workflow_dispatch:
+    inputs:
+      locales:
+        description: Comma-separated listing locales, e.g. en-US (empty = all)
+        required: false
+        default: ''
+      types:
+        description: Comma-separated image types, e.g. featureGraphic (empty = all)
+        required: false
+        default: ''
+
 jobs:
   images:
     runs-on: ubuntu-latest
@@ -9,6 +20,8 @@ jobs:
       - run: pip install google-auth requests
       - env:
           PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+          ONLY_LOCALES: ${{ inputs.locales }}
+          ONLY_TYPES: ${{ inputs.types }}
         run: |
           printf '%s' "$PLAY_SA_JSON" > play-sa.json
           python3 .github/play_images.py com.roidnet.ehliyetsinav

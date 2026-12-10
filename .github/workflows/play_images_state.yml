@@ -1,0 +1,23 @@
+name: Play images state (read-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      locales:
+        description: Comma-separated listing locales, e.g. en-US (empty = all)
+        required: false
+        default: ''
+
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install google-auth requests pillow numpy
+      - name: Read back live images
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+          ONLY_LOCALES: ${{ inputs.locales }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          python3 .github/play_images_state.py com.roidnet.ehliyetsinav

@@ -2,6 +2,8 @@ import os,sys,glob
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 pkg=sys.argv[1]
+only_locales=[x for x in os.environ.get('ONLY_LOCALES','').split(',') if x]
+only_types=[x for x in os.environ.get('ONLY_TYPES','').split(',') if x]
 c=service_account.Credentials.from_service_account_file('play-sa.json',scopes=['https://www.googleapis.com/auth/androidpublisher'])
 s=AuthorizedSession(c)
 B=f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{pkg}'
@@ -10,8 +12,12 @@ e=s.post(B+'/edits',json={}); e.raise_for_status(); eid=e.json()['id']
 M='fastlane/metadata/android'
 for d in sorted(os.listdir(M)):
     code='ar' if d=='ar-SA' else d
+    if only_locales and code not in only_locales:
+        print(f'IMAGES {code}: skipped (ONLY_LOCALES)'); continue
     jobs=[('featureGraphic',[f'{M}/{d}/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob(f'{M}/{d}/images/phoneScreenshots/*.png')))]
     for t,files in jobs:
+        if only_types and t not in only_types:
+            print(f'IMAGES {code} {t}: skipped (ONLY_TYPES)'); continue
         files=[f for f in files if os.path.exists(f)]
         if not files: print(f'IMAGES {code} {t}: none in repo'); continue
         r=s.delete(f'{B}/edits/{eid}/listings/{code}/{t}')
