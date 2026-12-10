@@ -3,6 +3,7 @@ Prepare for the Turkish driving licence written exam with original questions.
 800+ questions: Traffic and Environment, First Aid, Vehicle Technique, Traffic Etiquette. The app interface and questions are in Turkish.
 
 - Explained answers and topic notes
+- First aid content here is exam preparation, not medical advice
 - 50-question timed mock exam
 - Review your wrong answers
 - Works offline, no account

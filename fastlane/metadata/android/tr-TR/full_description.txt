@@ -3,6 +3,7 @@ Ehliyet yazılı sınavına özgün sorularla hazırlan.
 800'den fazla soru: Trafik ve Çevre, İlk Yardım, Araç Tekniği, Trafik Adabı.
 
 - Açıklamalı cevaplar ve konu notları
+- İlk yardım içeriği sınav hazırlığı içindir, tıbbi tavsiye değildir.
 - 50 soruluk süreli deneme
 - Yanlışlarını tekrar et
 - İnternetsiz, hesap yok
