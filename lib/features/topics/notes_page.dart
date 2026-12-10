@@ -7,18 +7,30 @@ import 'package:material_ui/material_ui.dart';
 /// reviewed question bank, so notes and answers never disagree.
 class TopicNotes {
   static Map<String, List<String>>? _cache;
+  static Set<String> _firstAid = const <String>{};
 
   static Future<Map<String, List<String>>> load([AssetBundle? bundle]) async {
     final cached = _cache;
     if (cached != null) return cached;
     final raw = await (bundle ?? rootBundle).loadString('assets/data/notes.json');
     final m = jsonDecode(raw) as Map<String, dynamic>;
+    _firstAid = {
+      for (final e in m.entries)
+        if (((e.value as Map<String, dynamic>)['subject'] as String? ?? '')
+            .toLowerCase()
+            .contains('ilk'))
+          e.key,
+    };
     return _cache = {
       for (final e in m.entries)
         e.key: List<String>.from(
             (e.value as Map<String, dynamic>)['points'] as List),
     };
   }
+
+  /// First aid topics carry a fixed disclaimer on the notes screen: the
+  /// content prepares for the exam and is not medical advice.
+  static bool isFirstAid(String topic) => _firstAid.contains(topic);
 }
 
 class NotesPage extends StatelessWidget {
@@ -67,6 +79,39 @@ class NotesPage extends StatelessWidget {
                   icon: const Icon(Icons.play_arrow_rounded),
                   label: const Text('Bu konuda soru çöz'),
                 ),
+                if (TopicNotes.isFirstAid(topic))
+                  Container(
+                    margin: const EdgeInsets.only(top: 12),
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.errorContainer,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(Icons.info_outline_rounded,
+                            size: 20,
+                            color: Theme.of(context).colorScheme.onErrorContainer),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'İlk yardım içeriği sınav hazırlığı içindir, '
+                            'tıbbi tavsiye değildir.',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onErrorContainer,
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             );
           },
