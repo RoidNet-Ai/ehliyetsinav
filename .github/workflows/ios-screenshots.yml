@@ -51,11 +51,29 @@ jobs:
             fi
             mkdir -p /tmp/shots/live
             ( for i in $(seq 1 70); do xcrun simctl io "$UDID" screenshot /tmp/shots/live/${kind}_$i.png >/dev/null 2>&1; sleep 12; done ) &
-            perl -e 'alarm 900; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} --dart-define=SHOT_LANG=${LANG_CODE} --dart-define=FIREBASE_ENABLED=false || {
+            # A cold run fetches Swift packages for about seven minutes and then
+            # builds for six, so 900 seconds killed attempt one on every machine
+            # that started cold: a guaranteed lost attempt, not a hang guard. The
+            # alarm is now well above a slow-but-healthy build.
+            run_capture() {
+              local tag=$1
+              perl -e 'alarm 2400; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" \
+                --reporter expanded \
+                --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} \
+                --dart-define=SHOT_LANG=${LANG_CODE} \
+                --dart-define=FIREBASE_ENABLED=false
+              local st=$?
+              local mani=/tmp/shots/${kind}_${LANG_CODE}/manifest.txt
+              local frames=none
+              if [ -f "$mani" ]; then frames=$(wc -l < "$mani" | tr -d ' '); fi
+              echo "capture $kind ($tag): flutter test exit=$st, manifest frames=$frames"
+              return $st
+            }
+            if ! run_capture first; then
               echo "::warning::capture failed for $kind; retrying once"
               sleep 15
-              perl -e 'alarm 900; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" --dart-define=SHOT_DIR=/tmp/shots/${kind}_${LANG_CODE} --dart-define=SHOT_LANG=${LANG_CODE} --dart-define=FIREBASE_ENABLED=false || { echo "::error::capture failed for $kind on both attempts"; exit 1; }
-            }
+              run_capture retry || { echo "::error::capture failed for $kind on both attempts"; exit 1; }
+            fi
             xcrun simctl shutdown "$UDID" || true
           done
           find /tmp/shots -name '*.png' | sort
