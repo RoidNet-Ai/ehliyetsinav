@@ -21,6 +21,18 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'uygulama': 'Uygulama',
+  'dil_aciklama': 'Uygulama dili. Sorular Türkçe kalır.',
+  'dil': 'Dil',
+  'hakkinda': 'Hakkında',
+  'gizlilik_ve_kosullar': 'Gizlilik ve koşullar',
+  'gorunum': 'Görünüm',
+  'sinav_tarihi_sec': 'Seçilmedi, dokun ve yılını seç',
+  'calisma_plani': 'Çalışma planı',
+  'pro_alt': 'Sınırsız deneme, yanlışlardan tekrar, tüm reklamlar kalkar',
+  'pro_alt_aktif': 'Sınırsız deneme, yanlışlardan tekrar ve reklam kaldırma açık',
+  'pro_ya_gec': 'Pro\'ya geç',
+  'pro_aktif': 'Pro aktif',
   'ileri': 'İleri',
   'basla': 'Başla',
   'onb_deneme_detay': 'Günde bir ücretsiz deneme sınavı. Sonuçların ve yanlışların kaydedilir.',
@@ -140,6 +152,18 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'uygulama': 'التطبيق',
+  'dil_aciklama': 'لغة التطبيق. تبقى الأسئلة بالتركية.',
+  'dil': 'اللغة',
+  'hakkinda': 'حول التطبيق',
+  'gizlilik_ve_kosullar': 'الخصوصية والشروط',
+  'gorunum': 'المظهر',
+  'sinav_tarihi_sec': 'لم يُحدَّد، اضغط واختر السنة',
+  'calisma_plani': 'خطة الدراسة',
+  'pro_alt': 'اختبارات بلا حد، مراجعة الأخطاء، وإزالة كل الإعلانات',
+  'pro_alt_aktif': 'اختبارات تجريبية بلا حد، مراجعة الأخطاء، وإزالة الإعلانات مفعّلة',
+  'pro_ya_gec': 'انتقل إلى Pro',
+  'pro_aktif': 'Pro مفعّل',
   'ileri': 'التالي',
   'basla': 'ابدأ',
   'onb_deneme_detay': 'اختبار تجريبي مجاني واحد كل يوم. تُحفظ نتائجك وأخطاؤك.',
@@ -258,6 +282,18 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'uygulama': 'App',
+  'dil_aciklama': 'The app\'s language. The questions stay in Turkish.',
+  'dil': 'Language',
+  'hakkinda': 'About',
+  'gizlilik_ve_kosullar': 'Privacy and terms',
+  'gorunum': 'Appearance',
+  'sinav_tarihi_sec': 'Not set, tap and choose the year',
+  'calisma_plani': 'Study plan',
+  'pro_alt': 'Unlimited mock exams, mistake review, all ads removed',
+  'pro_alt_aktif': 'Unlimited mock exams, mistake review and ad removal are on',
+  'pro_ya_gec': 'Go Pro',
+  'pro_aktif': 'Pro active',
   'ileri': 'Next',
   'basla': 'Start',
   'onb_deneme_detay': 'One free mock exam a day. Your results and mistakes are saved.',
@@ -376,6 +412,9 @@ const kEn = <String, String>{
 
 /// Turkish formatted lines: {placeholders} are filled by S.f.
 const kTrFmt = <String, String>{
+  'hakkinda_metni': 'Sorular ve açıklamalar bu uygulama için özgün olarak hazırlanmıştır. Sınav yapısı MEB e-sınav düzenine dayanır. Bu uygulama MEB veya herhangi bir kurumla bağlantılı değildir. Resmî duyurular için {url} adresine bak.',
+  'paylas_metni': '{app}: Trafik, İlk Yardım, Araç Tekniği ve Trafik Adabı soruları, açıklamalı çözümler ve deneme. {url}',
+  'sinav_tarihi_ek': '{d}, senin girdiğin tarih',
   'dogru_orani_satiri': '{r} / {t} doğru',
   'konu_listesi': '{s} konuları',
   'sorular_seni_bekliyor': '{n} soru seni bekliyor',
@@ -405,6 +444,9 @@ const kTrFmt = <String, String>{
 
 /// Arabic formatted lines.
 const kArFmt = <String, String>{
+  'hakkinda_metni': 'الأسئلة والشروح أُعدّت خصيصاً لهذا التطبيق. بنية الامتحان تتبع نظام e-sınav في MEB. هذا التطبيق غير مرتبط بـ MEB أو أي جهة رسمية. راجع {url} للبيانات الرسمية.',
+  'paylas_metni': '{app}: أسئلة المرور والإسعافات الأولية وتقنية المركبة وأدب المرور، حلول مشروحة واختبارات تجريبية. {url}',
+  'sinav_tarihi_ek': '{d}، التاريخ الذي أدخلته',
   'dogru_orani_satiri': '{r} / {t} صحيح',
   'konu_listesi': 'مواضيع {s}',
   'sorular_seni_bekliyor': '{n} سؤالاً في انتظارك',
@@ -434,6 +476,9 @@ const kArFmt = <String, String>{
 
 /// English formatted lines.
 const kEnFmt = <String, String>{
+  'hakkinda_metni': 'The questions and explanations were written for this app. The exam structure follows the MEB e-sınav format. This app is not connected to MEB or any other body. For official notices see {url}.',
+  'paylas_metni': '{app}: traffic, first aid, vehicle technique and road etiquette questions, explained answers and mock exams. {url}',
+  'sinav_tarihi_ek': '{d}, the date you entered',
   'dogru_orani_satiri': '{r} / {t} right',
   'konu_listesi': '{s} topics',
   'sorular_seni_bekliyor': '{n} questions waiting for you',

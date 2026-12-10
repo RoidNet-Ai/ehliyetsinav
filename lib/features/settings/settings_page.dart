@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'exam_date_flow.dart';
 import '../../core/config/app_config.dart';
+import '../../core/l10n/strings.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/widgets/common.dart';
 import '../../core/services/ad_service.dart';
@@ -22,12 +23,13 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
+    final tx = AppScope.sOf(context);
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
           Text(
-            'Ayarlar',
+            tx.t('ayarlar'),
             style: Theme.of(context)
                 .textTheme
                 .headlineSmall
@@ -38,10 +40,10 @@ class SettingsPage extends StatelessWidget {
             builder: (context, pro, _) => Card(
               child: ListTile(
                 leading: const Icon(Icons.workspace_premium_rounded),
-                title: Text(pro ? 'Pro aktif' : 'Pro\'ya geç'),
+                title: Text(pro ? tx.t('pro_aktif') : tx.t('pro_ya_gec')),
                 subtitle: Text(pro
-                    ? 'Sınırsız deneme, yanlışlardan tekrar ve reklam kaldırma açık'
-                    : 'Sınırsız deneme, yanlışlardan tekrar, tüm reklamlar kalkar'),
+                    ? tx.t('pro_alt_aktif')
+                    : tx.t('pro_alt')),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => PaywallPage.show(context),
               ),
@@ -53,20 +55,20 @@ class SettingsPage extends StatelessWidget {
                 ? Card(
                     child: ListTile(
                       leading: const Icon(Icons.privacy_tip_outlined),
-                      title: const Text('Reklam gizlilik seçenekleri'),
+                      title: Text(tx.t('reklam_gizlilik_secenekleri')),
                       onTap: () => AdService.showConsentRevocationForm(context),
                     ),
                   )
                 : const SizedBox.shrink(),
           ),
-          const SectionTitle('Çalışma planı'),
+          SectionTitle(tx.t('calisma_plani')),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Günlük soru hedefi'),
+                  Text(tx.t('gunluk_soru_hedefi')),
                   const SizedBox(height: 8),
                   SegmentedButton<int>(
                     showSelectedIcon: false,
@@ -92,15 +94,14 @@ class SettingsPage extends StatelessWidget {
           Card(
             child: ListTile(
               leading: const Icon(Icons.event_rounded),
-              title: const Text('Sınav tarihi'),
+              title: Text(tx.t('sinav_tarihi')),
               subtitle: Text(store.examDate == null
-                  ? 'Seçilmedi, dokun ve yılını seç'
-                  : '${formatDate(store.examDate!)}'
-                      ', senin girdiğin tarih'),
+                  ? tx.t('sinav_tarihi_sec')
+                  : tx.f('sinav_tarihi_ek', {'d': formatDate(store.examDate!)})),
               trailing: store.examYear != null
                   ? TextButton(
                       onPressed: store.resetExamDate,
-                      child: const Text('Sıfırla'),
+                      child: Text(tx.t('sifirla')),
                     )
                   : null,
               onTap: () => pickExamDate(context, store),
@@ -111,9 +112,11 @@ class SettingsPage extends StatelessWidget {
               children: [
                 SwitchListTile(
                   secondary: const Icon(Icons.notifications_active_outlined),
-                  title: const Text('Günlük hatırlatıcı'),
-                  subtitle: Text(
-                      'Her gün ${(store.reminderMinutes ~/ 60).toString().padLeft(2, '0')}:${(store.reminderMinutes % 60).toString().padLeft(2, '0')}'),
+                  title: Text(tx.t('gunluk_hatirlatici')),
+                  subtitle: Text(tx.f('her_gun_saat', {
+                    't': '${(store.reminderMinutes ~/ 60).toString().padLeft(2, '0')}'
+                        ':${(store.reminderMinutes % 60).toString().padLeft(2, '0')}',
+                  })),
                   value: store.reminderOn,
                   onChanged: (on) async {
                     if (on) {
@@ -131,7 +134,7 @@ class SettingsPage extends StatelessWidget {
                 if (store.reminderOn)
                   ListTile(
                     leading: const Icon(Icons.schedule_rounded),
-                    title: const Text('Saati değiştir'),
+                    title: Text(tx.t('saati_degistir')),
                     onTap: () async {
                       final t = await showTimePicker(
                         context: context,
@@ -149,29 +152,59 @@ class SettingsPage extends StatelessWidget {
               ],
             ),
           ),
-          const SectionTitle('Görünüm'),
+          SectionTitle(tx.t('gorunum')),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: SegmentedButton<ThemeMode>(
                 showSelectedIcon: false,
-                segments: const [
-                  ButtonSegment(value: ThemeMode.system, label: Text('Sistem')),
-                  ButtonSegment(value: ThemeMode.light, label: Text('Açık')),
-                  ButtonSegment(value: ThemeMode.dark, label: Text('Koyu')),
+                segments: [
+                  ButtonSegment(
+                      value: ThemeMode.system,
+                      label: Text(tx.t('sistem'))),
+                  ButtonSegment(
+                      value: ThemeMode.light, label: Text(tx.t('acik'))),
+                  ButtonSegment(value: ThemeMode.dark, label: Text(tx.t('koyu'))),
                 ],
                 selected: {store.themeMode},
                 onSelectionChanged: (v) => store.setThemeMode(v.first),
               ),
             ),
           ),
-          const SectionTitle('Uygulama'),
+          SectionTitle(tx.t('uygulama')),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(tx.t('dil'),
+                      style: Theme.of(context).textTheme.titleSmall),
+                  const SizedBox(height: 4),
+                  Text(tx.t('dil_aciklama'),
+                      style: Theme.of(context).textTheme.bodySmall),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final l in AppLang.values)
+                        ChoiceChip(
+                          label: Text(kLangNames[l]!),
+                          selected: store.lang == l,
+                          onSelected: (_) => store.setLang(l),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
           Card(
             child: Column(
               children: [
                 ListTile(
                   leading: const Icon(Icons.star_rate_rounded),
-                  title: const Text('Uygulamayı puanla'),
+                  title: Text(tx.t('uygulamayi_puanla')),
                   onTap: () async {
                     final r = InAppReview.instance;
                     if (await r.isAvailable()) {
@@ -183,16 +216,17 @@ class SettingsPage extends StatelessWidget {
                 ),
                 ListTile(
                   leading: const Icon(Icons.share_rounded),
-                  title: const Text('Arkadaşlarınla paylaş'),
+                  title: Text(tx.t('arkadaslarinla_paylas')),
                   onTap: () => SharePlus.instance.share(ShareParams(
-                    text: '${AppConfig.appName}: Trafik, İlk Yardım, Araç Tekniği ve Trafik Adabı '
-                        'soruları, açıklamalı çözümler ve deneme. '
-                        '${AppConfig.playStoreUrl}',
+                    text: tx.f('paylas_metni', {
+                      'app': AppConfig.appName,
+                      'url': AppConfig.playStoreUrl,
+                    }),
                   )),
                 ),
                 ListTile(
                   leading: const Icon(Icons.apps_rounded),
-                  title: const Text('Diğer uygulamalarımız'),
+                  title: Text(tx.t('diger_uygulamalarimiz')),
                   onTap: () => _open(AppConfig.ourAppsUrl),
                 ),
                 ListTile(
@@ -210,18 +244,18 @@ class SettingsPage extends StatelessWidget {
               ],
             ),
           ),
-          const SectionTitle('Gizlilik ve koşullar'),
+          SectionTitle(tx.t('gizlilik_ve_kosullar')),
           Card(
             child: Column(
               children: [
                 ListTile(
                   leading: const Icon(Icons.privacy_tip_outlined),
-                  title: const Text('Gizlilik politikası'),
+                  title: Text(tx.t('gizlilik_politikasi_2')),
                   onTap: () => _open(AppConfig.privacyPolicyUrl),
                 ),
                 ListTile(
                   leading: const Icon(Icons.description_outlined),
-                  title: const Text('Kullanım koşulları'),
+                  title: Text(tx.t('kullanim_kosullari_2')),
                   onTap: () => _open(AppConfig.termsOfUseUrl),
                 ),
               ],
@@ -232,22 +266,22 @@ class SettingsPage extends StatelessWidget {
             child: ListTile(
               leading: Icon(Icons.delete_outline_rounded,
                   color: Theme.of(context).colorScheme.error),
-              title: const Text('İlerlemeyi sıfırla'),
-              subtitle: const Text('Tüm istatistikler bu cihazdan silinir'),
+              title: Text(tx.t('ilerlemeyi_sifirla')),
+              subtitle: Text(tx.t('tum_istatistikler_bu_cihazdan_silinir')),
               onTap: () async {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (c) => AlertDialog(
-                    title: const Text('İlerleme sıfırlansın mı?'),
-                    content: const Text('Bu işlem geri alınamaz.'),
+                    title: Text(tx.t('ilerleme_sifirlansin_mi')),
+                    content: Text(tx.t('bu_islem_geri_alinamaz')),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(c, false),
-                        child: const Text('Vazgeç'),
+                        child: Text(tx.t('vazgec')),
                       ),
                       TextButton(
                         onPressed: () => Navigator.pop(c, true),
-                        child: const Text('Sıfırla'),
+                        child: Text(tx.t('sifirla')),
                       ),
                     ],
                   ),
@@ -256,7 +290,7 @@ class SettingsPage extends StatelessWidget {
               },
             ),
           ),
-          const SectionTitle('Hakkında'),
+          SectionTitle(tx.t('hakkinda')),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -274,10 +308,7 @@ class SettingsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Sorular ve açıklamalar bu uygulama için özgün olarak hazırlanmıştır. '
-                    'Sınav yapısı MEB e-sınav düzenine dayanır. '
-                    'Bu uygulama MEB veya herhangi bir kurumla bağlantılı değildir. '
-                    'Resmî duyurular için ${AppConfig.mebUrl} adresine bak.',
+                    tx.f('hakkinda_metni', {'url': AppConfig.mebUrl}),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
