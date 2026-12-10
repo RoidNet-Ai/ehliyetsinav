@@ -21,6 +21,14 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'zayif_konun_burada': 'Birkaç soru çözünce zayıf konun burada çıkar',
+  'sinav_gunu': 'Sınav günü',
+  'ehliyet_esinavin_icin': 'Ehliyet e-sınavın için',
+  'esinav_randevu': 'E-sınav randevu tarihini gir',
+  'tarihini_sec': 'Tarihini seç',
+  'sinav_tarihin': 'Sınav tarihin',
+  'hizli_basla': 'Hızlı başla',
+  'derse_gore_calis': 'Derse göre çalış',
   'deneme_kisa': 'Deneme',
   'ana_sayfa_kisa': 'Ana Sayfa',
   'ilk_yardim_uyarisi': 'İlk yardım içeriği sınav hazırlığı içindir, tıbbi tavsiye değildir.',
@@ -179,6 +187,14 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'zayif_konun_burada': 'سيظهر موضوعك الضعيف هنا بعد حل بعض الأسئلة',
+  'sinav_gunu': 'يوم الامتحان',
+  'ehliyet_esinavin_icin': 'لاختبار الرخصة e-sınav',
+  'esinav_randevu': 'أدخل موعد اختبار e-sınav',
+  'tarihini_sec': 'اختر تاريخك',
+  'sinav_tarihin': 'تاريخ امتحانك',
+  'hizli_basla': 'ابدأ سريعاً',
+  'derse_gore_calis': 'ادرس حسب الدرس',
   'deneme_kisa': 'اختبار',
   'ana_sayfa_kisa': 'الرئيسية',
   'ilk_yardim_uyarisi': 'محتوى الإسعافات الأولية للتحضير للامتحان، وليس نصيحة طبية.',
@@ -336,6 +352,14 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'zayif_konun_burada': 'Your weak topic appears here once you solve a few questions',
+  'sinav_gunu': 'Exam day',
+  'ehliyet_esinavin_icin': 'For your licence e-sınav',
+  'esinav_randevu': 'Enter your e-sınav appointment date',
+  'tarihini_sec': 'Choose your date',
+  'sinav_tarihin': 'Your exam date',
+  'hizli_basla': 'Quick start',
+  'derse_gore_calis': 'Study by subject',
   'deneme_kisa': 'Exam',
   'ana_sayfa_kisa': 'Home',
   'ilk_yardim_uyarisi': 'The first-aid content is for exam preparation, not medical advice.',
@@ -493,6 +517,11 @@ const kEn = <String, String>{
 
 /// Turkish formatted lines: {placeholders} are filled by S.f.
 const kTrFmt = <String, String>{
+  'bugun_plan_soru': '{d} / {g} soru, sınav tarihine göre otomatik',
+  'yanlisi_tekrar_coz': '{n} soruyu tekrar çöz',
+  'zayif_konu_satir': '{s} (%{p} doğru), şimdi çalış',
+  'senin_tarihin': '{d}, senin girdiğin tarih',
+  'gun_kaldi': '{d} gün kaldı',
   'ilk_ucretsiz_kisa': 'ilk {n} ücretsiz',
   'pro_ile_sorular_karisik': 'Pro ile {n} soru, karışık sırayla',
   'sorular_karisik': '{n} soru, karışık sırayla',
@@ -550,6 +579,11 @@ const kTrFmt = <String, String>{
 
 /// Arabic formatted lines.
 const kArFmt = <String, String>{
+  'bugun_plan_soru': '{d} / {g} سؤالاً، تلقائياً حسب تاريخ الامتحان',
+  'yanlisi_tekrar_coz': 'أعد حل {n} سؤالاً',
+  'zayif_konu_satir': '{s} (%{p} صحيح)، ادرس الآن',
+  'senin_tarihin': '{d}، التاريخ الذي أدخلته',
+  'gun_kaldi': 'بقي {d} يوم',
   'ilk_ucretsiz_kisa': 'أول {n} مجاناً',
   'pro_ile_sorular_karisik': '{n} سؤالاً مع Pro بترتيب مختلط',
   'sorular_karisik': '{n} سؤالاً بترتيب مختلط',
@@ -607,6 +641,11 @@ const kArFmt = <String, String>{
 
 /// English formatted lines.
 const kEnFmt = <String, String>{
+  'bugun_plan_soru': '{d} / {g} questions, set automatically from your exam date',
+  'yanlisi_tekrar_coz': 'Solve {n} questions again',
+  'zayif_konu_satir': '{s} ({p}% right), study now',
+  'senin_tarihin': '{d}, the date you entered',
+  'gun_kaldi': '{d} days left',
   'ilk_ucretsiz_kisa': 'first {n} free',
   'pro_ile_sorular_karisik': '{n} questions with Pro, in mixed order',
   'sorular_karisik': '{n} questions in mixed order',
