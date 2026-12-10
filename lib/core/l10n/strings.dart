@@ -21,6 +21,10 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'baslamadin': 'Başlamadın',
+  'konulari': 'konuları',
+  'son_yedi_gun': 'Son 7 gün',
+  'derse_gore_basari': 'Derse göre başarı (son denemeler)',
   'tekrar_coz': 'Tekrar çöz',
   'tekrar_coz_pro': 'Tekrar çöz (Pro)',
 
@@ -128,6 +132,10 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'baslamadin': 'لم تبدأ',
+  'konulari': 'مواضيع',
+  'son_yedi_gun': 'آخر 7 أيام',
+  'derse_gore_basari': 'النجاح حسب الدرس (آخر الاختبارات)',
   'tekrar_coz': 'أعد الحل',
   'tekrar_coz_pro': 'أعد الحل (Pro)',
 
@@ -234,6 +242,10 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'baslamadin': 'Not started',
+  'konulari': 'topics',
+  'son_yedi_gun': 'Last 7 days',
+  'derse_gore_basari': 'Success by subject (latest exams)',
   'tekrar_coz': 'Solve again',
   'tekrar_coz_pro': 'Solve again (Pro)',
 
@@ -340,6 +352,8 @@ const kEn = <String, String>{
 
 /// Turkish formatted lines: {placeholders} are filled by S.f.
 const kTrFmt = <String, String>{
+  'dogru_orani_satiri': '{r} / {t} doğru',
+  'konu_listesi': '{s} konuları',
   'sorular_seni_bekliyor': '{n} soru seni bekliyor',
   'sorular_tekrar_zamani': '{n} soru tekrar zamanı geldi',
   'dogru_yanlis_bos': '{c} doğru, {w} yanlış, {b} boş',
@@ -367,6 +381,8 @@ const kTrFmt = <String, String>{
 
 /// Arabic formatted lines.
 const kArFmt = <String, String>{
+  'dogru_orani_satiri': '{r} / {t} صحيح',
+  'konu_listesi': 'مواضيع {s}',
   'sorular_seni_bekliyor': '{n} سؤالاً في انتظارك',
   'sorular_tekrar_zamani': 'حان وقت مراجعة {n} سؤالاً',
   'dogru_yanlis_bos': '{c} صحيح، {w} خطأ، {b} فارغ',
@@ -394,6 +410,8 @@ const kArFmt = <String, String>{
 
 /// English formatted lines.
 const kEnFmt = <String, String>{
+  'dogru_orani_satiri': '{r} / {t} right',
+  'konu_listesi': '{s} topics',
   'sorular_seni_bekliyor': '{n} questions waiting for you',
   'sorular_tekrar_zamani': 'Time to review {n} questions',
   'dogru_yanlis_bos': '{c} right, {w} wrong, {b} blank',

@@ -13,6 +13,7 @@ class StatsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
+    final tx = AppScope.sOf(context);
     final bank = AppScope.bankOf(context);
     final week = store.lastSevenDays;
     final maxDay = week.map((e) => e.$2).fold<int>(1, (a, b) => b > a ? b : a);
@@ -22,7 +23,7 @@ class StatsPage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
           Text(
-            'İstatistik',
+            tx.t('istatistik'),
             style: Theme.of(context)
                 .textTheme
                 .headlineSmall
@@ -34,7 +35,7 @@ class StatsPage extends StatelessWidget {
               Expanded(
                 child: StatTile(
                   value: '${store.answered}',
-                  label: 'çözülen soru',
+                  label: tx.t('cozulen_soru'),
                   icon: Icons.edit_note_rounded,
                 ),
               ),
@@ -44,7 +45,7 @@ class StatsPage extends StatelessWidget {
                   value: store.answered == 0
                       ? '–'
                       : '%${(store.accuracy * 100).round()}',
-                  label: 'doğru oranı',
+                  label: tx.t('dogru_orani'),
                   icon: Icons.check_circle_rounded,
                   color: AppColors.success(context),
                 ),
@@ -53,19 +54,19 @@ class StatsPage extends StatelessWidget {
               Expanded(
                 child: StatTile(
                   value: '${store.streak}',
-                  label: 'gün seri',
+                  label: tx.t('gun_seri'),
                   icon: Icons.local_fire_department_rounded,
                   color: AppColors.amber,
                 ),
               ),
             ],
           ),
-          const SectionTitle('Derse göre başarı (son denemeler)'),
+          SectionTitle(tx.t('derse_gore_basari')),
           for (final sub in Subject.values) ...[
             _NetRow(subject: sub, nets: store.subjectNets(sub)),
             const SizedBox(height: 8),
           ],
-          const SectionTitle('Son 7 gün'),
+          SectionTitle(tx.t('son_yedi_gun')),
           Card(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
@@ -104,7 +105,7 @@ class StatsPage extends StatelessWidget {
             ),
           ),
           for (final s in Subject.values) ...[
-            SectionTitle('${s.label} konuları'),
+            SectionTitle(tx.f('konu_listesi', {'s': s.label})),
             for (final topic in bank.topics(s)) ...[
               _TopicStat(
                 topic: topic,
@@ -136,9 +137,12 @@ class _TopicStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tx = AppScope.sOf(context);
     final seen = questions.where((q) => store.lastResult(q.id) != null).length;
     final right = questions.where((q) => store.lastResult(q.id) == true).length;
-    final text = seen == 0 ? 'Başlamadın' : '$right / $seen doğru';
+    final text = seen == 0
+        ? tx.t('baslamadin')
+        : tx.f('dogru_orani_satiri', {'r': '$right', 't': '$seen'});
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -186,7 +190,7 @@ class _NetRow extends StatelessWidget {
             ),
             Expanded(
               child: nets.isEmpty
-                  ? Text('Henüz deneme yok',
+                  ? Text(AppScope.sOf(context).t('henuz_deneme_yok'),
                       style: Theme.of(context).textTheme.bodySmall)
                   : SizedBox(
                       height: 36,
