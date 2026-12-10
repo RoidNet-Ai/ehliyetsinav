@@ -61,7 +61,8 @@ workflows:
           PKG=$(grep -hoE 'applicationId[[:space:]]*=?[[:space:]]*"[^"]+"' android/app/build.gradle android/app/build.gradle.kts 2>/dev/null | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
           echo "package $PKG"
           for LANG_CODE in $SHOT_LOCALES; do
-            bash tool/verify_shots.sh "$CM_BUILD_DIR/build/shots" "$LANG_CODE" tool/shot_baseline_en.txt "$PKG" || echo "verify reported a problem for $LANG_CODE"
+            # No `|| echo` here: a capture the verifier refuses must fail the build.
+            bash tool/verify_shots.sh "$CM_BUILD_DIR/build/shots" "$LANG_CODE" tool/shot_baseline_en.txt "$PKG"
           done
     artifacts:
       - build/shots/**

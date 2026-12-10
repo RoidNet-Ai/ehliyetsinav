@@ -181,7 +181,7 @@ class DenemePage extends StatelessWidget {
                   leading: CircleAvatar(
                     backgroundColor: scheme.primaryContainer,
                     child: Text(
-                      r.net.toStringAsFixed(1),
+                      r.net.toStringAsFixed(2),
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 13,

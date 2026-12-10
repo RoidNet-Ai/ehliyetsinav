@@ -406,10 +406,14 @@ void main() {
       'daily': {_d(0): 52, _d(1): 38, _d(2): 61, _d(3): 24, _d(4): 45, _d(5): 31, _d(6): 57},
       'practiceDaily': {_d(0): 52, _d(1): 38},
       'due': {'tr083': [0, _d(0)], 'tr084': [0, _d(1)], 'tr085': [0, _d(2)], 'tr086': [0, _d(0)], 'tr087': [0, _d(1)], 'tr088': [0, _d(2)]},
+      // Oldest first, newest last: addDeneme appends, so the last entry is the exam
+      // the screens treat as the latest one. Each exam is the 50 questions the Deneme
+      // screen advertises, split 23/12/9/6, and its d/y/b are the sums of its own
+      // per-subject triplets, so no frame can contradict another.
       'denemeler': [
-        {'date': '${_d(1)}T19:20:00.000', 'd': 58, 'y': 8, 'b': 0, 's': {'trafik': [14, 2, 0], 'ilkyardim': [14, 2, 0], 'aracteknigi': [14, 2, 0], 'adap': [14, 2, 0]}, 'm': 4},
-        {'date': '${_d(3)}T19:20:00.000', 'd': 51, 'y': 12, 'b': 4, 's': {'trafik': [12, 3, 1], 'ilkyardim': [12, 3, 1], 'aracteknigi': [12, 3, 1], 'adap': [12, 3, 1]}, 'm': 3},
-        {'date': '${_d(6)}T19:20:00.000', 'd': 44, 'y': 16, 'b': 7, 's': {'trafik': [11, 4, 1], 'ilkyardim': [11, 4, 1], 'aracteknigi': [11, 4, 1], 'adap': [11, 4, 1]}},
+        {'date': '${_d(6)}T19:20:00.000', 'd': 28, 'y': 16, 'b': 6, 's': {'trafik': [13, 7, 3], 'ilkyardim': [7, 4, 1], 'aracteknigi': [5, 3, 1], 'adap': [3, 2, 1]}},
+        {'date': '${_d(3)}T19:20:00.000', 'd': 37, 'y': 10, 'b': 3, 's': {'trafik': [17, 5, 1], 'ilkyardim': [9, 2, 1], 'aracteknigi': [7, 2, 0], 'adap': [4, 1, 1]}, 'm': 1},
+        {'date': '${_d(1)}T19:20:00.000', 'd': 42, 'y': 7, 'b': 1, 's': {'trafik': [19, 3, 1], 'ilkyardim': [10, 2, 0], 'aracteknigi': [8, 1, 0], 'adap': [5, 1, 0]}, 'm': 2},
       ],
     }));
     await Future.any([app.main(), Future<void>.delayed(const Duration(seconds: 45))]);

@@ -143,9 +143,13 @@ class _TopicStat extends StatelessWidget {
     final tx = AppScope.sOf(context);
     final seen = questions.where((q) => store.lastResult(q.id) != null).length;
     final right = questions.where((q) => store.lastResult(q.id) == true).length;
+    // The denominator is the whole topic, the same one the bar below divides by
+    // and the same one the Konular row prints: answered questions would make a
+    // topic with gaps read as a perfect score here and as a partial one there.
     final text = seen == 0
         ? tx.t('baslamadin')
-        : tx.f('dogru_orani_satiri', {'r': '$right', 't': '$seen'});
+        : tx.f('dogru_orani_satiri',
+            {'r': '$right', 't': '${questions.length}'});
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
