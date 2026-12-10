@@ -158,7 +158,10 @@ DISTINCT=$(for f in "${FILES[@]}"; do shasum -a 256 "$f" | cut -d' ' -f1; done |
 echo "distinct images: $DISTINCT of $N"
 [ "$DISTINCT" -ge "$MIN_DISTINCT" ] || die "only $DISTINCT distinct images; the walker is stuck on one screen"
 if [ "$DISTINCT" -lt "$HOUSE_TARGET" ]; then
-  warn "short of target: $DISTINCT distinct screens; the house standard is $HOUSE_TARGET phone screenshots per locale, so this set is $((HOUSE_TARGET - DISTINCT)) short. The floor is $MIN_DISTINCT, so it passes; a pass that stopped early when the app has more screens is still short."
+  # A set that stopped early when the app has more screens is not a complete set.
+  # This used to be a warning, and that is how a walker whose button lookups were
+  # dead kept shipping sets one or two surfaces short with a note nobody read.
+  die "short of target: $DISTINCT distinct screens; the house standard is $HOUSE_TARGET per set, so this set is $((HOUSE_TARGET - DISTINCT)) short. If the app really cannot reach $HOUSE_TARGET screens, say so with HOUSE_TARGET and a reason, do not lower it silently."
 fi
 
 IDS=$(awk '$1 != "-" && $1 !~ /(^|\/)live\// {print $2}' "$MANIFEST" | grep -v '^$' | cut -d'#' -f1 | sort -u)
