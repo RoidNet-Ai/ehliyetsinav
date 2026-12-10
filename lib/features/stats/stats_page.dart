@@ -5,7 +5,10 @@ import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 
-const _days = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+// The weekday initials come from the table so they read in the chosen
+// language; the order is Monday first, which is how the week chart is drawn.
+List<String> _daysOf(BuildContext context) =>
+    AppScope.sOf(context).t('gunler').split('|');
 
 class StatsPage extends StatelessWidget {
   const StatsPage({super.key});
@@ -94,7 +97,7 @@ class StatsPage extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            Text(_days[weekday - 1],
+                            Text(_daysOf(context)[weekday - 1],
                                 style: Theme.of(context).textTheme.labelSmall),
                           ],
                         ),

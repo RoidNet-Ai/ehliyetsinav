@@ -21,6 +21,7 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'gunler': 'Pzt|Sal|Çar|Per|Cum|Cmt|Paz',
   'zayif_konun_burada': 'Birkaç soru çözünce zayıf konun burada çıkar',
   'sinav_gunu': 'Sınav günü',
   'ehliyet_esinavin_icin': 'Ehliyet e-sınavın için',
@@ -187,6 +188,7 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'gunler': 'الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|الأحد',
   'zayif_konun_burada': 'سيظهر موضوعك الضعيف هنا بعد حل بعض الأسئلة',
   'sinav_gunu': 'يوم الامتحان',
   'ehliyet_esinavin_icin': 'لاختبار الرخصة e-sınav',
@@ -352,6 +354,7 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'gunler': 'Mon|Tue|Wed|Thu|Fri|Sat|Sun',
   'zayif_konun_burada': 'Your weak topic appears here once you solve a few questions',
   'sinav_gunu': 'Exam day',
   'ehliyet_esinavin_icin': 'For your licence e-sınav',
