@@ -407,7 +407,7 @@ class _TopicRowState extends State<_TopicRow> {
                               )
                             else
                               Text(
-                                tx.t('bugunluk_bonus_bitti'),
+                                tx.t('bugunluk_bonus_bitti_gece_yarisi_yenilen'),
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall
