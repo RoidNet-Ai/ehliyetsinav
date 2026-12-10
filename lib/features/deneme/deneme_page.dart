@@ -80,7 +80,9 @@ class DenemePage extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => QuizPage(
-          title: mock == null ? 'Deneme sınavı' : 'Deneme $mock',
+          title: mock == null
+              ? AppScope.sOf(context).t('deneme_sinavi')
+              : AppScope.sOf(context).f('deneme_baslik', {'n': '$mock'}),
           questions: buildExam(bank, seed: mock),
           examMinutes: kDenemeMinutes,
         ),
@@ -91,6 +93,7 @@ class DenemePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
+    final tx = AppScope.sOf(context);
     final bank = AppScope.bankOf(context);
     final scheme = Theme.of(context).colorScheme;
     final history = store.denemeler.reversed.take(5).toList();
@@ -99,7 +102,7 @@ class DenemePage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
           Text(
-            'Deneme sınavı',
+            tx.t('deneme_sinavi'),
             style: Theme.of(context)
                 .textTheme
                 .headlineSmall
@@ -113,24 +116,25 @@ class DenemePage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _Rule(Icons.quiz_rounded,
-                      '$kDenemeTotal soru: 23 Trafik, 12 İlk Yardım, 9 Araç Tekniği, 6 Trafik Adabı'),
-                  _Rule(Icons.timer_rounded, '$kDenemeMinutes dakika süre'),
+                      tx.f('deneme_kural_soru', {'n': '$kDenemeTotal'})),
+                  _Rule(Icons.timer_rounded,
+        tx.f('deneme_dakika', {'n': '$kDenemeMinutes'})),
                   _Rule(Icons.calculate_rounded,
-                      'Yanlışlar doğruyu götürmez; geçme puanı 70'),
+                      tx.f('deneme_kural_puan', const {})),
                   _Rule(Icons.visibility_off_rounded,
-                      'Cevaplar sınav bitince açıklamalarıyla gösterilir'),
-                  _Rule(Icons.lock_open_rounded, 'Ücretsizde günde 1 deneme, Pro ile sınırsız'),
+                      tx.f('deneme_kural_aciklama', const {})),
+                  _Rule(Icons.lock_open_rounded, tx.f('deneme_kural_ucretsiz', const {})),
                   const SizedBox(height: 16),
                   FilledButton.icon(
                     onPressed: () => _start(context, store, bank),
                     icon: const Icon(Icons.play_arrow_rounded),
-                    label: const Text('Denemeyi başlat'),
+                    label: Text(tx.t('denemeyi_baslat')),
                   ),
                 ],
               ),
             ),
           ),
-          const SectionTitle('Numaralı denemeler'),
+          SectionTitle(tx.t('numarali_denemeler')),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -138,7 +142,7 @@ class DenemePage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Her numara hep aynı 50 soruyu verir (3 animasyonlu senaryo dahil). İlerlemeni karşılaştırmak için aynı denemeyi tekrar çözebilirsin.',
+                    tx.t('her_numara_hep_ayni_50_soruyu_verir_3_an'),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 12),
@@ -165,7 +169,7 @@ class DenemePage extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: Text(
-                  'Henüz deneme çözmedin. İlk denemeni çöz, puanların burada görünsün.',
+                  tx.t('ilk_denemeni_coz'),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ),
@@ -187,7 +191,11 @@ class DenemePage extends StatelessWidget {
                   ),
                   title: Text('${r.net.toStringAsFixed(2)} net'),
                   subtitle: Text(
-                    '${r.correct} doğru, ${r.wrong} yanlış, ${r.blank} boş',
+                    tx.f('dogru_yanlis_bos', {
+                'c': '${r.correct}',
+                'w': '${r.wrong}',
+                'b': '${r.blank}',
+              }),
                   ),
                   trailing: Text(
                     '${r.date.day.toString().padLeft(2, '0')}.'

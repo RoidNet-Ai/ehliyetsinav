@@ -21,6 +21,7 @@ const kLangNames = <AppLang, String>{
 
 /// Turkish: the source text, byte for byte as the widgets already show it.
 const kTr = <String, String>{
+  'ilk_denemeni_coz': 'Henüz deneme çözmedin. İlk denemeni çöz, puanların burada görünsün.',
   'deneme_kurallari_soru': '{n} soru: 23 Trafik, 12 İlk Yardım, 9 Araç Tekniği, 6 Trafik Adabı',
   'numarali_denemeler': 'Numaralı denemeler',
   'bos_birakildi': 'Boş bırakıldı',
@@ -175,6 +176,7 @@ const kTr = <String, String>{
 /// Arabic. Written as UI text, not translated word for word.
 /// Arabic.
 const kAr = <String, String>{
+  'ilk_denemeni_coz': 'لم تحل أي اختبار تجريبي بعد. ابدأ أول اختبار لتظهر نتائجك هنا.',
   'deneme_kurallari_soru': '{n} سؤالاً: 23 مرور، 12 إسعافات أولية، 9 تقنية مركبة، 6 أدب مرور',
   'numarali_denemeler': 'اختبارات مرقّمة',
   'bos_birakildi': 'تُرك فارغاً',
@@ -328,6 +330,7 @@ const kAr = <String, String>{
 
 /// English.
 const kEn = <String, String>{
+  'ilk_denemeni_coz': 'You have not taken a mock exam yet. Take the first one and your scores appear here.',
   'deneme_kurallari_soru': '{n} questions: 23 traffic, 12 first aid, 9 vehicle technique, 6 road etiquette',
   'numarali_denemeler': 'Numbered mock exams',
   'bos_birakildi': 'Left blank',
