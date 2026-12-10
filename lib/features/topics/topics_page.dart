@@ -25,7 +25,7 @@ class _TopicsPageState extends State<TopicsPage> {
             child: Row(
               children: [
                 Text(
-                  'Konular',
+                  AppScope.sOf(context).t('konular'),
                   style: Theme.of(context)
                       .textTheme
                       .headlineSmall

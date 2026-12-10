@@ -334,7 +334,7 @@ class _QuizPageState extends State<QuizPage> {
               child: Row(
                 children: [
                   Text(
-                    'Soru ${_index + 1} / $total',
+                    tx.f('soru_sayaci', {'i': '${_index + 1}', 't': '$total'}),
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
                   const SizedBox(width: 12),

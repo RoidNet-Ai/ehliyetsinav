@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ehliyetsinav/app.dart';
 import 'package:ehliyetsinav/features/plan/plan_page.dart';
 import 'package:ehliyetsinav/core/models/question.dart';
+import 'package:ehliyetsinav/core/l10n/strings.dart';
 import 'package:ehliyetsinav/core/store/progress_store.dart';
 import 'package:ehliyetsinav/core/theme/app_theme.dart';
 import 'package:ehliyetsinav/features/quiz/quiz_page.dart';
@@ -22,7 +23,7 @@ import 'package:ehliyetsinav/features/quiz/results_page.dart';
 /// Run: flutter test --tags screenshots
 ///
 /// The pass draws the language in SHOT_LANG (default tr) and writes to
-/// build/store_shots/<lang>/. The app reads its language from app_lang, so the
+/// build/store_shots/LANG/. The app reads its language from app_lang, so the
 /// seed has to carry it: without that key every pass draws the Turkish default
 /// and an Arabic compose ends up with Turkish screens under Arabic captions.
 const shotLang = String.fromEnvironment('SHOT_LANG', defaultValue: 'tr');
@@ -201,7 +202,8 @@ void main() {
 
     final mix = [para, math, qFind('Heimlich')];
     await show(ResultsPage(
-      title: 'Deneme sınavı',
+      title: S(AppLang.values.firstWhere((l) => l.name == shotLang))
+          .t('deneme_sinavi'),
       questions: mix,
       chosen: {0: para.answer, 1: (math.answer + 1) % 4},
       exam: true,

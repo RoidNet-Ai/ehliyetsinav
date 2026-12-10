@@ -169,7 +169,7 @@ class TopicList extends StatelessWidget {
             },
           ),
         ),
-        const SectionTitle('Konular'),
+        SectionTitle(AppScope.sOf(context).t('konular')),
         for (final topic in topics) ...[
           _TopicRow(
             subject: subject,
