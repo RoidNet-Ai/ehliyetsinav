@@ -212,6 +212,11 @@ if [ "$LANG_CODE" = "en" ]; then
     OPT_NEW=0
     while read -r f id; do
       [ -n "${id:-}" ] || continue
+      # A screen the manifest marks not applicable has no frame and no hash, so it
+      # cannot be a screen this run failed to record. Its line reads "- <id>#0
+      # not-applicable:<why>" and is skipped here, as it already is when the frames
+      # are collected.
+      case "$f" in -) continue ;; esac
       base=${id%%#*}
       want=$(grep -v '^#' "$VOCAB" | awk -v I="$base" '$1==I{print $2; exit}')
       if [ -z "$want" ]; then
