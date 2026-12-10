@@ -148,8 +148,7 @@ class _TopicStat extends StatelessWidget {
     // topic with gaps read as a perfect score here and as a partial one there.
     final text = seen == 0
         ? tx.t('baslamadin')
-        : tx.f('dogru_orani_satiri',
-            {'r': '$right', 't': '${questions.length}'});
+        : tx.f('dogru_orani_satiri', {'r': '$right', 't': '$seen'});
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
