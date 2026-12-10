@@ -28,6 +28,7 @@ jobs:
         run: |
           sudo sh -c 'printf "127.0.0.1 googleads.g.doubleclick.net\n127.0.0.1 pagead2.googlesyndication.com\n127.0.0.1 googleads4.g.doubleclick.net\n127.0.0.1 www.googleadservices.com\n127.0.0.1 admob-gmats.uc.r.appspot.com\n127.0.0.1 fundingchoicesmessages.google.com\n127.0.0.1 api.revenuecat.com\n" >> /etc/hosts'
       - name: Capture
+        id: capture
         env:
           LANG_CODE: ${{ github.event.inputs.lang || 'en' }}
         run: |
@@ -62,6 +63,10 @@ jobs:
         if: always()
         env:
           LANG_CODE: ${{ github.event.inputs.lang || 'en' }}
+          # The verifier writes its inputs and its failing check here, so a red
+          # run explains itself in the job summary and in the uploaded report.
+          VERIFY_REPORT: tool/verify_report.txt
+          CAPTURE_OUTCOME: ${{ steps.capture.outcome }}
           # notes is this app's own screen (the study notes behind a topic row);
           # it is optional, like cta and detail, because a layout without a
           # reachable first-aid row does not have one.
@@ -87,5 +92,6 @@ jobs:
           path: |
             tool/shot_baseline_en.txt
             tool/shots_screens.txt
+            tool/verify_report.txt
           if-no-files-found: warn
           retention-days: 14

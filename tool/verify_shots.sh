@@ -42,7 +42,15 @@ REQUIRED_IDS=${REQUIRED_IDS:-"main tab scroll"}
 OPTIONAL_IDS=${OPTIONAL_IDS:-"cta detail answer"}
 is_optional() { case " $OPTIONAL_IDS " in *" $1 "*) return 0 ;; esac; return 1; }
 
-die() { echo "::error::$*"; exit 1; }
+# A red build has to say what failed and on what inputs, in the job summary and
+# in a file the workflow uploads, so nobody has to guess from an exit code.
+REPORT=${VERIFY_REPORT:-}
+report() {
+  if [ -n "$REPORT" ]; then printf '%s\n' "$*" >> "$REPORT"; fi
+  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then printf '%s\n' "$*" >> "$GITHUB_STEP_SUMMARY"; fi
+  return 0
+}
+die() { echo "::error::$*"; report "FAILED: $*"; exit 1; }
 
 # The walker numbers its tabs (tab1, tab2, ...) and the count depends on the app,
 # so the table names the family once: tab1..tabN all match "tab".
@@ -84,6 +92,16 @@ refuse_fixture_hashes "$BASELINE"
 
 MANIFESTS=$(find "$DIR" -name 'manifest.txt' -not -path '*/live/*' | sort)
 [ -n "$MANIFESTS" ] || die "no manifest.txt in the capture; the walker must record which screen each shot is"
+
+NM=$(echo "$MANIFESTS" | wc -l | tr -d ' ')
+report "verify_shots: package=$PKG lang=$LANG_CODE"
+report "- capture directory: $DIR"
+report "- manifests found: $NM"
+report "- screen table: $VOCAB"
+report "- English baseline: $BASELINE"
+if [ -n "${CAPTURE_OUTCOME:-}" ]; then report "- capture step outcome: $CAPTURE_OUTCOME"; fi
+report "- tables and frames are in the run's artifacts"
+
 
 # Every manifest the run produced is checked. A run that captures both a phone and
 # a pad writes one per device, and taking only the first left the other set
@@ -313,3 +331,4 @@ for MANIFEST in $MANIFESTS; do
 done
 [ "$FAILED" -eq 0 ] || die "$FAILED of $SETS capture sets failed verification"
 echo "all $SETS capture sets verified"
+report "RESULT: PASS ($SETS capture sets, lang $LANG_CODE, package $PKG)"
