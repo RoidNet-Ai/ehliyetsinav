@@ -348,7 +348,9 @@ class _PaywallPageState extends State<PaywallPage> {
             ),
             const SizedBox(height: 8),
             Text(
-              tx.t('abonelik_yenileme_kosullari'),
+              tx.t(Theme.of(context).platform == TargetPlatform.iOS
+                  ? 'abonelik_kosullari_ios'
+                  : 'abonelik_kosullari_android'),
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 8),
