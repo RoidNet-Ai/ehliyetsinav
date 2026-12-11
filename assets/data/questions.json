@@ -365,7 +365,7 @@
       "Karşı yönden araç geldiği sürece hiçbir zaman",
       "Geçişin güvenli olduğundan emin olunca, yeterli görüş mesafesi varken",
       "Öndeki araç sağa yanaşınca",
-      "Öndeki araç durduğunda ve arkada başka araç yokken, görüş mesafesine bakmadan"
+      "Öndeki araç durduğunda ve arkada başka araç yokken"
     ],
     "answer": 1,
     "explanation": "Geçme ancak karşı şeridin yeterince görüldüğü ve geçişin güvenli olduğu durumlarda yapılır.",
@@ -617,7 +617,7 @@
       "Sol şeride geçmelidir",
       "Sağ şeride veya sağa yanaşıp sinyal vermelidir",
       "Hızını artırıp sol şeritten sağa dönmelidir",
-      "Dörtlüleri yakıp sol şeride geçmeli ve hızını artırarak dönmelidir"
+      "Dörtlüleri yakıp sol şeride geçmeli"
     ],
     "answer": 1,
     "explanation": "Sağa dönüşte sürücü sağ şeride girer veya sağa yanaşır, sinyal verir ve yayalara yol verir.",
@@ -847,7 +847,7 @@
     "options": [
       "Kavşağın boş olduğundan eminse geçebilir",
       "Her durumda geçebilir",
-      "Durup yayaların geçmesini beklemeli, ardından devam etmelidir",
+      "Durup yayaların geçmesini beklemeli",
       "Sadece sağa dönebilir"
     ],
     "answer": 0,
@@ -909,7 +909,7 @@
     "q": "Yanıp sönen kırmızı ışık ne anlama gelir?",
     "options": [
       "Sadece toplu taşıma geçebilir",
-      "Normal yeşil ışık gibi serbestçe ve hızla geçilir",
+      "Normal yeşil ışık gibi serbestçe",
       "Yol kapalıdır, geri dönülür",
       "Dur tabelası gibi durulur, yol açıksa geçilir"
     ],
@@ -1118,7 +1118,7 @@
     "topic": "Yol Çizgileri",
     "q": "Sürekli (devamlı) şerit çizgisi ne anlama gelir?",
     "options": [
-      "Güvenliyse üzerinden geçilebilir ve şerit değiştirilebilir",
+      "Güvenliyse üzerinden geçilebilir",
       "Geçilemez, üzerinden geçmek yasaktır",
       "Sadece gece geçilebilir",
       "Sadece kamyonlar geçemez"
@@ -1288,7 +1288,7 @@
     "options": [
       "Hızını artırmasını",
       "Hızını azaltıp ani fren ve manevradan kaçınmasını",
-      "Ani fren yapıp aracı hemen durdurmasını ve beklemesini",
+      "Ani fren yapıp aracı hemen durdurmasını",
       "Sadece gündüz dikkat etmesini"
     ],
     "answer": 1,
@@ -1307,7 +1307,7 @@
     "topic": "Trafik İşaret Levhaları",
     "q": "'Dur' levhasında sürücü ne yapmalıdır?",
     "options": [
-      "Yavaşlayıp yol boşsa durmadan geçmeli, ardından hızlanmalıdır",
+      "Yavaşlayıp yol boşsa durmadan geçmeli",
       "Sadece yaya varsa durmalıdır",
       "Tam olarak durmalı, yolu kontrol edip öyle devam etmelidir",
       "Korna çalıp geçmelidir"
@@ -1328,7 +1328,7 @@
     "topic": "Trafik İşaret Levhaları",
     "q": "'Yol ver' levhasında sürücü ne yapmalıdır?",
     "options": [
-      "Yol boş olsa bile mutlaka tam olarak durmalı, sonra geçmelidir",
+      "Yol boş olsa bile mutlaka tam olarak durmalı",
       "Sadece gece uymalıdır",
       "Hızını artırmalıdır",
       "Diğer araçlara yol vermeli, gerekirse durmalıdır"
@@ -1895,7 +1895,7 @@
     "topic": "Belgeler ve Ehliyet Sınıfları",
     "q": "Sürücü belgesi olmadan trafiğe çıkan sürücüye ne uygulanır?",
     "options": [
-      "Sadece sözlü uyarı yapılır ve araç bağlanmaz",
+      "Sadece sözlü uyarı yapılır",
       "Araç hemen satılır",
       "İdari para cezası uygulanır",
       "Bir şey yapılmaz"
@@ -2360,7 +2360,7 @@
       "Geniş ve güvenli yer seçip diğer araçlara yol vermelidir",
       "Kavşak ortasında durup dönmelidir",
       "Yaya geçidinde dönmelidir",
-      "Tepe üstünde veya viraj çıkışında hızlıca dönmelidir ve korna çalmalıdır"
+      "Tepe üstünde veya viraj çıkışında hızlıca dönmelidir"
     ],
     "answer": 0,
     "explanation": "Dönüş, görüşün açık ve trafiğin güvenli olduğu yerde, diğer araç ve yayalar engellenmeden yapılır.",
@@ -2589,7 +2589,7 @@
     "q": "Araç içinde sürücü ve yolcuların emniyet kemeri takması kimin sorumluluğundadır?",
     "options": [
       "Sadece yolcuların",
-      "Yalnızca uzun yolculuklarda ve şehirler arası yollarda takılması yeterlidir; şehir içinde kemer gerekli değildir",
+      "Yalnızca uzun yolculuklarda ve şehirler arası yollarda takılması yeterlidir",
       "Sadece ön koltuktaki yolcuların kendi sorumluluğudur, arka koltukta zorunlu değildir",
       "Sürücünün ve her yolcunun kendi sorumluluğu; sürücü ayrıca araçta kemer takılmasını sağlamakla yükümlüdür"
     ],
@@ -3513,7 +3513,7 @@
     "q": "'Dur' (STOP) levhasında sürücü ne yapar?",
     "options": [
       "Tam durup yolu kontrol ettikten sonra geçer",
-      "Yavaşlayıp yol boşsa durmadan geçer ve hızlanır",
+      "Yavaşlayıp yol boşsa durmadan geçer",
       "Korna çalıp geçer",
       "Yaya varsa durur"
     ],
@@ -3871,7 +3871,7 @@
     "options": [
       "Park lambaları",
       "Sis farları ve kısa huzme",
-      "Uzun huzmeli farlar ve park lambaları",
+      "Uzun huzmeli farlar",
       "Far gerekmez"
     ],
     "answer": 1,
@@ -4081,7 +4081,7 @@
     "options": [
       "Sert ve ani",
       "Hiç fren yapmadan",
-      "El freniyle ani ve sert şekilde, vites yükseltilerek",
+      "El freniyle ani ve sert şekilde",
       "Kademeli ve yumuşak; motor freniyle destekli"
     ],
     "answer": 3,
@@ -4207,7 +4207,7 @@
     "options": [
       "Hiçbir şey",
       "Fren mesafesi uzar, lastik ve süspansiyon zarar görür; yasaktır",
-      "Yalnızca yakıt tüketimi bir miktar artar; bunun dışında bir etkisi olmaz",
+      "Yalnızca yakıt tüketimi bir miktar artar",
       "Hız artar"
     ],
     "answer": 1,
@@ -4753,7 +4753,7 @@
     "options": [
       "Bilgi levhası; hızlanır",
       "Tehlike uyarı levhası; yavaşlar ve çocuklara dikkat eder",
-      "Yasak levhası; sürücü tamamen durur ve bir daha o yoldan geçemez",
+      "Yasak levhası; sürücü tamamen durur",
       "Zorunluluk levhası; park eder"
     ],
     "answer": 1,
@@ -4899,7 +4899,7 @@
     "q": "Görüşün azaldığı eğim tepe ve dönemeçlerde yapılması gereken nedir?",
     "options": [
       "Hızı düşürmek, sağa yanaşmak ve sollamamak",
-      "Sollama yaparak hızı artırmak ve çok dikkat etmek",
+      "Sollama yaparak hızı artırmak",
       "Korna ile hızlı geçmek",
       "Uzun farla beklemek"
     ],
@@ -4963,7 +4963,7 @@
     "options": [
       "İkisi de zorunludur",
       "Fark yoktur",
-      "Kasko zorunludur ve karşı tarafı korur; trafik sigortası ise isteğe bağlıdır ve kendi aracını güvenceye alır",
+      "Kasko zorunludur ve karşı tarafı korur; trafik sigortası ise isteğe bağlıdır",
       "Kasko isteğe bağlıdır ve kendi aracını güvenceye alır; trafik sigortası zorunludur ve karşı tarafı korur"
     ],
     "answer": 3,
@@ -5025,7 +5025,7 @@
     "q": "Kara yolunda hayvanla karşılaşan sürücü ne yapmalıdır?",
     "options": [
       "Korna ile ürkütüp hızla geçmek",
-      "Hayvanın üzerine sürmeye devam etmek ve sürekli korna çalmak",
+      "Hayvanın üzerine sürmeye devam etmek",
       "Yavaşlamak, gerekirse durmak ve hayvanın geçişini beklemek",
       "Selektörle kovalamak"
     ],
@@ -5129,7 +5129,7 @@
     "topic": "Çevre ve Toplum",
     "q": "Gürültü kirliliğini azaltmak için yapılması gereken nedir?",
     "options": [
-      "Yüksek sesle müzik dinlemek ve hızlı kalkışlar yapmak",
+      "Yüksek sesle müzik dinlemek",
       "Hızlı kalkışlar",
       "Sürekli selektör",
       "Gereksiz korna ve yüksek egzoz sesinden kaçınmak"
@@ -5298,7 +5298,7 @@
     "q": "Duraklama ile park etme arasındaki fark nedir?",
     "options": [
       "Aynıdır",
-      "Duraklama yalnızca gece saatlerinde yapılan kısa duruş, park ise yalnızca gündüz aracın bırakılmasıdır",
+      "Duraklama yalnızca gece saatlerinde yapılan kısa duruş",
       "Park daha kısadır",
       "Duraklama kısa süreli durmadır (yolcu indirme gibi); park etme aracın uzun süre bırakılmasıdır"
     ],
@@ -5363,7 +5363,7 @@
       "Serbest",
       "Sadece gece serbest",
       "Yasaktır; cezası vardır ve araç yükü normale indirilmeden yola devam ettirilemez",
-      "Yalnızca köy yollarında ve trafiğin çok az olduğu gece saatlerinde serbesttir, cezası yoktur"
+      "Yalnızca köy yollarında ve trafiğin çok az olduğu gece saatlerinde serbesttir"
     ],
     "answer": 2,
     "explanation": "Aşırı yük yasaktır; yük normal hale getirilmeden devam edilemez ve ceza uygulanır.",
@@ -5488,7 +5488,7 @@
     "options": [
       "Otoyola giremez ve gerekli belge/ışık donanımıyla kara yolunda sınırlı kullanılır",
       "Otoyolda serbest",
-      "Yolcular kasada serbestçe ve ayakta taşınabilir; otoyolda da sınırlı hızla gidebilir",
+      "Yolcular kasada serbestçe ve ayakta taşınabilir",
       "Ehliyet gerekmez"
     ],
     "answer": 0,
@@ -5741,7 +5741,7 @@
       "Kesinlikle yasak ve ağır cezalı bir ihlaldir",
       "Uyarı",
       "Serbest",
-      "Yalnızca gece saatlerinde yasaktır, gündüz serbesttir"
+      "Yalnızca gece saatlerinde yasaktır"
     ],
     "answer": 0,
     "explanation": "Otoyolda geri gitmek kesinlikle yasaktır ve ağır yaptırımı vardır.",
@@ -6076,7 +6076,7 @@
     "options": [
       "Görüş mesafesi kısalır ve yorgunluk artar; hız görüş mesafesine göre ayarlanır",
       "Risk yok",
-      "Uzun far yakıldığında gece sürüşünün tüm riskleri tamamen ortadan kalkar ve hız serbesttir",
+      "Uzun far yakıldığında gece sürüşünün tüm riskleri tamamen ortadan kalkar",
       "Gece hız serbesttir"
     ],
     "answer": 0,
@@ -6664,7 +6664,7 @@
     "options": [
       "Karşıdan düz gelenlere yol verir, sonra döner",
       "Önceliği vardır, döner",
-      "Korna çalarak önceliği kendisi alır ve hemen döner",
+      "Korna çalarak önceliği kendisi alır",
       "Hızlanıp döner"
     ],
     "answer": 0,
@@ -6727,7 +6727,7 @@
     "options": [
       "Serbest",
       "Puan yok",
-      "Yalnızca sözlü uyarı yapılır, ceza yazılmaz",
+      "Yalnızca sözlü uyarı yapılır",
       "İdari para cezası; araç çekilebilir"
     ],
     "answer": 3,
@@ -6956,7 +6956,7 @@
     "topic": "Genel Sürüş Kuralları",
     "q": "Yakıt tasarrufu ve çevre için hangi sürüş tarzı doğrudur?",
     "options": [
-      "Ani hızlanma, sert frenleme ve sürekli yüksek devir",
+      "Ani hızlanma, sert frenleme",
       "Yüksek devir",
       "Sabit hız, erken vites büyütme, öngörülü sürüş",
       "Sürekli rölanti"
@@ -7105,7 +7105,7 @@
     "options": [
       "Otomobil, 18",
       "Dört tekerlekli hafif motosiklet (ATV vb.), 16",
-      "Kamyon ve TIR kullanma yetkisi, asgari yaş 21'dir",
+      "Kamyon ve TIR kullanma yetkisi",
       "Otobüs, 24"
     ],
     "answer": 1,
@@ -7336,7 +7336,7 @@
     "options": [
       "Yasak ve tehlikeli; ambulansın görevini ve diğer sürücüleri riske atar",
       "Zekice",
-      "Serbest ve akıllıca bir trafik çözümü olarak görülür; herhangi bir cezası yoktur",
+      "Serbest ve akıllıca bir trafik çözümü olarak görülür",
       "Sadece gündüz serbest"
     ],
     "answer": 0,
@@ -7355,7 +7355,7 @@
     "topic": "Özel Durumlar",
     "q": "Kaza yerinden geçerken merak edip yavaşlamanın (izleyici etkisi) sonucu nedir?",
     "options": [
-      "Hiçbir olumsuz sonucu olmaz; merak etmek doğaldır",
+      "Hiçbir olumsuz sonucu olmaz",
       "Trafik akışını bozar ve yeni kaza riski yaratır",
       "Zorunludur",
       "Yararlıdır"
@@ -7544,7 +7544,7 @@
     "topic": "Şerit Kullanımı",
     "q": "İki şeritli yolda öndeki yavaş kamyonu geçmek için en uygun davranış nedir?",
     "options": [
-      "Güvenli boşluk varsa sağından geçmek daha pratik ve hızlıdır",
+      "Güvenli boşluk varsa sağından geçmek daha pratik",
       "Kaldırımdan geçmek",
       "Sol sinyal verip kontrollü şekilde sol şeritten geçmek",
       "Korna ile beklemek"
@@ -8301,7 +8301,7 @@
     "q": "Yetişkinde kalp masajı (göğüs basısı) nereye uygulanır?",
     "options": [
       "Sol meme altına",
-      "Karın üstüne, göğüs kafesinin hemen altına ve sol yana",
+      "Karın üstüne, göğüs kafesinin hemen altına",
       "Göğüs kemiğinin (iman tahtası) alt yarısının ortasına",
       "Köprücük kemiğine"
     ],
@@ -8428,7 +8428,7 @@
     "options": [
       "Tek elle veya iki elle, göğüs kemiği yüksekliğinin yaklaşık 1/3'ü (yaklaşık 5 cm) derinlikte",
       "İki elle, yetişkinle aynı derinlik",
-      "Yalnızca parmak uçlarıyla, çok hafif baskıyla, yüzeysel derinlikte ve hızlı tempoda uygulanır",
+      "Yalnızca parmak uçlarıyla, çok hafif baskıyla, yüzeysel derinlikte",
       "Yumrukla"
     ],
     "answer": 0,
@@ -8471,7 +8471,7 @@
       "Tansiyonu ölçer ve kan şekerini otomatik olarak dengeler",
       "Kan şekerini ölçer ve düşükse hastaya otomatik olarak şeker verir",
       "Kalbin düzensiz ritmini elektrik şoku ile normale döndürmeye çalışır",
-      "Hastaya otomatik olarak solunum desteği ve oksijen sağlar ve nabzı düzenler"
+      "Hastaya otomatik olarak solunum desteği ve oksijen sağlar"
     ],
     "answer": 2,
     "explanation": "OED, duran kalbin düzensiz ritmini analiz eder ve gerektiğinde elektrik şoku uygular; cihaz sesli yönlendirme yapar.",
@@ -9290,7 +9290,7 @@
       "Hastaya süt içirilir",
       "Ortam havalandırılır, hasta temiz havaya çıkarılır",
       "Pencereler kapatılır",
-      "Hasta dinlenmesi için uyutulur ve ortam kapalı tutulur"
+      "Hasta dinlenmesi için uyutulur"
     ],
     "answer": 1,
     "explanation": "Karbonmonoksit zehirlenmesinde önce ortam havalandırılır, hasta temiz havaya çıkarılır ve 112 aranır.",
@@ -9436,7 +9436,7 @@
     "options": [
       "Hasta serin ve gölge yere alınır, giysiler gevşetilir, vücut serinletilir",
       "Hasta sarılır ve sıcak tutulur",
-      "Sıcak içecek verilir, kalın giysilerle sıkıca sarılır ve güneşte yürütülür",
+      "Sıcak içecek verilir, kalın giysilerle sıkıca sarılır",
       "Hasta yürütülür, bol sıcak içecek verilir ve giysileri sıkılaştırılır"
     ],
     "answer": 0,
@@ -9455,7 +9455,7 @@
     "topic": "Taşıma Teknikleri",
     "q": "Hastanın taşınmasında temel kural nedir?",
     "options": [
-      "Hasta her durumda kucakta taşınır, boynu serbest bırakılır ve en hızlı şekilde hastaneye götürülür",
+      "Hasta her durumda kucakta taşınır, boynu serbest bırakılır",
       "Zorunlu değilse hasta hareket ettirilmez; taşıma gerekiyorsa baş-boyun-gövde ekseni korunur",
       "Hasta sürüklenir",
       "Tek kişi omuzda taşır"
@@ -10022,7 +10022,7 @@
     "topic": "Bilinç Bozuklukları",
     "q": "Diyabetlide kan şekeri düşüklüğünde (hipoglisemi) belirti nedir?",
     "options": [
-      "Sadece aşırı uyku hali, iştah artışı ve ciltte kızarıklık",
+      "Sadece aşırı uyku hali, iştah artışı",
       "Sadece ateş",
       "Titreme, soğuk ter, huzursuzluk, bilinç değişikliği",
       "Sadece burun kanaması"
@@ -10087,7 +10087,7 @@
     "options": [
       "Hemen ayağa kaldırmak ve yürüterek açık havaya çıkarmak",
       "Sırtüstü yatırıp bacakları 30 cm yükseltmek, sıkı giysileri gevşetmek",
-      "Yüzüne tokat atıp hastayı ayağa kaldırarak yürütmek ve soğuk su içirmek",
+      "Yüzüne tokat atıp hastayı ayağa kaldırarak yürütmek",
       "Kucaklayıp taşımak ve ayağa kaldırarak yürütmek"
     ],
     "answer": 1,
@@ -10169,7 +10169,7 @@
     "topic": "Zehirlenme ve Diğer",
     "q": "Gıda zehirlenmesi belirtileri hangisidir?",
     "options": [
-      "Sadece yüksek ateş, öksürük ve burun akıntısı",
+      "Sadece yüksek ateş, öksürük",
       "Bulantı, kusma, ishal, karın ağrısı",
       "Sadece saç dökülmesi",
       "Sadece kulak çınlaması"
@@ -10211,7 +10211,7 @@
     "topic": "Zehirlenme ve Diğer",
     "q": "Karbonmonoksit zehirlenmesinin tipik belirtisi nedir?",
     "options": [
-      "Mavi dil, yüzde solukluk, aşırı terleme ve ciltte yaygın morarma",
+      "Mavi dil, yüzde solukluk, aşırı terleme",
       "Siyah dışkı, ağızda kuruluk, ciltte sararma ve aşırı susama",
       "Sarı cilt, ağızda kuruluk ve ateşin yükselmesi",
       "Baş ağrısı, baş dönmesi, bulantı, yüzde kiraz kırmızısı renk"
@@ -10424,7 +10424,7 @@
       "Turnike uygulamak",
       "Temiz bir bezle yara üzerine doğrudan baskı yapmak",
       "Yarayı yıkamak",
-      "Kanı sürekli silerek yaranın durumunu görmek ve kanamayı izlemek"
+      "Kanı sürekli silerek yaranın durumunu görmek"
     ],
     "answer": 1,
     "explanation": "İlk müdahale temiz bezle doğrudan baskıdır.",
@@ -10442,7 +10442,7 @@
     "topic": "Kanama ve Şok",
     "q": "Baskı ile durmayan ve bez kana doyan kanamada ne yapılır?",
     "options": [
-      "Kana doymuş bezi çıkarıp yerine temiz bir bez koymak ve baskıyı hafifletmek",
+      "Kana doymuş bezi çıkarıp yerine temiz bir bez koymak",
       "Baskıyı bırakıp bezi çıkararak yeni bez ile sarmak",
       "Islanan bezi çıkarmadan üzerine ikinci bez koyup baskıya devam etmek",
       "Yarayı açık bırakıp kanın serbestçe akmasını beklemek"
@@ -10485,7 +10485,7 @@
     "q": "Turnike ne zaman uygulanır?",
     "options": [
       "Uzuv kopması veya baskıyla durmayan, hayatı tehdit eden kanamalarda son çare olarak",
-      "Her kanamada ilk seçenek olarak hemen uygulanır; küçük kesiklerde bile hemen sıkılır",
+      "Her kanamada ilk seçenek olarak hemen uygulanır",
       "Küçük kesiklerde",
       "Burun kanamasında"
     ],
@@ -10674,7 +10674,7 @@
     "q": "Göğüs yarasında (açık göğüs yarası) ne yapılır?",
     "options": [
       "Yara açık bırakılır",
-      "Yaraya bastırılıp her yönden sıkıca sarılır ve hava girişi tamamen serbest bırakılır",
+      "Yaraya bastırılıp her yönden sıkıca sarılır",
       "Temiz bez/steril örtüyle yara kapatılır (hava girişi engellenir) ve 112 aranır",
       "Kişi ayağa kaldırılır"
     ],
@@ -10989,7 +10989,7 @@
     "q": "Kaburga kırığı şüphesinde belirti ve ilk yardım nedir?",
     "options": [
       "Ağrısız seyreder; yürütülür",
-      "Göğse sıkı bir korsaj sarılır, hasta ayağa kaldırılır ve nefes açılması için tempolu şekilde yürütülür",
+      "Göğse sıkı bir korsaj sarılır, hasta ayağa kaldırılır",
       "Derin nefesle artan ağrı vardır; kol askısı/destekle dinlendirilir, zorlanmaz, doktora götürülür",
       "Sırtüstü düz yatırılır"
     ],
@@ -11282,7 +11282,7 @@
     "topic": "Temel Yaşam Desteği",
     "q": "Suni solunum verirken ne yapılır?",
     "options": [
-      "Ağız kapalıyken yalnızca burna üflenir ve göğüs hareketi hiç kontrol edilmez; sürekli ve hızlı şekilde üflenir",
+      "Ağız kapalıyken yalnızca burna üflenir ve göğüs hareketi hiç kontrol edilmez",
       "Hava yolu açılır (baş geri-çene yukarı), burun kapatılır, göğüs kabaracak kadar 1 saniye üflenir",
       "Ağız açık bırakılır",
       "Sürekli üflenir"
@@ -11324,7 +11324,7 @@
     "topic": "Temel Yaşam Desteği",
     "q": "TYD ne kadar süreyle/koşullarda bırakılır?",
     "options": [
-      "5 dakika uygulandıktan sonra sonuç alınamazsa tamamen bırakılır ve bir daha hiçbir koşulda tekrar denenmez",
+      "5 dakika uygulandıktan sonra sonuç alınamazsa tamamen bırakılır",
       "Ağlama olunca",
       "1 saat sonra",
       "Yaralı kendi solunumuna kavuşana, sağlık ekibi devralana veya yardımcı fiziksel olarak tükenene kadar"
@@ -11534,7 +11534,7 @@
     "topic": "Solunum Yolu Tıkanıklığı",
     "q": "Bebekte tam tıkanmada uygulanan teknik nedir?",
     "options": [
-      "Yetişkindeki gibi karın basısı (Heimlich) uygulanır ve ardından ağız içi parmakla kontrol edilir",
+      "Yetişkindeki gibi karın basısı (Heimlich) uygulanır",
       "Su içirmek",
       "Bebek yüzüstü ön kola yatırılıp 5 sırt vuruşu + çevrilip iki parmakla 5 göğüs basısı",
       "Ayaklarından sallamak"
@@ -11555,7 +11555,7 @@
     "topic": "Solunum Yolu Tıkanıklığı",
     "q": "Tıkanan kişi bilincini kaybederse ne yapılır?",
     "options": [
-      "Sırt vurmaya devam edip hastayı ayakta tutmak ve 112 ekibini beklemek",
+      "Sırt vurmaya devam edip hastayı ayakta tutmak",
       "Ayakta tutup sırtına vurmaya devam etmek ve beklemek",
       "Ağzına parmak sokmak",
       "Yere yatırıp 112'yi aramak ve temel yaşam desteğine başlamak"
@@ -11577,7 +11577,7 @@
     "q": "Sıcak çarpmasında (vücut ısısı çok yüksek, cilt sıcak-kuru, bilinç bozuk) ilk yardım nedir?",
     "options": [
       "Kişiyi serin/gölgeli yere almak, giysileri gevşetmek, soğutmak (ıslak bez/serin su) ve 112'yi aramak",
-      "Üzeri kalın örtüyle örtülerek vücut ısısının daha da yükselmesi beklenir ve hastaya sıcak içecek verilir",
+      "Üzeri kalın örtüyle örtülerek vücut ısısının daha da yükselmesi beklenir",
       "Sıcak içecek vermek",
       "Yürütmek"
     ],
@@ -11597,7 +11597,7 @@
     "topic": "Bilinç Bozuklukları",
     "q": "Güneş çarpmasında (uzun süre güneşte kalma) belirti ve ilk yardım nedir?",
     "options": [
-      "Üşüme ve titreme görülür; hasta hemen ısıtılır, kalın giysiler giydirilir ve sıcak bir ortamda uzun süre tutulur",
+      "Üşüme ve titreme görülür; hasta hemen ısıtılır, kalın giysiler giydirilir",
       "Baş ağrısı, bulantı, ateş, halsizlik; gölgeye alınır, serinletilir, bol sıvı verilir (bilinç açıksa)",
       "Döküntü; kaşınır",
       "Sadece uyku"
@@ -11639,7 +11639,7 @@
     "topic": "Taşıma Teknikleri",
     "q": "Sedye ile taşımada yaralı nasıl yerleştirilir?",
     "options": [
-      "Yüzüstü yatırılıp başı yana çevrilerek ve kemerle sabitlenmeden taşınır",
+      "Yüzüstü yatırılıp başı yana çevrilerek",
       "Yan gelişigüzel",
       "Oturur pozisyonda ve başı öne eğik şekilde yerleştirilir",
       "Sırtüstü, baş-boyun-gövde aynı eksende, kemerlerle sabitlenmiş"
@@ -12333,7 +12333,7 @@
     "q": "Akünün görevi nedir?",
     "options": [
       "Marş motorunu çalıştırmak ve motor dururken elektrikli donanımı beslemek",
-      "Motoru soğutmak, soğutma suyu devrini sağlamak, harareti önlemek ve radyatörü beslemek",
+      "Motoru soğutmak, soğutma suyu devrini sağlamak, harareti önlemek",
       "Yakıtı basınçlandırmak",
       "Freni güçlendirmek"
     ],
@@ -12396,7 +12396,7 @@
     "q": "Akü kutup başlarına takviye kablosu bağlanırken doğru sıra nedir?",
     "options": [
       "Önce eksi, sonra artı",
-      "İki kablonun uçları aynı anda bağlanır, sökerken de aynı anda çıkarılır",
+      "İki kablonun uçları aynı anda bağlanır",
       "Sıra önemli değil",
       "Önce artı (+), sonra eksi (-); sökerken önce eksi"
     ],
@@ -12585,7 +12585,7 @@
     "q": "Fren balatalarının aşındığının belirtilerinden biri nedir?",
     "options": [
       "Fren sırasında metalik ses ve fren mesafesinin uzaması",
-      "Direksiyon titremesi, aracın sürekli sola çekmesi ve lastik seslerinin artması",
+      "Direksiyon titremesi, aracın sürekli sola çekmesi",
       "Farların zayıflaması",
       "Motorun hararet yapması"
     ],
@@ -13047,7 +13047,7 @@
     "q": "Dörtlü flaşör (ikaz) lambaları ne zaman yakılır?",
     "options": [
       "Sisli havada seyir halinde",
-      "Karşılaşmalarda ve park ederken her zaman, hız sınırı olan yollarda",
+      "Karşılaşmalarda ve park ederken her zaman",
       "Park ederken her zaman",
       "Arıza, kaza veya tehlike anında dururken ve zorunlu yavaşlamalarda"
     ],
@@ -13172,7 +13172,7 @@
     "topic": "Periyodik Bakım",
     "q": "Ön düzen (rot balans) ayarsızlığının belirtileri nelerdir?",
     "options": [
-      "Frenlerin tutmaması, motorun hararet yapması, yağ lambasının yanması ve farların zayıflaması",
+      "Frenlerin tutmaması, motorun hararet yapması, yağ lambasının yanması",
       "Düz yolda aracın sağa/sola çekmesi, direksiyon titremesi ve lastiklerin düzensiz aşınması",
       "Motorun hararet yapması",
       "Farların zayıflaması"
@@ -13236,7 +13236,7 @@
     "q": "Ekonomik (yakıt tasarruflu) sürüş için hangisi doğrudur?",
     "options": [
       "Dengeli hız, erken vites büyütme ve gereksiz rölantiden kaçınma",
-      "Ani hızlanma, sert fren, yüksek devirde vites büyütme ve uzun rölanti",
+      "Ani hızlanma, sert fren, yüksek devirde vites büyütme",
       "Sürekli yüksek devir",
       "Sürekli düşük vites yüksek hız"
     ],
@@ -13571,7 +13571,7 @@
     "topic": "Motor ve Yakıt Sistemi",
     "q": "Turbolu araç durdurulmadan önce (özellikle uzun yol sonrası) ne yapılması önerilir?",
     "options": [
-      "Hemen kontağı kapatmak; turbo yağlaması açısından hiçbir fark yaratmaz ve turbonun soğuması gerekmez",
+      "Hemen kontağı kapatmak; turbo yağlaması açısından hiçbir fark yaratmaz",
       "Motora kısa süre rölantide çalışma imkânı tanıyıp turbonun soğumasını sağlamak",
       "Gaz köklemek",
       "Vitesi boşa alıp kapatmak"
@@ -13592,7 +13592,7 @@
     "topic": "Soğutma ve Yağlama",
     "q": "Soğutma sistemindeki antifrizin görevi nedir?",
     "options": [
-      "Sadece soğutma suyuna renk vermek, sızıntıları göstermek ve yakıt tüketimini artırmak",
+      "Sadece soğutma suyuna renk vermek, sızıntıları göstermek",
       "Yakıtı artırmak",
       "Soğutma suyunun donmasını ve kaynamasını önlemek, korozyonu engellemek",
       "Motoru temizlemek"
@@ -13657,7 +13657,7 @@
     "options": [
       "Yağın berraklaşması",
       "Yağ çubuğunda/kapağında açık kahve-krem renkli köpüklü görünüm (conta yanması şüphesi)",
-      "Yağın kokması, yağ çubuğunda yoğun siyah renk, motor sesinin azalması ve yağ seviyesinin hızla düşmesi",
+      "Yağın kokması, yağ çubuğunda yoğun siyah renk, motor sesinin azalması",
       "Yağın azalması"
     ],
     "answer": 1,
@@ -13719,7 +13719,7 @@
     "q": "Akü takviyesi (jumper) yapılırken doğru bağlantı sırası nedir?",
     "options": [
       "Önce artı (+) uçlar bağlanır, sonra eksi (-) uçlar; sökerken tersi",
-      "Önce eksi (-) uçlar bağlanır, sonra artı (+) uçlar; sökerken aynı sırayla",
+      "Önce eksi (-) uçlar bağlanır, sonra artı (+) uçlar",
       "Fark etmez",
       "Sadece eksiler"
     ],
@@ -14035,7 +14035,7 @@
     "options": [
       "Sürekli kullanılır",
       "Geçici olarak ve sınırlı hızda kullanılır; en kısa sürede asıl lastik onarılır/değiştirilir",
-      "Hiç kullanılmaz; her koşulda aracı çektirmek zorunludur ve hız sınırı diye bir kavram söz konusu değildir",
+      "Hiç kullanılmaz; her koşulda aracı çektirmek zorunludur",
       "Otoyolda hızlı kullanılır"
     ],
     "answer": 1,
@@ -14139,7 +14139,7 @@
     "q": "Emniyet kemerinin çarpma anındaki görevi nedir?",
     "options": [
       "Yolcuyu koltuğa sabitleyerek araç içi çarpmayı ve araçtan fırlamayı önlemek",
-      "Sadece konfor sağlar; çarpma anında koruyucu bir görevi yoktur, yolcuyu sabitlemez",
+      "Sadece konfor sağlar; çarpma anında koruyucu bir görevi yoktur",
       "Görünüm",
       "Hiçbiri"
     ],
@@ -14244,7 +14244,7 @@
     "q": "Adaptif hız sabitleyici (ACC) normal cruise control'den nasıl ayrılır?",
     "options": [
       "Öndeki araçla mesafeyi radarla koruyarak hızı otomatik ayarlar",
-      "Ayrılmaz, ikisi de aynı şekilde yalnızca hızı sabit tutar ve mesafeyi ölçmez",
+      "Ayrılmaz, ikisi de aynı şekilde yalnızca hızı sabit tutar",
       "Sadece sesli uyarır",
       "Sadece şehir içinde çalışır"
     ],
@@ -14559,7 +14559,7 @@
     "q": "LPG dönüşümünün yasal şartı nedir?",
     "options": [
       "Yetkili serviste montaj + araç muayenesinde gaz sızdırmazlık kontrolü ve ruhsata işletme",
-      "Herhangi bir yerde, yetki belgesi aranmadan yapılabilir; ruhsata işletme ve muayene gerekmez",
+      "Herhangi bir yerde, yetki belgesi aranmadan yapılabilir",
       "Sadece montaj yeterli",
       "Şart yok"
     ],
@@ -14603,7 +14603,7 @@
       "Sadece benzin",
       "Sadece elektrik",
       "Benzinli motor ve elektrik motorunun birlikte/dönüşümlü çalışması; fren enerjisinin geri kazanılması",
-      "Yalnızca dizel motor ile çalışır ve elektrik motoru yalnızca klima sistemini besler; fren enerjisi geri kazanılmaz"
+      "Yalnızca dizel motor ile çalışır ve elektrik motoru yalnızca klima sistemini besler"
     ],
     "answer": 2,
     "explanation": "Hibrid, içten yanmalı + elektrik motorunu birleştirir; frenleme enerjisini aküye geri kazandırır.",
@@ -14707,7 +14707,7 @@
     "options": [
       "Zor çalışma, tekleme, güç kaybı ve artan yakıt tüketimi",
       "Hiçbir belirti",
-      "Fren tutması, direksiyonun hafiflemesi ve lastiklerin düzensiz aşınması",
+      "Fren tutması, direksiyonun hafiflemesi",
       "Direksiyon hafiflemesi"
     ],
     "answer": 0,
@@ -14852,7 +14852,7 @@
     "topic": "Periyodik Bakım",
     "q": "Araçta anormal seslerin (uğultu, tıkırtı, gıcırtı) değerlendirmesi nedir?",
     "options": [
-      "Önemsenmez; anormal sesler araç eskidikçe doğal olarak ortaya çıkar ve kendiliğinden geçer",
+      "Önemsenmez; anormal sesler araç eskidikçe doğal olarak ortaya çıkar",
       "Camlar kapatılır",
       "Sadece radyo açılır",
       "Olası bir arızanın erken belirtisidir; kaynağı bulunup giderilmelidir"
@@ -15021,7 +15021,7 @@
     "q": "Trafikte empati ne demektir?",
     "options": [
       "Hızlı karar vermek",
-      "Diğer yol kullanıcılarından önce gitmek ve yolda her koşulda önceliği elde tutmak ve kendi hakkını sonuna kadar kullanmak",
+      "Diğer yol kullanıcılarından önce gitmek ve yolda her koşulda önceliği elde tutmak",
       "Kurallara harfiyen uymak",
       "Kendini diğer yol kullanıcısının yerine koyup onun duygu ve ihtiyaçlarını anlamaya çalışmak"
     ],
@@ -15210,7 +15210,7 @@
     "q": "Öfkeli bir sürücü aracınızın önünü kesip inerse ne yapmalısınız?",
     "options": [
       "Kapıları kilitleyip sakin kalmak, gerekirse 155'i aramak",
-      "Araçtan inip sürücüyle yüz yüze tartışmak ve hatasını açıkça yüzüne söylemek",
+      "Araçtan inip sürücüyle yüz yüze tartışmak",
       "Korna çalmak",
       "Aracı üzerine sürmek"
     ],
@@ -15378,7 +15378,7 @@
     "q": "Bir sürücünün yol verme isteğine karşılık vermenin adabına uygun yolu nedir?",
     "options": [
       "Teşekkür işareti (el kaldırma gibi) ile karşılık vermek",
-      "Hiçbir işaret vermeden yoluna devam etmek ve tepkisiz kalmak",
+      "Hiçbir işaret vermeden yoluna devam etmek",
       "Hızlanıp geçmek",
       "Korna çalmak"
     ],
@@ -15566,7 +15566,7 @@
     "topic": "Sorumluluk ve Toplum Bilinci",
     "q": "Trafik kural ihlallerinin toplumsal maliyeti nedir?",
     "options": [
-      "Yalnızca sürücünün ödediği idari para cezalarından ibarettir; toplumun geri kalanına herhangi bir maliyet yüklemez",
+      "Yalnızca sürücünün ödediği idari para cezalarından ibarettir",
       "Can kaybı, sakatlıklar, sağlık sistemi ve ekonomi üzerindeki yük, trafik güvensizliği",
       "Sadece zaman kaybı",
       "Hiçbir maliyeti yok"
@@ -15692,7 +15692,7 @@
     "topic": "Empati",
     "q": "Trafikte 'empati kuramamak' neye yol açar?",
     "options": [
-      "Sürücüler arasında daha iyi anlaşmaya ve kazaların azalmasına",
+      "Sürücüler arasında daha iyi anlaşmaya",
       "Daha çok sabra",
       "Daha az kazaya",
       "Bencillik, çatışma ve agresif davranışların artmasına"
@@ -15734,7 +15734,7 @@
     "topic": "Empati",
     "q": "Yayaların trafikteki zorluklarını anlamak için sürücünün yapması gereken nedir?",
     "options": [
-      "Umursamamak; yayalar zaten yolların kurallarını bilmek ve kendileri dikkat etmek zorundadır",
+      "Umursamamak; yayalar zaten yolların kurallarını bilmek",
       "Kendini yayanın yerine koyup görüş, hız ve tepki açısından onları korumak",
       "Hızlanıp geçmek",
       "Korna ile korkutmak"
@@ -15882,7 +15882,7 @@
     "q": "Kornanın iletişimdeki doğru kullanımı nedir?",
     "options": [
       "Yalnızca güvenliği sağlamaya yönelik uyarı (tehlikeyi bildirme)",
-      "Tanıdık sürücüleri selamlamak, kutlama yapmak ve duyguları ifade etmek için kullanmak",
+      "Tanıdık sürücüleri selamlamak, kutlama yapmak",
       "Sinir boşaltma",
       "Kutlama"
     ],
@@ -16091,7 +16091,7 @@
     "topic": "İletişim",
     "q": "Yolcu ile sürücü arasındaki sağlıklı iletişim nasıl olmalıdır?",
     "options": [
-      "Yolcu sürücüyü sürekli uyarmalı, her manevrasına anında müdahale etmeli ve direksiyona dokunmalıdır",
+      "Yolcu sürücüyü sürekli uyarmalı, her manevrasına anında müdahale etmeli",
       "Yolcu sürekli konuşmalı",
       "Yolcu sürücünün dikkatini dağıtmamalı; güvenlikle ilgili uyarıları sakin ve kısa yapmalı",
       "Yolcu müdahale etmeli"
@@ -16218,7 +16218,7 @@
     "q": "Toplu taşıma araçlarına (otobüs, minibüs) yol vermenin adabı ve nedeni nedir?",
     "options": [
       "Toplu taşıma çok sayıda kişiyi taşır; yol vermek toplumsal faydayı ve akışı destekler",
-      "Yol verilmez; toplu taşıma araçları da herkes gibi sırasını beklemeli ve kurallara uymalıdır",
+      "Yol verilmez; toplu taşıma araçları da herkes gibi sırasını beklemeli",
       "Sadece ceza korkusuyla verilir",
       "Sadece şehir içinde verilir"
     ],
@@ -16259,7 +16259,7 @@
     "topic": "Sorumluluk ve Toplum Bilinci",
     "q": "Sürücünün 'kamu yararı' bilinciyle davranması örneği nedir?",
     "options": [
-      "Ambulansı geçmek, emniyet şeridini boşluk yakaladığında kullanmak ve öndeki aracı sıkıştırarak geçmeye çalışmak",
+      "Ambulansı geçmek, emniyet şeridini boşluk yakaladığında kullanmak",
       "Yol vermeyi reddetmek",
       "Emniyet şeridini boş bırakmak, geçiş üstünlüğüne uymak ve kuralları toplum yararına içselleştirmek",
       "Sadece kendini düşünmek"
@@ -16554,7 +16554,7 @@
     "q": "Yaşlı sürücülerin yavaş ve temkinli kullanmasına karşı tutum nedir?",
     "options": [
       "Sabır göstermek; güvenli mesafeden takip edip uygun yerde geçmek",
-      "Korna ve selektörle sıkıştırıp yavaş gittiğini hissettirmek ve bir an önce geçmek",
+      "Korna ve selektörle sıkıştırıp yavaş gittiğini hissettirmek",
       "Selektör",
       "Yakın takip"
     ],
@@ -16574,7 +16574,7 @@
     "topic": "Empati",
     "q": "Bebekli/çocuklu araç kullanan sürücüye karşı davranış nasıl olmalıdır?",
     "options": [
-      "Aracını sıkıştırarak hızlanması için baskı kurmak ve selektör yapmak doğrudur",
+      "Aracını sıkıştırarak hızlanması için baskı kurmak",
       "Anlayışlı olmak; ani hareketler yapabileceğini öngörerek mesafe korumak",
       "Selektör yapmak",
       "Korna çalmak"
@@ -17351,7 +17351,7 @@
     "q": "Kavşağa yaklaşırken sağdan ikaz ışıkları ve sireni açık bir ambulans geliyor. Mavi araçla ne yapmalısınız?",
     "options": [
       "Yavaşlayıp gerekirse durarak ambulansa geçiş hakkı vermeliyim",
-      "Işığım yeşilse ambulansın beklemesi gerektiğini düşünmeliyim, böylece zaman kazanırım",
+      "Işığım yeşilse ambulansın beklemesi gerektiğini düşünmeliyim",
       "Ambulansın arkasına takılıp hızla kavşaktan geçmeliyim",
       "Korna çalıp ambulansın yön değiştirmesini beklemeliyim"
     ],
@@ -17534,7 +17534,7 @@
       "Ayna ve kör noktayı kontrol edip sinyal vererek soldan geçmeliyim",
       "Sağdan geçmek için sağ banketi kullanmalıyım",
       "Sinyal vermeden hızlanıp kamyonun hemen önüne girmeliyim",
-      "Kamyonun hızını artırması için arkasından korna çalmalıyım, böylece zaman kazanırım"
+      "Kamyonun hızını artırması için arkasından korna çalmalıyım"
     ],
     "answer": 0,
     "explanation": "Kesik çizgide, görüş açık ve karşıdan araç yokken; ayna, kör nokta ve sinyal kontrolünden sonra soldan geçilir.",
@@ -17721,7 +17721,7 @@
       "Karşıdan araç geçişi tehlikeye soktuğu için geçmeye başlamamalıyım",
       "Karşıdaki araç yavaşlar diye hemen sola çıkıp hızlanmalıyım",
       "Işık yakıp karşıdaki sürücünün kenara çekilmesini beklemeliyim",
-      "Kamyonun yanına gelip aracı yarı yarıya yolun ortasına almalıyım, böylece zaman kazanırım"
+      "Kamyonun yanına gelip aracı yarı yarıya yolun ortasına almalıyım"
     ],
     "answer": 0,
     "explanation": "Karşıdan gelen araç varken, geçmeyi tamamlayacak mesafe ve görüş yoksa sollama başlatılmaz.",
@@ -17824,7 +17824,7 @@
     "q": "Önünüzdeki turuncu araç sola sinyal verip yavaşlıyor. Mavi araçla ne yapmalısınız?",
     "options": [
       "Sollamamalı, yavaşlayıp aracın dönüşünü tamamlamasını beklemeliyim",
-      "Aracın sola dönmeden önce hızlıca sollamasını sağlamalıyım, böylece zaman kazanırım",
+      "Aracın sola dönmeden önce hızlıca sollamasını sağlamalıyım",
       "Sağdan geçip dönüşüne engel olmamak için hızlanmalıyım",
       "Karşı şeride çıkıp aracı korna çalarak geçmeliyim"
     ],
@@ -17921,7 +17921,7 @@
     "options": [
       "Tepe üstünde görüş olmadığı için sollama yapmamalıyım",
       "Kamyonu tepeye gelmeden hızla geçmeye çalışmalıyım",
-      "Işık yakıp karşıdan araç gelmeyeceğini varsaymalıyım, böylece zaman kazanırım",
+      "Işık yakıp karşıdan araç gelmeyeceğini varsaymalıyım",
       "Sol şeritte durup yolun görünmesini beklemeliyim"
     ],
     "answer": 0,
@@ -18483,7 +18483,7 @@
     "q": "Yaya geçidinde soldaki şeritte bir araç duruyor ve yaya geçiyor. Mavi araçla sağ şeritte yaklaşıyorsunuz. Ne yapmalısınız?",
     "options": [
       "Duran aracı geçmemeli, ben de durup yayanın geçmesini beklemeliyim",
-      "Yaya soldaki araç önünde olduğu için hızlanıp geçmeliyim, böylece zaman kazanırım",
+      "Yaya soldaki araç önünde olduğu için hızlanıp geçmeliyim",
       "Duran aracı sağdan geçerek yayadan önce geçidi aşmalıyım",
       "Yayaya el işareti yapıp yavaşça geçişe devam etmeliyim"
     ],
@@ -18778,7 +18778,7 @@
     "q": "Mavi araçla ana yolun sağ şeridinde gidiyorsunuz ve yandaki yoldan turuncu bir araç katılmaya çalışıyor. Ne yapmalısınız?",
     "options": [
       "Güvenliyse sol şeride geçip veya hızımı ayarlayıp katılan araca yer açmalıyım",
-      "Hızlanıp katılan aracın önüne geçerek yolunu kapatmalıyım ve geçmesine izin vermemeliyim",
+      "Hızlanıp katılan aracın önüne geçerek yolunu kapatmalıyım",
       "Aniden fren yapıp şeridimde durmalıyım",
       "Korna çalıp sert biçimde sola çekilmeliyim"
     ],
@@ -19247,7 +19247,7 @@
     "options": [
       "Gazı bırakıp kademeli frenle takip mesafemi korumalıyım",
       "Aracı geçmek için hemen sola çıkıp hızlanmalıyım",
-      "Yakınına gelip korna çalarak hızlanmasını istemeliyim, böylece zaman kazanırım",
+      "Yakınına gelip korna çalarak hızlanmasını istemeliyim",
       "Frene dokunmadan aynı hızla devam etmeliyim"
     ],
     "answer": 0,
@@ -19424,7 +19424,7 @@
     "options": [
       "Ani fren yapmadan hızımı sabit tutup güvenliyse geçmesine izin vermeliyim",
       "Arkadaki aracı korkutmak için aniden fren yapmalıyım",
-      "Hızı artırıp arkadaki aracı yarışa davet etmeliyim ve aramızdaki farkı açmalıyım",
+      "Hızı artırıp arkadaki aracı yarışa davet etmeliyim",
       "Şerit çizgisinde ilerleyip her iki şeridi kapatmalıyım"
     ],
     "answer": 0,
@@ -19681,7 +19681,7 @@
     "q": "Önünüzdeki turuncu araç sağa sinyal verip yavaşlıyor. Mavi araçla ne yapmalısınız?",
     "options": [
       "Ben de yavaşlayıp aracın manevrasını tamamlamasına izin vermeliyim",
-      "Hızlanıp aracın sağa dönmesinden önce hızla önüne geçmeliyim ve yolunu kesmeliyim",
+      "Hızlanıp aracın sağa dönmesinden önce hızla önüne geçmeliyim",
       "Aracı sağdan geçmek için banketi kullanmalıyım",
       "Yakın takip edip sinyalini görmezden gelmeliyim"
     ],
