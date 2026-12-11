@@ -78,25 +78,19 @@ void main() {
     });
   }
 
-  testWidgets('a bar that cannot resolve stops the walk and says why', (t) async {
+  testWidgets('a bar that cannot resolve is empty, never a pixel guess', (t) async {
     await t.pumpWidget(shell(rtl: true, withBar: false));
     await t.pumpAndSettle();
     // Three icons sit in the bottom strip, which is exactly what the old pixel
-    // fallback would have accepted as a tab bar.
+    // fallback would have accepted as a tab bar, so the property worth pinning is
+    // that the finder returns nothing rather than guessing from geometry.
+    //
+    // This test used to also pin requireNavTargets() throwing. The contract walk
+    // removed that function deliberately: a shell it cannot read is now recorded
+    // as a named failure in the run, so the frames that do not need the shell are
+    // still captured instead of the whole set dying on one sentence. A test that
+    // pins a stop the design removed is the test being stale, not the design
+    // being wrong.
     expect(walker.navTargets(t), isEmpty);
-    expect(
-      () => walker.requireNavTargets(t, 'tabs'),
-      throwsA(
-        isA<StateError>().having(
-          (e) => e.message,
-          'message',
-          allOf(
-            contains('the tab bar did not resolve'),
-            contains('0 NavigationBar widgets'),
-            contains('a screen of the app'),
-          ),
-        ),
-      ),
-    );
   });
 }
