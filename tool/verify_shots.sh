@@ -258,7 +258,13 @@ CONTRACT_IDS=$( { echo "$TABLE_IDS"; for r in $REQUIRED_IDS; do echo "$r"; done;
 WALKER_TEST=${WALKER_TEST:-.github/ci/shots_test.dart}
 WALKER_IDS=""
 if [ -f "$WALKER_TEST" ]; then
-  WALKER_IDS=$(grep -oE "shotScreen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/" | norm_id | sort -u)
+  # Two walker shapes in this portfolio: one names each frame at the call site with
+  # shotScreen('id'), the other declares its screens in a table of _Screen('id', ...).
+  # Reading only the first shape left WALKER_IDS empty for a table-driven walker, so a
+  # write run's allowance added nothing and every id in its manifest read as invented -
+  # run 48723564434 failed both sets on screens the app had just photographed.
+  WALKER_IDS=$( { grep -oE "shotScreen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/"
+                  grep -oE "_Screen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/"; } | norm_id | sort -u)
   echo "walker surfaces read from $WALKER_TEST: $(echo "$WALKER_IDS" | grep -c . || true)"
 else
   echo "walker surfaces not read: $WALKER_TEST is not here, so a table entry this walker no longer walks is reported as a missed surface"
