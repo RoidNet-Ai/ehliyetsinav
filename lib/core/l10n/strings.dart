@@ -739,7 +739,7 @@ const kArFmt = <String, String>{
   'sorular_tekrar_zamani': 'حان وقت مراجعة {n} سؤالاً',
   'dogru_yanlis_bos': '{c} صحيح، {w} خطأ، {b} فارغ',
   'net_satiri': '{n} صافي',
-  'soru_sayaci': 'السؤال {i} / {t}',
+  'soru_sayaci': 'السؤال \u2066{i} / {t}\u2069',
   'secenek_satiri': 'الخيار {l}: {t}',
   'dogru_cevap': 'الإجابة الصحيحة: {l}) {t}',
   'bos_soru_uyarisi': '{n} سؤالاً فارغ. هل تريد الإنهاء على أي حال؟',

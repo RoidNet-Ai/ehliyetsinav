@@ -58,7 +58,9 @@ class ResultsPage extends StatelessWidget {
                     Text(title, style: Theme.of(context).textTheme.titleSmall),
                     const SizedBox(height: 8),
                     Text(
-                      exam ? net.round().toString() : '$d / ${questions.length}',
+                      exam
+                          ? net.round().toString()
+                          : '\u2066$d / ${questions.length}\u2069',
                       style: Theme.of(context)
                           .textTheme
                           .displaySmall
