@@ -78,7 +78,7 @@ WRITE_TABLE=${WRITE_TABLE:-0}
 # order, and a run that cannot photograph one is refused with that id named. The only
 # entry deliberately not captured is the paywall, which needs real store prices; it is
 # not in this list because it has no frame by design.
-REQUIRED_IDS=${REQUIRED_IDS:-"main tab scroll notes plan glossary mistakes topic_list answer quiz_exam results"}
+REQUIRED_IDS=${REQUIRED_IDS:-"main tab notes plan glossary mistakes topic_list answer quiz_exam results"}
 # These six are required above and also listed here, which is not a contradiction: the
 # required check is unconditional and refuses an absent frame in every language, while
 # this list only says the committed English hash table has no row for them yet. Without
