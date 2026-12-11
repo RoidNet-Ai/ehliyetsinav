@@ -25,6 +25,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The release gate, which until now ran only inside android_release.yml - which is
+      # how a green CI hid a failing G10 in this repo. It runs as a step inside this job
+      # rather than as a workflow of its own, so it costs no extra runner, and it runs
+      # before the Flutter setup because a gate failure should not pay for one.
+      # --skip-tests because this job runs flutter test below.
+      - name: Release gate
+        run: python3 tools/release_gate.py --app-dir . --skip-tests
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
