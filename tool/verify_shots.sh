@@ -38,8 +38,18 @@ TOLERANCE=${TOLERANCE:-1}
 # a regression. Optional ones depend on what the screen offers (a call-to-action
 # button, a middle row, an answer step), so they may come and go between runs and
 # are never on their own a reason to refuse a run.
-REQUIRED_IDS=${REQUIRED_IDS:-"main tab scroll"}
-OPTIONAL_IDS=${OPTIONAL_IDS:-"cta detail answer"}
+# Every screen this app's contract names is required: the walker lists them once, in
+# order, and a run that cannot photograph one is refused with that id named. The only
+# entry deliberately not captured is the paywall, which needs real store prices; it is
+# not in this list because it has no frame by design.
+REQUIRED_IDS=${REQUIRED_IDS:-"main tab scroll notes plan glossary mistakes topic_list answer quiz_exam results"}
+# These six are required above and also listed here, which is not a contradiction: the
+# required check is unconditional and refuses an absent frame in every language, while
+# this list only says the committed English hash table has no row for them yet. Without
+# it, the first English run would die on a screen it had just photographed correctly,
+# because a table cannot record a hash before a run produces one. cta, detail and the
+# old answer id are kept so the previous walker's vocabulary still validates.
+OPTIONAL_IDS=${OPTIONAL_IDS:-"cta detail answer plan glossary mistakes topic_list quiz_exam results"}
 is_optional() { case " $OPTIONAL_IDS " in *" $1 "*) return 0 ;; esac; return 1; }
 
 # A red build has to say what failed and on what inputs, in the job summary and
