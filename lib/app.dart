@@ -60,8 +60,15 @@ class _AppShellState extends State<AppShell> {
   void initState() {
     super.initState();
     // First open: show what Pro includes once, after the home screen is up.
+    // Never during onboarding: this shell builds underneath the intro
+    // pages, so an unguarded timer here opened the paywall in the middle
+    // of the steps and onboarding then opened it again at the end (the
+    // purchase popup twice). Onboarding itself shows it once, after the
+    // last step; this path only covers users who finished onboarding
+    // before that flag existed.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      if (!AppScope.of(context).onboarded) return;
       PaywallPage.showOnce(context, 'pw_shown_first', PaywallSource.firstOpen,
           delay: const Duration(milliseconds: 1500));
     });

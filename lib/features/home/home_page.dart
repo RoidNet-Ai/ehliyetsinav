@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/free_tier.dart';
 import '../../core/models/question.dart';
+import '../../core/services/pro_service.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
@@ -163,7 +165,8 @@ class HomePage extends StatelessWidget {
 
           FilledButton.icon(
             onPressed: () {
-              final qs = List<Question>.of(bank.all)
+              final qs = List<Question>.of(FreeTier.openOnly(bank, bank.all,
+                  isPro: ProService.isPro))
                 ..shuffle();
               Navigator.of(context).push(MaterialPageRoute<void>(
                 builder: (_) => QuizPage(
@@ -457,7 +460,9 @@ class _WeakTopicCard extends StatelessWidget {
             : () => Navigator.of(context).push(MaterialPageRoute<void>(
                   builder: (_) => QuizPage(
                     title: w.$2,
-                    questions: (List<Question>.of(bank.ofTopic(w.$1, w.$2))
+                    questions: (List<Question>.of(FreeTier.openOnly(
+                            bank, bank.ofTopic(w.$1, w.$2),
+                            isPro: ProService.isPro))
                           ..shuffle())
                         .take(10)
                         .toList(),

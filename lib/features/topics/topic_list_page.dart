@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/free_tier.dart';
 import '../../core/services/ad_service.dart';
 import '../../core/models/question.dart';
 import '../../core/services/pro_service.dart';
@@ -120,11 +121,9 @@ class TopicList extends StatelessWidget {
     final color = AppColors.subjectColor(context, subject);
     final all = bank.ofSubject(subject);
     final topics = bank.topics(subject);
-    final freeTotal = topics.fold<int>(
-        0,
-        (sum, topic) =>
-            sum +
-            AppConfig.freeCountForTopic(bank.ofTopic(subject, topic).length));
+    // Per section: 35% of this section, capped at 100 open questions.
+    final freeQs = FreeTier.freeQuestions(bank, subject);
+    final freeTotal = AppConfig.freeCountForSection(all.length);
     final paidTotal = all.length - freeTotal;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -151,21 +150,18 @@ class TopicList extends StatelessWidget {
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             leading: Icon(Icons.shuffle_rounded, color: color),
             title: Text(tx.f('tum_konu_sorulari', {'s': subject.label(tx)})),
+            // Mixed practice is open to everyone: free users shuffle this
+            // section's free questions, Pro shuffles the whole section.
+            // It used to be locked outright without Pro, which made the
+            // whole section look locked even though 35% of it is free.
             subtitle: Text(ProService.isPro
                 ? tx.f('sorular_karisik', {'n': '${all.length}'})
-                : tx.f('pro_ile_sorular_karisik', {'n': '${all.length}'})),
-            trailing: Icon(ProService.isPro
-                ? Icons.chevron_right_rounded
-                : Icons.lock_rounded),
-            onTap: () async {
-              if (!ProService.isPro &&
-                  !await PaywallPage.show(context,
-                      source: PaywallSource.locked)) {
-                return;
-              }
-              if (!context.mounted) return;
+                : tx.f('sorular_karisik', {'n': '$freeTotal'})),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () {
+              final pool = ProService.isPro ? all : freeQs;
               _start(context, tx.f('karisik_baslik', {'s': subject.label(tx)}),
-                  List<Question>.of(all)..shuffle());
+                  List<Question>.of(pool)..shuffle());
             },
           ),
         ),
@@ -175,6 +171,9 @@ class TopicList extends StatelessWidget {
             subject: subject,
             topic: topic,
             questions: bank.ofTopic(subject, topic),
+            freeQuestions: FreeTier.freeQuestions(bank, subject)
+                .where((q) => q.topic == topic)
+                .toList(),
             store: store,
             color: color,
           ),
@@ -196,6 +195,7 @@ class _TopicRow extends StatefulWidget {
     required this.subject,
     required this.topic,
     required this.questions,
+    required this.freeQuestions,
     required this.store,
     required this.color,
   });
@@ -203,6 +203,9 @@ class _TopicRow extends StatefulWidget {
   final Subject subject;
   final String topic;
   final List<Question> questions;
+
+  /// This topic's share of the section's free questions (see FreeTier).
+  final List<Question> freeQuestions;
   final ProgressStore store;
   final Color color;
 
@@ -217,9 +220,21 @@ class _TopicRowState extends State<_TopicRow> {
   int _unlocked = 0;
   int _videosLeft = AdTopicUnlocks.kAdGrantsPerTopicPerDay;
 
-  int get _base => AppConfig.freeCountForTopic(widget.questions.length);
+  int get _base => widget.freeQuestions.length;
 
-  int get _freeLimit => (_base + _unlocked).clamp(0, widget.questions.length);
+  /// Open right now: the free set plus today's rewarded unlocks, which
+  /// open the next locked questions of this topic in order.
+  List<Question> get _openQuestions {
+    if (ProService.isPro) return widget.questions;
+    final freeIds = widget.freeQuestions.map((q) => q.id).toSet();
+    final extra = widget.questions
+        .where((q) => !freeIds.contains(q.id))
+        .take(_unlocked);
+    final openIds = {...freeIds, ...extra.map((q) => q.id)};
+    return widget.questions.where((q) => openIds.contains(q.id)).toList();
+  }
+
+  int get _freeLimit => _openQuestions.length;
 
   int get _locked => widget.questions.length - _freeLimit;
 
@@ -291,7 +306,7 @@ class _TopicRowState extends State<_TopicRow> {
     final choice = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(tx.t('konu_kilitli')),
+        title: Text(tx.t('ucretsiz_sorular_acik')),
         content: Text(tx.f('ilk_ucretsiz_aciklama', {
           'f': '$freeCount',
           'a': '$kAdQuestionsPerVideo',
@@ -314,8 +329,7 @@ class _TopicRowState extends State<_TopicRow> {
     );
     if (!context.mounted || choice == null) return;
     if (choice == 'free') {
-      TopicList._start(
-          context, widget.topic, widget.questions.take(freeCount).toList());
+      TopicList._start(context, widget.topic, _openQuestions);
       return;
     }
     if (choice == 'pro') {
@@ -435,9 +449,7 @@ class _TopicRowState extends State<_TopicRow> {
                         TopicList._start(
                           context,
                           widget.topic,
-                          ProService.isPro || _locked <= 0
-                              ? widget.questions
-                              : widget.questions.take(_freeLimit).toList(),
+                          _openQuestions,
                         );
                       },
                     ),
