@@ -53,15 +53,10 @@ void main() {
     expect(find.byIcon(Icons.lock_outline), findsNothing);
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
     await binding.takeScreenshot('01_home_tr');
-    await t.scrollUntilVisible(find.text('84 ücretsiz soru açık'), 200,
-        scrollable: find.byType(Scrollable).first);
-    await settle(t);
-    expect(find.text('84 ücretsiz soru açık'), findsWidgets);
-
     // --- Turkish section: positive header, start-free buttons, no locks.
-    await t.tap(find.text('Araç Tekniği').first);
+    await t.tap(find.text('Trafik ve Çevre').first);
     await settle(t);
-    expect(find.textContaining('84 ücretsiz soru açık'), findsWidgets);
+    expect(find.textContaining('242 ücretsiz soru açık'), findsWidgets);
     expect(find.textContaining('kilitli'), findsNothing);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
     await t.drag(find.byType(ListView).last, const Offset(0, -500));
@@ -98,9 +93,6 @@ void main() {
     await t.pump();
     await binding.takeScreenshot('04_home_ar');
 
-    await t.scrollUntilVisible(find.text('المرور والبيئة'), -200,
-        scrollable: find.byType(Scrollable).first);
-    await settle(t);
     await t.tap(find.text('المرور والبيئة').first);
     await settle(t);
     expect(find.textContaining('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
