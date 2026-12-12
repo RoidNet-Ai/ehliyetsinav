@@ -1,7 +1,7 @@
 name: ehliyetsinav
 description: "Ehliyet sınavı hazırlık: 839 özgün soru, açıklamalı cevaplar, konu notları ve 50 soruluk süreli deneme."
 publish_to: 'none'
-version: 1.0.6+23
+version: 1.0.6+24
 
 environment:
   sdk: ^3.14.0
