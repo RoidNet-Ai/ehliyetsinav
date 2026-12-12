@@ -64,8 +64,8 @@ void main() {
     expect(find.textContaining('84 ücretsiz soru açık'), findsWidgets);
     expect(find.textContaining('kilitli'), findsNothing);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
-    await t.scrollUntilVisible(find.textContaining('Ücretsiz başla'), 200,
-        scrollable: find.byType(Scrollable).last);
+    await t.drag(find.byType(ListView).last, const Offset(0, -500));
+    await settle(t);
     await settle(t);
     expect(find.textContaining('Ücretsiz başla'), findsWidgets);
     await t.pump();
@@ -106,8 +106,8 @@ void main() {
     expect(find.textContaining('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
     expect(find.textContaining('مقفل'), findsNothing);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
-    await t.scrollUntilVisible(find.textContaining('ابدأ مجاناً'), 200,
-        scrollable: find.byType(Scrollable).last);
+    await t.drag(find.byType(ListView).last, const Offset(0, -500));
+    await settle(t);
     await settle(t);
     expect(find.textContaining('ابدأ مجاناً'), findsWidgets);
     await t.pump();
