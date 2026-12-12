@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/free_tier.dart';
 import '../../core/services/ad_service.dart';
 import '../../core/models/question.dart';
@@ -122,7 +123,7 @@ class TopicList extends StatelessWidget {
     final topics = bank.topics(subject);
     // Per section: 35% of this section, capped at 100 open questions.
     final freeQs = FreeTier.freeQuestions(bank, subject);
-    final freeTotal = freeQs.length;
+    final freeTotal = AppConfig.freeCountForSection(all.length);
     final paidTotal = all.length - freeTotal;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
