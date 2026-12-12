@@ -19,7 +19,7 @@ Idempotent by design, because a release workflow gets re-run:
   * a screenshot set is only replaced when store/ios/screenshots holds files for
     it (an empty directory means "leave the store's own images alone").
 
-It never submits for review. Submission is a separate, explicit decision.
+Submission happens only with the explicit --submit flag (Muhammad's decision).
 
 Usage:
   tools/ios/asc_publish.py --ipa build/ios/ipa/app.ipa
@@ -331,6 +331,85 @@ def attach(client, ver, build_id, dry_run):
     say('attached', 'build %s' % build_id)
 
 
+def submit_for_review(client, app, ver, dry_run):
+    """Set manual release and submit the version via reviewSubmissions API."""
+    body = client.call('GET', '/v1/appStoreVersions/%s' % ver)
+    state = body['data']['attributes'].get('appStoreState')
+    say('submit', 'version state before: %s' % state)
+    if state in ('WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_APPLE_RELEASE',
+                 'READY_FOR_SALE', 'PROCESSING_FOR_APP_STORE'):
+        say('submit', 'already submitted (%s); nothing to do' % state)
+        return state
+    if dry_run:
+        say('would', 'set releaseType MANUAL and submit version for review')
+        return state
+    client.call('PATCH', '/v1/appStoreVersions/%s' % ver,
+                {'data': {'type': 'appStoreVersions', 'id': ver,
+                          'attributes': {'releaseType': 'MANUAL'}}})
+    say('submit', 'releaseType set to MANUAL')
+
+    # API-fillable submission requirements: content rights + free pricing.
+    app_body = client.call('GET', '/v1/apps/%s' % app)
+    if not app_body['data']['attributes'].get('contentRightsDeclaration'):
+        client.call('PATCH', '/v1/apps/%s' % app,
+                    {'data': {'type': 'apps', 'id': app, 'attributes': {
+                        'contentRightsDeclaration':
+                            'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}})
+        say('submit', 'contentRightsDeclaration set')
+    try:
+        sched = client.call('GET', '/v1/apps/%s/appPriceSchedule' % app)
+        prices = client.all('/v1/appPriceSchedules/%s/manualPrices'
+                            % sched['data']['id'])
+    except Exception:
+        prices = []
+    if not prices:
+        points = client.all('/v1/apps/%s/appPricePoints' % app,
+                            **{'filter[territory]': 'USA', 'limit': 200})
+        free = [p for p in points
+                if float(p['attributes'].get('customerPrice') or 1) == 0]
+        say('submit', 'price points USA: %d, free: %d' % (len(points), len(free)))
+        if not free:
+            raise SystemExit('no free app price point found for USA')
+        body = client.call('POST', '/v1/appPriceSchedules', {
+            'data': {'type': 'appPriceSchedules',
+                     'relationships': {
+                         'app': {'data': {'type': 'apps', 'id': app}},
+                         'baseTerritory': {'data': {'type': 'territories',
+                                                    'id': 'USA'}},
+                         'manualPrices': {'data': [
+                             {'type': 'appPrices', 'id': '${price1}'}]}}},
+            'included': [{'type': 'appPrices', 'id': '${price1}',
+                          'attributes': {'startDate': None},
+                          'relationships': {
+                              'appPricePoint': {'data': {
+                                  'type': 'appPricePoints',
+                                  'id': free[0]['id']}}}}]})
+        say('submit', 'free price schedule created: %s' % body['data']['id'])
+    sub = client.call('POST', '/v1/reviewSubmissions', {
+        'data': {'type': 'reviewSubmissions',
+                 'attributes': {'platform': 'IOS'},
+                 'relationships': {'app': {'data': {'type': 'apps', 'id': app}}}}})
+    sub_id = sub['data']['id']
+    say('submit', 'reviewSubmission %s created' % sub_id)
+    item = client.call('POST', '/v1/reviewSubmissionItems', {
+        'data': {'type': 'reviewSubmissionItems',
+                 'relationships': {
+                     'reviewSubmission': {'data': {'type': 'reviewSubmissions',
+                                                   'id': sub_id}},
+                     'appStoreVersion': {'data': {'type': 'appStoreVersions',
+                                                  'id': ver}}}}})
+    say('submit', 'reviewSubmissionItem %s added' % item['data']['id'])
+    done = client.call('PATCH', '/v1/reviewSubmissions/%s' % sub_id,
+                       {'data': {'type': 'reviewSubmissions', 'id': sub_id,
+                                 'attributes': {'submitted': True}}})
+    say('submit', 'submitted: %s' % done['data']['attributes'])
+    body = client.call('GET', '/v1/appStoreVersions/%s' % ver)
+    state = body['data']['attributes'].get('appStoreState')
+    say('submit', 'version state after: %s' % state)
+    return state
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ipa', help='path to the .ipa to upload')
@@ -340,6 +419,8 @@ def main():
     ap.add_argument('--skip-metadata', action='store_true')
     ap.add_argument('--skip-screenshots', action='store_true')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--submit', action='store_true',
+                    help='submit the version for App Store review (manual release)')
     a = ap.parse_args()
 
     key = os.environ.get('ASC_KEY_P8', '').strip()
@@ -409,6 +490,8 @@ def main():
 
     if a.skip_build:
         say('build', 'skipped')
+        if a.submit:
+            submit_for_review(client, app, ver, a.dry_run)
         return 0
 
     if not a.ipa or not os.path.exists(a.ipa):
@@ -429,6 +512,8 @@ def main():
         say('processed', 'build %s is VALID' % number)
 
     attach(client, ver, build['id'], a.dry_run)
+    if a.submit:
+        submit_for_review(client, app, ver, a.dry_run)
     return 0
 
 

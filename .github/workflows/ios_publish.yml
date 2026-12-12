@@ -3,8 +3,9 @@ name: iOS publish (App Store)
 # Manual only. Uploads metadata (fastlane/metadata/ios), screenshots
 # (store/frames/apple, APP_IPHONE_67) and optionally the .ipa from an
 # ios-build run to App Store Connect, attaching the build to the version.
-# It NEVER submits for review; submission is a separate decision after
-# the owner's APK test. Idempotent; dry_run=true only reports changes.
+# Submits for review only when the explicit submit input is true
+# (Muhammad authorized submission 2026-12-12 after testing 1.0.6+22).
+# Idempotent; dry_run=true only reports changes.
 
 on:
   workflow_dispatch:
@@ -22,6 +23,11 @@ on:
       run_id:
         description: 'iOS build run id to take the .ipa from (blank: latest successful)'
         required: false
+      submit:
+        description: 'Submit the version for App Store review after publish (manual release)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -68,6 +74,7 @@ jobs:
         run: |
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ "${{ inputs.submit }}" = "true" ]; then ARGS="$ARGS --submit"; fi
           if [ "${{ inputs.skip_build }}" = "true" ]; then
             python3 tools/ios/asc_publish.py --skip-build $ARGS
           else
