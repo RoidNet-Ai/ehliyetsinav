@@ -50,10 +50,12 @@ void main() {
 
     // --- Turkish home: free count chip on every section card.
     expect(find.text('242 ücretsiz soru açık'), findsWidgets);
-    expect(find.text('84 ücretsiz soru açık'), findsWidgets);
     expect(find.byIcon(Icons.lock_outline), findsNothing);
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
     await binding.takeScreenshot('01_home_tr');
+    await t.scrollUntilVisible(find.text('84 ücretsiz soru açık'), 200);
+    await settle(t);
+    expect(find.text('84 ücretsiz soru açık'), findsWidgets);
 
     // --- Turkish section: positive header, start-free buttons, no locks.
     await t.tap(find.text('Araç Tekniği').first);
