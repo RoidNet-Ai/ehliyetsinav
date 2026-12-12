@@ -55,6 +55,11 @@ class PaywallPage extends StatefulWidget {
   /// Shows the paywall once per [flag] at a good moment (first open, first
   /// result). Skips Pro users, and waits until the store plans can load so
   /// nobody sees an empty paywall.
+  /// Flags with a presentation already in flight, so two triggers racing
+  /// (shell timer + onboarding, rebuild, re-entry) cannot stack two
+  /// purchase popups.
+  static final Set<String> _showOnceInFlight = {};
+
   static Future<void> showOnce(
     BuildContext context,
     String flag,
@@ -62,15 +67,20 @@ class PaywallPage extends StatefulWidget {
     Duration delay = Duration.zero,
   }) async {
     if (ProService.isPro || AdService.isTestEnv) return;
-    final prefs = await SharedPreferences.getInstance();
-    if (prefs.getBool(flag) ?? false) return;
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
-    if (!context.mounted || ProService.isPro) return;
-    final plans = await ProService.offering(IAPConfig.offeringDefault);
-    if (!context.mounted || plans == null) return;
-    await prefs.setBool(flag, true);
-    if (!context.mounted) return;
-    await PaywallPage.show(context, source: source);
+    if (!_showOnceInFlight.add(flag)) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(flag) ?? false) return;
+      if (delay > Duration.zero) await Future<void>.delayed(delay);
+      if (!context.mounted || ProService.isPro) return;
+      final plans = await ProService.offering(IAPConfig.offeringDefault);
+      if (!context.mounted || plans == null) return;
+      await prefs.setBool(flag, true);
+      if (!context.mounted) return;
+      await PaywallPage.show(context, source: source);
+    } finally {
+      _showOnceInFlight.remove(flag);
+    }
   }
 
   @override
@@ -128,11 +138,17 @@ class _PaywallPageState extends State<PaywallPage> {
     return null;
   }
 
-  /// Closing a paywall opens the one-time welcome offer once, only when the
-  /// store actually has a welcome offering with packages.
+  /// Closing a paywall the user opened on purpose (settings, locked
+  /// content, a limit) may open the one-time welcome offer once, only when
+  /// the store actually has a welcome offering with packages. Closing an
+  /// automatic popup (first open after onboarding, first result) never
+  /// chains a second purchase popup behind it.
   Future<void> _close() async {
     try {
-      if (widget.source != PaywallSource.welcome && !ProService.isPro) {
+      final automatic = widget.source == PaywallSource.firstOpen ||
+          widget.source == PaywallSource.result ||
+          widget.source == PaywallSource.welcome;
+      if (!automatic && !ProService.isPro) {
         final prefs = await SharedPreferences.getInstance();
         final already = prefs.getBool('pw_welcome_shown') ?? false;
         if (!already) {

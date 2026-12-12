@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/store/progress_store.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/config/iap_config.dart';
@@ -75,23 +74,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final navigator = Navigator.of(context, rootNavigator: true);
     setState(() => _busy = false);
     widget.onDone();
-    // The flag keeps showOnce from showing the paywall a second time. A
-    // failure here must never hold the user on onboarding.
+    // The purchase popup shows at most once in this flow: here, after the
+    // last step, and only if it was never shown before. The flag is
+    // checked first and set before opening, so no second trigger (the
+    // shell's first-open timer, a rebuild, a re-entry) can show it again.
+    // A failure here must never hold the user on onboarding.
     try {
+      if (ProService.isPro) return;
       final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool('pw_shown_first') ?? false) return;
+      // Only when the store plans can load, so nobody sees an empty
+      // paywall. If they cannot load, the flag stays unset and the
+      // shell's first-open path may still show it on a later launch.
+      final plans = await ProService.offering(IAPConfig.offeringDefault);
+      if (plans == null) return;
       await prefs.setBool('pw_shown_first', true);
-    } catch (e) {
-      debugPrint('onboarding flag: $e');
-    }
-    // Only when the store plans can load, so nobody sees an empty paywall.
-    Offering? plans;
-    try {
-      plans = await ProService.offering(IAPConfig.offeringDefault);
-    } catch (e) {
-      debugPrint('onboarding offering: $e');
-    }
-    if (plans != null) {
       PaywallPage.openOn(navigator, source: PaywallSource.firstOpen);
+    } catch (e) {
+      debugPrint('onboarding paywall: $e');
     }
   }
 

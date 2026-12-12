@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/free_tier.dart';
 import '../../core/models/question.dart';
+import '../../core/services/pro_service.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/widgets/common.dart';
 import '../mistakes/mistakes_page.dart';
@@ -109,7 +111,10 @@ class PlanPage extends StatelessWidget {
                   tx.f('zayif_konu_satiri', {'p': '${(w.$3 * 100).round()}'}),
                   () => open(
                       w.$2,
-                      (List<Question>.of(bank.ofTopic(w.$1, w.$2))..shuffle())
+                      (List<Question>.of(FreeTier.openOnly(
+                              bank, bank.ofTopic(w.$1, w.$2),
+                              isPro: ProService.isPro))
+                            ..shuffle())
                           .take(10)
                           .toList()),
                 ),
@@ -129,8 +134,13 @@ class PlanPage extends StatelessWidget {
                       {'n': '${newQs.length < 10 ? newQs.length : 10}'}),
               newQs.isEmpty
                   ? null
-                  : () => open(tx.f('yeni_sorular_baslik', {'s': subject.label(tx)}),
-                      (newQs..shuffle()).take(10).toList()),
+                  : () => open(
+                      tx.f('yeni_sorular_baslik', {'s': subject.label(tx)}),
+                      (FreeTier.openOnly(bank, newQs,
+                              isPro: ProService.isPro)
+                            ..shuffle())
+                          .take(10)
+                          .toList()),
             ),
             const SizedBox(height: 8),
             task(
