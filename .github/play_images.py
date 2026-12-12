@@ -14,7 +14,7 @@ for d in sorted(os.listdir(M)):
     code='ar' if d=='ar-SA' else d
     if only_locales and code not in only_locales:
         print(f'IMAGES {code}: skipped (ONLY_LOCALES)'); continue
-    jobs=[('featureGraphic',[f'{M}/{d}/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob(f'{M}/{d}/images/phoneScreenshots/*.png')))]
+    jobs=[('icon',[f'{M}/{d}/images/icon.png']),('featureGraphic',[f'{M}/{d}/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob(f'{M}/{d}/images/phoneScreenshots/*.png')))]
     for t,files in jobs:
         if only_types and t not in only_types:
             print(f'IMAGES {code} {t}: skipped (ONLY_TYPES)'); continue
