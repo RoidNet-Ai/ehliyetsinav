@@ -128,8 +128,10 @@ def play():
             for opt in otp.get("purchaseOptions", []):
                 for cfg in opt.get("regionalPricingAndAvailabilityConfigs", []):
                     cfg["price"] = prices.get(cfg["regionCode"], other)
-            r = s.patch(f"{base}/oneTimeProducts/{otp['productId']}",
-                        params={"updateMask": "purchaseOptions", "regionsVersion.version": rver}, json=otp)
+            r = s.post(f"{base}/oneTimeProducts:batchUpdate",
+                       json={"requests": [{"oneTimeProduct": otp,
+                                           "updateMask": "purchaseOptions",
+                                           "regionsVersion": {"version": rver}}]})
             print(f"PLAY patch {pid} ->", r.status_code,
                   "" if r.status_code < 300 else r.text[:400])
             r.raise_for_status()
