@@ -151,9 +151,15 @@ if not sched.get('id') or not has_price:
             'included': [price]}
         st, d = call('POST', '/v1/appPriceSchedules', body)
         print('APP_PRICE_SCHEDULE_SET', st)
+for rs in subs:
+    if rs['attributes'].get('state') == 'UNRESOLVED_ISSUES':
+        st, d = call('PATCH', f"/v1/reviewSubmissions/{rs['id']}", {'data': {
+            'type': 'reviewSubmissions', 'id': rs['id'],
+            'attributes': {'canceled': True}}})
+        print('CANCEL UNRESOLVED', rs['id'], st, (d.get('data') or {}).get('attributes'))
 rs_id = None
 for rs in subs:
-    if rs['attributes'].get('state') in ('READY_FOR_REVIEW','UNRESOLVED_ISSUES'):
+    if rs['attributes'].get('state') == 'READY_FOR_REVIEW':
         rs_id = rs['id']
         print('REUSE reviewSubmission', rs_id)
         break
