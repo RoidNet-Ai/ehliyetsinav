@@ -74,8 +74,13 @@ void main() {
     expect(find.textContaining('Sonraki soru'), findsOneWidget);
     await t.pump();
     await binding.takeScreenshot('03_quiz_free');
-    await t.pageBack();
+    // Custom back button + exit-confirm dialog (answered one question).
+    await t.tap(find.byType(IconButton).first);
     await settle(t);
+    if (find.text('Çık').evaluate().isNotEmpty) {
+      await t.tap(find.text('Çık'));
+      await settle(t);
+    }
 
     // Settings selectors in tr, then en, then ar.
     await t.tap(find.byIcon(Icons.settings_outlined));
