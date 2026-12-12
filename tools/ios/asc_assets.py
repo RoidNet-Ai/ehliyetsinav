@@ -350,8 +350,16 @@ def header_mode(client):
     for locale in LOCALES:
         spath = f"store/ios/search/{locale}.png"
         make_search(locale, spath)
-        image_id = upload_image(client, lib_id, spath,
-                                f"ehliyetsinav search {locale}")
+        image_id = None
+        for im in client.all(f"/v1/appAssetLibraries/{lib_id}/images",
+                             params={"limit": 200}):
+            if im["attributes"].get("referenceName") == \
+                    f"ehliyetsinav search {locale}":
+                image_id = im["id"]
+                print(f"SEARCH reuse library image {locale} {image_id}")
+        if not image_id:
+            image_id = upload_image(client, lib_id, spath,
+                                    f"ehliyetsinav search {locale}")
         if not image_id or locale not in locs:
             continue
         status, body = client.call("POST", "/v1/appAssetLibraryPlacements", {
