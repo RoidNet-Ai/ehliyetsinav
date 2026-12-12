@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
 import '../store/progress_store.dart';
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -119,6 +120,15 @@ class AdService {
         _premiumOff = true;
         _initialized = true;
         return;
+      }
+
+      // iOS: ATT prompt before the ad SDK starts, after the app is active.
+      // Denied/restricted simply means non-personalized ads.
+      if (Platform.isIOS) {
+        try {
+          await Future<void>.delayed(const Duration(milliseconds: 1200));
+          await AppTrackingTransparency.requestTrackingAuthorization();
+        } catch (_) {}
       }
 
       final completer = Completer<void>();

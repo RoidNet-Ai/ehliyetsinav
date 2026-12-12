@@ -1,0 +1,76 @@
+name: iOS publish (App Store)
+
+# Manual only. Uploads metadata (fastlane/metadata/ios), screenshots
+# (store/frames/apple, APP_IPHONE_67) and optionally the .ipa from an
+# ios-build run to App Store Connect, attaching the build to the version.
+# It NEVER submits for review; submission is a separate decision after
+# the owner's APK test. Idempotent; dry_run=true only reports changes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Report what would change, write nothing'
+        type: boolean
+        required: false
+        default: true
+      skip_build:
+        description: 'Metadata and screenshots only, do not touch the build'
+        type: boolean
+        required: false
+        default: true
+      run_id:
+        description: 'iOS build run id to take the .ipa from (blank: latest successful)'
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BUNDLE_ID: com.roidnet.ehliyetsinav
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyjwt cryptography requests
+      - name: Which build run to publish
+        id: run
+        if: ${{ inputs.skip_build != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "${{ inputs.run_id }}" ]; then
+            echo "id=${{ inputs.run_id }}" >> "$GITHUB_OUTPUT"
+          else
+            ID=$(gh api "repos/${{ github.repository }}/actions/workflows/ios-build.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id')
+            test -n "$ID" || { echo "no successful iOS build to publish"; exit 1; }
+            echo "id=$ID" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Download the .ipa
+        if: ${{ inputs.skip_build != true }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ipa
+          path: build/ios/ipa
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+      - name: Publish to App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ "${{ inputs.skip_build }}" = "true" ]; then
+            python3 tools/ios/asc_publish.py --skip-build $ARGS
+          else
+            IPA=$(ls build/ios/ipa/*.ipa | head -1)
+            python3 tools/ios/asc_publish.py --ipa "$IPA" $ARGS
+          fi
