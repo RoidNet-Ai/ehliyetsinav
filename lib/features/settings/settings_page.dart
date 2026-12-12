@@ -217,12 +217,20 @@ class SettingsPage extends StatelessWidget {
                 ListTile(
                   leading: const Icon(Icons.share_rounded),
                   title: Text(tx.t('arkadaslarinla_paylas')),
-                  onTap: () => SharePlus.instance.share(ShareParams(
-                    text: tx.f('paylas_metni', {
-                      'app': tx.t('ehliyet_sinavi_2027'),
-                      'url': AppConfig.playStoreUrl,
-                    }),
-                  )),
+                  onTap: () {
+                    // iPad requires an anchor rect for the share sheet;
+                    // without it share_plus throws on tablets.
+                    final box = context.findRenderObject() as RenderBox?;
+                    SharePlus.instance.share(ShareParams(
+                      text: tx.f('paylas_metni', {
+                        'app': tx.t('ehliyet_sinavi_2027'),
+                        'url': AppConfig.playStoreUrl,
+                      }),
+                      sharePositionOrigin: box == null
+                          ? null
+                          : box.localToGlobal(Offset.zero) & box.size,
+                    ));
+                  },
                 ),
                 ListTile(
                   leading: const Icon(Icons.apps_rounded),

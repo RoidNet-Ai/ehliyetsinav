@@ -28,6 +28,10 @@ class IAPConfig {
   static const String proWeekly = '$productPrefix.pro_weekly';
   static const String proMonthly = '$productPrefix.pro_monthly';
   static const String proYearly = '$productPrefix.pro_yearly';
+
+  /// One-time welcome discount yearly plan (offering [offeringWelcome]).
+  /// Same entitlement and period as [proYearly], lower price.
+  static const String proYearlyDiscount = '$productPrefix.pro_yrdisc';
   static const String removeAds = '$productPrefix.remove_ads';
 
   static bool get isConfigured =>
