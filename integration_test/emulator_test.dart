@@ -88,6 +88,11 @@ void main() {
     // --- Arabic: same path.
     await store.setLang(AppLang.ar);
     await settle(t);
+    // Home list keeps its scroll offset; return to the top section card.
+    await t.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await settle(t);
+    await t.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await settle(t);
     expect(find.text('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
     expect(find.byIcon(Icons.lock_outline), findsNothing);
     await t.pump();
