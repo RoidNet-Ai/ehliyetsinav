@@ -24,7 +24,7 @@ at most 40% of the topic's paid questions).
   (title/short/full, feature graphic 1024x500, 8 phone screenshots 1080x1920).
   Upload: play_listings.yml and play_images.yml; verify: play_images_state.yml.
 - Internal track had 1.0.1 (17); next upload must be above code 17
-  (repo is 1.0.2+18). Production is empty until the owner approves.
+  (repo is 1.0.3+19, on Telegram for owner test). Production is empty until the owner approves.
 - Data Safety answers (declare collected, shared with processors,
   encrypted in transit, no account, deletion not applicable/no account):
   - Device or other IDs: collected + shared (AdMob advertising ID,
@@ -65,6 +65,9 @@ at most 40% of the topic's paid questions).
 
 Project Ehliyetsinav (proj6304b707): Play app + App Store app for
 com.roidnet.ehliyetsinav, entitlements pro/no_ads, offerings
-default/ad_removal/welcome. Play service account credentials are
-configured; App Store Connect API key + subscription key still have to
-be pasted by the owner in the RevenueCat dashboard (no API route).
+default/ad_removal/welcome. Store credentials are pushed from CI secrets
+by the manual revenuecat_credentials.yml workflow (RevenueCat REST API v2):
+ASC API key, In-App Purchase (subscription) key, and the Play
+service-account JSON if its flag is ever false. The workflow re-reads and
+prints the *_configured flags; secret values are never logged. Vendor
+number is pushed too once the ASC_VENDOR_NUMBER org secret exists.
