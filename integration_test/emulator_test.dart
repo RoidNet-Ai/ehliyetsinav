@@ -63,6 +63,8 @@ void main() {
     expect(find.textContaining('84 ücretsiz soru açık'), findsWidgets);
     expect(find.textContaining('kilitli'), findsNothing);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
+    await t.scrollUntilVisible(find.textContaining('Ücretsiz başla'), 200);
+    await settle(t);
     expect(find.textContaining('Ücretsiz başla'), findsWidgets);
     await t.pump();
     await binding.takeScreenshot('02_section_tr');
@@ -94,11 +96,15 @@ void main() {
     await t.pump();
     await binding.takeScreenshot('04_home_ar');
 
+    await t.scrollUntilVisible(find.text('المرور والبيئة'), -200);
+    await settle(t);
     await t.tap(find.text('المرور والبيئة').first);
     await settle(t);
     expect(find.textContaining('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
     expect(find.textContaining('مقفل'), findsNothing);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
+    await t.scrollUntilVisible(find.textContaining('ابدأ مجاناً'), 200);
+    await settle(t);
     expect(find.textContaining('ابدأ مجاناً'), findsWidgets);
     await t.pump();
     await binding.takeScreenshot('05_section_ar');
