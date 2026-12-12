@@ -136,7 +136,20 @@ def main():
                   repr(match.get("displayName", "") or manual.get("displayName", "")),
                   "linked=" + str(linked.get("platformAppId", "")),
                   "name=" + str(match.get("name", "")))
+            # Compare CI secret values with live IDs without printing them.
+            plat = match.get("platform", "")
+            app_secret = os.environ.get(f"ADMOB_APP_ID_{plat}", "").strip()
+            print("TARGET_APP_SECRET_MATCH", plat,
+                  bool(app_secret) and app_secret == match.get("appId"))
             own = [u for u in units if u.get("appId") == match.get("appId")]
+            fmt_secret = {"BANNER": "ADMOB_BANNER", "INTERSTITIAL": "ADMOB_INTERSTITIAL",
+                          "APP_OPEN": "ADMOB_APPOPEN", "REWARDED": "ADMOB_REWARDED",
+                          "NATIVE": "ADMOB_NATIVE"}
+            for unit in own:
+                key = fmt_secret.get(unit.get("adFormat", ""))
+                secret = os.environ.get(f"{key}_{plat}", "").strip() if key else ""
+                print("TARGET_UNIT_SECRET_MATCH", plat, unit.get("adFormat"),
+                      bool(secret) and secret == unit.get("adUnitId"))
             print("TARGET_ADUNITS_COUNT", match.get("platform", ""), len(own))
             for unit in own:
                 print("TARGET_ADUNIT", match.get("platform", ""), unit.get("adUnitId", ""),
