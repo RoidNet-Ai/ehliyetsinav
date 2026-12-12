@@ -215,6 +215,7 @@ def main():
         ios_flags.get("app_store.app_store_connect_api_key_configured") is True
         and ios_flags.get("app_store.subscription_key_configured") is True
         and play_flags.get("play_store.play_service_account_credentials_configured") is True
+        and str(ios_flags.get("app_store.app_store_connect_vendor_number")) == "91129713"
     )
     print("RESULT:", "ALL CREDENTIAL FLAGS TRUE" if ok else "FLAGS NOT ALL TRUE")
     return 0 if ok else 1
