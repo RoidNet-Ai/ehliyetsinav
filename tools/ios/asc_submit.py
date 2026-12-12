@@ -91,13 +91,13 @@ for iap in getall(f'/v1/apps/{app}/inAppPurchasesV2'):
     print('IAP', pid, iap['attributes'].get('state'))
     for iv in getall(f"/v2/inAppPurchases/{iap['id']}/versions"):
         print(' IAPVERSION', iv['id'], iv['attributes'])
-        if iv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
+        if iv['attributes'].get('state') not in ('APPROVED', 'REJECTED'):
             items.append(('inAppPurchaseVersion', 'inAppPurchaseVersions',
                           iv['id'], pid))
 for g in getall(f'/v1/apps/{app}/subscriptionGroups'):
     for gv in getall(f"/v1/subscriptionGroups/{g['id']}/versions"):
         print('GROUPVERSION', gv['id'], gv['attributes'])
-        if gv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
+        if gv['attributes'].get('state') not in ('APPROVED', 'REJECTED'):
             items.append(('subscriptionGroupVersion',
                           'subscriptionGroupVersions', gv['id'], 'group'))
     for sub in getall(f"/v1/subscriptionGroups/{g['id']}/subscriptions"):
@@ -105,7 +105,7 @@ for g in getall(f'/v1/apps/{app}/subscriptionGroups'):
         print('SUB', pid, sub['attributes'].get('state'))
         for sv in getall(f"/v1/subscriptions/{sub['id']}/versions"):
             print(' SUBVERSION', sv['id'], sv['attributes'])
-            if sv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
+            if sv['attributes'].get('state') not in ('APPROVED', 'REJECTED'):
                 items.append(('subscriptionVersion', 'subscriptionVersions',
                               sv['id'], pid))
 print('ITEMS', [(i[0], i[3]) for i in items])
