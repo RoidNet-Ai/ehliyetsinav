@@ -8,9 +8,9 @@ Telegram APK test; nothing here submits or releases to production.
 | Product | Type | Play base/US | Entitlement | Offering |
 |---|---|---|---|---|
 | com.roidnet.ehliyetsinav.pro_weekly | subscription 1 week | $1.99 | pro (+no_ads) | default $rc_weekly |
-| com.roidnet.ehliyetsinav.pro_monthly | subscription 1 month | $4.99 | pro (+no_ads) | default $rc_monthly |
-| com.roidnet.ehliyetsinav.pro_yearly | subscription 1 year | $34.99 | pro (+no_ads) | default $rc_annual |
-| com.roidnet.ehliyetsinav.pro_yrdisc | subscription 1 year, welcome | $22.99 US | pro (+no_ads) | welcome $rc_annual |
+| com.roidnet.ehliyetsinav.pro_monthly | subscription 1 month | $3.99 | pro (+no_ads) | default $rc_monthly |
+| com.roidnet.ehliyetsinav.pro_yearly | subscription 1 year | $19.99 | pro (+no_ads) | default $rc_annual |
+| com.roidnet.ehliyetsinav.pro_yrdisc | subscription 1 year, welcome | $14.99 US | pro (+no_ads) | welcome $rc_annual |
 | com.roidnet.ehliyetsinav.remove_ads | one-time non-consumable | $4.99 | no_ads | ad_removal $rc_lifetime |
 
 Free tier: first 35% of every topic, capped at 100 questions per topic,
@@ -24,7 +24,7 @@ at most 40% of the topic's paid questions).
   (title/short/full, feature graphic 1024x500, 8 phone screenshots 1080x1920).
   Upload: play_listings.yml and play_images.yml; verify: play_images_state.yml.
 - Internal track had 1.0.1 (17); next upload must be above code 17
-  (repo is 1.0.3+19, on Telegram for owner test). Production is empty until the owner approves.
+  (repo is 1.0.5+21). Production is empty until the owner approves.
 - Data Safety answers (declare collected, shared with processors,
   encrypted in transit, no account, deletion not applicable/no account):
   - Device or other IDs: collected + shared (AdMob advertising ID,
@@ -71,3 +71,16 @@ ASC API key, In-App Purchase (subscription) key, and the Play
 service-account JSON if its flag is ever false. The workflow re-reads and
 prints the *_configured flags; secret values are never logged. Vendor
 number is pushed too once the ASC_VENDOR_NUMBER org secret exists.
+
+## Pricing (competitor study 2026-12-12, best value, both stores aligned)
+
+Direct ehliyet competitors: weekly $0.99-2.99, monthly $1.99-5.99
+(median ~$3.99), yearly $19.99-24.99, one-time full access $3.99-7.49,
+lifetime $29.99; banks of 1,000-6,000 questions, several fully free.
+Ours: 839 original explained questions, 4 sections, mock exams,
+tr/ar/en UI, offline, 252 free. Prices set via
+store_pricing_contacts.yml: weekly $1.99, monthly $3.99, yearly $19.99,
+welcome yearly $14.99, remove_ads $4.99 (USD base, regional prices from
+each store's conversion/equalization). Contact phone +90 551 018 54 88;
+privacy https://roidnet.com/links/app-privacy.html; terms
+https://roidnet.com/links/app-terms.html.
