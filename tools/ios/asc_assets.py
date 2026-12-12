@@ -330,7 +330,7 @@ def header_mode(client):
     locs = {loc["attributes"].get("locale"): loc for loc in client.all(
         f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations",
         params={"limit": 50})}
-    for locale in LOCALES:
+    for locale in (LOCALES if os.environ.get("SEARCH_ONLY") != "1" else []):
         path = f"store/ios/header/{locale}.png"
         make_header(locale, path)
         image_id = upload_image(client, lib_id, path, f"ehliyetsinav header {locale}")
@@ -356,7 +356,7 @@ def header_mode(client):
             continue
         status, body = client.call("POST", "/v1/appAssetLibraryPlacements", {
             "data": {"type": "appAssetLibraryPlacements",
-                     "attributes": {"placementType": "SEARCH_RESULTS_ASSET"},
+                     "attributes": {"placementType": "APP_STORE_SEARCH_RESULTS_ASSET"},
                      "relationships": {
                          "image": {"data": {"type": "appAssetLibraryImages",
                                             "id": image_id}},
@@ -596,6 +596,9 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "inspect"
     client = Client()
     if mode == "header":
+        return header_mode(client)
+    if mode == "search":
+        os.environ["SEARCH_ONLY"] = "1"
         return header_mode(client)
     if mode == "combine":
         return combine_mode(client)
