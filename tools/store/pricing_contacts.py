@@ -63,6 +63,8 @@ def play():
                (data.get("convertedRegionPrices") or {}).items()}
         other = (data.get("convertedOtherRegionsPrice") or {}).get("price")
         version = data.get("regionVersion") or data.get("regionsVersion")
+        if isinstance(version, dict):
+            version = version.get("version")
         print("convert keys", sorted(data.keys()), "regionsVersion", version)
         return out, other, version
 
