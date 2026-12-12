@@ -41,7 +41,7 @@ META_DIR = 'fastlane/metadata/ios'
 SHOT_DIR = 'store/ios/screenshots'
 # Fallback: framed 1290x2796 (APP_IPHONE_67) images already in the repo.
 FRAME_DIR = 'store/frames/apple'
-FRAME_LOCALES = {'tr': 'tr', 'en': 'en-US', 'ar': 'ar-SA'}
+FRAME_LOCALES = {'tr': ['tr'], 'en': ['en-US', 'en-GB'], 'ar': ['ar-SA']}
 
 # deliver-compatible names, and where each one lives in the API.
 VERSION_FILES = {
@@ -196,14 +196,15 @@ def sync_screenshots(client, ver, dry_run):
                 if files:
                     jobs.append((locale, display_type, files))
     if not jobs and os.path.isdir(FRAME_DIR):
-        for src, locale in sorted(FRAME_LOCALES.items()):
+        for src, locales in sorted(FRAME_LOCALES.items()):
             folder = os.path.join(FRAME_DIR, src)
             if not os.path.isdir(folder):
                 continue
             files = [os.path.join(folder, f) for f in sorted(os.listdir(folder))
                      if f.lower().endswith('.png')]
-            if files:
-                jobs.append((locale, 'APP_IPHONE_67', files))
+            for locale in locales:
+                if files:
+                    jobs.append((locale, 'APP_IPHONE_67', files))
     if not jobs:
         say('shots', 'no screenshots in repo, skipped')
         return
