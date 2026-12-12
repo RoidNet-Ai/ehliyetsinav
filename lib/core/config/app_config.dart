@@ -13,21 +13,23 @@ class AppConfig {
   static String get packageSuffix =>
       packageName.replaceFirst('com.roidnet.', '');
 
-  /// Free tier, per SECTION (subject), not per topic and not whole-app:
-  /// 35% of each section's questions, rounded and capped at
-  /// [freeQuestionsPerSection] open questions per section. Pro opens the
-  /// full bank with no daily limit.
-  static const int freeQuestionsPerSection = 100;
+  /// Free tier, per SECTION (subject), not per topic and not whole-app.
+  /// Muhammad's exception for THIS app only (2026-12-12, after testing
+  /// showed the free tier read as fully locked): a true 60% of each
+  /// section, with NO per-section cap — the general 35%-capped-at-100
+  /// rule for his other apps would leave trafik at 100/404 (~25%).
+  /// Counts: trafik 242/404, ilkyardim 117/195, aracteknigi 84/140,
+  /// adap 60/100; 503 of 839 free, 336 paid. Pro opens the full bank
+  /// with no daily limit.
+  static const int freePercentPerSection = 60;
 
-  /// Questions a free user may open in a section of [n] questions: 35% of
-  /// the section, rounded to the nearest question and capped at
-  /// [freeQuestionsPerSection]. Integer arithmetic on purpose:
-  /// (n * 0.35).round() turns 10 into 3, because 0.35 is stored as
-  /// 0.34999... and 3.5 rounds down.
+  /// Questions a free user may open in a section of [n] questions: 60%
+  /// of the section, rounded to the nearest question, uncapped.
+  /// Integer arithmetic on purpose, so float representation can never
+  /// round a .5 boundary the wrong way.
   static int freeCountForSection(int n) {
     if (n <= 0) return 0;
-    final c = (n * 35 + 50) ~/ 100;
-    return c < freeQuestionsPerSection ? c : freeQuestionsPerSection;
+    return (n * freePercentPerSection + 50) ~/ 100;
   }
 
   /// Daily practice cap for free users: 50 = one full MEB e-sinav.

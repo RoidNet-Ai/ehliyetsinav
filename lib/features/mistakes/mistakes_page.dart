@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/free_tier.dart';
 import '../../core/models/question.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/services/pro_service.dart';
@@ -52,30 +53,60 @@ class MistakesPage extends StatelessWidget {
                   Text(s.f('sorular_seni_bekliyor', {'n': '${qs.length}'}),
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 12),
-                  FilledButton.icon(
-                    onPressed: () async {
-                      if (!ProService.isPro &&
-                          !await PaywallPage.show(context,
-                              source: PaywallSource.locked)) {
-                        return;
-                      }
-                      if (!context.mounted) return;
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute<void>(
-                          builder: (_) => QuizPage(
-                            title: s.t('yanlislarim'),
-                            questions: qs,
-                          ),
+                  // Mistakes made on free questions are reviewed free;
+                  // only the paid remainder sits behind Pro. Gating the
+                  // whole list read as "everything is locked".
+                  Builder(builder: (context) {
+                    final freeQs = FreeTier.openOnly(bank, qs,
+                        isPro: ProService.isPro);
+                    final paidCount = qs.length - freeQs.length;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        FilledButton.icon(
+                          onPressed: () async {
+                            if (freeQs.isEmpty &&
+                                !await PaywallPage.show(context,
+                                    source: PaywallSource.locked)) {
+                              return;
+                            }
+                            if (!context.mounted) return;
+                            Navigator.of(context).pushReplacement(
+                              MaterialPageRoute<void>(
+                                builder: (_) => QuizPage(
+                                  title: s.t('yanlislarim'),
+                                  questions: freeQs.isEmpty ? qs : freeQs,
+                                ),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.replay_rounded),
+                          label: Text(freeQs.isEmpty
+                              ? s.t('tekrar_coz_pro')
+                              : s.f('yanlisi_tekrar_coz',
+                                  {'n': '${freeQs.length}'})),
                         ),
-                      );
-                    },
-                    icon: Icon(ProService.isPro
-                        ? Icons.replay_rounded
-                        : Icons.lock_rounded),
-                    label: Text(ProService.isPro
-                        ? s.t('tekrar_coz')
-                        : s.t('tekrar_coz_pro')),
-                  ),
+                        if (paidCount > 0)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: InkWell(
+                              onTap: () => PaywallPage.show(context,
+                                  source: PaywallSource.locked),
+                              child: Text(
+                                s.f('pro_ile_daha', {'n': '$paidCount'}),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurfaceVariant),
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+                  }),
                   const SizedBox(height: 16),
                   for (final q in qs)
                     Padding(

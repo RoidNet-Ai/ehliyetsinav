@@ -7,13 +7,13 @@ import 'package:ehliyetsinav/core/free_tier.dart';
 import 'package:ehliyetsinav/core/models/question.dart';
 
 void main() {
-  test('free tier is 35% of a section, rounded, capped at 100 per section',
+  test('free tier is a true 60% of a section, rounded, no cap',
       () {
-    expect(AppConfig.freeCountForSection(1000), 100);
-    expect(AppConfig.freeCountForSection(404), 100);
-    expect(AppConfig.freeCountForSection(195), 68);
-    expect(AppConfig.freeCountForSection(140), 49);
-    expect(AppConfig.freeCountForSection(100), 35);
+    expect(AppConfig.freeCountForSection(1000), 600);
+    expect(AppConfig.freeCountForSection(404), 242);
+    expect(AppConfig.freeCountForSection(195), 117);
+    expect(AppConfig.freeCountForSection(140), 84);
+    expect(AppConfig.freeCountForSection(100), 60);
     expect(AppConfig.freeCountForSection(0), 0);
   });
 
@@ -24,12 +24,12 @@ void main() {
         .map(Question.fromJson)
         .toList());
 
-    test('per-section free counts are 100/68/49/35, 252 in total', () {
-      expect(FreeTier.freeQuestions(bank, Subject.trafik).length, 100);
-      expect(FreeTier.freeQuestions(bank, Subject.ilkyardim).length, 68);
-      expect(FreeTier.freeQuestions(bank, Subject.aracteknigi).length, 49);
-      expect(FreeTier.freeQuestions(bank, Subject.adap).length, 35);
-      expect(FreeTier.freeIds(bank).length, 252);
+    test('per-section free counts are 242/117/84/60, 503 in total', () {
+      expect(FreeTier.freeQuestions(bank, Subject.trafik).length, 242);
+      expect(FreeTier.freeQuestions(bank, Subject.ilkyardim).length, 117);
+      expect(FreeTier.freeQuestions(bank, Subject.aracteknigi).length, 84);
+      expect(FreeTier.freeQuestions(bank, Subject.adap).length, 60);
+      expect(FreeTier.freeIds(bank).length, 503);
     });
 
     test('first question of each section and of each topic is open', () {

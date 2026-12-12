@@ -3,10 +3,10 @@ import 'models/question.dart';
 
 /// Which questions are open without Pro.
 ///
-/// The rule is per SECTION (subject): 35% of the section, capped at
-/// [AppConfig.freeQuestionsPerSection] open questions in that section
-/// (trafik 404 -> 100, ilkyardim 195 -> 68, aracteknigi 140 -> 49,
-/// adap 100 -> 35; 252 of 839 in total).
+/// The rule is per SECTION (subject): a true 60% of the section with
+/// no cap (Muhammad's exception for this app; see AppConfig) —
+/// trafik 404 -> 242, ilkyardim 195 -> 117, aracteknigi 140 -> 84,
+/// adap 100 -> 60; 503 of 839 free in total, 336 paid.
 ///
 /// The section's free count is spread over its topics in proportion to
 /// topic size (every topic keeps at least one open question), and inside a

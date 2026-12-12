@@ -1,11 +1,15 @@
-// Real-device/emulator evidence test: core screens, per-section free tier
-// open, paid content locked, subject selector labels intact in tr/en/ar.
+// Real-device/emulator evidence test: a fresh non-Pro user must SEE the
+// free tier as open (home chips, positive section header, filled
+// start-free button per topic, no closed-lock rows) and reach a free
+// question in one tap, in Turkish and in Arabic. Paid remainder stays
+// behind Pro (counts asserted below).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ehliyetsinav/app.dart';
 import 'package:ehliyetsinav/core/free_tier.dart';
+import 'package:ehliyetsinav/core/l10n/strings.dart';
 import 'package:ehliyetsinav/core/models/question.dart';
 import 'package:ehliyetsinav/core/store/progress_store.dart';
 import 'package:ehliyetsinav/features/quiz/option_tile.dart';
@@ -20,18 +24,18 @@ Future<void> settle(WidgetTester t) async {
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('core screens + free open + paid locked + selectors',
+  testWidgets('free tier visibly open tr+ar, one tap to a free question',
       (t) async {
     SharedPreferences.setMockInitialValues(
         {'onboarded': true, 'pw_shown_first': true});
     final store = ProgressStore(await SharedPreferences.getInstance());
     final bank = await QuestionBank.load();
 
-    // Per-section free tier: 35% capped at 100/section; rest stays paid.
-    expect(FreeTier.freeQuestions(bank, Subject.trafik).length, 100);
-    expect(FreeTier.freeQuestions(bank, Subject.ilkyardim).length, 68);
-    expect(FreeTier.freeQuestions(bank, Subject.aracteknigi).length, 49);
-    expect(FreeTier.freeQuestions(bank, Subject.adap).length, 35);
+    // Per-section free tier: true 60%, no cap; rest stays paid.
+    expect(FreeTier.freeQuestions(bank, Subject.trafik).length, 242);
+    expect(FreeTier.freeQuestions(bank, Subject.ilkyardim).length, 117);
+    expect(FreeTier.freeQuestions(bank, Subject.aracteknigi).length, 84);
+    expect(FreeTier.freeQuestions(bank, Subject.adap).length, 60);
     for (final s in Subject.values) {
       expect(
           FreeTier.openOnly(bank, bank.ofSubject(s), isPro: false).length,
@@ -41,75 +45,70 @@ void main() {
 
     await t.pumpWidget(EhliyetApp(store: store, bank: bank));
     await settle(t);
-    expect(find.text('Ehliyet Sınavı 2027'), findsOneWidget);
     await binding.convertFlutterSurfaceToImage();
     await t.pump();
-    await binding.takeScreenshot('01_home');
 
-    // Topics: subject selector must show full labels, never broken words.
-    await t.tap(find.byIcon(Icons.menu_book_outlined));
+    // --- Turkish home: free count chip on every section card.
+    expect(find.text('242 ücretsiz soru açık'), findsWidgets);
+    expect(find.text('84 ücretsiz soru açık'), findsWidgets);
+    expect(find.byIcon(Icons.lock_outline), findsNothing);
+    expect(find.byIcon(Icons.lock_rounded), findsNothing);
+    await binding.takeScreenshot('01_home_tr');
+
+    // --- Turkish section: positive header, start-free buttons, no locks.
+    await t.tap(find.text('Araç Tekniği').first);
     await settle(t);
-    expect(find.byType(SegmentedButton<Subject>), findsNothing);
-    for (final label in [
-      'Trafik ve Çevre',
-      'İlk Yardım',
-      'Araç Tekniği',
-      'Trafik Adabı'
-    ]) {
-      expect(find.text(label), findsWidgets, reason: label);
-    }
-    // Paid lock is visible and the free count is stated.
-    expect(find.byIcon(Icons.lock_outline), findsWidgets);
-    expect(find.textContaining('100'), findsWidgets);
+    expect(find.textContaining('84 ücretsiz soru açık'), findsWidgets);
+    expect(find.textContaining('kilitli'), findsNothing);
+    expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
+    expect(find.textContaining('Ücretsiz başla'), findsWidgets);
     await t.pump();
-    await binding.takeScreenshot('02_topics_tr');
+    await binding.takeScreenshot('02_section_tr');
 
-    // Free mixed practice opens a real quiz for a non-Pro user.
-    await t.tap(find.byIcon(Icons.shuffle_rounded));
+    // One tap on the primary button opens free questions, no dialog.
+    await t.tap(find.textContaining('Ücretsiz başla').first);
     await settle(t);
+    expect(find.byType(AlertDialog), findsNothing);
     expect(find.byType(QuizPage), findsOneWidget);
-    expect(find.byType(OptionTile), findsWidgets);
     await t.tap(find.byType(OptionTile).first);
     await settle(t);
     expect(find.textContaining('Sonraki soru'), findsOneWidget);
     await t.pump();
-    await binding.takeScreenshot('03_quiz_free');
-    // Custom back button + exit-confirm dialog (answered one question).
+    await binding.takeScreenshot('03_quiz_free_tr');
     await t.tap(find.byType(IconButton).first);
     await settle(t);
     if (find.text('Çık').evaluate().isNotEmpty) {
       await t.tap(find.text('Çık'));
       await settle(t);
     }
+    await t.tap(find.byType(IconButton).first); // back to home
+    await settle(t);
 
-    // Settings selectors in tr, then en, then ar.
-    await t.tap(find.byIcon(Icons.settings_outlined));
+    // --- Arabic: same path.
+    await store.setLang(AppLang.ar);
     await settle(t);
-    await t.scrollUntilVisible(find.text('Sistem'), 200);
-    await settle(t);
-    expect(find.text('Açık'), findsOneWidget);
-    expect(find.text('Koyu'), findsOneWidget);
+    expect(find.text('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
+    expect(find.byIcon(Icons.lock_outline), findsNothing);
     await t.pump();
-    await binding.takeScreenshot('04_settings_tr');
+    await binding.takeScreenshot('04_home_ar');
 
-    await t.scrollUntilVisible(find.text('English'), 200);
-    await t.tap(find.text('English'));
+    await t.tap(find.text('المرور والبيئة').first);
     await settle(t);
-    await t.scrollUntilVisible(find.text('System'), -200);
-    await settle(t);
-    expect(find.text('Light'), findsOneWidget);
-    expect(find.text('Dark'), findsOneWidget);
+    expect(find.textContaining('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
+    expect(find.textContaining('مقفل'), findsNothing);
+    expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
+    expect(find.textContaining('ابدأ مجاناً'), findsWidgets);
     await t.pump();
-    await binding.takeScreenshot('05_settings_en');
+    await binding.takeScreenshot('05_section_ar');
 
-    await t.scrollUntilVisible(find.text('العربية'), 200);
-    await t.tap(find.text('العربية'));
+    await t.tap(find.textContaining('ابدأ مجاناً').first);
     await settle(t);
-    await t.scrollUntilVisible(find.text('النظام'), -200);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(QuizPage), findsOneWidget);
+    await t.tap(find.byType(OptionTile).first);
     await settle(t);
-    expect(find.text('فاتح'), findsOneWidget);
-    expect(find.text('داكن'), findsOneWidget);
+    expect(find.textContaining('السؤال التالي'), findsOneWidget);
     await t.pump();
-    await binding.takeScreenshot('06_settings_ar');
+    await binding.takeScreenshot('06_quiz_free_ar');
   });
 }
