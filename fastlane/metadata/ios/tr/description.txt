@@ -8,7 +8,7 @@ Ehliyet yazılı sınavına özgün sorularla hazırlan.
 - Yanlışlarını tekrar et
 - İnternetsiz, hesap yok
 
-Ücretsiz: her konunun %35'i (en fazla 100 soru) açıklamalarıyla, günde 50 soru cevaplama ve günde 1 deneme sınavı; reklamlı. Pro: tüm soru bankası, sınırsız soru çözme ve deneme sınavı, yanlışları tekrar çözme ve tüm reklamların kaldırılması.
+Ücretsiz: her dersin %60'ı (503 soru) açıklamalarıyla, günde 50 soru cevaplama ve günde 1 deneme sınavı; reklamlı. Pro: tüm soru bankası, sınırsız soru çözme ve deneme sınavı, yanlışları tekrar çözme ve tüm reklamların kaldırılması.
 
 Uygulamada reklamlar bulunur (Google AdMob); reklamlar cihazınızın reklam kimliğini kullanabilir. Herhangi bir satın alma tüm reklamları kaldırır.
 

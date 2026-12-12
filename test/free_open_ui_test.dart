@@ -48,7 +48,7 @@ void main() {
     await settle(tester);
 
     // Home: every section card states its open free count.
-    expect(find.text('100 سؤالاً مجانياً مفتوحاً'), findsWidgets);
+    expect(find.text('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
     expect(find.byIcon(Icons.lock_outline), findsNothing);
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
 
@@ -56,7 +56,7 @@ void main() {
     // clear filled start-free button per topic.
     await tester.tap(find.text('المرور والبيئة').first);
     await settle(tester);
-    expect(find.textContaining('100 سؤالاً مجانياً مفتوحاً'), findsWidgets);
+    expect(find.textContaining('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
     expect(find.byIcon(Icons.lock_outline), findsNothing);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
     expect(find.textContaining('مقفل'), findsNothing);
@@ -91,12 +91,12 @@ void main() {
 
     await tester.pumpWidget(EhliyetApp(store: store, bank: bank));
     await settle(tester);
-    expect(find.text('100 ücretsiz soru açık'), findsWidgets);
-    expect(find.text('49 ücretsiz soru açık'), findsWidgets);
+    expect(find.text('242 ücretsiz soru açık'), findsWidgets);
+    expect(find.text('84 ücretsiz soru açık'), findsWidgets);
 
     await tester.tap(find.text('Araç Tekniği').first);
     await settle(tester);
-    expect(find.textContaining('49 ücretsiz soru açık'), findsWidgets);
+    expect(find.textContaining('84 ücretsiz soru açık'), findsWidgets);
     expect(find.textContaining('kilitli'), findsNothing);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
 

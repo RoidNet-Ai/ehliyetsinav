@@ -13,7 +13,9 @@ Telegram APK test; nothing here submits or releases to production.
 | com.roidnet.ehliyetsinav.pro_yrdisc | subscription 1 year, welcome | $14.99 US | pro (+no_ads) | welcome $rc_annual |
 | com.roidnet.ehliyetsinav.remove_ads | one-time non-consumable | $4.99 | no_ads | ad_removal $rc_lifetime |
 
-Free tier: first 35% of every topic, capped at 100 questions per topic,
+Free tier (Muhammad's exception for this app, 2026-12-12): a true 60% of
+every section, no cap — trafik 242/404, ilkyardim 117/195,
+aracteknigi 84/140, adap 60/100, 503/839 free, 336 paid;
 50 practice answers/day, 1 mock/day, with ads. A rewarded ad unlocks
 10 more questions in a topic for that day (max 3 videos/topic/day and
 at most 40% of the topic's paid questions).
@@ -78,7 +80,7 @@ Direct ehliyet competitors: weekly $0.99-2.99, monthly $1.99-5.99
 (median ~$3.99), yearly $19.99-24.99, one-time full access $3.99-7.49,
 lifetime $29.99; banks of 1,000-6,000 questions, several fully free.
 Ours: 839 original explained questions, 4 sections, mock exams,
-tr/ar/en UI, offline, 252 free. Prices set via
+tr/ar/en UI, offline, 503 free (60%). Prices set via
 store_pricing_contacts.yml: weekly $1.99, monthly $3.99, yearly $19.99,
 welcome yearly $14.99, remove_ads $4.99 (USD base, regional prices from
 each store's conversion/equalization). Contact phone +90 551 018 54 88;

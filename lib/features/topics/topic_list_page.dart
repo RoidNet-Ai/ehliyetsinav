@@ -121,7 +121,7 @@ class TopicList extends StatelessWidget {
     final color = AppColors.subjectColor(context, subject);
     final all = bank.ofSubject(subject);
     final topics = bank.topics(subject);
-    // Per section: 35% of this section, capped at 100 open questions.
+    // Per section: 60% of this section open, no cap (see AppConfig).
     final freeQs = FreeTier.freeQuestions(bank, subject);
     final freeTotal = AppConfig.freeCountForSection(all.length);
     final paidTotal = all.length - freeTotal;
@@ -156,7 +156,7 @@ class TopicList extends StatelessWidget {
             // Mixed practice is open to everyone: free users shuffle this
             // section's free questions, Pro shuffles the whole section.
             // It used to be locked outright without Pro, which made the
-            // whole section look locked even though 35% of it is free.
+            // whole section look locked even though most of it is free.
             subtitle: Text(ProService.isPro
                 ? tx.f('sorular_karisik', {'n': '${all.length}'})
                 : tx.f('sorular_karisik_ucretsiz', {'n': '$freeTotal'})),
@@ -385,6 +385,10 @@ class _TopicRowState extends State<_TopicRow> {
                 children: [
                   Expanded(
                     child: FilledButton.icon(
+                      // Theme min width is infinite (full-width buttons);
+                      // inside a Row that crashes layout, so cap it here.
+                      style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, 52)),
                       onPressed: () => _openTopic(context),
                       icon: const Icon(Icons.play_arrow_rounded),
                       label: Text(
@@ -400,6 +404,8 @@ class _TopicRowState extends State<_TopicRow> {
                   if (canAd) ...[
                     const SizedBox(width: 8),
                     OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(0, 52)),
                       onPressed: _watchAd,
                       icon: const Icon(
                           Icons.play_circle_outline_rounded,

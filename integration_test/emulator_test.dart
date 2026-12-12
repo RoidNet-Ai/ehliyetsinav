@@ -31,11 +31,11 @@ void main() {
     final store = ProgressStore(await SharedPreferences.getInstance());
     final bank = await QuestionBank.load();
 
-    // Per-section free tier: 35% capped at 100/section; rest stays paid.
-    expect(FreeTier.freeQuestions(bank, Subject.trafik).length, 100);
-    expect(FreeTier.freeQuestions(bank, Subject.ilkyardim).length, 68);
-    expect(FreeTier.freeQuestions(bank, Subject.aracteknigi).length, 49);
-    expect(FreeTier.freeQuestions(bank, Subject.adap).length, 35);
+    // Per-section free tier: true 60%, no cap; rest stays paid.
+    expect(FreeTier.freeQuestions(bank, Subject.trafik).length, 242);
+    expect(FreeTier.freeQuestions(bank, Subject.ilkyardim).length, 117);
+    expect(FreeTier.freeQuestions(bank, Subject.aracteknigi).length, 84);
+    expect(FreeTier.freeQuestions(bank, Subject.adap).length, 60);
     for (final s in Subject.values) {
       expect(
           FreeTier.openOnly(bank, bank.ofSubject(s), isPro: false).length,
@@ -49,8 +49,8 @@ void main() {
     await t.pump();
 
     // --- Turkish home: free count chip on every section card.
-    expect(find.text('100 ücretsiz soru açık'), findsWidgets);
-    expect(find.text('49 ücretsiz soru açık'), findsWidgets);
+    expect(find.text('242 ücretsiz soru açık'), findsWidgets);
+    expect(find.text('84 ücretsiz soru açık'), findsWidgets);
     expect(find.byIcon(Icons.lock_outline), findsNothing);
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
     await binding.takeScreenshot('01_home_tr');
@@ -58,7 +58,7 @@ void main() {
     // --- Turkish section: positive header, start-free buttons, no locks.
     await t.tap(find.text('Araç Tekniği').first);
     await settle(t);
-    expect(find.textContaining('49 ücretsiz soru açık'), findsWidgets);
+    expect(find.textContaining('84 ücretsiz soru açık'), findsWidgets);
     expect(find.textContaining('kilitli'), findsNothing);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
     expect(find.textContaining('Ücretsiz başla'), findsWidgets);
@@ -87,14 +87,14 @@ void main() {
     // --- Arabic: same path.
     await store.setLang(AppLang.ar);
     await settle(t);
-    expect(find.text('100 سؤالاً مجانياً مفتوحاً'), findsWidgets);
+    expect(find.text('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
     expect(find.byIcon(Icons.lock_outline), findsNothing);
     await t.pump();
     await binding.takeScreenshot('04_home_ar');
 
     await t.tap(find.text('المرور والبيئة').first);
     await settle(t);
-    expect(find.textContaining('100 سؤالاً مجانياً مفتوحاً'), findsWidgets);
+    expect(find.textContaining('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
     expect(find.textContaining('مقفل'), findsNothing);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
     expect(find.textContaining('ابدأ مجاناً'), findsWidgets);
