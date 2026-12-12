@@ -62,7 +62,9 @@ def play():
         out = {code: v["price"] for code, v in
                (data.get("convertedRegionPrices") or {}).items()}
         other = (data.get("convertedOtherRegionsPrice") or {}).get("price")
-        return out, other
+        version = data.get("regionVersion") or data.get("regionsVersion")
+        print("convert keys", sorted(data.keys()), "regionsVersion", version)
+        return out, other, version
 
     # Contact details inside an edit, committed only in apply mode.
     r = s.post(base + "/edits", json={})
@@ -97,12 +99,12 @@ def play():
                   f" TR={fmt_price((cfgs.get('TR') or {}).get('price'))}"
                   f" targetUSD={TARGET_USD.get(pid)}")
         if MODE == "apply" and pid in TARGET_USD:
-            prices, other = convert(TARGET_USD[pid])
+            prices, other, rver = convert(TARGET_USD[pid])
             for plan in sub.get("basePlans", []):
                 for cfg in plan.get("regionalConfigs", []):
                     cfg["price"] = prices.get(cfg["regionCode"], other)
             r = s.patch(f"{base}/subscriptions/{sub['productId']}",
-                        params={"updateMask": "basePlans"}, json=sub)
+                        params={"updateMask": "basePlans", "regionsVersion": rver}, json=sub)
             print(f"PLAY patch {pid} ->", r.status_code,
                   "" if r.status_code < 300 else r.text[:400])
             r.raise_for_status()
@@ -120,12 +122,12 @@ def play():
                   f" TR={fmt_price((cfgs.get('TR') or {}).get('price'))}"
                   f" targetUSD={TARGET_USD.get(pid)}")
         if MODE == "apply" and pid in TARGET_USD:
-            prices, other = convert(TARGET_USD[pid])
+            prices, other, rver = convert(TARGET_USD[pid])
             for opt in otp.get("purchaseOptions", []):
                 for cfg in opt.get("regionalPricingAndAvailabilityConfigs", []):
                     cfg["price"] = prices.get(cfg["regionCode"], other)
             r = s.patch(f"{base}/oneTimeProducts/{otp['productId']}",
-                        params={"updateMask": "purchaseOptions"}, json=otp)
+                        params={"updateMask": "purchaseOptions", "regionsVersion": rver}, json=otp)
             print(f"PLAY patch {pid} ->", r.status_code,
                   "" if r.status_code < 300 else r.text[:400])
             r.raise_for_status()
