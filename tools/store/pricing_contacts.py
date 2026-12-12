@@ -106,7 +106,7 @@ def play():
                 for cfg in plan.get("regionalConfigs", []):
                     cfg["price"] = prices.get(cfg["regionCode"], other)
             r = s.patch(f"{base}/subscriptions/{sub['productId']}",
-                        params={"updateMask": "basePlans", "regionsVersion": rver}, json=sub)
+                        params={"updateMask": "basePlans", "regionsVersion.version": rver}, json=sub)
             print(f"PLAY patch {pid} ->", r.status_code,
                   "" if r.status_code < 300 else r.text[:400])
             r.raise_for_status()
@@ -129,7 +129,7 @@ def play():
                 for cfg in opt.get("regionalPricingAndAvailabilityConfigs", []):
                     cfg["price"] = prices.get(cfg["regionCode"], other)
             r = s.patch(f"{base}/oneTimeProducts/{otp['productId']}",
-                        params={"updateMask": "purchaseOptions", "regionsVersion": rver}, json=otp)
+                        params={"updateMask": "purchaseOptions", "regionsVersion.version": rver}, json=otp)
             print(f"PLAY patch {pid} ->", r.status_code,
                   "" if r.status_code < 300 else r.text[:400])
             r.raise_for_status()
