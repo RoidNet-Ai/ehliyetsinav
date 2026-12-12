@@ -34,18 +34,25 @@ class _TopicsPageState extends State<TopicsPage> {
               ],
             ),
           ),
+          // Wrap chips, not a SegmentedButton: the four subject names are
+          // long in every language (Traffic and Environment / الإسعافات
+          // الأولية) and a segmented control broke them mid-word.
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: SegmentedButton<Subject>(
-              showSelectedIcon: false,
-              segments: [
-                for (final s in Subject.values)
-                  ButtonSegment(
-                      value: s,
-                      label: Text(s.label(AppScope.sOf(context)))),
-              ],
-              selected: {_subject},
-              onSelectionChanged: (v) => setState(() => _subject = v.first),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final s in Subject.values)
+                    ChoiceChip(
+                      label: Text(s.label(AppScope.sOf(context))),
+                      selected: _subject == s,
+                      onSelected: (_) => setState(() => _subject = s),
+                    ),
+                ],
+              ),
             ),
           ),
           Expanded(child: TopicList(subject: _subject)),

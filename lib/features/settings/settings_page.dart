@@ -163,7 +163,7 @@ class SettingsPage extends StatelessWidget {
                       value: ThemeMode.system,
                       label: Text(tx.t('sistem'))),
                   ButtonSegment(
-                      value: ThemeMode.light, label: Text(tx.t('acik'))),
+                      value: ThemeMode.light, label: Text(tx.t('tema_acik'))),
                   ButtonSegment(value: ThemeMode.dark, label: Text(tx.t('koyu'))),
                 ],
                 selected: {store.themeMode},
