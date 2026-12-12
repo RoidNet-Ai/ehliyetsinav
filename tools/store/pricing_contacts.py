@@ -24,6 +24,15 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else "inspect"
 PKG = "com.roidnet.ehliyetsinav"
 PHONE = "+905510185488"
 PRIVACY = "https://roidnet.com/links/app-privacy.html"
+# Local TR prices (main market): scaled from the previous TR prices by the
+# USD change, NOT Play/Apple FX conversion (which raised TRY prices).
+TARGET_TRY = {
+    "pro_weekly": 79.99,
+    "pro_monthly": 119.99,
+    "pro_yearly": 449.99,
+    "pro_yrdisc": 329.99,
+    "remove_ads": 199.99,
+}
 TARGET_USD = {
     "pro_weekly": 1.99,
     "pro_monthly": 3.99,
@@ -105,6 +114,10 @@ def play():
             for plan in sub.get("basePlans", []):
                 for cfg in plan.get("regionalConfigs", []):
                     cfg["price"] = prices.get(cfg["regionCode"], other)
+                    if cfg["regionCode"] == "TR":
+                        cfg["price"] = {"currencyCode": "TRY",
+                                        "units": str(int(TARGET_TRY[pid])),
+                                        "nanos": 990000000}
             r = s.patch(f"{base}/subscriptions/{sub['productId']}",
                         params={"updateMask": "basePlans", "regionsVersion.version": rver}, json=sub)
             print(f"PLAY patch {pid} ->", r.status_code,
@@ -128,6 +141,10 @@ def play():
             for opt in otp.get("purchaseOptions", []):
                 for cfg in opt.get("regionalPricingAndAvailabilityConfigs", []):
                     cfg["price"] = prices.get(cfg["regionCode"], other)
+                    if cfg["regionCode"] == "TR":
+                        cfg["price"] = {"currencyCode": "TRY",
+                                        "units": str(int(TARGET_TRY[pid])),
+                                        "nanos": 990000000}
             r = s.post(f"{base}/oneTimeProducts:batchUpdate",
                        json={"requests": [{"oneTimeProduct": otp,
                                            "updateMask": "purchaseOptions",
@@ -260,6 +277,27 @@ def apple():
                 elif ok == 0:
                     print("  first price error", st, str(resp)[:300])
             print(f"  prices set {ok}/{len(targets)}")
+            tur_points = asc.all(f"/v1/subscriptions/{sub['id']}/pricePoints",
+                                 **{"filter[territory]": "TUR"})
+            if tur_points:
+                tbest = min(tur_points, key=lambda p: abs(
+                    float(p["attributes"]["customerPrice"]) - TARGET_TRY[pid]))
+                body = {"data": {"type": "subscriptionPrices",
+                                 "attributes": {"preserveCurrentPrice": False},
+                                 "relationships": {
+                                     "subscription": {"data": {
+                                         "type": "subscriptions", "id": sub["id"]}},
+                                     "subscriptionPricePoint": {"data": {
+                                         "type": "subscriptionPricePoints",
+                                         "id": tbest["id"]}},
+                                     "territory": {"data": {
+                                         "type": "territories", "id": "TUR"}}}}}
+                st, resp = asc.call("POST", "/v1/subscriptionPrices", body)
+                if st >= 300:
+                    body["data"]["attributes"]["startDate"] = (
+                        date.today() + timedelta(days=1)).isoformat()
+                    st, resp = asc.call("POST", "/v1/subscriptionPrices", body)
+                print(f"  TUR point {tbest['attributes']['customerPrice']} -> {st}")
 
     for iap in asc.all(f"/v1/apps/{app['id']}/inAppPurchasesV2"):
         pid = iap["attributes"]["productId"].rsplit(".", 1)[-1]
