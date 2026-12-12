@@ -362,16 +362,35 @@ def main():
     app = app_id(client, bundle)
     ver, state = version_id(client, app, short)
     if ver is None:
+        # Apple allows one editable version: rename the open one rather
+        # than creating a second. Only create when none is editable.
+        editable = [v for v in client.all('/v1/apps/%s/appStoreVersions' % app,
+                                          **{'filter[platform]': 'IOS', 'limit': 50})
+                    if v['attributes'].get('appStoreState') in
+                    ('PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED',
+                     'METADATA_REJECTED', 'INVALID_BINARY')]
         if a.dry_run:
-            say('would', 'create iOS version %s (manual release, never submitted)' % short)
+            if editable:
+                say('would', 'rename open iOS version %s -> %s (never submitted)'
+                    % (editable[0]['attributes']['versionString'], short))
+            else:
+                say('would', 'create iOS version %s (manual, never submitted)' % short)
             return 0
-        body = client.call('POST', '/v1/appStoreVersions', {'data': {
-            'type': 'appStoreVersions',
-            'attributes': {'platform': 'IOS', 'versionString': short,
-                           'releaseType': 'MANUAL'},
-            'relationships': {'app': {'data': {'type': 'apps', 'id': app}}}}})
-        ver, state = body['data']['id'], body['data']['attributes'].get('appStoreState')
-        say('created', 'iOS version %s (%s)' % (short, state))
+        if editable:
+            ver = editable[0]['id']
+            body = client.call('PATCH', '/v1/appStoreVersions/%s' % ver, {'data': {
+                'type': 'appStoreVersions', 'id': ver,
+                'attributes': {'versionString': short, 'releaseType': 'MANUAL'}}})
+            state = body['data']['attributes'].get('appStoreState')
+            say('renamed', 'open iOS version -> %s (%s)' % (short, state))
+        else:
+            body = client.call('POST', '/v1/appStoreVersions', {'data': {
+                'type': 'appStoreVersions',
+                'attributes': {'platform': 'IOS', 'versionString': short,
+                               'releaseType': 'MANUAL'},
+                'relationships': {'app': {'data': {'type': 'apps', 'id': app}}}}})
+            ver, state = body['data']['id'], body['data']['attributes'].get('appStoreState')
+            say('created', 'iOS version %s (%s)' % (short, state))
     say('app', '%s -> app %s, version %s (%s)' % (bundle, app, short, state))
 
     if not a.skip_metadata:
