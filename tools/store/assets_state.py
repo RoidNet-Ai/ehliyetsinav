@@ -77,6 +77,30 @@ def apple():
                 print('ASC', locale,
                       st['attributes'].get('screenshotDisplayType'),
                       'count', len(shots), 'states', states)
+        # Review submission + attached build state (INVALID_BINARY diag).
+        try:
+            subs = client.all(f'/v1/apps/{app}/reviewSubmissions',
+                              **{'filter[platform]': 'IOS', 'limit': 10})
+            for sub in subs:
+                print('ASC reviewSubmission', sub['id'],
+                      sub['attributes'].get('state'),
+                      'submittedDate', sub['attributes'].get('submittedDate'))
+                items = client.all(
+                    f"/v1/reviewSubmissions/{sub['id']}/items",
+                    **{'limit': 50})
+                for it in items:
+                    print('ASC  item', it['attributes'].get('state'),
+                          it.get('relationships', {}).keys())
+            b = client.call('GET',
+                            f"/v1/appStoreVersions/{ver['id']}/build")
+            bd = b.get('data') or {}
+            print('ASC attached build', bd.get('id'),
+                  (bd.get('attributes') or {}).get('version'),
+                  (bd.get('attributes') or {}).get('processingState'),
+                  'usesNonExemptEncryption',
+                  (bd.get('attributes') or {}).get('usesNonExemptEncryption'))
+        except Exception as ex:
+            print('ASC review/build state unavailable:', str(ex)[:400])
         # Header / custom product page asset exposure.
         try:
             cpp = client.all(f'/v1/apps/{app}/appCustomProductPages',
