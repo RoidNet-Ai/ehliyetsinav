@@ -1,4 +1,4 @@
-name: Upload AAB to Play internal (draft)
+name: Upload AAB to Play
 
 # Uploads the AAB from an existing GitHub release (built by android_release.yml)
 # to the Play internal track as a DRAFT release. Never publishes.
@@ -11,6 +11,22 @@ on:
       version_code:
         description: 'Build number of the GitHub release to upload (tag v1.0.0-<code>)'
         required: true
+      track:
+        description: 'Play track'
+        required: false
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - production
+      release_status:
+        description: 'Release status (draft is mandatory for a draft app first release)'
+        required: false
+        default: 'draft'
+        type: choice
+        options:
+          - draft
+          - completed
 
 permissions:
   contents: read
@@ -56,8 +72,8 @@ jobs:
           fastlane supply \
             --aab "$(ls aab/*.aab | head -1)" \
             --package_name com.roidnet.ehliyetsinav \
-            --track internal \
-            --release_status draft \
+            --track ${{ inputs.track }} \
+            --release_status ${{ inputs.release_status }} \
             --json_key play-sa.json \
             --skip_upload_metadata false \
             --skip_upload_images true \
