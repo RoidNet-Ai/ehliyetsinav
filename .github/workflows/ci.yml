@@ -46,6 +46,10 @@ jobs:
       # length of the step, so nothing else ever sees it.
       - name: Analyze the capture walker
         run: |
+          # integration_test is not a dev dependency (it breaks release
+          # builds via GeneratedPluginRegistrant); add it just for this
+          # analyze step, in the runner only.
+          flutter pub add 'dev:integration_test:{"sdk":"flutter"}'
           cp .github/ci/shots_test.dart test/_walker_analyze_test.dart
           flutter analyze --no-fatal-warnings --no-fatal-infos test/_walker_analyze_test.dart
           rm -f test/_walker_analyze_test.dart
