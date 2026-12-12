@@ -15,3 +15,7 @@ Uygulamada reklamlar bulunur (Google AdMob); reklamlar cihazınızın reklam kim
 Pro abonelikleri (haftalık, aylık veya yıllık) seçtiğin süreyle ve aynı ücretle otomatik yenilenir. Bir sonraki ödemenin alınmaması için aboneliği yenilenme tarihinden en az 24 saat önce iptal etmen gerekir. Google Play'de Ödemeler ve abonelikler bölümünden istediğin zaman iptal edebilirsin; iptal edersen ödediğin dönemin sonuna kadar Pro açık kalır.
 
 Sorular özgündür, resmî sınav sorusu değildir. MEB veya ÖSYM ile bağlantılı değildir. Güncel kurallar için resmî kaynaklara bakın.
+
+Gizlilik Politikası: https://roidnet.com/links/app-privacy.html
+Kullanım Koşulları: https://roidnet.com/links/app-terms.html
+İletişim: +90 551 018 54 88

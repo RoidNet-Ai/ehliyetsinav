@@ -1,0 +1,40 @@
+name: Store pricing + contacts (Play + Apple)
+
+# Manual only. inspect = read live prices/contact fields; apply = set
+# best-value prices (weekly 1.99 / monthly 3.99 / yearly 19.99 /
+# welcome 14.99 / remove_ads 4.99 USD, both stores aligned), Play contact
+# phone/website, Apple privacy URL and review contact phone.
+# Submits nothing for review.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: inspect or apply
+        type: choice
+        options: [inspect, apply]
+        default: inspect
+
+permissions:
+  contents: read
+
+jobs:
+  pricing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyjwt cryptography requests google-auth
+      - name: Pricing and contacts
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          python3 tools/store/pricing_contacts.py ${{ inputs.mode }}

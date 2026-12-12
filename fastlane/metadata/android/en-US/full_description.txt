@@ -15,3 +15,7 @@ Contains ads (Google AdMob), which may use your device advertising ID. Any purch
 Pro subscriptions (weekly, monthly or yearly) renew automatically at the same price for the period you chose. To avoid the next charge, cancel at least 24 hours before the renewal date. You can cancel any time in Google Play, Payments and subscriptions; if you cancel, Pro stays active until the end of the period you already paid for.
 
 Questions are original, not official exam questions. Not affiliated with MEB or ÖSYM. Check official sources for current rules.
+
+Privacy Policy: https://roidnet.com/links/app-privacy.html
+Terms of Use: https://roidnet.com/links/app-terms.html
+Contact: +90 551 018 54 88

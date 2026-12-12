@@ -53,7 +53,7 @@ class AppConfig {
       'https://roidnet.com/links/apps.html?utm_source=$packageSuffix';
 
   static const String supportEmail = 'info@roidnet.com';
-  static const String supportPhone = '+963 933 025 098';
+  static const String supportPhone = '+90 551 018 54 88';
   static String get whatsapp =>
       'https://wa.me/963933025098?utm_source=$packageSuffix';
   static const String developerName = 'RoidNet';
@@ -81,7 +81,7 @@ class AppConfig {
       'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
+  static const String contactPhone = '+90 551 018 54 88';
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
     final waName = appName;
