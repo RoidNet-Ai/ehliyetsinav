@@ -133,12 +133,15 @@ class TopicList extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
             child: Row(
               children: [
-                Icon(Icons.lock_outline, size: 16, color: color),
+                Icon(Icons.lock_open_rounded, size: 18, color: color),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     tx.f('ucretsiz_vs_pro', {'f': '$freeTotal', 'p': '$paidTotal'}),
-                    style: Theme.of(context).textTheme.bodySmall,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
               ],
@@ -156,8 +159,8 @@ class TopicList extends StatelessWidget {
             // whole section look locked even though 35% of it is free.
             subtitle: Text(ProService.isPro
                 ? tx.f('sorular_karisik', {'n': '${all.length}'})
-                : tx.f('sorular_karisik', {'n': '$freeTotal'})),
-            trailing: const Icon(Icons.chevron_right_rounded),
+                : tx.f('sorular_karisik_ucretsiz', {'n': '$freeTotal'})),
+            trailing: Icon(Icons.play_circle_fill_rounded, color: color),
             onTap: () {
               final pool = ProService.isPro ? all : freeQs;
               _start(context, tx.f('karisik_baslik', {'s': subject.label(tx)}),
@@ -297,46 +300,13 @@ class _TopicRowState extends State<_TopicRow> {
     );
   }
 
-  Future<void> _openTopic(BuildContext context) async {
-    if (ProService.isPro || _locked <= 0) {
-      TopicList._start(context, widget.topic, widget.questions);
-      return;
-    }
-    final freeCount = _freeLimit;
-    final choice = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(tx.t('ucretsiz_sorular_acik')),
-        content: Text(tx.f('ilk_ucretsiz_aciklama', {
-          'f': '$freeCount',
-          'a': '$kAdQuestionsPerVideo',
-        })),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop('free'),
-            child: Text(tx.f('ucretsiz_basla', {'n': '$freeCount'})),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop('pro'),
-            child: const Text('Pro'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop('ad'),
-            child: Text(tx.t('reklam_izle')),
-          ),
-        ],
-      ),
-    );
-    if (!context.mounted || choice == null) return;
-    if (choice == 'free') {
-      TopicList._start(context, widget.topic, _openQuestions);
-      return;
-    }
-    if (choice == 'pro') {
-      await PaywallPage.show(context, source: PaywallSource.locked);
-      return;
-    }
-    await _watchAd();
+  /// Tapping a topic starts its open questions directly. The free set is
+  /// the product here, not a dialog: an interstitial asking "free, ad or
+  /// Pro?" with the ad as the filled button read as "everything is
+  /// locked" even though the free questions were open. Pro and the
+  /// rewarded +10 live on the card as secondary actions instead.
+  void _openTopic(BuildContext context) {
+    TopicList._start(context, widget.topic, _openQuestions);
   }
 
   @override
@@ -345,118 +315,114 @@ class _TopicRowState extends State<_TopicRow> {
         .where((q) => widget.store.lastResult(q.id) == true)
         .length;
     final showBoundary = !ProService.isPro && _locked > 0;
-    final freeSuffix =
-        ProService.isPro
-          ? ''
-          : ' · ${tx.f('ilk_ucretsiz_kisa', {'n': '$_freeLimit'})}';
+    final scheme = Theme.of(context).colorScheme;
+    final canAd = showBoundary &&
+        AdTopicUnlocks.roomFor(widget.questions.length - _base, _unlocked) >
+            0 &&
+        _videosLeft > 0;
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
         onTap: () => _openTopic(context),
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
                       widget.topic,
                       style: Theme.of(context)
                           .textTheme
                           .titleSmall
                           ?.copyWith(fontWeight: FontWeight.w800),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      tx.f('dogru_orani_satiri', {
-            'r': '$done',
-            't': '${widget.questions.length}',
-          }) +
-              freeSuffix,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: 8),
-                    ProgressBar(
-                      value: widget.questions.isEmpty
-                          ? 0
-                          : done / widget.questions.length,
-                      color: widget.color,
-                    ),
-                    if (showBoundary) ...[
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Icon(Icons.lock_outline_rounded,
-                              size: 14,
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurfaceVariant),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: Text(
-                              '$_locked soru kilitli',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSurfaceVariant),
-                            ),
-                          ),
-                          if (AdTopicUnlocks.roomFor(
-                                  widget.questions.length - _base,
-                                  _unlocked) >
-                              0)
-                            if (_videosLeft > 0)
-                              TextButton.icon(
-                                onPressed: _watchAd,
-                                icon: const Icon(
-                                    Icons.play_circle_outline_rounded,
-                                    size: 18),
-                                label: const Text(
-                                    '+$kAdQuestionsPerVideo soru'),
-                              )
-                            else
-                              Text(
-                                tx.t('bugunluk_bonus_bitti_gece_yarisi_yenilen'),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onSurfaceVariant),
-                              ),
-                        ],
+                  ),
+                  IconButton(
+                    tooltip: tx.t('ders_notu'),
+                    icon: const Icon(Icons.menu_book_rounded),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => NotesPage(
+                          topic: widget.topic,
+                          onPractice: () {
+                            Navigator.of(context).pop();
+                            TopicList._start(
+                              context,
+                              widget.topic,
+                              _openQuestions,
+                            );
+                          },
+                        ),
                       ),
-                    ],
-                  ],
-                ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 8),
-              IconButton(
-                tooltip: tx.t('ders_notu'),
-                icon: const Icon(Icons.menu_book_rounded),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => NotesPage(
-                      topic: widget.topic,
-                      onPractice: () {
-                        Navigator.of(context).pop();
-                        TopicList._start(
-                          context,
-                          widget.topic,
-                          _openQuestions,
-                        );
-                      },
+              Text(
+                tx.f('dogru_orani_satiri', {
+                      'r': '$done',
+                      't': '${widget.questions.length}',
+                    }) +
+                    (ProService.isPro
+                        ? ''
+                        : ' · ${tx.f('ilk_ucretsiz_kisa', {'n': '$_freeLimit'})}'),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              ProgressBar(
+                value: widget.questions.isEmpty
+                    ? 0
+                    : done / widget.questions.length,
+                color: widget.color,
+              ),
+              const SizedBox(height: 12),
+              // Primary action: start the open questions. This button, not
+              // a lock row, is what a free user should see first.
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: () => _openTopic(context),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(
+                        ProService.isPro
+                            ? tx.f('basla_soru',
+                                {'n': '${widget.questions.length}'})
+                            : tx.f('ucretsiz_basla', {'n': '$_freeLimit'}),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                  if (canAd) ...[
+                    const SizedBox(width: 8),
+                    OutlinedButton.icon(
+                      onPressed: _watchAd,
+                      icon: const Icon(
+                          Icons.play_circle_outline_rounded,
+                          size: 18),
+                      label: Text(tx.f('bonus_soru',
+                          {'n': '$kAdQuestionsPerVideo'})),
+                    ),
+                  ],
+                ],
+              ),
+              if (showBoundary)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: InkWell(
+                    onTap: () => PaywallPage.show(context,
+                        source: PaywallSource.locked),
+                    child: Text(
+                      tx.f('pro_ile_daha', {'n': '$_locked'}),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant),
                     ),
                   ),
                 ),
-              ),
-              const Icon(Icons.play_circle_outline_rounded),
             ],
           ),
         ),

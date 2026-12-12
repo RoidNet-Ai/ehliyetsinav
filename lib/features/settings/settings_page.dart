@@ -309,7 +309,7 @@ class SettingsPage extends StatelessWidget {
                     future: PackageInfo.fromPlatform(),
                     builder: (c, s) => Text(
                       s.hasData
-                          ? '${tx.t('ehliyet_sinavi_2027')} ${s.data!.version}'
+                          ? '${tx.t('ehliyet_sinavi_2027')} ${s.data!.version} (${s.data!.buildNumber})'
                           : tx.t('ehliyet_sinavi_2027'),
                       style: Theme.of(context).textTheme.titleSmall,
                     ),

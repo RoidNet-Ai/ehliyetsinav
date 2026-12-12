@@ -309,6 +309,44 @@ class _SubjectCard extends StatelessWidget {
                       value: qs.isEmpty ? 0 : done / qs.length,
                       color: color,
                     ),
+                    if (!ProService.isPro) ...[
+                      const SizedBox(height: 10),
+                      // The free count belongs on the home card itself:
+                      // without it the section reads as fully paid until
+                      // the student digs into the topic list.
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.lock_open_rounded,
+                                size: 15, color: color),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                tx.f('ucretsiz_soru_acik', {
+                                  'n':
+                                      '${FreeTier.freeQuestions(bank, subject).length}'
+                                }),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelLarge
+                                    ?.copyWith(
+                                        color: color,
+                                        fontWeight: FontWeight.w800),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
