@@ -205,6 +205,14 @@ def sync_screenshots(client, ver, dry_run):
             for locale in locales:
                 if files:
                     jobs.append((locale, 'APP_IPHONE_67', files))
+            ipad = os.path.join(FRAME_DIR, 'ipad', src)
+            if os.path.isdir(ipad):
+                ifiles = [os.path.join(ipad, f)
+                          for f in sorted(os.listdir(ipad))
+                          if f.lower().endswith(('.png', '.jpg'))]
+                for locale in locales:
+                    if ifiles:
+                        jobs.append((locale, 'APP_IPAD_PRO_3GEN_129', ifiles))
     if not jobs:
         say('shots', 'no screenshots in repo, skipped')
         return

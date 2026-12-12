@@ -1,0 +1,35 @@
+name: ASC submit (version + products)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: inspect or submit
+        required: false
+        default: inspect
+      version:
+        description: App Store version
+        required: false
+        default: '1.0.6'
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BUNDLE_ID: com.roidnet.ehliyetsinav
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyjwt cryptography requests
+      - name: Inspect/submit version + all products in one review submission
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 tools/ios/asc_submit.py "${{ inputs.mode }}" "${{ inputs.version }}"
