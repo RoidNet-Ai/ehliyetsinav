@@ -210,7 +210,7 @@ class SettingsPage extends StatelessWidget {
                     if (await r.isAvailable()) {
                       await r.requestReview();
                     } else {
-                      await _open(AppConfig.playStoreUrl);
+                      await _open(AppConfig.storeUrl);
                     }
                   },
                 ),
@@ -224,7 +224,7 @@ class SettingsPage extends StatelessWidget {
                     SharePlus.instance.share(ShareParams(
                       text: tx.f('paylas_metni', {
                         'app': tx.t('ehliyet_sinavi_2027'),
-                        'url': AppConfig.playStoreUrl,
+                        'url': AppConfig.storeUrl,
                       }),
                       sharePositionOrigin: box == null
                           ? null

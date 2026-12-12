@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
+
 import 'ad_config.dart';
 import 'iap_config.dart';
 
@@ -56,6 +58,16 @@ class AppConfig {
 
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName';
+
+  /// App Store Connect app id (verified via ASC API 2026-12-12).
+  static const String appStoreId = '6844226726';
+
+  static String get appStoreUrl =>
+      'https://apps.apple.com/app/id$appStoreId';
+
+  /// The store link for the platform the app is running on.
+  static String get storeUrl =>
+      defaultTargetPlatform == TargetPlatform.iOS ? appStoreUrl : playStoreUrl;
 
   // Standard RoidNet settings/contact config (skills: roidnet-standards)
   static const bool isReligiousApp = false;

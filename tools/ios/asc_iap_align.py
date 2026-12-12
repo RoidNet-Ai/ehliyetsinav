@@ -18,9 +18,12 @@ REMOVE_ID = BUNDLE + '.remove_ads'
 SUBS = {WEEKLY_ID, MONTHLY_ID, YEARLY_ID, YRDISC_ID}
 PERIODS = {WEEKLY_ID: 'ONE_WEEK', MONTHLY_ID: 'ONE_MONTH',
            YEARLY_ID: 'ONE_YEAR', YRDISC_ID: 'ONE_YEAR'}
-# Play US prices actually charged (docs/price-table.md US rows).
+# Existing Apple USA prices are 0.99/1.99/12.99 (weekly/monthly/yearly),
+# deliberately below Play; apply never reprices a product that already has
+# prices. Targets only price a product that has none: yrdisc at ~2/3 of the
+# Apple yearly (the Play welcome ratio), remove_ads at the Play price.
 TARGET_USD = {WEEKLY_ID: 1.99, MONTHLY_ID: 4.99, YEARLY_ID: 34.99,
-              YRDISC_ID: 22.99, REMOVE_ID: 4.99}
+              YRDISC_ID: 8.99, REMOVE_ID: 4.99}
 NAMES = {
     WEEKLY_ID: 'Pro Weekly', MONTHLY_ID: 'Pro Monthly',
     YEARLY_ID: 'Pro Yearly', YRDISC_ID: 'Pro Yearly Discount',
@@ -30,6 +33,11 @@ NAMES = {
 # in ORDER: weekly, monthly, yearly, yearly discount, remove ads.
 LOC = {
     'en-US': ('Pro Weekly', 'Full question bank and no ads, weekly',
+              'Pro Monthly', 'Full question bank and no ads, monthly',
+              'Pro Yearly', 'Full question bank and no ads, yearly',
+              'Pro Yearly (Welcome)', 'Welcome price: full bank for a year',
+              'Remove Ads', 'Remove all ads forever'),
+    'en-GB': ('Pro Weekly', 'Full question bank and no ads, weekly',
               'Pro Monthly', 'Full question bank and no ads, monthly',
               'Pro Yearly', 'Full question bank and no ads, yearly',
               'Pro Yearly (Welcome)', 'Welcome price: full bank for a year',
@@ -165,8 +173,13 @@ def main():
             la = loc['attributes']
             print(' ILOC', la.get('locale'), repr(la.get('name')), repr(la.get('subtitle')),
                   'privacy=', bool(la.get('privacyPolicyUrl')))
-    s_age, d_age = call('GET', f"/v1/apps/{app['id']}/ageRatingDeclaration")
-    print('AGERATING', s_age, (d_age.get('data') or {}).get('attributes'))
+    for info in getall(f"/v1/apps/{app['id']}/appInfos",
+                       include='primaryCategory,secondaryCategory,ageRatingDeclaration'):
+        rels = info.get('relationships', {})
+        print('CATEGORIES',
+              'primary=', (rels.get('primaryCategory', {}).get('data') or {}).get('id'),
+              'secondary=', (rels.get('secondaryCategory', {}).get('data') or {}).get('id'),
+              'ageRatingId=', (rels.get('ageRatingDeclaration', {}).get('data') or {}).get('id'))
 
     groups = getall(f"/v1/apps/{app['id']}/subscriptionGroups")
     subs = {}
@@ -227,7 +240,7 @@ def main():
         for loc in getall(f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseLocalizations"):
             a = loc['attributes']; print(' ', pid, 'LOC', a.get('locale'), a.get('name'), '|', a.get('description'))
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule",
-                    include='baseTerritory,manualPrices,manualPrices.inAppPurchasePricePoint')
+                    include='baseTerritory,manualPrices')
         print(' ', pid, 'PRICESCHEDULE', s, json.dumps(d)[:600] if s < 300 else '')
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseAvailability",
                     include='availableTerritories', **{'limit[availableTerritories]': 50})
