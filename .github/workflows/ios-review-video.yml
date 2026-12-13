@@ -27,6 +27,7 @@ jobs:
           flutter pub get
           flutter pub add 'dev:integration_test:{"sdk":"flutter"}' || true
           flutter pub get
+          dart analyze integration_test/review_video_test.dart
       - name: Boot iPhone simulator and record the walk
         run: |
           set -x
@@ -49,7 +50,8 @@ jobs:
           sleep 3
           # Launch springboard moment, then the integration walk launches the app.
           perl -e 'alarm 1200; exec @ARGV' flutter test integration_test/review_video_test.dart -d "$UDID" \
-            --reporter expanded --dart-define=FIREBASE_ENABLED=false || echo "walk exit=$?"
+            --reporter expanded --dart-define=FIREBASE_ENABLED=false | tee /tmp/video/walk.log || echo "walk exit=$?"
+          grep -q "STEP done" /tmp/video/walk.log || echo "::warning::walk did not reach STEP done"
           sleep 2
           kill -INT $REC || true
           wait $REC || true
