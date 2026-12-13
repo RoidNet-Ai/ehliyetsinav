@@ -69,16 +69,7 @@ void main() {
       }
     }
 
-    // ATT system prompt (not in the widget tree): tap "Ask App Not to Track"
-    // by coordinates so it does not cover the rest of the recording.
     final Size screen = t.view.physicalSize / t.view.devicePixelRatio;
-    // The ATT dialog appears when ads initialise, which is later than this;
-    // tap its "Ask App Not to Track" position before every later stage too.
-    Future<void> attTap() async {
-      await t.tapAt(Offset(screen.width * 0.5, screen.height * 0.615));
-      await pumpFor(t, 1400);
-    }
-
     // Home: scroll once so sections and free counts are visible.
     debugPrint('STEP home');
     await pumpFor(t, 2900);
