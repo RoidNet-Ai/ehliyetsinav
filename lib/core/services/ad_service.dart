@@ -95,8 +95,11 @@ class AdService {
   /// No mobile-ads SDK exists under `flutter test` (or on web): every entry
   /// point no-ops there. The UMP plugin reports missing-channel errors as
   /// unhandled zone errors, which a caller-side try/catch cannot hold.
-  static final bool isTestEnv =
-      kIsWeb || Platform.environment.containsKey('FLUTTER_TEST');
+  static final bool isTestEnv = kIsWeb ||
+      Platform.environment.containsKey('FLUTTER_TEST') ||
+      // App Review screen-recording walk: no ATT/UMP system dialogs may
+      // cover the recording. Never set in release builds.
+      const bool.fromEnvironment('REVIEW_VIDEO');
 
   /// Initialize the ad SDK: premium check, then UMP consent, then
   /// MobileAds initialization (only after consent, per policy).
