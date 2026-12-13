@@ -38,6 +38,9 @@ jobs:
           echo "UDID=$UDID"
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b || sleep 30
+          # Realistic status bar: full battery, full signal/wifi, fixed time.
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiMode active --wifiBars 3 --dataNetwork wifi || true
+          xcrun simctl ui "$UDID" appearance light || true
           # Pre-build so the recording is the app flow, not the build wait.
           flutter build ios --simulator --debug --dart-define=FIREBASE_ENABLED=false || true
           mkdir -p /tmp/video
@@ -51,7 +54,17 @@ jobs:
           kill -INT $REC || true
           wait $REC || true
           ls -lh /tmp/video/
-          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 /tmp/video/ehliyet-review-simulator.mp4 || true
+          # Trim the idle home-screen head: first big scene change = app launch.
+          TRIM=$(ffmpeg -i /tmp/video/ehliyet-review-simulator.mp4 -vf "select='gt(scene,0.35)',metadata=print:key=lavfi.scene_score" -vsync vfr -f null - 2>&1 | grep -oE "pts_time:[0-9.]+" | head -1 | cut -d: -f2)
+          echo "scene trim candidate: $TRIM"
+          if [ -n "$TRIM" ]; then
+            START=$(python3 -c "print(max(0.0, float('$TRIM') - 2.0))")
+            if python3 -c "import sys; sys.exit(0 if float('$START') > 3 else 1)"; then
+              ffmpeg -y -ss "$START" -i /tmp/video/ehliyet-review-simulator.mp4 -c:v libx264 -pix_fmt yuv420p -movflags +faststart /tmp/video/trimmed.mp4 && mv /tmp/video/trimmed.mp4 /tmp/video/ehliyet-review-simulator.mp4
+              echo "trimmed head to ${START}s"
+            fi
+          fi
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 /tmp/video/ehliyet-review-simulator.mp4 || true
       - name: Upload recording
         uses: actions/upload-artifact@v4
         with:
