@@ -72,9 +72,14 @@ void main() {
     // ATT system prompt (not in the widget tree): tap "Ask App Not to Track"
     // by coordinates so it does not cover the rest of the recording.
     final Size screen = t.view.physicalSize / t.view.devicePixelRatio;
+    // The ATT dialog appears when ads initialise, which is later than this;
+    // tap its "Ask App Not to Track" position before every later stage too.
+    Future<void> attTap() async {
+      await t.tapAt(Offset(screen.width * 0.5, screen.height * 0.615));
+      await pumpFor(t, 1400);
+    }
     debugPrint('STEP att dismiss');
-    await t.tapAt(Offset(screen.width * 0.5, screen.height * 0.615));
-    await pumpFor(t, 2200);
+    await attTap();
 
     // Home: scroll once so sections and free counts are visible.
     debugPrint('STEP home');
@@ -102,7 +107,8 @@ void main() {
     // Topics of the Traffic section (free counts + locked rows).
     final NavigatorState? n1 = nav();
     if (n1 != null) {
-      debugPrint('STEP topic list');
+      await attTap();
+    debugPrint('STEP topic list');
       unawaited(n1.push(MaterialPageRoute<void>(
           builder: (_) => const TopicListPage(subject: Subject.trafik))));
       await pumpFor(t, 4700);
@@ -122,7 +128,8 @@ void main() {
       try {
         final QuestionBank bank = AppScope.bankOf(c1);
         final List<Question> qs = bank.all.take(10).toList();
-        debugPrint('STEP free practice ${qs.length} questions');
+        await attTap();
+      debugPrint('STEP free practice ${qs.length} questions');
         unawaited(n2.push(MaterialPageRoute<void>(
             builder: (_) => QuizPage(
                 title: AppScope.sOf(c1).t('karisik_sorular'),
@@ -149,7 +156,8 @@ void main() {
     // Paid content: paywall with every product and price.
     final BuildContext? c2 = ctx();
     if (c2 != null) {
-      debugPrint('STEP paywall paid content');
+      await attTap();
+    debugPrint('STEP paywall paid content');
       unawaited(PaywallPage.show(c2));
       await pumpFor(t, 6400);
       final Finder sc = find.byType(Scrollable);
@@ -177,6 +185,7 @@ void main() {
       }
     }
     // Settings tab by coordinates (bottom bar, fifth destination), then Home.
+    await attTap();
     debugPrint('STEP settings tab');
     await t.tapAt(Offset(screen.width * 0.9, screen.height * 0.955));
     await pumpFor(t, 4800);
