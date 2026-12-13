@@ -1,0 +1,26 @@
+EHLIYET SINAV 1.0.6 (24) - APP REVIEW INFORMATION (Guideline 2.1)
+
+2) PURPOSE AND TARGET AUDIENCE
+Ehliyet Sinav is a practice app for the Turkish driving licence theory exam (e-sinav). It contains 839 original practice questions with explanations, organised exactly like the official syllabus: Traffic (404), First Aid (195), Vehicle Technique (140) and Traffic Etiquette/Adap (100), plus timed 50-question mock exams. The interface and all questions are available in Turkish, Arabic and English. The target audience is driving licence candidates in Turkey, including Arabic-speaking residents who study in Arabic but sit the exam in Turkish. Problem solved: candidates need realistic, explained practice in their own language, offline, before the official computer-based exam. Value: 60% of every section is free (503 of 839 questions), so users can judge the content before paying.
+
+3) SETUP AND ACCESS INSTRUCTIONS
+No account, registration or login exists in the app; there is no demo account because none is needed. Install and launch: choose language/theme in the short onboarding, then the home screen shows the four sections with their free question counts. Tap a section, then tap the green "Start free" button on any topic to practise free questions; tap an answer to see the explanation. Locked questions are marked with a lock; tapping one opens the paywall. The bottom tabs give Topics, Mock Exam (Deneme), Statistics and Settings (language can be changed in Settings). All content is bundled and works fully offline. There is no user-generated content, so no reporting/blocking mechanism applies.
+
+4) EXTERNAL SERVICES
+- Apple In-App Purchase for all purchases.
+- RevenueCat: subscription management and receipt validation only.
+- Google AdMob (with Google UMP consent and Apple's App Tracking Transparency prompt) for ads; a rewarded ad can unlock 10 extra questions.
+No backend, no authentication service, no AI service and no external data provider: the question bank is bundled in the app and progress is stored on-device.
+
+5) REGIONAL DIFFERENCES
+The app functions identically in all regions. The exam content is specific to the Turkish driving licence syllabus, which is stated in the app name and description; the UI is offered in Turkish, Arabic and English everywhere. Prices are localised by the App Store.
+
+6) REGULATED INDUSTRY / PROTECTED MATERIAL
+This is an independent study aid, not a government app. We are not affiliated with, endorsed by or acting for the Turkish Ministry of National Education (MEB), any driving school authority or any government body, and the app does not issue licences or official results. All 839 questions and explanations are original practice material written for this app, modelled on the public exam syllabus; no official exam questions, government logos or protected third-party material are used. This disclaimer is shown in the App Store description.
+
+7) IN-APP PURCHASES
+- Pro Weekly (pro_weekly, USD 1.99/week), Pro Monthly (pro_monthly, USD 3.99/month), Pro Yearly (pro_yearly, USD 19.99/year) and Pro Yearly Discount (pro_yrdisc, USD 14.99/year): auto-renewable subscriptions that unlock all 839 questions, all mock exams and remove ads.
+- Remove Ads (remove_ads, USD 4.99, non-consumable): removes banner/interstitial ads; questions remain as in the free tier.
+Free tier without purchase: 503 of 839 questions (60% of each section) plus rewarded-ad unlocks of 10 questions at a time.
+
+CONTACT: +905510185488. A screen recording of the full flow (launch, onboarding, free practice, locked content and paywall) is attached to our Resolution Center reply.
