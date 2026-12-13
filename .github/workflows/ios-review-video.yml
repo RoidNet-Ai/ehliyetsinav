@@ -43,14 +43,14 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiMode active --wifiBars 3 --dataNetwork wifi || true
           xcrun simctl ui "$UDID" appearance light || true
           # Pre-build so the recording is the app flow, not the build wait.
-          flutter build ios --simulator --debug --dart-define=FIREBASE_ENABLED=false || true
+          flutter build ios --simulator --debug --dart-define=FIREBASE_ENABLED=false --dart-define=REVIEW_VIDEO=true || true
           mkdir -p /tmp/video
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force /tmp/video/ehliyet-review-simulator.mp4 &
           REC=$!
           sleep 3
           # Launch springboard moment, then the integration walk launches the app.
           perl -e 'alarm 1200; exec @ARGV' flutter test integration_test/review_video_test.dart -d "$UDID" \
-            --reporter expanded --dart-define=FIREBASE_ENABLED=false | tee /tmp/video/walk.log || echo "walk exit=$?"
+            --reporter expanded --dart-define=FIREBASE_ENABLED=false --dart-define=REVIEW_VIDEO=true | tee /tmp/video/walk.log || echo "walk exit=$?"
           grep -q "STEP done" /tmp/video/walk.log || echo "::warning::walk did not reach STEP done"
           sleep 2
           kill -INT $REC || true
