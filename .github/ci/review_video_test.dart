@@ -79,7 +79,6 @@ void main() {
       await pumpFor(t, 1400);
     }
     debugPrint('STEP att dismiss');
-    await attTap();
 
     // Home: scroll once so sections and free counts are visible.
     debugPrint('STEP home');
@@ -107,7 +106,6 @@ void main() {
     // Topics of the Traffic section (free counts + locked rows).
     final NavigatorState? n1 = nav();
     if (n1 != null) {
-      await attTap();
     debugPrint('STEP topic list');
       unawaited(n1.push(MaterialPageRoute<void>(
           builder: (_) => const TopicListPage(subject: Subject.trafik))));
@@ -128,8 +126,7 @@ void main() {
       try {
         final QuestionBank bank = AppScope.bankOf(c1);
         final List<Question> qs = bank.all.take(10).toList();
-        await attTap();
-      debugPrint('STEP free practice ${qs.length} questions');
+        debugPrint('STEP free practice ${qs.length} questions');
         unawaited(n2.push(MaterialPageRoute<void>(
             builder: (_) => QuizPage(
                 title: AppScope.sOf(c1).t('karisik_sorular'),
@@ -156,7 +153,6 @@ void main() {
     // Paid content: paywall with every product and price.
     final BuildContext? c2 = ctx();
     if (c2 != null) {
-      await attTap();
     debugPrint('STEP paywall paid content');
       unawaited(PaywallPage.show(c2));
       await pumpFor(t, 6400);
@@ -185,7 +181,6 @@ void main() {
       }
     }
     // Settings tab by coordinates (bottom bar, fifth destination), then Home.
-    await attTap();
     debugPrint('STEP settings tab');
     await t.tapAt(Offset(screen.width * 0.9, screen.height * 0.955));
     await pumpFor(t, 4800);
