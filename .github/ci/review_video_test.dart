@@ -69,6 +69,13 @@ void main() {
       }
     }
 
+    // ATT system prompt (not in the widget tree): tap "Ask App Not to Track"
+    // by coordinates so it does not cover the rest of the recording.
+    final Size screen = t.view.physicalSize / t.view.devicePixelRatio;
+    debugPrint('STEP att dismiss');
+    await t.tapAt(Offset(screen.width * 0.5, screen.height * 0.615));
+    await pumpFor(t, 2200);
+
     // Home: scroll once so sections and free counts are visible.
     debugPrint('STEP home');
     await pumpFor(t, 2900);
@@ -169,24 +176,17 @@ void main() {
         await pumpFor(t, 1200);
       }
     }
-    final Finder navBar = find.byType(NavigationBar);
-    if (navBar.evaluate().isNotEmpty) {
-      final Finder dests = find.descendant(
-          of: navBar.first, matching: find.byType(InkWell));
-      final int count = dests.evaluate().length;
-      debugPrint('STEP settings tab of $count');
-      if (count >= 5) {
-        await t.tap(dests.at(4), warnIfMissed: false);
-        await pumpFor(t, 4800);
-        final Finder sc = find.byType(Scrollable);
-        if (sc.evaluate().isNotEmpty) {
-          await t.drag(sc.first, const Offset(0, -400));
-          await pumpFor(t, 3000);
-        }
-        await t.tap(dests.at(0), warnIfMissed: false);
-        await pumpFor(t, 3500);
-      }
+    // Settings tab by coordinates (bottom bar, fifth destination), then Home.
+    debugPrint('STEP settings tab');
+    await t.tapAt(Offset(screen.width * 0.9, screen.height * 0.955));
+    await pumpFor(t, 4800);
+    final Finder sc = find.byType(Scrollable);
+    if (sc.evaluate().isNotEmpty) {
+      await t.fling(sc.first, const Offset(0, -380), 900);
+      await pumpFor(t, 3200);
     }
+    await t.tapAt(Offset(screen.width * 0.1, screen.height * 0.955));
+    await pumpFor(t, 3500);
     debugPrint('STEP done');
   }, timeout: const Timeout(Duration(minutes: 10)));
 }
