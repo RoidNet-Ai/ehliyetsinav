@@ -78,7 +78,6 @@ void main() {
       await t.tapAt(Offset(screen.width * 0.5, screen.height * 0.615));
       await pumpFor(t, 1400);
     }
-    debugPrint('STEP att dismiss');
 
     // Home: scroll once so sections and free counts are visible.
     debugPrint('STEP home');
