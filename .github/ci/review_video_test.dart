@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:ehliyetsinav/main.dart' as app;
 import 'package:ehliyetsinav/core/models/question.dart';
+import 'package:ehliyetsinav/core/store/progress_store.dart';
 import 'package:ehliyetsinav/features/paywall/paywall_page.dart';
 import 'package:ehliyetsinav/features/quiz/option_tile.dart';
 import 'package:ehliyetsinav/features/quiz/quiz_page.dart';
