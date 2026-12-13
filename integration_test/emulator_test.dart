@@ -93,14 +93,14 @@ void main() {
     await settle(t);
     await t.drag(find.byType(ListView).first, const Offset(0, 1200));
     await settle(t);
-    expect(find.text('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
+    expect(find.text('٢٤٢ سؤالاً مجانياً مفتوحاً'), findsWidgets);
     expect(find.byIcon(Icons.lock_outline), findsNothing);
     await t.pump();
     await binding.takeScreenshot('04_home_ar');
 
     await t.tap(find.text('المرور والبيئة').first);
     await settle(t);
-    expect(find.textContaining('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
+    expect(find.textContaining('٢٤٢ سؤالاً مجانياً مفتوحاً'), findsWidgets);
     expect(find.textContaining('مقفل'), findsNothing);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
     await t.drag(find.byType(ListView).last, const Offset(0, -500));
