@@ -37,13 +37,10 @@ class FreeTier {
     final totalFree = AppConfig.freeCountForSection(section.length);
     if (totalFree >= section.length) return section;
     final topics = bank.topics(subject);
-    final byTopic = {
-      for (final t in topics) t: bank.ofTopic(subject, t),
-    };
-    final quota = _quotas(
-      {for (final t in topics) t: byTopic[t]!.length},
-      totalFree,
-    );
+    final byTopic = {for (final t in topics) t: bank.ofTopic(subject, t)};
+    final quota = _quotas({
+      for (final t in topics) t: byTopic[t]!.length,
+    }, totalFree);
     final open = <String>{
       for (final t in topics)
         ...byTopic[t]!.take(quota[t] ?? 0).map((q) => q.id),
@@ -85,8 +82,11 @@ class FreeTier {
     };
     var left = total - quota.values.fold<int>(0, (a, b) => a + b);
     final byRemainder = sizes.keys.toList()
-      ..sort((a, b) =>
-          (exact[b]! - exact[b]!.floor()).compareTo(exact[a]! - exact[a]!.floor()));
+      ..sort(
+        (a, b) => (exact[b]! - exact[b]!.floor()).compareTo(
+          exact[a]! - exact[a]!.floor(),
+        ),
+      );
     for (final t in byRemainder) {
       if (left <= 0) break;
       if (quota[t]! < sizes[t]!) {
@@ -100,8 +100,11 @@ class FreeTier {
         if (quota[t] == 0 && sizes[t]! > 0) {
           final donor = sizes.keys
               .where((d) => quota[d]! > 1)
-              .fold<String?>(null,
-                  (best, d) => best == null || quota[d]! > quota[best]! ? d : best);
+              .fold<String?>(
+                null,
+                (best, d) =>
+                    best == null || quota[d]! > quota[best]! ? d : best,
+              );
           if (donor == null) break;
           quota[donor] = quota[donor]! - 1;
           quota[t] = 1;

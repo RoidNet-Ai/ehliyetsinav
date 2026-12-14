@@ -24,10 +24,13 @@ Future<void> settle(WidgetTester t) async {
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('free tier visibly open tr+ar, one tap to a free question',
-      (t) async {
-    SharedPreferences.setMockInitialValues(
-        {'onboarded': true, 'pw_shown_first': true});
+  testWidgets('free tier visibly open tr+ar, one tap to a free question', (
+    t,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'onboarded': true,
+      'pw_shown_first': true,
+    });
     final store = ProgressStore(await SharedPreferences.getInstance());
     final bank = await QuestionBank.load();
 
@@ -38,9 +41,10 @@ void main() {
     expect(FreeTier.freeQuestions(bank, Subject.adap).length, 60);
     for (final s in Subject.values) {
       expect(
-          FreeTier.openOnly(bank, bank.ofSubject(s), isPro: false).length,
-          lessThan(bank.ofSubject(s).length),
-          reason: '${s.key} paid questions must stay locked without Pro');
+        FreeTier.openOnly(bank, bank.ofSubject(s), isPro: false).length,
+        lessThan(bank.ofSubject(s).length),
+        reason: '${s.key} paid questions must stay locked without Pro',
+      );
     }
 
     await t.pumpWidget(EhliyetApp(store: store, bank: bank));

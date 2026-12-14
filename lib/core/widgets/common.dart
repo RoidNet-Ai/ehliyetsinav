@@ -7,15 +7,13 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 20, 4, 10),
-        child: Text(
-          text,
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.w800),
-        ),
-      );
+    padding: const EdgeInsets.fromLTRB(4, 20, 4, 10),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.titleMedium
+          ?.copyWith(fontWeight: FontWeight.w800),
+    ),
+  );
 }
 
 /// Linear progress with a fixed rounded look.
@@ -26,15 +24,14 @@ class ProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(6),
-        child: LinearProgressIndicator(
-          value: value.clamp(0, 1).toDouble(),
-          minHeight: 8,
-          color: color,
-          backgroundColor:
-              Theme.of(context).colorScheme.surfaceContainerHighest,
-        ),
-      );
+    borderRadius: BorderRadius.circular(6),
+    child: LinearProgressIndicator(
+      value: value.clamp(0, 1).toDouble(),
+      minHeight: 8,
+      color: color,
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+    ),
+  );
 }
 
 /// Small number + label tile.
@@ -64,9 +61,7 @@ class StatTile extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               value,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
+              style: Theme.of(context).textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800),
             ),
             Text(

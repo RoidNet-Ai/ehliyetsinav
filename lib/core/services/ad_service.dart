@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
 import '../store/progress_store.dart';
+
 import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -95,7 +96,8 @@ class AdService {
   /// No mobile-ads SDK exists under `flutter test` (or on web): every entry
   /// point no-ops there. The UMP plugin reports missing-channel errors as
   /// unhandled zone errors, which a caller-side try/catch cannot hold.
-  static final bool isTestEnv = kIsWeb ||
+  static final bool isTestEnv =
+      kIsWeb ||
       Platform.environment.containsKey('FLUTTER_TEST') ||
       // App Review screen-recording walk: no ATT/UMP system dialogs may
       // cover the recording. Never set in release builds.
@@ -160,24 +162,27 @@ class AdService {
   }
 
   static void _loadAndShowConsentForm(Completer<void> completer) {
-    ConsentForm.loadConsentForm((ConsentForm consentForm) async {
-      final status = await ConsentInformation.instance.getConsentStatus();
-      if (status == ConsentStatus.required) {
-        consentForm.show((FormError? formError) {
-          if (formError != null) {
-            debugPrint('Consent form error: ${formError.message}');
-          }
-          _loadAndShowConsentForm(completer);
-        });
-      } else {
+    ConsentForm.loadConsentForm(
+      (ConsentForm consentForm) async {
+        final status = await ConsentInformation.instance.getConsentStatus();
+        if (status == ConsentStatus.required) {
+          consentForm.show((FormError? formError) {
+            if (formError != null) {
+              debugPrint('Consent form error: ${formError.message}');
+            }
+            _loadAndShowConsentForm(completer);
+          });
+        } else {
           await _initializeAds(0);
+          completer.complete();
+        }
+      },
+      (FormError formError) async {
+        debugPrint('Consent form load failed: ${formError.message}');
+        await _initializeAds(0);
         completer.complete();
-      }
-    }, (FormError formError) async {
-      debugPrint('Consent form load failed: ${formError.message}');
-      await _initializeAds(0);
-      completer.complete();
-    });
+      },
+    );
   }
 
   /// Whether the user must be offered a privacy options entry (settings).
@@ -194,25 +199,33 @@ class AdService {
 
   /// Re-show the consent form so the user can change their choice.
   static void showConsentRevocationForm(BuildContext context) {
-    ConsentForm.loadConsentForm((ConsentForm consentForm) {
-      consentForm.show((FormError? formError) {
-        if (formError != null) {
-          debugPrint('Revocation form show error: ${formError.message}');
-        }
-      });
-    }, (FormError formError) {
-      debugPrint('Revocation form load error: ${formError.message}');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppScope.sOf(context).t('gizlilik_secenekleri_yuklenemedi'))),
-      );
-    });
+    ConsentForm.loadConsentForm(
+      (ConsentForm consentForm) {
+        consentForm.show((FormError? formError) {
+          if (formError != null) {
+            debugPrint('Revocation form show error: ${formError.message}');
+          }
+        });
+      },
+      (FormError formError) {
+        debugPrint('Revocation form load error: ${formError.message}');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppScope.sOf(context).t('gizlilik_secenekleri_yuklenemedi'),
+            ),
+          ),
+        );
+      },
+    );
   }
 
   static Future<bool> isPremiumUser() async {
     if (_isPremiumCacheLoaded) return _isPremiumCached;
     try {
       final prefs = await SharedPreferences.getInstance();
-      _isPremiumCached = (prefs.getBool(IAPConfig.premiumStatusKey) ?? false) ||
+      _isPremiumCached =
+          (prefs.getBool(IAPConfig.premiumStatusKey) ?? false) ||
           (prefs.getBool(IAPConfig.noAdsStatusKey) ?? false);
       _isPremiumCacheLoaded = true;
       return _isPremiumCached;
@@ -321,9 +334,10 @@ class AdService {
           debugPrint('Interstitial failed: $error');
           if (_interstitialFailures >= 5) return;
           Future.delayed(
-              Duration(seconds: _interstitialRetryDelay), _loadInterstitial);
-          _interstitialRetryDelay =
-              (_interstitialRetryDelay * 2).clamp(2, 64);
+            Duration(seconds: _interstitialRetryDelay),
+            _loadInterstitial,
+          );
+          _interstitialRetryDelay = (_interstitialRetryDelay * 2).clamp(2, 64);
         },
       ),
     );
@@ -352,8 +366,7 @@ class AdService {
           _rewardedFailures++;
           debugPrint('Rewarded failed: $error');
           if (_rewardedFailures >= 5) return;
-          Future.delayed(
-              Duration(seconds: _rewardedRetryDelay), _loadRewarded);
+          Future.delayed(Duration(seconds: _rewardedRetryDelay), _loadRewarded);
           _rewardedRetryDelay = (_rewardedRetryDelay * 2).clamp(2, 64);
         },
       ),
@@ -411,9 +424,9 @@ class AdService {
             const Duration(seconds: 30)) {
       return;
     }
-    final expired = _appOpenLoadTime != null &&
-        DateTime.now().difference(_appOpenLoadTime!) >
-            const Duration(hours: 4);
+    final expired =
+        _appOpenLoadTime != null &&
+        DateTime.now().difference(_appOpenLoadTime!) > const Duration(hours: 4);
     if (_appOpen != null && !expired) {
       _isAdShowing = true;
       _appOpen!.fullScreenContentCallback = FullScreenContentCallback(

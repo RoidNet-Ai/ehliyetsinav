@@ -28,8 +28,9 @@ class HomePage extends StatelessWidget {
     final bank = AppScope.bankOf(context);
     final today = now ?? DateTime.now();
     final exam = store.examDate;
-    final days =
-        exam?.difference(DateTime(today.year, today.month, today.day)).inDays;
+    final days = exam
+        ?.difference(DateTime(today.year, today.month, today.day))
+        .inDays;
     final scheme = Theme.of(context).colorScheme;
     final mistakes = store.mistakeIds.length;
     return SafeArea(
@@ -40,9 +41,7 @@ class HomePage extends StatelessWidget {
             // The localized title, so the header follows the listing of the
             // language the student picked instead of one fixed name.
             tx.t('ehliyet_sinavi_2027'),
-            style: Theme.of(context)
-                .textTheme
-                .headlineSmall
+            style: Theme.of(context).textTheme.headlineSmall
                 ?.copyWith(fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 12),
@@ -87,49 +86,65 @@ class HomePage extends StatelessWidget {
           SectionTitle(tx.t('hizli_basla')),
           Card(
             child: ListTile(
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 6,
+              ),
               leading: CircleAvatar(
                 backgroundColor: scheme.secondaryContainer,
-                child: Icon(Icons.event_note_rounded, color: scheme.onSecondaryContainer),
+                child: Icon(
+                  Icons.event_note_rounded,
+                  color: scheme.onSecondaryContainer,
+                ),
               ),
               title: Text(tx.t('bugunun_plani')),
-              subtitle: Text(tx.f('bugun_plan_soru', {
+              subtitle: Text(
+                tx.f('bugun_plan_soru', {
                   'd': '${store.todayCount}',
                   'g': '${store.dailyGoal}',
-                })),
+                }),
+              ),
               trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                builder: (_) => const PlanPage(),
-              )),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => const PlanPage())),
             ),
           ),
           const SizedBox(height: 10),
           _ResumeCard(store: store, bank: bank),
           Card(
             child: ListTile(
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 6,
+              ),
               leading: CircleAvatar(
                 backgroundColor: scheme.primaryContainer,
-                child: Icon(Icons.menu_book_rounded,
-                    color: scheme.onPrimaryContainer),
+                child: Icon(
+                  Icons.menu_book_rounded,
+                  color: scheme.onPrimaryContainer,
+                ),
               ),
               title: Text(tx.t('sozluk')),
               subtitle: Text(tx.t('sik_gecen_terimlerin_kisa_aciklamalari')),
               trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                builder: (_) => const GlossaryPage(),
-              )),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const GlossaryPage()),
+              ),
             ),
           ),
           Card(
             child: ListTile(
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 6,
+              ),
               leading: CircleAvatar(
                 backgroundColor: scheme.primaryContainer,
-                child: Icon(Icons.timer_rounded, color: scheme.onPrimaryContainer),
+                child: Icon(
+                  Icons.timer_rounded,
+                  color: scheme.onPrimaryContainer,
+                ),
               ),
               title: Text(tx.t('deneme_sinavi')),
               subtitle: Text(tx.t('50_soru_45_dakika_gercek_sinav_duzeninde')),
@@ -140,11 +155,16 @@ class HomePage extends StatelessWidget {
           const SizedBox(height: 10),
           Card(
             child: ListTile(
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 6,
+              ),
               leading: CircleAvatar(
                 backgroundColor: scheme.errorContainer,
-                child: Icon(Icons.replay_rounded, color: scheme.onErrorContainer),
+                child: Icon(
+                  Icons.replay_rounded,
+                  color: scheme.onErrorContainer,
+                ),
               ),
               title: Text(tx.t('yanlislarim')),
               subtitle: Text(
@@ -153,9 +173,9 @@ class HomePage extends StatelessWidget {
                     : tx.f('yanlisi_tekrar_coz', {'n': '$mistakes'}),
               ),
               trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                builder: (_) => const MistakesPage(),
-              )),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const MistakesPage()),
+              ),
             ),
           ),
           const SizedBox(height: 10),
@@ -165,15 +185,17 @@ class HomePage extends StatelessWidget {
 
           FilledButton.icon(
             onPressed: () {
-              final qs = List<Question>.of(FreeTier.openOnly(bank, bank.all,
-                  isPro: ProService.isPro))
-                ..shuffle();
-              Navigator.of(context).push(MaterialPageRoute<void>(
-                builder: (_) => QuizPage(
-                  title: tx.t('karisik_sorular'),
-                  questions: qs.take(10).toList(),
+              final qs = List<Question>.of(
+                FreeTier.openOnly(bank, bank.all, isPro: ProService.isPro),
+              )..shuffle();
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => QuizPage(
+                    title: tx.t('karisik_sorular'),
+                    questions: qs.take(10).toList(),
+                  ),
                 ),
-              ));
+              );
             },
             icon: const Icon(Icons.play_arrow_rounded),
             label: Text(tx.t('10_karisik_soru_coz')),
@@ -226,25 +248,37 @@ class _Countdown extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(head,
-                      style: TextStyle(
-                          color: scheme.onPrimary.withValues(alpha: 0.9),
-                          fontWeight: FontWeight.w600)),
+                  Text(
+                    head,
+                    style: TextStyle(
+                      color: scheme.onPrimary.withValues(alpha: 0.9),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  Text(big,
-                      style: TextStyle(
-                          color: scheme.onPrimary,
-                          fontSize: 30,
-                          fontWeight: FontWeight.w900)),
+                  Text(
+                    big,
+                    style: TextStyle(
+                      color: scheme.onPrimary,
+                      fontSize: 30,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  Text(sub,
-                      style: TextStyle(
-                          color: scheme.onPrimary.withValues(alpha: 0.85))),
+                  Text(
+                    sub,
+                    style: TextStyle(
+                      color: scheme.onPrimary.withValues(alpha: 0.85),
+                    ),
+                  ),
                 ],
               ),
             ),
-            Icon(Icons.school_rounded,
-                size: 54, color: scheme.onPrimary.withValues(alpha: 0.9)),
+            Icon(
+              Icons.school_rounded,
+              size: 54,
+              color: scheme.onPrimary.withValues(alpha: 0.9),
+            ),
           ],
         ),
       ),
@@ -267,9 +301,11 @@ class _SubjectCard extends StatelessWidget {
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
-        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-          builder: (_) => TopicListPage(subject: subject),
-        )),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => TopicListPage(subject: subject),
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
@@ -277,15 +313,12 @@ class _SubjectCard extends StatelessWidget {
               CircleAvatar(
                 radius: 26,
                 backgroundColor: color.withValues(alpha: 0.16),
-                child: Icon(
-                  switch (subject) {
-                    Subject.trafik => Icons.traffic_rounded,
-                    Subject.ilkyardim => Icons.medical_services_rounded,
-                    Subject.aracteknigi => Icons.car_repair_rounded,
-                    Subject.adap => Icons.handshake_rounded,
-                  },
-                  color: color,
-                ),
+                child: Icon(switch (subject) {
+                  Subject.trafik => Icons.traffic_rounded,
+                  Subject.ilkyardim => Icons.medical_services_rounded,
+                  Subject.aracteknigi => Icons.car_repair_rounded,
+                  Subject.adap => Icons.handshake_rounded,
+                }, color: color),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -294,14 +327,15 @@ class _SubjectCard extends StatelessWidget {
                   children: [
                     Text(
                       subject.label(tx),
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleMedium
+                      style: Theme.of(context).textTheme.titleMedium
                           ?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      tx.f('cozulen_dogru', {'d': '$done', 't': '${qs.length}'}),
+                      tx.f('cozulen_dogru', {
+                        'd': '$done',
+                        't': '${qs.length}',
+                      }),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(height: 8),
@@ -316,7 +350,9 @@ class _SubjectCard extends StatelessWidget {
                       // the student digs into the topic list.
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
                         decoration: BoxDecoration(
                           color: color.withValues(alpha: 0.16),
                           borderRadius: BorderRadius.circular(999),
@@ -324,23 +360,25 @@ class _SubjectCard extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.lock_open_rounded,
-                                size: 15, color: color),
+                            Icon(
+                              Icons.lock_open_rounded,
+                              size: 15,
+                              color: color,
+                            ),
                             const SizedBox(width: 5),
                             Flexible(
                               child: Text(
                                 tx.f('ucretsiz_soru_acik', {
                                   'n':
-                                      '${FreeTier.freeQuestions(bank, subject).length}'
+                                      '${FreeTier.freeQuestions(bank, subject).length}',
                                 }),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelLarge
+                                style: Theme.of(context).textTheme.labelLarge
                                     ?.copyWith(
-                                        color: color,
-                                        fontWeight: FontWeight.w800),
+                                      color: color,
+                                      fontWeight: FontWeight.w800,
+                                    ),
                               ),
                             ),
                           ],
@@ -381,22 +419,28 @@ class _DueCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 10),
       child: Card(
         child: ListTile(
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 6,
+          ),
           leading: CircleAvatar(
             backgroundColor: scheme.secondaryContainer,
-            child: Icon(Icons.event_repeat_rounded,
-                color: scheme.onSecondaryContainer),
+            child: Icon(
+              Icons.event_repeat_rounded,
+              color: scheme.onSecondaryContainer,
+            ),
           ),
           title: Text(tx.t('bugunun_tekrari')),
           subtitle: Text(tx.f('sorular_tekrar_zamani', {'n': '${qs.length}'})),
           trailing: const Icon(Icons.chevron_right_rounded),
-          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => QuizPage(
-              title: tx.t('bugunun_tekrari'),
-              questions: qs.take(15).toList(),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => QuizPage(
+                title: tx.t('bugunun_tekrari'),
+                questions: qs.take(15).toList(),
+              ),
             ),
-          )),
+          ),
         ),
       ),
     );
@@ -428,25 +472,37 @@ class _ResumeCard extends StatelessWidget {
       child: Card(
         color: scheme.primaryContainer,
         child: ListTile(
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          leading: Icon(Icons.play_circle_fill_rounded,
-              size: 36, color: scheme.onPrimaryContainer),
-          title: Text(tx.t('kaldigin_yerden_devam_et'),
-              style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: scheme.onPrimaryContainer)),
-          subtitle: Text('${sess['title']}, soru $idx / ${qs.length}',
-              style: TextStyle(color: scheme.onPrimaryContainer)),
-          trailing: const Icon(Icons.chevron_right_rounded),
-          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => QuizPage(
-              title: sess['title'] as String,
-              questions: qs,
-              examMinutes: sess['exam'] as int?,
-              resume: sess,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 6,
+          ),
+          leading: Icon(
+            Icons.play_circle_fill_rounded,
+            size: 36,
+            color: scheme.onPrimaryContainer,
+          ),
+          title: Text(
+            tx.t('kaldigin_yerden_devam_et'),
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              color: scheme.onPrimaryContainer,
             ),
-          )),
+          ),
+          subtitle: Text(
+            '${sess['title']}, soru $idx / ${qs.length}',
+            style: TextStyle(color: scheme.onPrimaryContainer),
+          ),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => QuizPage(
+                title: sess['title'] as String,
+                questions: qs,
+                examMinutes: sess['exam'] as int?,
+                resume: sess,
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -463,7 +519,9 @@ class _WeakTopicCard extends StatelessWidget {
     for (final s in Subject.values) {
       for (final t in bank.topics(s)) {
         final qs = bank.ofTopic(s, t);
-        final answered = qs.where((q) => store.lastResult(q.id) != null).toList();
+        final answered = qs
+            .where((q) => store.lastResult(q.id) != null)
+            .toList();
         if (answered.length < 2) continue;
         final ok = answered.where((q) => store.lastResult(q.id) == true).length;
         final rate = ok / answered.length;
@@ -483,29 +541,37 @@ class _WeakTopicCard extends StatelessWidget {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         leading: CircleAvatar(
           backgroundColor: scheme.tertiaryContainer,
-          child: Icon(Icons.trending_up_rounded, color: scheme.onTertiaryContainer),
+          child: Icon(
+            Icons.trending_up_rounded,
+            color: scheme.onTertiaryContainer,
+          ),
         ),
         title: Text(tx.t('en_zayif_konun')),
-        subtitle: Text(w == null
-            ? tx.t('zayif_konun_burada')
-            : tx.f('zayif_konu_satir', {
-                      's': w.$2,
-                      'p': '${(w.$3 * 100).round()}',
-                    })),
+        subtitle: Text(
+          w == null
+              ? tx.t('zayif_konun_burada')
+              : tx.f('zayif_konu_satir', {
+                  's': w.$2,
+                  'p': '${(w.$3 * 100).round()}',
+                }),
+        ),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: w == null
             ? null
-            : () => Navigator.of(context).push(MaterialPageRoute<void>(
+            : () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
                   builder: (_) => QuizPage(
                     title: w.$2,
-                    questions: (List<Question>.of(FreeTier.openOnly(
-                            bank, bank.ofTopic(w.$1, w.$2),
-                            isPro: ProService.isPro))
-                          ..shuffle())
-                        .take(10)
-                        .toList(),
+                    questions: (List<Question>.of(
+                      FreeTier.openOnly(
+                        bank,
+                        bank.ofTopic(w.$1, w.$2),
+                        isPro: ProService.isPro,
+                      ),
+                    )..shuffle()).take(10).toList(),
                   ),
-                )),
+                ),
+              ),
       ),
     );
   }

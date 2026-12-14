@@ -45,28 +45,41 @@ class ReminderService {
     await _ensureReady();
     if (!_ready) return false;
     try {
-      final android = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       if (android != null) {
         return await android.requestNotificationsPermission() ?? true;
       }
-      final ios = _plugin.resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>();
+      final ios = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
       return await ios?.requestPermissions(alert: true, sound: true) ?? true;
     } on MissingPluginException {
       return false;
     }
   }
 
-  Future<void> scheduleDaily(int minutesSinceMidnight, int dailyGoal,
-      [AppLang lang = AppLang.tr]) async {
+  Future<void> scheduleDaily(
+    int minutesSinceMidnight,
+    int dailyGoal, [
+    AppLang lang = AppLang.tr,
+  ]) async {
     final tx = S(lang);
     await _ensureReady();
     if (!_ready) return;
     try {
       final now = tz.TZDateTime.now(tz.local);
-      var when = tz.TZDateTime(tz.local, now.year, now.month, now.day,
-          minutesSinceMidnight ~/ 60, minutesSinceMidnight % 60);
+      var when = tz.TZDateTime(
+        tz.local,
+        now.year,
+        now.month,
+        now.day,
+        minutesSinceMidnight ~/ 60,
+        minutesSinceMidnight % 60,
+      );
       if (!when.isAfter(now)) when = when.add(const Duration(days: 1));
       await _plugin.zonedSchedule(
         id: _dailyId,

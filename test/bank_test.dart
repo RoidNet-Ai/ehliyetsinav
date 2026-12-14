@@ -16,16 +16,31 @@ void main() {
     for (final q in list) {
       final src = q['source'];
       expect(src, isA<String>(), reason: '${q['id']} has no source');
-      expect((src as String).trim().length, greaterThan(10),
-          reason: '${q['id']} source too short');
+      expect(
+        (src as String).trim().length,
+        greaterThan(10),
+        reason: '${q['id']} source too short',
+      );
     }
   });
 
   test('bank has all four subjects with enough questions', () {
-    expect(qs.where((q) => q.subject == Subject.trafik).length, greaterThanOrEqualTo(360));
-    expect(qs.where((q) => q.subject == Subject.ilkyardim).length, greaterThanOrEqualTo(190));
-    expect(qs.where((q) => q.subject == Subject.aracteknigi).length, greaterThanOrEqualTo(140));
-    expect(qs.where((q) => q.subject == Subject.adap).length, greaterThanOrEqualTo(95));
+    expect(
+      qs.where((q) => q.subject == Subject.trafik).length,
+      greaterThanOrEqualTo(360),
+    );
+    expect(
+      qs.where((q) => q.subject == Subject.ilkyardim).length,
+      greaterThanOrEqualTo(190),
+    );
+    expect(
+      qs.where((q) => q.subject == Subject.aracteknigi).length,
+      greaterThanOrEqualTo(140),
+    );
+    expect(
+      qs.where((q) => q.subject == Subject.adap).length,
+      greaterThanOrEqualTo(95),
+    );
     expect(qs.length, greaterThanOrEqualTo(800));
   });
 
@@ -40,7 +55,11 @@ void main() {
       expect(q.explanation.trim().length, greaterThan(12), reason: q.id);
       expect(q.optionExplanations.length, q.options.length, reason: q.id);
       for (final oe in q.optionExplanations) {
-        expect(oe.trim().length, greaterThan(12), reason: '${q.id} option explanation');
+        expect(
+          oe.trim().length,
+          greaterThan(12),
+          reason: '${q.id} option explanation',
+        );
       }
     }
   });

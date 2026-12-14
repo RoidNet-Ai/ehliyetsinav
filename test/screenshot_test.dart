@@ -39,22 +39,38 @@ Future<void> _loadFonts() async {
   // The theme draws Barlow with Almarai as the fallback, so an Arabic pass
   // needs Almarai loaded or every Arabic glyph comes out as a box.
   for (final (family, paths) in [
-    ('Barlow', ['assets/fonts/barlow/Barlow-Regular.ttf', 'assets/fonts/barlow/Barlow-Bold.ttf']),
-    ('Almarai', ['assets/fonts/almarai/Almarai-Regular.ttf', 'assets/fonts/almarai/Almarai-ExtraBold.ttf']),
+    (
+      'Barlow',
+      [
+        'assets/fonts/barlow/Barlow-Regular.ttf',
+        'assets/fonts/barlow/Barlow-Bold.ttf',
+      ],
+    ),
+    (
+      'Almarai',
+      [
+        'assets/fonts/almarai/Almarai-Regular.ttf',
+        'assets/fonts/almarai/Almarai-ExtraBold.ttf',
+      ],
+    ),
   ]) {
     final loader = FontLoader(family);
     for (final p in paths) {
-      loader.addFont(Future.value(ByteData.sublistView(await File(p).readAsBytes())));
+      loader.addFont(
+        Future.value(ByteData.sublistView(await File(p).readAsBytes())),
+      );
     }
     await loader.load();
   }
   final inter = await File('test/fonts/InterVariable.ttf').readAsBytes();
-  await (FontLoader('Roboto')..addFont(Future.value(ByteData.sublistView(inter))))
-      .load();
-  final icons = await File('test/fonts/MaterialIcons-Regular.otf').readAsBytes();
-  await (FontLoader('MaterialIcons')
-        ..addFont(Future.value(ByteData.sublistView(icons))))
-      .load();
+  await (FontLoader(
+    'Roboto',
+  )..addFont(Future.value(ByteData.sublistView(inter)))).load();
+  final icons = await File('test/fonts/MaterialIcons-Regular.otf')
+      .readAsBytes();
+  await (FontLoader(
+    'MaterialIcons',
+  )..addFont(Future.value(ByteData.sublistView(icons)))).load();
 }
 
 Map<String, Object> _seed(QuestionBank bank, String lang) {
@@ -80,23 +96,49 @@ Map<String, Object> _seed(QuestionBank bank, String lang) {
       'correct': 76,
       'daily': daily,
       'denemeler': [
-        {'date': now.subtract(const Duration(days: 3)).toIso8601String(), 'd': 11, 'y': 6, 'b': 3, 's': {'trafik': [6, 3, 1], 'ilkyardim': [3, 1, 1], 'aracteknigi': [4, 5, 1], 'adap': [2, 2, 1]}},
-        {'date': now.subtract(const Duration(days: 1)).toIso8601String(), 'd': 14, 'y': 4, 'b': 2, 's': {'trafik': [7, 2, 1], 'ilkyardim': [3, 1, 1], 'aracteknigi': [5, 3, 2], 'adap': [3, 1, 1]}},
+        {
+          'date': now.subtract(const Duration(days: 3)).toIso8601String(),
+          'd': 11,
+          'y': 6,
+          'b': 3,
+          's': {
+            'trafik': [6, 3, 1],
+            'ilkyardim': [3, 1, 1],
+            'aracteknigi': [4, 5, 1],
+            'adap': [2, 2, 1],
+          },
+        },
+        {
+          'date': now.subtract(const Duration(days: 1)).toIso8601String(),
+          'd': 14,
+          'y': 4,
+          'b': 2,
+          's': {
+            'trafik': [7, 2, 1],
+            'ilkyardim': [3, 1, 1],
+            'aracteknigi': [5, 3, 2],
+            'adap': [3, 1, 1],
+          },
+        },
       ],
     }),
   };
 }
 
 Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
-  await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 200)));
+  await tester.runAsync(
+    () => Future.delayed(const Duration(milliseconds: 200)),
+  );
   await tester.pump();
   final boundary =
       key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 3);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    final dir = Directory('build/store_shots/$shotLang')..createSync(recursive: true);
-    await File('${dir.path}/$name.png').writeAsBytes(data!.buffer.asUint8List());
+    final dir = Directory('build/store_shots/$shotLang')
+      ..createSync(recursive: true);
+    await File('${dir.path}/$name.png')
+        .writeAsBytes(data!.buffer.asUint8List());
   });
 }
 
@@ -111,20 +153,29 @@ void expectShotLanguage(WidgetTester tester, String lang) {
       .map((e) => (e.widget as Text).data ?? '')
       .join(' ');
   if (lang == 'ar') {
-    expect(_arabic.hasMatch(onScreen), isTrue,
-        reason: 'SHOT_LANG=ar but nothing Arabic is on screen; the pass drew '
-            'the default language');
+    expect(
+      _arabic.hasMatch(onScreen),
+      isTrue,
+      reason:
+          'SHOT_LANG=ar but nothing Arabic is on screen; the pass drew '
+          'the default language',
+    );
   } else {
-    expect(_arabic.hasMatch(onScreen), isFalse,
-        reason: 'SHOT_LANG=$lang but Arabic is on screen');
+    expect(
+      _arabic.hasMatch(onScreen),
+      isFalse,
+      reason: 'SHOT_LANG=$lang but Arabic is on screen',
+    );
   }
 }
 
 void main() {
   testWidgets('store screenshots', (tester) async {
     if (!_knownLangs.contains(shotLang)) {
-      throw ArgumentError('SHOT_LANG=$shotLang is not a language this app '
-          'draws; use tr, ar or en');
+      throw ArgumentError(
+        'SHOT_LANG=$shotLang is not a language this app '
+        'draws; use tr, ar or en',
+      );
     }
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3.0;
@@ -146,19 +197,24 @@ void main() {
     );
     final key = GlobalKey();
 
-    Future<void> show(Widget home, {Brightness brightness = Brightness.light}) async {
-      await tester.pumpWidget(RepaintBoundary(
-        key: key,
-        child: AppScope(
-          store: store,
-          bank: bank,
-          child: MaterialApp(
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.build(brightness),
-            home: home,
+    Future<void> show(
+      Widget home, {
+      Brightness brightness = Brightness.light,
+    }) async {
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: key,
+          child: AppScope(
+            store: store,
+            bank: bank,
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.build(brightness),
+              home: home,
+            ),
           ),
         ),
-      ));
+      );
       await tester.pumpAndSettle();
     }
 
@@ -201,13 +257,15 @@ void main() {
     await _shot(tester, key, '07_quiz_math_correct');
 
     final mix = [para, math, qFind('Heimlich')];
-    await show(ResultsPage(
-      title: S(AppLang.values.firstWhere((l) => l.name == shotLang))
-          .t('deneme_sinavi'),
-      questions: mix,
-      chosen: {0: para.answer, 1: (math.answer + 1) % 4},
-      exam: true,
-    ));
+    await show(
+      ResultsPage(
+        title: S(AppLang.values.firstWhere((l) => l.name == shotLang))
+            .t('deneme_sinavi'),
+        questions: mix,
+        chosen: {0: para.answer, 1: (math.answer + 1) % 4},
+        exam: true,
+      ),
+    );
     await _shot(tester, key, '08_results');
   });
 }

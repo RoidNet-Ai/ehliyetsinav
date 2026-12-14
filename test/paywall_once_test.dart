@@ -13,8 +13,9 @@ import 'package:ehliyetsinav/core/store/progress_store.dart';
 import 'package:ehliyetsinav/features/paywall/paywall_page.dart';
 
 void main() {
-  testWidgets('paywall shows once, after onboarding, never during it',
-      (t) async {
+  testWidgets('paywall shows once, after onboarding, never during it', (
+    t,
+  ) async {
     t.view.physicalSize = const Size(1170, 2532);
     t.view.devicePixelRatio = 3.0;
     addTearDown(t.view.reset);
@@ -33,8 +34,11 @@ void main() {
     await t.pump();
     // Well past the shell's 1.5s first-open delay, still on the steps.
     await t.pump(const Duration(seconds: 3));
-    expect(find.byType(PaywallPage), findsNothing,
-        reason: 'no purchase popup during the onboarding steps');
+    expect(
+      find.byType(PaywallPage),
+      findsNothing,
+      reason: 'no purchase popup during the onboarding steps',
+    );
     await t.tap(find.text('İleri'));
     await t.pumpAndSettle();
     await t.tap(find.text('İleri'));
@@ -42,12 +46,18 @@ void main() {
     expect(find.byType(PaywallPage), findsNothing);
     await t.tap(find.text('Başla'));
     await t.pumpAndSettle();
-    expect(find.byType(PaywallPage), findsOneWidget,
-        reason: 'exactly one purchase popup after the steps');
+    expect(
+      find.byType(PaywallPage),
+      findsOneWidget,
+      reason: 'exactly one purchase popup after the steps',
+    );
     // Closing it goes straight to the app: no welcome popup behind it.
     await t.tap(find.byIcon(Icons.close_rounded));
     await t.pumpAndSettle();
-    expect(find.byType(PaywallPage), findsNothing,
-        reason: 'closing must not chain a second purchase popup');
+    expect(
+      find.byType(PaywallPage),
+      findsNothing,
+      reason: 'closing must not chain a second purchase popup',
+    );
   });
 }

@@ -22,10 +22,15 @@ class PlanPage extends StatelessWidget {
     final bank = AppScope.bankOf(context);
     final today = now ?? DateTime.now();
     final exam = store.examDate;
-    final days =
-        exam?.difference(DateTime(today.year, today.month, today.day)).inDays;
-    final fresh = bank.all.where((q) => store.lastResult(q.id) == null).toList();
-    final needed = (days ?? 0) > 0 ? (fresh.length / days!).ceil() : fresh.length;
+    final days = exam
+        ?.difference(DateTime(today.year, today.month, today.day))
+        .inDays;
+    final fresh = bank.all
+        .where((q) => store.lastResult(q.id) == null)
+        .toList();
+    final needed = (days ?? 0) > 0
+        ? (fresh.length / days!).ceil()
+        : fresh.length;
     final goal = store.dailyGoal;
     final weak = weakestTopics(store, bank).take(2).toList();
     final mistakes = store.mistakeIds.length;
@@ -38,8 +43,10 @@ class PlanPage extends StatelessWidget {
     Widget task(IconData icon, String title, String sub, VoidCallback? onTap) =>
         Card(
           child: ListTile(
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 4,
+            ),
             leading: CircleAvatar(
               backgroundColor: scheme.primaryContainer,
               child: Icon(icon, color: scheme.onPrimaryContainer),
@@ -51,10 +58,11 @@ class PlanPage extends StatelessWidget {
           ),
         );
 
-    void open(String title, List<Question> qs) =>
-        Navigator.of(context).push(MaterialPageRoute<void>(
-          builder: (_) => QuizPage(title: title, questions: qs),
-        ));
+    void open(String title, List<Question> qs) => Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => QuizPage(title: title, questions: qs),
+      ),
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(tx.t('calisma_planin'))),
@@ -69,13 +77,12 @@ class PlanPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                        days == null
-                            ? tx.t('sinav_tarihi_ana_sayfa')
-                            : tx.f('sinava_gun_var', {'d': '$days'}),
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleLarge
-                            ?.copyWith(fontWeight: FontWeight.w900)),
+                      days == null
+                          ? tx.t('sinav_tarihi_ana_sayfa')
+                          : tx.f('sinava_gun_var', {'d': '$days'}),
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w900),
+                    ),
                     const SizedBox(height: 6),
                     Text(
                       fresh.isEmpty
@@ -95,9 +102,12 @@ class PlanPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                        tx.f('bugun_soru',
-                            {'d': '${store.todayCount}', 'g': '$goal'}),
-                        style: Theme.of(context).textTheme.bodySmall),
+                      tx.f('bugun_soru', {
+                        'd': '${store.todayCount}',
+                        'g': '$goal',
+                      }),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
                   ],
                 ),
               ),
@@ -110,19 +120,25 @@ class PlanPage extends StatelessWidget {
                   tx.f('zayif_konu', {'s': w.$2}),
                   tx.f('zayif_konu_satiri', {'p': '${(w.$3 * 100).round()}'}),
                   () => open(
-                      w.$2,
-                      (List<Question>.of(FreeTier.openOnly(
-                              bank, bank.ofTopic(w.$1, w.$2),
-                              isPro: ProService.isPro))
-                            ..shuffle())
-                          .take(10)
-                          .toList()),
+                    w.$2,
+                    (List<Question>.of(
+                      FreeTier.openOnly(
+                        bank,
+                        bank.ofTopic(w.$1, w.$2),
+                        isPro: ProService.isPro,
+                      ),
+                    )..shuffle()).take(10).toList(),
+                  ),
                 ),
                 const SizedBox(height: 8),
               ]
             else ...[
-              task(Icons.trending_up_rounded, tx.t('zayif_konu_bulunamadi'),
-                  tx.t('plan_kisisellesir'), null),
+              task(
+                Icons.trending_up_rounded,
+                tx.t('zayif_konu_bulunamadi'),
+                tx.t('plan_kisisellesir'),
+                null,
+              ),
               const SizedBox(height: 8),
             ],
             task(
@@ -130,17 +146,19 @@ class PlanPage extends StatelessWidget {
               tx.f('yeni_konu', {'s': subject.label(tx)}),
               newQs.isEmpty
                   ? tx.t('dersin_tum_sorulari_cozuldu')
-                  : tx.f('yeni_sorular',
-                      {'n': '${newQs.length < 10 ? newQs.length : 10}'}),
+                  : tx.f('yeni_sorular', {
+                      'n': '${newQs.length < 10 ? newQs.length : 10}',
+                    }),
               newQs.isEmpty
                   ? null
                   : () => open(
                       tx.f('yeni_sorular_baslik', {'s': subject.label(tx)}),
-                      (FreeTier.openOnly(bank, newQs,
-                              isPro: ProService.isPro)
-                            ..shuffle())
-                          .take(10)
-                          .toList()),
+                      (FreeTier.openOnly(
+                        bank,
+                        newQs,
+                        isPro: ProService.isPro,
+                      )..shuffle()).take(10).toList(),
+                    ),
             ),
             const SizedBox(height: 8),
             task(
@@ -151,9 +169,11 @@ class PlanPage extends StatelessWidget {
                   : tx.f('yanlis_soru_bekliyor', {'n': '$mistakes'}),
               mistakes == 0
                   ? null
-                  : () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  : () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
                         builder: (_) => const MistakesPage(),
-                      )),
+                      ),
+                    ),
             ),
             const SizedBox(height: 12),
             Card(
@@ -162,15 +182,17 @@ class PlanPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(tx.t('kendi_calisma_dogrulugun'),
-                        style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      tx.t('kendi_calisma_dogrulugun'),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     const SizedBox(height: 6),
-                    Text('%${readiness.percent}',
-                        key: const Key('readiness_percent'),
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium
-                            ?.copyWith(fontWeight: FontWeight.w900)),
+                    Text(
+                      '%${readiness.percent}',
+                      key: const Key('readiness_percent'),
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(fontWeight: FontWeight.w900),
+                    ),
                     const SizedBox(height: 4),
                     for (final e in readiness.bySubject.entries)
                       Text('${e.key.label(tx)}: %${e.value}'),
@@ -183,7 +205,7 @@ class PlanPage extends StatelessWidget {
                 ),
               ),
             ),
-                        const SizedBox(height: 12),
+            const SizedBox(height: 12),
             Text(
               tx.t('plan_cozdugun_sorulardan_ve_sinav_tarihi'),
               style: Theme.of(context).textTheme.bodySmall,
@@ -197,7 +219,9 @@ class PlanPage extends StatelessWidget {
 
 /// Topics (at least two answered, not all correct), lowest rate first.
 List<(Subject, String, double)> weakestTopics(
-    ProgressStore store, QuestionBank bank) {
+  ProgressStore store,
+  QuestionBank bank,
+) {
   final out = <(Subject, String, double)>[];
   for (final s in Subject.values) {
     for (final t in bank.topics(s)) {

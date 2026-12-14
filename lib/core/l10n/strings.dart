@@ -35,15 +35,19 @@ const kTr = <String, String>{
   'sorular_ve_aciklamalar': 'Sorular ve açıklamalar',
   'hos_geldin_indirimi': 'Hoş geldin indirimi yalnızca bir kez sunulur. Fiyatlar mağazadan alınır.',
   'sana_ozel_fiyat': 'Sana özel tek seferlik fiyat',
-  'pro_alt_uzun': 'Sınırsız deneme, yanlışlarından antrenman ve tüm reklamları kaldırma.',
+  'pro_alt_uzun':
+      'Sınırsız deneme, yanlışlarından antrenman ve tüm reklamları kaldırma.',
   'pro_baslik': 'Ehliyet Sınavı 2027 Pro',
   'ucretsiz_sinirlar': 'Ücretsizde her dersin %60\'ı açık, günde 50 soru ve günde 1 deneme. Pro sınırları kaldırır.',
   'kilidi_ac': 'Ehliyet sınavı için her şeyin kilidini aç',
-  'yanlislari_tekrar_coz': 'Yanlış yaptığın soruları tekrar çöz, zayıf noktalarını kapat.',
+  'yanlislari_tekrar_coz':
+      'Yanlış yaptığın soruları tekrar çöz, zayıf noktalarını kapat.',
   'yanlislarini_temizle': 'Yanlışlarını Pro ile temizle',
-  'pro_ile_sinirsiz_deneme': 'Pro ile sınırsız deneme çöz, yanlışlarından antrenman yap.',
+  'pro_ile_sinirsiz_deneme':
+      'Pro ile sınırsız deneme çöz, yanlışlarından antrenman yap.',
   'sonraki_denemeye_hazir': 'Bir sonraki denemeye hazır mısın?',
-  'pro_ile_deneme': 'Pro ile istediğin kadar mini deneme çöz, netlerini her gün yükselt.',
+  'pro_ile_deneme':
+      'Pro ile istediğin kadar mini deneme çöz, netlerini her gün yükselt.',
   'bugunku_ucretsiz_deneme': 'Bugünkü ücretsiz denemeni kullandın',
   'omur_boyu': 'Ömür boyu',
   'yillik': 'Yıllık',
@@ -64,9 +68,12 @@ const kTr = <String, String>{
   'derse_gore_calis': 'Derse göre çalış',
   'deneme_kisa': 'Deneme',
   'ana_sayfa_kisa': 'Ana Sayfa',
-  'ilk_yardim_uyarisi': 'İlk yardım içeriği sınav hazırlığı içindir, tıbbi tavsiye değildir.',
-  'ilk_denemeni_coz': 'Henüz deneme çözmedin. İlk denemeni çöz, puanların burada görünsün.',
-  'deneme_kurallari_soru': '{n} soru: 23 Trafik, 12 İlk Yardım, 9 Araç Tekniği, 6 Trafik Adabı',
+  'ilk_yardim_uyarisi':
+      'İlk yardım içeriği sınav hazırlığı içindir, tıbbi tavsiye değildir.',
+  'ilk_denemeni_coz':
+      'Henüz deneme çözmedin. İlk denemeni çöz, puanların burada görünsün.',
+  'deneme_kurallari_soru':
+      '{n} soru: 23 Trafik, 12 İlk Yardım, 9 Araç Tekniği, 6 Trafik Adabı',
   'numarali_denemeler': 'Numaralı denemeler',
   'bos_birakildi': 'Boş bırakıldı',
   'yanlis_ve_bos_sorular': 'Yanlış ve boş sorular',
@@ -98,12 +105,14 @@ const kTr = <String, String>{
   'sinav_tarihi_sec': 'Seçilmedi, dokun ve yılını seç',
   'calisma_plani': 'Çalışma planı',
   'pro_alt': 'Sınırsız deneme, yanlışlardan tekrar, tüm reklamlar kalkar',
-  'pro_alt_aktif': 'Sınırsız deneme, yanlışlardan tekrar ve reklam kaldırma açık',
+  'pro_alt_aktif':
+      'Sınırsız deneme, yanlışlardan tekrar ve reklam kaldırma açık',
   'pro_ya_gec': 'Pro\'ya geç',
   'pro_aktif': 'Pro aktif',
   'ileri': 'İleri',
   'basla': 'Başla',
-  'onb_deneme_detay': 'Günde bir ücretsiz deneme sınavı. Sonuçların ve yanlışların kaydedilir.',
+  'onb_deneme_detay':
+      'Günde bir ücretsiz deneme sınavı. Sonuçların ve yanlışların kaydedilir.',
   'onb_deneme': 'Denemelerle sınava hazırlan',
   'onb_konu_detay': 'Trafik ve Çevre, İlk Yardım, Araç Tekniği ve Trafik Adabı: her soru açıklamalı. Ücretsiz başla, Pro ile tüm bankayı aç.',
   'onb_konu_konu': 'Konu konu çalış',
@@ -117,7 +126,8 @@ const kTr = <String, String>{
   'tekrar_coz_pro': 'Tekrar çöz (Pro)',
 
   '10_karisik_soru_coz': '10 karışık soru çöz',
-  '50_soru_45_dakika_gercek_sinav_duzeninde': '50 soru, 45 dakika, gerçek sınav düzeninde',
+  '50_soru_45_dakika_gercek_sinav_duzeninde':
+      '50 soru, 45 dakika, gerçek sınav düzeninde',
   'ar': 'AR',
   'ana_sayfa': 'Ana Sayfa',
   'arkadaslarinla_paylas': 'Arkadaşlarınla paylaş',
@@ -130,7 +140,8 @@ const kTr = <String, String>{
   'bu_konuda_soru_coz': 'Bu konuda soru çöz',
   'bugun_icin_ucretsiz_soru_hakkin_doldu_bi': 'Bugün için ücretsiz soru hakkın doldu. Bir video izleyip 10 soru daha açabilirsin.',
   'bugunluk_bonus_bitti': 'Bugünlük bonus bitti',
-  'bugunluk_bonus_bitti_gece_yarisi_yenilen': 'Bugünlük bonus bitti, gece yarısı yenilenir.',
+  'bugunluk_bonus_bitti_gece_yarisi_yenilen':
+      'Bugünlük bonus bitti, gece yarısı yenilenir.',
   'bugunun_ehliyet_plani_hazir': 'Bugünün ehliyet planı hazır',
   'bugunun_plani': 'Bugünün planı',
   'bugunun_tekrari': 'Bugünün tekrarı',
@@ -144,7 +155,8 @@ const kTr = <String, String>{
   'en': 'EN',
   'ehliyet_sinavi_2027': 'Ehliyet Sınavı 2027',
   'en_zayif_konun': 'En zayıf konun',
-  'genel_kavramlardir_resmi_metin_yerine_ge': 'Genel kavramlardır; resmî metin yerine geçmez.',
+  'genel_kavramlardir_resmi_metin_yerine_ge':
+      'Genel kavramlardır; resmî metin yerine geçmez.',
   'gizlilik_politikasi': 'Gizlilik Politikası',
   'gizlilik_politikasi_2': 'Gizlilik politikası',
   'gizlilik_secenekleri_yuklenemedi': 'Gizlilik seçenekleri yüklenemedi.',
@@ -152,7 +164,8 @@ const kTr = <String, String>{
   'gunluk_soru_hedefi': 'Günlük soru hedefi',
   'gunluk_ucretsiz_soru_bitti': 'Günlük ücretsiz soru bitti',
   'henuz_deneme_yok': 'Henüz deneme yok',
-  'henuz_deneme_cozmedin_ilk_denemeni_coz_p': 'Henüz deneme çözmedin. İlk denemeni çöz, puanların burada görünsün.',
+  'henuz_deneme_cozmedin_ilk_denemeni_coz_p':
+      'Henüz deneme çözmedin. İlk denemeni çöz, puanların burada görünsün.',
   'hepsi_dogru_harika': 'Hepsi doğru. Harika!',
   'her_numara_hep_ayni_50_soruyu_verir_3_an': 'Her numara hep aynı 50 soruyu verir (3 animasyonlu senaryo dahil). İlerlemeni karşılaştırmak için aynı denemeyi tekrar çözebilirsin.',
   'kal': 'Kal',
@@ -172,7 +185,8 @@ const kTr = <String, String>{
   'reklam': 'Reklam',
   'reklam_gizlilik_secenekleri': 'Reklam gizlilik seçenekleri',
   'reklam_izle': 'Reklam izle',
-  'reklam_su_anda_hazir_degil_birazdan_tekr': 'Reklam şu anda hazır değil. Birazdan tekrar dene.',
+  'reklam_su_anda_hazir_degil_birazdan_tekr':
+      'Reklam şu anda hazır değil. Birazdan tekrar dene.',
   'saati_degistir': 'Saati değiştir',
   'satin_alimlari_geri_yukle': 'Satın alımları geri yükle',
   'sistem': 'Sistem',
@@ -180,7 +194,8 @@ const kTr = <String, String>{
   'soru_acilmadi_reklam_tamamlanmadi': 'Soru açılmadı: reklam tamamlanmadı.',
   'sozluk': 'Sözlük',
   'sifirla': 'Sıfırla',
-  'sik_gecen_terimlerin_kisa_aciklamalari': 'Sık geçen terimlerin kısa açıklamaları',
+  'sik_gecen_terimlerin_kisa_aciklamalari':
+      'Sık geçen terimlerin kısa açıklamaları',
   'sinav_tarihi': 'Sınav tarihi',
   'sinav_tarihini_sec': 'Sınav tarihini seç',
   'tr': 'TR',
@@ -189,14 +204,17 @@ const kTr = <String, String>{
   'tekrar_dene': 'Tekrar dene',
   'tekrar_oynat': 'Tekrar oynat',
   'terim_ara': 'Terim ara',
-  'tum_istatistikler_bu_cihazdan_silinir': 'Tüm istatistikler bu cihazdan silinir',
+  'tum_istatistikler_bu_cihazdan_silinir':
+      'Tüm istatistikler bu cihazdan silinir',
   'uygulamayi_puanla': 'Uygulamayı puanla',
   'vazgec': 'Vazgeç',
   'video_izle_10_soru_daha': 'Video izle, 10 soru daha',
   'whatsapp': 'WhatsApp',
   'yanlis_sorun_yok': 'Yanlış sorun yok',
-  'yanlis_yaptigin_sorular_burada_toplanir': 'Yanlış yaptığın sorular burada toplanır. Doğru çözünce listeden çıkar.',
-  'yanlislar_dogruyu_goturmez_gecme_puani_7': 'Yanlışlar doğruyu götürmez, geçme puanı 70',
+  'yanlis_yaptigin_sorular_burada_toplanir':
+      'Yanlış yaptığın sorular burada toplanır. Doğru çözünce listeden çıkar.',
+  'yanlislar_dogruyu_goturmez_gecme_puani_7':
+      'Yanlışlar doğruyu götürmez, geçme puanı 70',
   'yanlislarim': 'Yanlışlarım',
   'bugun_cozulen': 'bugün çözülen',
   'dogru_orani': 'doğru oranı',
@@ -213,9 +231,10 @@ const kTr = <String, String>{
   'istatistik': 'İstatistik',
   'simdi_degil': 'Şimdi değil',
   'simdi_degil_ucretsiz_devam_et': 'Şimdi değil, ücretsiz devam et',
-    'abonelik_kosullari_ios': 'Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse seçtiğin süreyle ve aynı ücretle otomatik yenilenir. Ödeme, satın alma onayında Apple Kimliğinden tahsil edilir; yenileme ücreti dönem bitiminden önceki 24 saat içinde tahsil edilir. Aboneliği Apple Kimliği ayarlarındaki Abonelikler bölümünden yönetebilir veya iptal edebilirsin; iptal edersen dönem sonuna kadar Pro kalır. Geliştirmeye destek paketi tek seferlik bir satın alımdır ve yenilenmez.',
+  'abonelik_kosullari_ios': 'Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse seçtiğin süreyle ve aynı ücretle otomatik yenilenir. Ödeme, satın alma onayında Apple Kimliğinden tahsil edilir; yenileme ücreti dönem bitiminden önceki 24 saat içinde tahsil edilir. Aboneliği Apple Kimliği ayarlarındaki Abonelikler bölümünden yönetebilir veya iptal edebilirsin; iptal edersen dönem sonuna kadar Pro kalır. Geliştirmeye destek paketi tek seferlik bir satın alımdır ve yenilenmez.',
   'abonelik_kosullari_android': 'Abonelik, seçtiğin süreyle ve aynı ücretle otomatik yenilenir. Ödeme, satın alma onayında Google Play hesabından tahsil edilir. Aboneliği istediğin zaman Google Play\'de Ödemeler ve abonelikler bölümünden iptal edebilirsin; iptal edersen ödediğin dönemin sonuna kadar Pro açık kalır. Geliştirmeye destek paketi tek seferlik bir satın alımdır ve yenilenmez.',
-  'pro_ayarlar_alt': 'Sınırsız deneme, yanlışlarından antrenman ve tüm reklamları kaldırma.',
+  'pro_ayarlar_alt':
+      'Sınırsız deneme, yanlışlarından antrenman ve tüm reklamları kaldırma.',
   'ders_trafik': 'Trafik ve Çevre',
   'ders_ilkyardim': 'İlk Yardım',
   'ders_aracteknigi': 'Araç Tekniği',
@@ -240,7 +259,8 @@ const kAr = <String, String>{
   'tumu_sinirsiz': 'الكل، بلا حد',
   'konu_basina_yuzde': '٦٠% من كل قسم مفتوح، ٥٠ يومياً',
   'sorular_ve_aciklamalar': 'الأسئلة والشروح',
-  'hos_geldin_indirimi': 'عرض الترحيب يُقدَّم مرة واحدة فقط. الأسعار من المتجر.',
+  'hos_geldin_indirimi':
+      'عرض الترحيب يُقدَّم مرة واحدة فقط. الأسعار من المتجر.',
   'sana_ozel_fiyat': 'سعر خاص لمرة واحدة لك',
   'pro_alt_uzun': 'اختبارات بلا حد، تدريب على الأخطاء، وإزالة كل الإعلانات.',
   'pro_baslik': 'رخصة القيادة Pro',
@@ -250,7 +270,8 @@ const kAr = <String, String>{
   'yanlislarini_temizle': 'نظّف أخطاءك مع Pro',
   'pro_ile_sinirsiz_deneme': 'حل اختبارات بلا حد مع Pro، وتدرّب على أخطائك.',
   'sonraki_denemeye_hazir': 'هل أنت مستعد للاختبار التالي؟',
-  'pro_ile_deneme': 'حل ما تريد من الاختبارات المصغرة مع Pro، وارفع نتيجتك كل يوم.',
+  'pro_ile_deneme':
+      'حل ما تريد من الاختبارات المصغرة مع Pro، وارفع نتيجتك كل يوم.',
   'bugunku_ucretsiz_deneme': 'لقد استخدمت اختبارك المجاني لهذا اليوم',
   'omur_boyu': 'مدى الحياة',
   'yillik': 'سنوي',
@@ -271,9 +292,12 @@ const kAr = <String, String>{
   'derse_gore_calis': 'ادرس حسب الدرس',
   'deneme_kisa': 'اختبار',
   'ana_sayfa_kisa': 'الرئيسية',
-  'ilk_yardim_uyarisi': 'محتوى الإسعافات الأولية للتحضير للامتحان، وليس نصيحة طبية.',
-  'ilk_denemeni_coz': 'لم تحل أي اختبار تجريبي بعد. ابدأ أول اختبار لتظهر نتائجك هنا.',
-  'deneme_kurallari_soru': '{n} سؤالاً: ٢٣ مرور، ١٢ إسعافات أولية، ٩ تقنية مركبة، ٦ أدب مرور',
+  'ilk_yardim_uyarisi':
+      'محتوى الإسعافات الأولية للتحضير للامتحان، وليس نصيحة طبية.',
+  'ilk_denemeni_coz':
+      'لم تحل أي اختبار تجريبي بعد. ابدأ أول اختبار لتظهر نتائجك هنا.',
+  'deneme_kurallari_soru':
+      '{n} سؤالاً: ٢٣ مرور، ١٢ إسعافات أولية، ٩ تقنية مركبة، ٦ أدب مرور',
   'numarali_denemeler': 'اختبارات مرقّمة',
   'bos_birakildi': 'تُرك فارغاً',
   'yanlis_ve_bos_sorular': 'الأسئلة الخطأ والفارغة',
@@ -288,7 +312,8 @@ const kAr = <String, String>{
   'sonucu_gor': 'اعرض النتيجة',
   'sorular_kaydedildi': 'تم حفظ الأسئلة التي حللتها. يمكنك المتابعة من حيث توقفت من الصفحة الرئيسية.',
   'deneme_kaydedildi': 'تم حفظ اختبارك. يمكنك المتابعة من حيث توقفت من الصفحة الرئيسية، مع الوقت.',
-  'tum_sorulari_cozdun': 'لقد حللت كل الأسئلة مرة على الأقل. عد الآن إلى أخطائك ومواضيعك الضعيفة.',
+  'tum_sorulari_cozdun':
+      'لقد حللت كل الأسئلة مرة على الأقل. عد الآن إلى أخطائك ومواضيعك الضعيفة.',
   'su_an_yanlis_yok': 'لا توجد أخطاء الآن',
   'tekrar_yanlislarim': 'مراجعة: أخطائي',
   'dersin_tum_sorulari_cozuldu': 'تم حل كل أسئلة هذا الدرس',
@@ -305,7 +330,8 @@ const kAr = <String, String>{
   'sinav_tarihi_sec': 'لم يُحدَّد، اضغط واختر السنة',
   'calisma_plani': 'خطة الدراسة',
   'pro_alt': 'اختبارات بلا حد، مراجعة الأخطاء، وإزالة كل الإعلانات',
-  'pro_alt_aktif': 'اختبارات تجريبية بلا حد، مراجعة الأخطاء، وإزالة الإعلانات مفعّلة',
+  'pro_alt_aktif':
+      'اختبارات تجريبية بلا حد، مراجعة الأخطاء، وإزالة الإعلانات مفعّلة',
   'pro_ya_gec': 'انتقل إلى Pro',
   'pro_aktif': 'Pro مفعّل',
   'ileri': 'التالي',
@@ -324,7 +350,8 @@ const kAr = <String, String>{
   'tekrar_coz_pro': 'أعد الحل (Pro)',
 
   '10_karisik_soru_coz': 'حلّ ١٠ أسئلة متنوعة',
-  '50_soru_45_dakika_gercek_sinav_duzeninde': '٥٠ سؤالاً، ٤٥ دقيقة، بنظام الامتحان الحقيقي',
+  '50_soru_45_dakika_gercek_sinav_duzeninde':
+      '٥٠ سؤالاً، ٤٥ دقيقة، بنظام الامتحان الحقيقي',
   'ar': 'AR',
   'ana_sayfa': 'الرئيسية',
   'arkadaslarinla_paylas': 'شارك مع أصدقائك',
@@ -335,9 +362,11 @@ const kAr = <String, String>{
   'bize_yaz': 'راسلنا',
   'bu_islem_geri_alinamaz': 'لا يمكن التراجع عن هذا الإجراء.',
   'bu_konuda_soru_coz': 'حلّ أسئلة في هذا الموضوع',
-  'bugun_icin_ucretsiz_soru_hakkin_doldu_bi': 'انتهت أسئلتك المجانية لهذا اليوم. شاهد فيديو لفتح ١٠ أسئلة أخرى.',
+  'bugun_icin_ucretsiz_soru_hakkin_doldu_bi':
+      'انتهت أسئلتك المجانية لهذا اليوم. شاهد فيديو لفتح ١٠ أسئلة أخرى.',
   'bugunluk_bonus_bitti': 'انتهى رصيد اليوم',
-  'bugunluk_bonus_bitti_gece_yarisi_yenilen': 'انتهى رصيد اليوم، ويتجدد عند منتصف الليل.',
+  'bugunluk_bonus_bitti_gece_yarisi_yenilen':
+      'انتهى رصيد اليوم، ويتجدد عند منتصف الليل.',
   'bugunun_ehliyet_plani_hazir': 'خطة اليوم للرخصة جاهزة',
   'bugunun_plani': 'خطة اليوم',
   'bugunun_tekrari': 'مراجعة اليوم',
@@ -351,7 +380,8 @@ const kAr = <String, String>{
   'en': 'EN',
   'ehliyet_sinavi_2027': 'امتحان الرخصة',
   'en_zayif_konun': 'أضعف موضوع عندك',
-  'genel_kavramlardir_resmi_metin_yerine_ge': 'مفاهيم عامة للدراسة، وليست بديلاً عن النص الرسمي.',
+  'genel_kavramlardir_resmi_metin_yerine_ge':
+      'مفاهيم عامة للدراسة، وليست بديلاً عن النص الرسمي.',
   'gizlilik_politikasi': 'سياسة الخصوصية',
   'gizlilik_politikasi_2': 'سياسة الخصوصية',
   'gizlilik_secenekleri_yuklenemedi': 'تعذّر تحميل خيارات الخصوصية.',
@@ -359,7 +389,8 @@ const kAr = <String, String>{
   'gunluk_soru_hedefi': 'هدف الأسئلة اليومي',
   'gunluk_ucretsiz_soru_bitti': 'انتهت أسئلة اليوم المجانية',
   'henuz_deneme_yok': 'لا اختبارات بعد',
-  'henuz_deneme_cozmedin_ilk_denemeni_coz_p': 'لم تحلّ أي اختبار تجريبي بعد. ابدأ أول اختبار لتظهر نتائجك هنا.',
+  'henuz_deneme_cozmedin_ilk_denemeni_coz_p':
+      'لم تحلّ أي اختبار تجريبي بعد. ابدأ أول اختبار لتظهر نتائجك هنا.',
   'hepsi_dogru_harika': 'كلها صحيحة. ممتاز!',
   'her_numara_hep_ayni_50_soruyu_verir_3_an': 'كل رقم يعطيك الأسئلة الخمسين نفسها (مع ٣ سيناريوهات متحركة). أعِد الاختبار نفسه لمقارنة تقدّمك.',
   'kal': 'ابقَ',
@@ -373,13 +404,15 @@ const kAr = <String, String>{
   'kullanim_kosullari_2': 'شروط الاستخدام',
   'mavi_arac_sensin': 'السيارة الزرقاء: أنت',
   'plan_cozdugun_sorulardan_ve_sinav_tarihi': 'تُحسب الخطة على جهازك من الأسئلة التي حللتها ومن تاريخ امتحانك. يمكنك تشغيل التذكير من الإعدادات.',
-  'planlar_su_an_yuklenemedi_internet_bagla': 'تعذّر تحميل الخطط الآن. تحقق من اتصالك ثم أعد المحاولة.',
+  'planlar_su_an_yuklenemedi_internet_bagla':
+      'تعذّر تحميل الخطط الآن. تحقق من اتصالك ثم أعد المحاولة.',
   'pro': 'Pro',
   'pro_yu_gor': 'اطّلع على Pro',
   'reklam': 'إعلان',
   'reklam_gizlilik_secenekleri': 'خيارات خصوصية الإعلانات',
   'reklam_izle': 'شاهد إعلاناً',
-  'reklam_su_anda_hazir_degil_birazdan_tekr': 'الإعلان غير جاهز الآن. أعد المحاولة بعد قليل.',
+  'reklam_su_anda_hazir_degil_birazdan_tekr':
+      'الإعلان غير جاهز الآن. أعد المحاولة بعد قليل.',
   'saati_degistir': 'تغيير الوقت',
   'satin_alimlari_geri_yukle': 'استعادة المشتريات',
   'sistem': 'النظام',
@@ -403,7 +436,8 @@ const kAr = <String, String>{
   'whatsapp': 'WhatsApp',
   'yanlis_sorun_yok': 'لا مشكلة',
   'yanlis_yaptigin_sorular_burada_toplanir': 'تُجمع هنا الأسئلة التي أخطأت فيها. تُحذف من القائمة عندما تحلها بشكل صحيح.',
-  'yanlislar_dogruyu_goturmez_gecme_puani_7': 'الأخطاء لا تُنقص من الصحيح، ودرجة النجاح ٧٠',
+  'yanlislar_dogruyu_goturmez_gecme_puani_7':
+      'الأخطاء لا تُنقص من الصحيح، ودرجة النجاح ٧٠',
   'yanlislarim': 'أخطائي',
   'bugun_cozulen': 'المحلولة اليوم',
   'dogru_orani': 'نسبة الصحيح',
@@ -420,9 +454,10 @@ const kAr = <String, String>{
   'istatistik': 'الإحصاءات',
   'simdi_degil': 'ليس الآن',
   'simdi_degil_ucretsiz_devam_et': 'ليس الآن، تابع مجاناً',
-    'abonelik_kosullari_ios': 'يتجدّد الاشتراك تلقائيًا للمدة التي اخترتها وبالسعر نفسه ما لم تُلغِه قبل ٢٤ ساعة على الأقل من انتهاء المدة الحالية. يُخصم المبلغ من حساب Apple ID عند تأكيد الشراء، ويُخصم مبلغ التجديد من الحساب خلال ٢٤ ساعة قبل انتهاء المدة. يمكنك إدارة الاشتراك أو إلغاؤه من إعدادات Apple ID، قسم الاشتراكات؛ وإذا ألغيت يبقى Pro حتى نهاية المدة. حزمة دعم المطوّر عملية شراء لمرة واحدة ولا تتجدّد.',
+  'abonelik_kosullari_ios': 'يتجدّد الاشتراك تلقائيًا للمدة التي اخترتها وبالسعر نفسه ما لم تُلغِه قبل ٢٤ ساعة على الأقل من انتهاء المدة الحالية. يُخصم المبلغ من حساب Apple ID عند تأكيد الشراء، ويُخصم مبلغ التجديد من الحساب خلال ٢٤ ساعة قبل انتهاء المدة. يمكنك إدارة الاشتراك أو إلغاؤه من إعدادات Apple ID، قسم الاشتراكات؛ وإذا ألغيت يبقى Pro حتى نهاية المدة. حزمة دعم المطوّر عملية شراء لمرة واحدة ولا تتجدّد.',
   'abonelik_kosullari_android': 'يتجدّد الاشتراك تلقائيًا للمدة التي اخترتها وبالسعر نفسه. يُخصم المبلغ من حساب Google Play عند تأكيد الشراء. يمكنك الإلغاء في أي وقت من Google Play، قسم المدفوعات والاشتراكات؛ وإذا ألغيت يبقى Pro مفعّلًا حتى نهاية المدة المدفوعة. حزمة دعم المطوّر عملية شراء لمرة واحدة ولا تتجدّد.',
-  'pro_ayarlar_alt': 'اختبارات تجريبية غير محدودة، وتدرّب على أخطائك، وإزالة كل الإعلانات.',
+  'pro_ayarlar_alt':
+      'اختبارات تجريبية غير محدودة، وتدرّب على أخطائك، وإزالة كل الإعلانات.',
   'ders_trafik': 'المرور والبيئة',
   'ders_ilkyardim': 'الإسعافات الأولية',
   'ders_aracteknigi': 'تقنية المركبة',
@@ -446,15 +481,19 @@ const kEn = <String, String>{
   'tumu_sinirsiz': 'Everything, unlimited',
   'konu_basina_yuzde': '60% of each section open, 50 a day',
   'sorular_ve_aciklamalar': 'Questions and explanations',
-  'hos_geldin_indirimi': 'The welcome offer is shown once only. Prices come from the store.',
+  'hos_geldin_indirimi':
+      'The welcome offer is shown once only. Prices come from the store.',
   'sana_ozel_fiyat': 'A one-time price for you',
-  'pro_alt_uzun': 'Unlimited exams, training on your mistakes, and all ads removed.',
+  'pro_alt_uzun':
+      'Unlimited exams, training on your mistakes, and all ads removed.',
   'pro_baslik': 'Driving Licence Exam 2027 Pro',
   'ucretsiz_sinirlar': 'Free: 60% of every section is open, 50 questions a day and one mock exam a day. Pro removes the limits.',
   'kilidi_ac': 'Unlock everything for the licence exam',
-  'yanlislari_tekrar_coz': 'Solve the questions you got wrong again, and close your weak spots.',
+  'yanlislari_tekrar_coz':
+      'Solve the questions you got wrong again, and close your weak spots.',
   'yanlislarini_temizle': 'Clear your mistakes with Pro',
-  'pro_ile_sinirsiz_deneme': 'Solve unlimited exams with Pro, and train on your mistakes.',
+  'pro_ile_sinirsiz_deneme':
+      'Solve unlimited exams with Pro, and train on your mistakes.',
   'sonraki_denemeye_hazir': 'Ready for the next exam?',
   'pro_ile_deneme': 'Solve as many mini exams as you like with Pro, and raise your score every day.',
   'bugunku_ucretsiz_deneme': 'You have used today\'s free mock exam',
@@ -467,7 +506,8 @@ const kEn = <String, String>{
   'geri_yuklenecek_yok': 'No purchases found to restore',
   'geri_yuklendi': 'Your purchases were restored',
   'gunler': 'Mon|Tue|Wed|Thu|Fri|Sat|Sun',
-  'zayif_konun_burada': 'Your weak topic appears here once you solve a few questions',
+  'zayif_konun_burada':
+      'Your weak topic appears here once you solve a few questions',
   'sinav_gunu': 'Exam day',
   'ehliyet_esinavin_icin': 'For your licence e-sınav',
   'esinav_randevu': 'Enter your e-sınav appointment date',
@@ -477,7 +517,8 @@ const kEn = <String, String>{
   'derse_gore_calis': 'Study by subject',
   'deneme_kisa': 'Exam',
   'ana_sayfa_kisa': 'Home',
-  'ilk_yardim_uyarisi': 'The first-aid content is for exam preparation, not medical advice.',
+  'ilk_yardim_uyarisi':
+      'The first-aid content is for exam preparation, not medical advice.',
   'ilk_denemeni_coz': 'You have not taken a mock exam yet. Take the first one and your scores appear here.',
   'deneme_kurallari_soru': '{n} questions: 23 traffic, 12 first aid, 9 vehicle technique, 6 road etiquette',
   'numarali_denemeler': 'Numbered mock exams',
@@ -498,7 +539,8 @@ const kEn = <String, String>{
   'su_an_yanlis_yok': 'No mistakes right now',
   'tekrar_yanlislarim': 'Review: my mistakes',
   'dersin_tum_sorulari_cozuldu': 'Every question in this subject is solved',
-  'plan_kisisellesir': 'Your plan becomes personal once you solve a few questions',
+  'plan_kisisellesir':
+      'Your plan becomes personal once you solve a few questions',
   'zayif_konu_bulunamadi': 'No weak topic found',
   'bugunun_gorevleri': 'Today\'s tasks',
   'sinav_tarihi_ana_sayfa': 'Choose the exam date on the home screen',
@@ -516,7 +558,8 @@ const kEn = <String, String>{
   'pro_aktif': 'Pro active',
   'ileri': 'Next',
   'basla': 'Start',
-  'onb_deneme_detay': 'One free mock exam a day. Your results and mistakes are saved.',
+  'onb_deneme_detay':
+      'One free mock exam a day. Your results and mistakes are saved.',
   'onb_deneme': 'Get exam-ready with mock exams',
   'onb_konu_detay': 'Traffic and environment, first aid, vehicle technique and road etiquette: every question explained. Start free, open the whole bank with Pro.',
   'onb_konu_konu': 'Study topic by topic',
@@ -530,7 +573,8 @@ const kEn = <String, String>{
   'tekrar_coz_pro': 'Solve again (Pro)',
 
   '10_karisik_soru_coz': 'Solve 10 mixed questions',
-  '50_soru_45_dakika_gercek_sinav_duzeninde': '50 questions, 45 minutes, real exam layout',
+  '50_soru_45_dakika_gercek_sinav_duzeninde':
+      '50 questions, 45 minutes, real exam layout',
   'ar': 'AR',
   'ana_sayfa': 'Home',
   'arkadaslarinla_paylas': 'Share with friends',
@@ -543,7 +587,8 @@ const kEn = <String, String>{
   'bu_konuda_soru_coz': 'Practise questions on this topic',
   'bugun_icin_ucretsiz_soru_hakkin_doldu_bi': 'Your free questions for today are used up. Watch a video to open 10 more.',
   'bugunluk_bonus_bitti': 'Today\'s bonus is used up',
-  'bugunluk_bonus_bitti_gece_yarisi_yenilen': 'Today\'s bonus is used up; it renews at midnight.',
+  'bugunluk_bonus_bitti_gece_yarisi_yenilen':
+      'Today\'s bonus is used up; it renews at midnight.',
   'bugunun_ehliyet_plani_hazir': 'Today\'s licence plan is ready',
   'bugunun_plani': 'Today\'s plan',
   'bugunun_tekrari': 'Today\'s review',
@@ -557,7 +602,8 @@ const kEn = <String, String>{
   'en': 'EN',
   'ehliyet_sinavi_2027': 'Driving Licence Exam 2027',
   'en_zayif_konun': 'Your weakest topic',
-  'genel_kavramlardir_resmi_metin_yerine_ge': 'General study concepts, not a substitute for the official text.',
+  'genel_kavramlardir_resmi_metin_yerine_ge':
+      'General study concepts, not a substitute for the official text.',
   'gizlilik_politikasi': 'Privacy Policy',
   'gizlilik_politikasi_2': 'Privacy policy',
   'gizlilik_secenekleri_yuklenemedi': 'Privacy options could not be loaded.',
@@ -585,15 +631,18 @@ const kEn = <String, String>{
   'reklam': 'Ad',
   'reklam_gizlilik_secenekleri': 'Ad privacy options',
   'reklam_izle': 'Watch an ad',
-  'reklam_su_anda_hazir_degil_birazdan_tekr': 'The ad is not ready right now. Try again in a moment.',
+  'reklam_su_anda_hazir_degil_birazdan_tekr':
+      'The ad is not ready right now. Try again in a moment.',
   'saati_degistir': 'Change the time',
   'satin_alimlari_geri_yukle': 'Restore purchases',
   'sistem': 'System',
   'sonuc': 'Result',
-  'soru_acilmadi_reklam_tamamlanmadi': 'The question did not open: the ad was not completed.',
+  'soru_acilmadi_reklam_tamamlanmadi':
+      'The question did not open: the ad was not completed.',
   'sozluk': 'Glossary',
   'sifirla': 'Reset',
-  'sik_gecen_terimlerin_kisa_aciklamalari': 'Short explanations of common terms',
+  'sik_gecen_terimlerin_kisa_aciklamalari':
+      'Short explanations of common terms',
   'sinav_tarihi': 'Exam date',
   'sinav_tarihini_sec': 'Choose the exam date',
   'tr': 'TR',
@@ -602,14 +651,16 @@ const kEn = <String, String>{
   'tekrar_dene': 'Try again',
   'tekrar_oynat': 'Play again',
   'terim_ara': 'Search a term',
-  'tum_istatistikler_bu_cihazdan_silinir': 'All statistics will be deleted from this device',
+  'tum_istatistikler_bu_cihazdan_silinir':
+      'All statistics will be deleted from this device',
   'uygulamayi_puanla': 'Rate the app',
   'vazgec': 'Cancel',
   'video_izle_10_soru_daha': 'Watch a video for 10 more questions',
   'whatsapp': 'WhatsApp',
   'yanlis_sorun_yok': 'No problem',
   'yanlis_yaptigin_sorular_burada_toplanir': 'The questions you got wrong collect here. They leave the list once you answer them right.',
-  'yanlislar_dogruyu_goturmez_gecme_puani_7': 'Wrong answers do not cancel right ones; the pass mark is 70',
+  'yanlislar_dogruyu_goturmez_gecme_puani_7':
+      'Wrong answers do not cancel right ones; the pass mark is 70',
   'yanlislarim': 'My mistakes',
   'bugun_cozulen': 'solved today',
   'dogru_orani': 'accuracy',
@@ -626,9 +677,10 @@ const kEn = <String, String>{
   'istatistik': 'Statistics',
   'simdi_degil': 'Not now',
   'simdi_degil_ucretsiz_devam_et': 'Not now, continue free',
-    'abonelik_kosullari_ios': 'The subscription renews automatically for the period you chose, at the same price, unless you cancel at least 24 hours before the end of the current period. Payment is charged to your Apple ID at confirmation of purchase, and the account is charged for renewal within 24 hours before the period ends. You can manage or cancel in Apple ID settings, Subscriptions; if you cancel, Pro stays until the period ends. The developer support pack is a one-time purchase and does not renew.',
+  'abonelik_kosullari_ios': 'The subscription renews automatically for the period you chose, at the same price, unless you cancel at least 24 hours before the end of the current period. Payment is charged to your Apple ID at confirmation of purchase, and the account is charged for renewal within 24 hours before the period ends. You can manage or cancel in Apple ID settings, Subscriptions; if you cancel, Pro stays until the period ends. The developer support pack is a one-time purchase and does not renew.',
   'abonelik_kosullari_android': 'The subscription renews automatically for the period you chose, at the same price. Payment is charged to your Google Play account at confirmation of purchase. You can cancel any time in Play, Payments and subscriptions; if you cancel, Pro stays active until the end of the period you already paid for. The developer support pack is a one-time purchase and does not renew.',
-  'pro_ayarlar_alt': 'Unlimited mock exams, practice on your mistakes, and all ads removed.',
+  'pro_ayarlar_alt':
+      'Unlimited mock exams, practice on your mistakes, and all ads removed.',
   'ders_trafik': 'Traffic and Environment',
   'ders_ilkyardim': 'First Aid',
   'ders_aracteknigi': 'Vehicle Technique',
@@ -655,9 +707,11 @@ const kTrFmt = <String, String>{
   'deneme_kural_ucretsiz': 'Ücretsizde günde 1 deneme, Pro ile sınırsız',
   'deneme_kural_aciklama': 'Cevaplar sınav bitince açıklamalarıyla gösterilir',
   'deneme_kural_puan': 'Yanlışlar doğruyu götürmez; geçme puanı 70',
-  'deneme_kural_soru': '{n} soru: 23 Trafik, 12 İlk Yardım, 9 Araç Tekniği, 6 Trafik Adabı',
+  'deneme_kural_soru':
+      '{n} soru: 23 Trafik, 12 İlk Yardım, 9 Araç Tekniği, 6 Trafik Adabı',
   'deneme_dakika': '{n} dakika süre',
-  'en_cok_kaybedilen_ders': 'En çok puan kaybettiğin ders: {s} ({p} puan). Önce bu dersi çalış.',
+  'en_cok_kaybedilen_ders':
+      'En çok puan kaybettiğin ders: {s} ({p} puan). Önce bu dersi çalış.',
   'baraja_kalan': 'Baraja {p} puan kaldı: {m} soru daha doğru yapmalıydın (en az {n} doğru gerekir).',
   'antrenman_puani': 'Baraj 70, antrenman puanın {s}.',
   'senin_cevabin': 'Senin cevabın: {l}',
@@ -702,7 +756,8 @@ const kTrFmt = <String, String>{
   'soru_no_baslik': '{n}. {s}',
   'her_gun_saat': 'Her gün {t}',
   'reklam_paketi': 'Tüm reklamları kaldır, tek sefer {p}',
-  'hatirlatici_govde': 'Günlük hedefin {n} soru. Yanlışlarını tekrar etmeyi unutma.',
+  'hatirlatici_govde':
+      'Günlük hedefin {n} soru. Yanlışlarını tekrar etmeyi unutma.',
 };
 
 /// Arabic formatted lines.
@@ -722,7 +777,8 @@ const kArFmt = <String, String>{
   'deneme_kural_ucretsiz': 'اختبار واحد يومياً مجاناً، وبلا حد مع Pro',
   'deneme_kural_aciklama': 'تُعرض الإجابات مع شروحها بعد انتهاء الاختبار',
   'deneme_kural_puan': 'الأخطاء لا تُنقص من الصحيح؛ درجة النجاح ٧٠',
-  'deneme_kural_soru': '{n} سؤالاً: ٢٣ مرور، ١٢ إسعافات أولية، ٩ تقنية مركبة، ٦ أدب مرور',
+  'deneme_kural_soru':
+      '{n} سؤالاً: ٢٣ مرور، ١٢ إسعافات أولية، ٩ تقنية مركبة، ٦ أدب مرور',
   'deneme_dakika': '{n} دقيقة',
   'en_cok_kaybedilen_ders': 'الدرس الذي خسرت فيه أكبر عدد من النقاط: {s} ({p} نقطة). ابدأ بهذا الدرس.',
   'baraja_kalan': 'بقي {p} نقطة للحد: كان عليك حل {m} أسئلة أخرى بشكل صحيح (الحد الأدنى {n} صحيحة).',
@@ -774,7 +830,8 @@ const kArFmt = <String, String>{
 
 /// English formatted lines.
 const kEnFmt = <String, String>{
-  'bugun_plan_soru': '{d} / {g} questions, set automatically from your exam date',
+  'bugun_plan_soru':
+      '{d} / {g} questions, set automatically from your exam date',
   'yanlisi_tekrar_coz': 'Solve {n} questions again',
   'zayif_konu_satir': '{s} ({p}% right), study now',
   'senin_tarihin': '{d}, the date you entered',
@@ -783,12 +840,15 @@ const kEnFmt = <String, String>{
   'pro_ile_sorular_karisik': '{n} questions with Pro, in mixed order',
   'sorular_karisik': '{n} questions in mixed order',
   'karisik_baslik': '{s}: mixed',
-  'konunun_tum_sorulari_acik': 'Every question in this topic is open for today.',
+  'konunun_tum_sorulari_acik':
+      'Every question in this topic is open for today.',
   'konuda_acilan_soru': '{n} more questions opened in this topic, for today.',
   'deneme_baslik': 'Mock exam {n}',
   'deneme_kural_ucretsiz': 'One exam a day free, unlimited with Pro',
-  'deneme_kural_aciklama': 'Answers are shown with their explanations when the exam ends',
-  'deneme_kural_puan': 'Wrong answers do not cancel right ones; the pass mark is 70',
+  'deneme_kural_aciklama':
+      'Answers are shown with their explanations when the exam ends',
+  'deneme_kural_puan':
+      'Wrong answers do not cancel right ones; the pass mark is 70',
   'deneme_kural_soru': '{n} questions: 23 traffic, 12 first aid, 9 vehicle technique, 6 road etiquette',
   'deneme_dakika': '{n} minutes',
   'en_cok_kaybedilen_ders': 'The subject you lose the most marks on: {s} ({p} points). Study it first.',
@@ -829,14 +889,16 @@ const kEnFmt = <String, String>{
   'sorular_karisik_ucretsiz': '{n} free questions, in mixed order',
   'ilk_ucretsiz_aciklama': 'The first {f} questions are free. To open {a} more today, watch a short ad or move to Pro.',
   'bugun_soru': 'Today {d} / {g} questions',
-  'plan_bugun': 'Today {d} / {g} questions, set automatically from your exam date',
+  'plan_bugun':
+      'Today {d} / {g} questions, set automatically from your exam date',
   'konu_puan': '{s}: %{p}',
   'ders_kaybi': 'The subject you lose the most marks on: {s}',
   'deneme_puan': '{c}/{t}  -{l} points',
   'soru_no_baslik': '{n}. {s}',
   'her_gun_saat': 'Every day at {t}',
   'reklam_paketi': 'Remove all ads, one payment of {p}',
-  'hatirlatici_govde': 'Your daily goal is {n} questions. Remember to review your mistakes.',
+  'hatirlatici_govde':
+      'Your daily goal is {n} questions. Remember to review your mistakes.',
 };
 
 class S {

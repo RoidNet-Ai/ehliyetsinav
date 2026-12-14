@@ -37,17 +37,17 @@ class Question {
   });
 
   factory Question.fromJson(Map<String, dynamic> j) => Question(
-        id: j['id'] as String,
-        subject: Subject.fromKey(j['subject'] as String),
-        topic: j['topic'] as String,
-        text: j['q'] as String,
-        options: List<String>.from(j['options'] as List),
-        answer: j['answer'] as int,
-        explanation: j['explanation'] as String,
-        optionExplanations: List<String>.from(j['optionExplanations'] as List),
-        scene: j['scene'] as Map<String, dynamic>?,
-        i18n: j['i18n'] as Map<String, dynamic>?,
-      );
+    id: j['id'] as String,
+    subject: Subject.fromKey(j['subject'] as String),
+    topic: j['topic'] as String,
+    text: j['q'] as String,
+    options: List<String>.from(j['options'] as List),
+    answer: j['answer'] as int,
+    explanation: j['explanation'] as String,
+    optionExplanations: List<String>.from(j['optionExplanations'] as List),
+    scene: j['scene'] as Map<String, dynamic>?,
+    i18n: j['i18n'] as Map<String, dynamic>?,
+  );
 
   final String id;
   final Subject subject;
@@ -75,7 +75,9 @@ class Question {
 
   List<String> optionsFor(String lang) => lang == 'tr'
       ? options
-      : List<String>.from(((i18n?[lang] as Map?)?['options'] as List?) ?? options);
+      : List<String>.from(
+          ((i18n?[lang] as Map?)?['options'] as List?) ?? options,
+        );
 
   String explanationFor(String lang) => lang == 'tr'
       ? explanation

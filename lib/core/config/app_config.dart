@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 
 import 'ad_config.dart';
 import 'iap_config.dart';
@@ -40,8 +41,10 @@ class AppConfig {
   // RC keys; Firebase needs the owner's config files. All guarded at runtime.
   static bool get adsEnabled => AdConfig.anyUnitConfigured;
   static bool get iapEnabled => IAPConfig.isConfigured;
-  static const bool firebaseEnabled =
-      bool.fromEnvironment('FIREBASE_ENABLED', defaultValue: true); // project roidnet-ai-2
+  static const bool firebaseEnabled = bool.fromEnvironment(
+    'FIREBASE_ENABLED',
+    defaultValue: true,
+  ); // project roidnet-ai-2
 
   // The MEB e-sinav has no single national date: each candidate gets a
   // personal appointment, so the countdown always uses the date the user
@@ -67,8 +70,7 @@ class AppConfig {
   /// App Store Connect app id (verified via ASC API 2026-12-12).
   static const String appStoreId = '6844226726';
 
-  static String get appStoreUrl =>
-      'https://apps.apple.com/app/id$appStoreId';
+  static String get appStoreUrl => 'https://apps.apple.com/app/id$appStoreId';
 
   /// The store link for the platform the app is running on.
   static String get storeUrl =>

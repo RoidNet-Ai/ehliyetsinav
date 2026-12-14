@@ -46,10 +46,7 @@ class _GlossaryPageState extends State<GlossaryPage> {
                 children: [
                   for (final e in items)
                     Card(
-                      child: ListTile(
-                        title: Text(e.$1),
-                        subtitle: Text(e.$2),
-                      ),
+                      child: ListTile(title: Text(e.$1), subtitle: Text(e.$2)),
                     ),
                   Padding(
                     padding: const EdgeInsets.only(top: 8),

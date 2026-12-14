@@ -13,11 +13,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 Package _pkg(String id, PackageType t, double price, String ps) => Package(
-      id,
-      t,
-      StoreProduct(id, 'd', id, price, ps, 'TRY'),
-      PresentedOfferingContext('default', null, null),
-    );
+  id,
+  t,
+  StoreProduct(id, 'd', id, price, ps, 'TRY'),
+  PresentedOfferingContext('default', null, null),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -37,8 +37,11 @@ void main() {
         ..addFont(f('assets/fonts/almarai/Almarai-Bold.ttf'));
       await alm.load();
       final icons = FontLoader('MaterialIcons')
-        ..addFont(f(
-            '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf'));
+        ..addFont(
+          f(
+            '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          ),
+        );
       await icons.load();
 
       tester.view.physicalSize = const Size(1170, 3600);
@@ -48,11 +51,19 @@ void main() {
       final w = _pkg('pro_weekly', PackageType.weekly, 79.99, 'TRY 79.99');
       final m = _pkg('pro_monthly', PackageType.monthly, 149.99, 'TRY 149.99');
       final y = _pkg('pro_yearly', PackageType.annual, 799.99, 'TRY 799.99');
-      final plans = Offering('default', 'Pro', const {}, [w, m, y],
-          weekly: w, monthly: m, annual: y);
+      final plans = Offering(
+        'default',
+        'Pro',
+        const {},
+        [w, m, y],
+        weekly: w,
+        monthly: m,
+        annual: y,
+      );
       final ad = _pkg('remove_ads', PackageType.lifetime, 199.99, 'TRY 199.99');
-      final adRemoval =
-          Offering('ad_removal', 'No ads', const {}, [ad], lifetime: ad);
+      final adRemoval = Offering('ad_removal', 'No ads', const {}, [
+        ad,
+      ], lifetime: ad);
 
       final key = GlobalKey();
       await tester.pumpWidget(

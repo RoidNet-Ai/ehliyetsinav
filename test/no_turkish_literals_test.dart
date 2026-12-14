@@ -52,9 +52,13 @@ void main() {
         offenders.add('$rel:$line  $text');
       }
     }
-    expect(offenders, isEmpty,
-        reason: 'Turkish text belongs in lib/core/l10n/strings.dart:\n'
-            '${offenders.join('\n')}');
+    expect(
+      offenders,
+      isEmpty,
+      reason:
+          'Turkish text belongs in lib/core/l10n/strings.dart:\n'
+          '${offenders.join('\n')}',
+    );
   });
 
   test('the exempt set is exactly the five files decided on', () {
@@ -74,7 +78,11 @@ void main() {
 
   test('every exempt file still exists', () {
     for (final path in _exempt.keys) {
-      expect(File(path).existsSync(), isTrue, reason: '$path is exempt but gone');
+      expect(
+        File(path).existsSync(),
+        isTrue,
+        reason: '$path is exempt but gone',
+      );
     }
   });
 
@@ -83,7 +91,10 @@ void main() {
     // widget-shaped source with one Turkish word in it.
     const widget = "Text('Ayarları kaydet'),";
     expect(turkishLiterals(widget), isNotEmpty);
-    expect(turkishLiterals("Text(AppScope.sOf(context).t('ayarlar')),"), isEmpty);
+    expect(
+      turkishLiterals("Text(AppScope.sOf(context).t('ayarlar')),"),
+      isEmpty,
+    );
   });
 
   test('no table value carries a backslash from a bad escape', () {

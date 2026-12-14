@@ -30,9 +30,7 @@ class SettingsPage extends StatelessWidget {
         children: [
           Text(
             tx.t('ayarlar'),
-            style: Theme.of(context)
-                .textTheme
-                .headlineSmall
+            style: Theme.of(context).textTheme.headlineSmall
                 ?.copyWith(fontWeight: FontWeight.w900),
           ),
           ValueListenableBuilder<bool>(
@@ -41,9 +39,7 @@ class SettingsPage extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.workspace_premium_rounded),
                 title: Text(pro ? tx.t('pro_aktif') : tx.t('pro_ya_gec')),
-                subtitle: Text(pro
-                    ? tx.t('pro_alt_aktif')
-                    : tx.t('pro_alt')),
+                subtitle: Text(pro ? tx.t('pro_alt_aktif') : tx.t('pro_alt')),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => PaywallPage.show(context),
               ),
@@ -82,8 +78,11 @@ class SettingsPage extends StatelessWidget {
                     onSelectionChanged: (v) async {
                       await store.setDailyGoal(v.first);
                       if (store.reminderOn) {
-                        await ReminderService.instance
-                            .scheduleDaily(store.reminderMinutes, v.first, store.lang);
+                        await ReminderService.instance.scheduleDaily(
+                          store.reminderMinutes,
+                          v.first,
+                          store.lang,
+                        );
                       }
                     },
                   ),
@@ -95,9 +94,13 @@ class SettingsPage extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.event_rounded),
               title: Text(tx.t('sinav_tarihi')),
-              subtitle: Text(store.examDate == null
-                  ? tx.t('sinav_tarihi_sec')
-                  : tx.f('sinav_tarihi_ek', {'d': formatDate(store.examDate!)})),
+              subtitle: Text(
+                store.examDate == null
+                    ? tx.t('sinav_tarihi_sec')
+                    : tx.f('sinav_tarihi_ek', {
+                        'd': formatDate(store.examDate!),
+                      }),
+              ),
               trailing: store.examYear != null
                   ? TextButton(
                       onPressed: store.resetExamDate,
@@ -113,18 +116,25 @@ class SettingsPage extends StatelessWidget {
                 SwitchListTile(
                   secondary: const Icon(Icons.notifications_active_outlined),
                   title: Text(tx.t('gunluk_hatirlatici')),
-                  subtitle: Text(tx.f('her_gun_saat', {
-                    't': '${(store.reminderMinutes ~/ 60).toString().padLeft(2, '0')}'
-                        ':${(store.reminderMinutes % 60).toString().padLeft(2, '0')}',
-                  })),
+                  subtitle: Text(
+                    tx.f('her_gun_saat', {
+                      't':
+                          '${(store.reminderMinutes ~/ 60).toString().padLeft(2, '0')}'
+                          ':${(store.reminderMinutes % 60).toString().padLeft(2, '0')}',
+                    }),
+                  ),
                   value: store.reminderOn,
                   onChanged: (on) async {
                     if (on) {
-                      final ok = await ReminderService.instance.requestPermission();
+                      final ok = await ReminderService.instance
+                          .requestPermission();
                       if (!ok) return;
                       await store.setReminder(true);
-                      await ReminderService.instance
-                          .scheduleDaily(store.reminderMinutes, store.dailyGoal, store.lang);
+                      await ReminderService.instance.scheduleDaily(
+                        store.reminderMinutes,
+                        store.dailyGoal,
+                        store.lang,
+                      );
                     } else {
                       await store.setReminder(false);
                       await ReminderService.instance.cancel();
@@ -139,14 +149,18 @@ class SettingsPage extends StatelessWidget {
                       final t = await showTimePicker(
                         context: context,
                         initialTime: TimeOfDay(
-                            hour: store.reminderMinutes ~/ 60,
-                            minute: store.reminderMinutes % 60),
+                          hour: store.reminderMinutes ~/ 60,
+                          minute: store.reminderMinutes % 60,
+                        ),
                       );
                       if (t == null) return;
                       final m = t.hour * 60 + t.minute;
                       await store.setReminder(true, m);
-                      await ReminderService.instance
-                          .scheduleDaily(m, store.dailyGoal, store.lang);
+                      await ReminderService.instance.scheduleDaily(
+                        m,
+                        store.dailyGoal,
+                        store.lang,
+                      );
                     },
                   ),
               ],
@@ -160,11 +174,17 @@ class SettingsPage extends StatelessWidget {
                 showSelectedIcon: false,
                 segments: [
                   ButtonSegment(
-                      value: ThemeMode.system,
-                      label: Text(tx.t('sistem'))),
+                    value: ThemeMode.system,
+                    label: Text(tx.t('sistem')),
+                  ),
                   ButtonSegment(
-                      value: ThemeMode.light, label: Text(tx.t('tema_acik'))),
-                  ButtonSegment(value: ThemeMode.dark, label: Text(tx.t('koyu'))),
+                    value: ThemeMode.light,
+                    label: Text(tx.t('tema_acik')),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.dark,
+                    label: Text(tx.t('koyu')),
+                  ),
                 ],
                 selected: {store.themeMode},
                 onSelectionChanged: (v) => store.setThemeMode(v.first),
@@ -178,11 +198,15 @@ class SettingsPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(tx.t('dil'),
-                      style: Theme.of(context).textTheme.titleSmall),
+                  Text(
+                    tx.t('dil'),
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                   const SizedBox(height: 4),
-                  Text(tx.t('dil_aciklama'),
-                      style: Theme.of(context).textTheme.bodySmall),
+                  Text(
+                    tx.t('dil_aciklama'),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,
@@ -221,15 +245,17 @@ class SettingsPage extends StatelessWidget {
                     // iPad requires an anchor rect for the share sheet;
                     // without it share_plus throws on tablets.
                     final box = context.findRenderObject() as RenderBox?;
-                    SharePlus.instance.share(ShareParams(
-                      text: tx.f('paylas_metni', {
-                        'app': tx.t('ehliyet_sinavi_2027'),
-                        'url': AppConfig.storeUrl,
-                      }),
-                      sharePositionOrigin: box == null
-                          ? null
-                          : box.localToGlobal(Offset.zero) & box.size,
-                    ));
+                    SharePlus.instance.share(
+                      ShareParams(
+                        text: tx.f('paylas_metni', {
+                          'app': tx.t('ehliyet_sinavi_2027'),
+                          'url': AppConfig.storeUrl,
+                        }),
+                        sharePositionOrigin: box == null
+                            ? null
+                            : box.localToGlobal(Offset.zero) & box.size,
+                      ),
+                    );
                   },
                 ),
                 ListTile(
@@ -272,8 +298,10 @@ class SettingsPage extends StatelessWidget {
           const SectionTitle('Veriler'),
           Card(
             child: ListTile(
-              leading: Icon(Icons.delete_outline_rounded,
-                  color: Theme.of(context).colorScheme.error),
+              leading: Icon(
+                Icons.delete_outline_rounded,
+                color: Theme.of(context).colorScheme.error,
+              ),
               title: Text(tx.t('ilerlemeyi_sifirla')),
               subtitle: Text(tx.t('tum_istatistikler_bu_cihazdan_silinir')),
               onTap: () async {

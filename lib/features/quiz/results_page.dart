@@ -61,9 +61,7 @@ class ResultsPage extends StatelessWidget {
                       exam
                           ? net.round().toString()
                           : '\u2066$d / ${questions.length}\u2069',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displaySmall
+                      style: Theme.of(context).textTheme.displaySmall
                           ?.copyWith(fontWeight: FontWeight.w900),
                     ),
                     Text(exam ? tx.t('puan') : tx.t('dogru_kisa')),
@@ -76,10 +74,21 @@ class ResultsPage extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _Count(tx.t('dogru_buyuk'), d, AppColors.success(context)),
-                        _Count(tx.t('yanlis_buyuk'), y, AppColors.error(context)),
-                        _Count(tx.t('bos'), blank,
-                            Theme.of(context).colorScheme.outline),
+                        _Count(
+                          tx.t('dogru_buyuk'),
+                          d,
+                          AppColors.success(context),
+                        ),
+                        _Count(
+                          tx.t('yanlis_buyuk'),
+                          y,
+                          AppColors.error(context),
+                        ),
+                        _Count(
+                          tx.t('bos'),
+                          blank,
+                          Theme.of(context).colorScheme.outline,
+                        ),
                       ],
                     ),
                     if (exam) ...[
@@ -133,17 +142,15 @@ class _Count extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        children: [
-          Text(
-            '$value',
-            style: Theme.of(context)
-                .textTheme
-                .titleLarge
-                ?.copyWith(color: color, fontWeight: FontWeight.w800),
-          ),
-          Text(label, style: Theme.of(context).textTheme.bodySmall),
-        ],
-      );
+    children: [
+      Text(
+        '$value',
+        style: Theme.of(context).textTheme.titleLarge
+            ?.copyWith(color: color, fontWeight: FontWeight.w800),
+      ),
+      Text(label, style: Theme.of(context).textTheme.bodySmall),
+    ],
+  );
 }
 
 class _ReviewTile extends StatelessWidget {
@@ -169,7 +176,11 @@ class _ReviewTile extends StatelessWidget {
           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
-          title: Text('$number. $stem', maxLines: 2, overflow: TextOverflow.ellipsis),
+          title: Text(
+            '$number. $stem',
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
           subtitle: Text(
             chosen == null
                 ? tx.t('bos_birakildi')
@@ -226,42 +237,53 @@ class _ExamBreakdown extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(children: [
-              Icon(ok ? Icons.check_circle : Icons.flag_rounded, color: color),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(head,
-                    style: theme.titleSmall
-                        ?.copyWith(color: color, fontWeight: FontWeight.w800)),
-              ),
-            ]),
+            Row(
+              children: [
+                Icon(
+                  ok ? Icons.check_circle : Icons.flag_rounded,
+                  color: color,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    head,
+                    style: theme.titleSmall?.copyWith(
+                      color: color,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 12),
             for (final l in report.lines)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Row(children: [
-                  Expanded(
-                    flex: 5,
-                    child: Text(l.subject.label(tx), style: theme.bodyMedium),
-                  ),
-                  Expanded(
-                    flex: 4,
-                    child: ProgressBar(
-                      value: l.total == 0 ? 0 : l.correct / l.total,
-                      color: l.correct == l.total
-                          ? AppColors.success(context)
-                          : AppColors.error(context),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 5,
+                      child: Text(l.subject.label(tx), style: theme.bodyMedium),
                     ),
-                  ),
-                  SizedBox(
-                    width: 112,
-                    child: Text(
-                      '${l.correct}/${l.total}  -${report.lost(l).round()} puan',
-                      textAlign: TextAlign.end,
-                      style: theme.bodySmall,
+                    Expanded(
+                      flex: 4,
+                      child: ProgressBar(
+                        value: l.total == 0 ? 0 : l.correct / l.total,
+                        color: l.correct == l.total
+                            ? AppColors.success(context)
+                            : AppColors.error(context),
+                      ),
                     ),
-                  ),
-                ]),
+                    SizedBox(
+                      width: 112,
+                      child: Text(
+                        '${l.correct}/${l.total}  -${report.lost(l).round()} puan',
+                        textAlign: TextAlign.end,
+                        style: theme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             if (w != null) ...[
               const SizedBox(height: 4),
@@ -293,8 +315,12 @@ class _ResultPaywallTriggerState extends State<_ResultPaywallTrigger> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      PaywallPage.showOnce(context, 'pw_shown_result', PaywallSource.result,
-          delay: const Duration(milliseconds: 1800));
+      PaywallPage.showOnce(
+        context,
+        'pw_shown_result',
+        PaywallSource.result,
+        delay: const Duration(milliseconds: 1800),
+      );
     });
   }
 

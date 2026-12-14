@@ -29,11 +29,15 @@ class ExamReport {
         bad[s] = (bad[s] ?? 0) + 1;
       }
     }
-    return ExamReport([
-      for (final s in Subject.values)
-        if (tot.containsKey(s))
-          SubjectLine(s, tot[s]!, ok[s] ?? 0, bad[s] ?? 0),
-    ], qs.length, correct);
+    return ExamReport(
+      [
+        for (final s in Subject.values)
+          if (tot.containsKey(s))
+            SubjectLine(s, tot[s]!, ok[s] ?? 0, bad[s] ?? 0),
+      ],
+      qs.length,
+      correct,
+    );
   }
 
   static const passMark = 70;

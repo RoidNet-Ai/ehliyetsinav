@@ -64,7 +64,10 @@ void main() {
       final bank = (await tester.runAsync(() => QuestionBank.load()))!;
       final key = GlobalKey();
       await tester.pumpWidget(
-        RepaintBoundary(key: key, child: EhliyetApp(store: store, bank: bank)),
+        RepaintBoundary(
+          key: key,
+          child: EhliyetApp(store: store, bank: bank),
+        ),
       );
 
       Future<void> settle() async {

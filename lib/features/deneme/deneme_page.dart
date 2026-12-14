@@ -42,7 +42,9 @@ class DenemePage extends StatelessWidget {
         final sc = pool.where((q) => q.isScenario).toList()..shuffle(rng);
         final plain = pool.where((q) => !q.isScenario).toList()..shuffle(rng);
         final k = sc.length < kDenemeScenarios ? sc.length : kDenemeScenarios;
-        out.addAll([...sc.take(k), ...plain.take(kDenemeCounts[s]! - k)]..shuffle(rng));
+        out.addAll(
+          [...sc.take(k), ...plain.take(kDenemeCounts[s]! - k)]..shuffle(rng),
+        );
       } else {
         pool.shuffle(rng);
         out.addAll(pool.take(kDenemeCounts[s]!));
@@ -64,14 +66,19 @@ class DenemePage extends StatelessWidget {
   /// Starts a random mock, or numbered mock [mock]. Free users get one mock
   /// per day, Pro is unlimited.
   static Future<void> _start(
-      BuildContext context, ProgressStore store, QuestionBank bank,
-      {int? mock}) async {
+    BuildContext context,
+    ProgressStore store,
+    QuestionBank bank, {
+    int? mock,
+  }) async {
     final n = DateTime.now();
     final today = store.denemeler
-        .where((r) =>
-            r.date.year == n.year &&
-            r.date.month == n.month &&
-            r.date.day == n.day)
+        .where(
+          (r) =>
+              r.date.year == n.year &&
+              r.date.month == n.month &&
+              r.date.day == n.day,
+        )
         .length;
     if (today >= 1 && !ProService.isPro) {
       if (!await PaywallPage.show(context, source: PaywallSource.limit)) return;
@@ -103,9 +110,7 @@ class DenemePage extends StatelessWidget {
         children: [
           Text(
             tx.t('deneme_sinavi'),
-            style: Theme.of(context)
-                .textTheme
-                .headlineSmall
+            style: Theme.of(context).textTheme.headlineSmall
                 ?.copyWith(fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 12),
@@ -115,15 +120,26 @@ class DenemePage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _Rule(Icons.quiz_rounded,
-                      tx.f('deneme_kural_soru', {'n': '$kDenemeTotal'})),
-                  _Rule(Icons.timer_rounded,
-        tx.f('deneme_dakika', {'n': '$kDenemeMinutes'})),
-                  _Rule(Icons.calculate_rounded,
-                      tx.f('deneme_kural_puan', const {})),
-                  _Rule(Icons.visibility_off_rounded,
-                      tx.f('deneme_kural_aciklama', const {})),
-                  _Rule(Icons.lock_open_rounded, tx.f('deneme_kural_ucretsiz', const {})),
+                  _Rule(
+                    Icons.quiz_rounded,
+                    tx.f('deneme_kural_soru', {'n': '$kDenemeTotal'}),
+                  ),
+                  _Rule(
+                    Icons.timer_rounded,
+                    tx.f('deneme_dakika', {'n': '$kDenemeMinutes'}),
+                  ),
+                  _Rule(
+                    Icons.calculate_rounded,
+                    tx.f('deneme_kural_puan', const {}),
+                  ),
+                  _Rule(
+                    Icons.visibility_off_rounded,
+                    tx.f('deneme_kural_aciklama', const {}),
+                  ),
+                  _Rule(
+                    Icons.lock_open_rounded,
+                    tx.f('deneme_kural_ucretsiz', const {}),
+                  ),
                   const SizedBox(height: 16),
                   FilledButton.icon(
                     onPressed: () => _start(context, store, bank),
@@ -192,10 +208,10 @@ class DenemePage extends StatelessWidget {
                   title: Text('${r.net.toStringAsFixed(2)} net'),
                   subtitle: Text(
                     tx.f('dogru_yanlis_bos', {
-                'c': '${r.correct}',
-                'w': '${r.wrong}',
-                'b': '${r.blank}',
-              }),
+                      'c': '${r.correct}',
+                      'w': '${r.wrong}',
+                      'b': '${r.blank}',
+                    }),
                   ),
                   trailing: Text(
                     '${r.date.day.toString().padLeft(2, '0')}.'
@@ -219,19 +235,24 @@ class _Rule extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Row(
-          children: [
-            Icon(icon, size: 22, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(width: 12),
-            Expanded(child: Text(text)),
-          ],
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Row(
+      children: [
+        Icon(icon, size: 22, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(width: 12),
+        Expanded(child: Text(text)),
+      ],
+    ),
+  );
 }
 
 class _MockChip extends StatelessWidget {
-  const _MockChip({super.key, required this.number, required this.best, required this.onTap});
+  const _MockChip({
+    super.key,
+    required this.number,
+    required this.best,
+    required this.onTap,
+  });
   final int number;
   final double? best;
   final VoidCallback onTap;
@@ -244,7 +265,9 @@ class _MockChip extends StatelessWidget {
     return ActionChip(
       onPressed: onTap,
       avatar: Icon(
-        passed ? Icons.check_circle : (done ? Icons.refresh_rounded : Icons.play_circle_outline),
+        passed
+            ? Icons.check_circle
+            : (done ? Icons.refresh_rounded : Icons.play_circle_outline),
         size: 18,
         color: passed ? AppColors.success(context) : scheme.primary,
       ),

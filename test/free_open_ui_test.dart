@@ -29,8 +29,9 @@ Future<void> settle(WidgetTester t) async {
 }
 
 void main() {
-  testWidgets('arabic non-pro: home -> section -> topic -> free question',
-      (tester) async {
+  testWidgets('arabic non-pro: home -> section -> topic -> free question', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -75,8 +76,9 @@ void main() {
     expect(find.textContaining('السؤال التالي'), findsOneWidget);
   });
 
-  testWidgets('turkish non-pro: topic card tap starts free, no dialog',
-      (tester) async {
+  testWidgets('turkish non-pro: topic card tap starts free, no dialog', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);

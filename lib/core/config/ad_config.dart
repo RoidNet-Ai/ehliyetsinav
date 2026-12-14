@@ -24,27 +24,29 @@ class AdConfig {
   static String get bannerAdUnitId => kReleaseMode
       ? (_ios ? _bannerI : _bannerA)
       : (_ios
-          ? 'ca-app-pub-3940256099942544/2934735716'
-          : 'ca-app-pub-3940256099942544/6300978111');
+            ? 'ca-app-pub-3940256099942544/2934735716'
+            : 'ca-app-pub-3940256099942544/6300978111');
 
   static String get interstitialAdUnitId => kReleaseMode
       ? (_ios ? _interI : _interA)
       : (_ios
-          ? 'ca-app-pub-3940256099942544/4411468910'
-          : 'ca-app-pub-3940256099942544/1033173712');
+            ? 'ca-app-pub-3940256099942544/4411468910'
+            : 'ca-app-pub-3940256099942544/1033173712');
 
   static String get appOpenAdUnitId => kReleaseMode
       ? (_ios ? _openI : _openA)
       : (_ios
-          ? 'ca-app-pub-3940256099942544/5575463023'
-          : 'ca-app-pub-3940256099942544/9257395921');
+            ? 'ca-app-pub-3940256099942544/5575463023'
+            : 'ca-app-pub-3940256099942544/9257395921');
 
   /// Rewarded placement (opt-in topic unlock): real ids from CI secrets
   /// via dart-define; debug builds use Google's test units; empty = off.
-  static const String _prodRewardedAndroid =
-      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
-  static const String _prodRewardedIos =
-      String.fromEnvironment('ADMOB_REWARDED_IOS');
+  static const String _prodRewardedAndroid = String.fromEnvironment(
+    'ADMOB_REWARDED_ANDROID',
+  );
+  static const String _prodRewardedIos = String.fromEnvironment(
+    'ADMOB_REWARDED_IOS',
+  );
 
   static String get rewardedAdUnitId {
     if (_ios) {
@@ -67,8 +69,9 @@ class AdConfig {
 
   // Native (quiz page, below the options): real ids from CI secrets via
   // dart-define; debug builds use Google's test units; empty = format off.
-  static const String _nativeAndroid =
-      String.fromEnvironment('ADMOB_NATIVE_ANDROID');
+  static const String _nativeAndroid = String.fromEnvironment(
+    'ADMOB_NATIVE_ANDROID',
+  );
   static const String _nativeIos = String.fromEnvironment('ADMOB_NATIVE_IOS');
 
   static const String _testNativeAndroid =

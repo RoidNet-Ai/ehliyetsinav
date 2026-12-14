@@ -3,10 +3,14 @@
 class IAPConfig {
   IAPConfig._();
 
-  static const String rcAndroidKey =
-      String.fromEnvironment('RC_ANDROID_KEY', defaultValue: '');
-  static const String rcIosKey =
-      String.fromEnvironment('RC_IOS_KEY', defaultValue: '');
+  static const String rcAndroidKey = String.fromEnvironment(
+    'RC_ANDROID_KEY',
+    defaultValue: '',
+  );
+  static const String rcIosKey = String.fromEnvironment(
+    'RC_IOS_KEY',
+    defaultValue: '',
+  );
 
   /// Subscriptions (weekly / monthly / yearly) unlock this entitlement.
   static const String entitlementPro = 'pro';

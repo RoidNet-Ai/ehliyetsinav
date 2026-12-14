@@ -27,9 +27,7 @@ class StatsPage extends StatelessWidget {
         children: [
           Text(
             tx.t('istatistik'),
-            style: Theme.of(context)
-                .textTheme
-                .headlineSmall
+            style: Theme.of(context).textTheme.headlineSmall
                 ?.copyWith(fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 12),
@@ -83,8 +81,10 @@ class StatsPage extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            Text('$count',
-                                style: Theme.of(context).textTheme.labelSmall),
+                            Text(
+                              '$count',
+                              style: Theme.of(context).textTheme.labelSmall,
+                            ),
                             const SizedBox(height: 4),
                             Container(
                               height: 8 + 80 * (count / maxDay),
@@ -97,8 +97,10 @@ class StatsPage extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            Text(_daysOf(context)[weekday - 1],
-                                style: Theme.of(context).textTheme.labelSmall),
+                            Text(
+                              _daysOf(context)[weekday - 1],
+                              style: Theme.of(context).textTheme.labelSmall,
+                            ),
                           ],
                         ),
                       ),
@@ -148,8 +150,10 @@ class _TopicStat extends StatelessWidget {
     // topic with gaps read as a perfect score here and as a partial one there.
     final text = seen == 0
         ? tx.t('baslamadin')
-        : tx.f('dogru_orani_satiri',
-            {'r': '$right', 't': '${questions.length}'});
+        : tx.f('dogru_orani_satiri', {
+            'r': '$right',
+            't': '${questions.length}',
+          });
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -158,8 +162,10 @@ class _TopicStat extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(topic,
-                      style: Theme.of(context).textTheme.titleSmall),
+                  child: Text(
+                    topic,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                 ),
                 Text(text, style: Theme.of(context).textTheme.bodySmall),
               ],
@@ -192,13 +198,17 @@ class _NetRow extends StatelessWidget {
           children: [
             SizedBox(
               width: 96,
-              child: Text(subject.label(AppScope.sOf(context)),
-                  style: const TextStyle(fontWeight: FontWeight.w800)),
+              child: Text(
+                subject.label(AppScope.sOf(context)),
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
             ),
             Expanded(
               child: nets.isEmpty
-                  ? Text(AppScope.sOf(context).t('henuz_deneme_yok'),
-                      style: Theme.of(context).textTheme.bodySmall)
+                  ? Text(
+                      AppScope.sOf(context).t('henuz_deneme_yok'),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    )
                   : SizedBox(
                       height: 36,
                       child: Row(
@@ -208,7 +218,9 @@ class _NetRow extends StatelessWidget {
                             Expanded(
                               child: Container(
                                 height: 6 + 30 * (n.clamp(0, maxNet) / maxNet),
-                                margin: const EdgeInsets.symmetric(horizontal: 3),
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 3,
+                                ),
                                 decoration: BoxDecoration(
                                   color: color,
                                   borderRadius: BorderRadius.circular(4),

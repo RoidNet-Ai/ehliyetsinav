@@ -21,9 +21,9 @@ class TopicListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(subject.label(AppScope.sOf(context)))),
-        body: SafeArea(child: TopicList(subject: subject)),
-      );
+    appBar: AppBar(title: Text(subject.label(AppScope.sOf(context)))),
+    body: SafeArea(child: TopicList(subject: subject)),
+  );
 }
 
 /// Questions one completed rewarded video adds to a topic.
@@ -137,10 +137,11 @@ class TopicList extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    tx.f('ucretsiz_vs_pro', {'f': '$freeTotal', 'p': '$paidTotal'}),
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
+                    tx.f('ucretsiz_vs_pro', {
+                      'f': '$freeTotal',
+                      'p': '$paidTotal',
+                    }),
+                    style: Theme.of(context).textTheme.bodyMedium
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -149,22 +150,29 @@ class TopicList extends StatelessWidget {
           ),
         Card(
           child: ListTile(
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 4,
+            ),
             leading: Icon(Icons.shuffle_rounded, color: color),
             title: Text(tx.f('tum_konu_sorulari', {'s': subject.label(tx)})),
             // Mixed practice is open to everyone: free users shuffle this
             // section's free questions, Pro shuffles the whole section.
             // It used to be locked outright without Pro, which made the
             // whole section look locked even though most of it is free.
-            subtitle: Text(ProService.isPro
-                ? tx.f('sorular_karisik', {'n': '${all.length}'})
-                : tx.f('sorular_karisik_ucretsiz', {'n': '$freeTotal'})),
+            subtitle: Text(
+              ProService.isPro
+                  ? tx.f('sorular_karisik', {'n': '${all.length}'})
+                  : tx.f('sorular_karisik_ucretsiz', {'n': '$freeTotal'}),
+            ),
             trailing: Icon(Icons.play_circle_fill_rounded, color: color),
             onTap: () {
               final pool = ProService.isPro ? all : freeQs;
-              _start(context, tx.f('karisik_baslik', {'s': subject.label(tx)}),
-                  List<Question>.of(pool)..shuffle());
+              _start(
+                context,
+                tx.f('karisik_baslik', {'s': subject.label(tx)}),
+                List<Question>.of(pool)..shuffle(),
+              );
             },
           ),
         ),
@@ -174,9 +182,10 @@ class TopicList extends StatelessWidget {
             subject: subject,
             topic: topic,
             questions: bank.ofTopic(subject, topic),
-            freeQuestions: FreeTier.freeQuestions(bank, subject)
-                .where((q) => q.topic == topic)
-                .toList(),
+            freeQuestions: FreeTier.freeQuestions(
+              bank,
+              subject,
+            ).where((q) => q.topic == topic).toList(),
             store: store,
             color: color,
           ),
@@ -187,9 +196,11 @@ class TopicList extends StatelessWidget {
   }
 
   static void _start(BuildContext context, String title, List<Question> qs) {
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => QuizPage(title: title, questions: qs),
-    ));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => QuizPage(title: title, questions: qs),
+      ),
+    );
   }
 }
 
@@ -267,8 +278,11 @@ class _TopicRowState extends State<_TopicRow> {
         AdTopicUnlocks.roomFor(widget.questions.length - _base, _unlocked) <=
             0) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(tx.t('bugunluk_bonus_bitti_gece_yarisi_yenilen'))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(tx.t('bugunluk_bonus_bitti_gece_yarisi_yenilen')),
+          ),
+        );
       }
       return;
     }
@@ -278,24 +292,38 @@ class _TopicRowState extends State<_TopicRow> {
       onClosed: () async {
         if (!earned) {
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content: Text(tx.t('soru_acilmadi_reklam_tamamlanmadi'))));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(tx.t('soru_acilmadi_reklam_tamamlanmadi')),
+              ),
+            );
           }
           return;
         }
         final granted = await AdTopicUnlocks.grant(
-            widget.topic, kAdQuestionsPerVideo, widget.questions.length - _base);
+          widget.topic,
+          kAdQuestionsPerVideo,
+          widget.questions.length - _base,
+        );
         await _load();
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(granted > 0
-                ? tx.f('konuda_acilan_soru', {'n': '$granted'})
-                : tx.t('konunun_tum_sorulari_acik'))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              granted > 0
+                  ? tx.f('konuda_acilan_soru', {'n': '$granted'})
+                  : tx.t('konunun_tum_sorulari_acik'),
+            ),
+          ),
+        );
       },
       onFailed: () async {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(tx.t('reklam_su_anda_hazir_degil_birazdan_tekr'))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(tx.t('reklam_su_anda_hazir_degil_birazdan_tekr')),
+          ),
+        );
       },
     );
   }
@@ -316,7 +344,8 @@ class _TopicRowState extends State<_TopicRow> {
         .length;
     final showBoundary = !ProService.isPro && _locked > 0;
     final scheme = Theme.of(context).colorScheme;
-    final canAd = showBoundary &&
+    final canAd =
+        showBoundary &&
         AdTopicUnlocks.roomFor(widget.questions.length - _base, _unlocked) >
             0 &&
         _videosLeft > 0;
@@ -334,9 +363,7 @@ class _TopicRowState extends State<_TopicRow> {
                   Expanded(
                     child: Text(
                       widget.topic,
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleSmall
+                      style: Theme.of(context).textTheme.titleSmall
                           ?.copyWith(fontWeight: FontWeight.w800),
                     ),
                   ),
@@ -388,13 +415,15 @@ class _TopicRowState extends State<_TopicRow> {
                       // Theme min width is infinite (full-width buttons);
                       // inside a Row that crashes layout, so cap it here.
                       style: FilledButton.styleFrom(
-                          minimumSize: const Size(0, 52)),
+                        minimumSize: const Size(0, 52),
+                      ),
                       onPressed: () => _openTopic(context),
                       icon: const Icon(Icons.play_arrow_rounded),
                       label: Text(
                         ProService.isPro
-                            ? tx.f('basla_soru',
-                                {'n': '${widget.questions.length}'})
+                            ? tx.f('basla_soru', {
+                                'n': '${widget.questions.length}',
+                              })
                             : tx.f('ucretsiz_basla', {'n': '$_freeLimit'}),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -405,13 +434,16 @@ class _TopicRowState extends State<_TopicRow> {
                     const SizedBox(width: 8),
                     OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(0, 52)),
+                        minimumSize: const Size(0, 52),
+                      ),
                       onPressed: _watchAd,
                       icon: const Icon(
-                          Icons.play_circle_outline_rounded,
-                          size: 18),
-                      label: Text(tx.f('bonus_soru',
-                          {'n': '$kAdQuestionsPerVideo'})),
+                        Icons.play_circle_outline_rounded,
+                        size: 18,
+                      ),
+                      label: Text(
+                        tx.f('bonus_soru', {'n': '$kAdQuestionsPerVideo'}),
+                      ),
                     ),
                   ],
                 ],
@@ -420,12 +452,12 @@ class _TopicRowState extends State<_TopicRow> {
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: InkWell(
-                    onTap: () => PaywallPage.show(context,
-                        source: PaywallSource.locked),
+                    onTap: () =>
+                        PaywallPage.show(context, source: PaywallSource.locked),
                     child: Text(
                       tx.f('pro_ile_daha', {'n': '$_locked'}),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: scheme.onSurfaceVariant),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: scheme.onSurfaceVariant),
                     ),
                   ),
                 ),

@@ -69,8 +69,12 @@ class _AppShellState extends State<AppShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (!AppScope.of(context).onboarded) return;
-      PaywallPage.showOnce(context, 'pw_shown_first', PaywallSource.firstOpen,
-          delay: const Duration(milliseconds: 1500));
+      PaywallPage.showOnce(
+        context,
+        'pw_shown_first',
+        PaywallSource.firstOpen,
+        delay: const Duration(milliseconds: 1500),
+      );
     });
   }
 
@@ -107,16 +111,24 @@ class _AppShellState extends State<AppShell> {
         _lastBack = now;
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(
-            content: Text(AppScope.sOf(context).t('cikmak_icin_tekrar_geri_bas')),
-            duration: const Duration(seconds: 2),
-          ));
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                AppScope.sOf(context).t('cikmak_icin_tekrar_geri_bas'),
+              ),
+              duration: const Duration(seconds: 2),
+            ),
+          );
       },
       child: Scaffold(
-        body: Column(children: [
-          Expanded(child: IndexedStack(index: _tab, children: pages)),
-          const BannerAdWidget(),
-        ]),
+        body: Column(
+          children: [
+            Expanded(
+              child: IndexedStack(index: _tab, children: pages),
+            ),
+            const BannerAdWidget(),
+          ],
+        ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tab,
           onDestinationSelected: _goTo,

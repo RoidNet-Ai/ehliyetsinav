@@ -56,7 +56,8 @@ class _BuildErrorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stack = details.stack?.toString().split('\n').take(6).join('\n') ?? '';
+    final stack =
+        details.stack?.toString().split('\n').take(6).join('\n') ?? '';
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Container(

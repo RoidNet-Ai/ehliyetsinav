@@ -24,7 +24,9 @@ class OptionExplanations extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(
-                  i == question.answer ? Icons.check_circle : Icons.cancel_outlined,
+                  i == question.answer
+                      ? Icons.check_circle
+                      : Icons.cancel_outlined,
                   size: 18,
                   color: i == question.answer ? good : bad,
                 ),

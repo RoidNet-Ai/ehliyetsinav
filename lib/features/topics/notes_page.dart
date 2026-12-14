@@ -19,7 +19,9 @@ class TopicNotes {
   static Future<Map<String, List<String>>> load([AssetBundle? bundle]) async {
     final cached = _cache;
     if (cached != null) return cached;
-    final raw = await (bundle ?? rootBundle).loadString('assets/data/notes.json');
+    final raw = await (bundle ?? rootBundle).loadString(
+      'assets/data/notes.json',
+    );
     final m = jsonDecode(raw) as Map<String, dynamic>;
     _firstAid = {
       for (final e in m.entries)
@@ -29,7 +31,8 @@ class TopicNotes {
     return _cache = {
       for (final e in m.entries)
         e.key: List<String>.from(
-            (e.value as Map<String, dynamic>)['points'] as List),
+          (e.value as Map<String, dynamic>)['points'] as List,
+        ),
     };
   }
 
@@ -55,11 +58,11 @@ class NotesPage extends StatelessWidget {
             return ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
-                Text(AppScope.sOf(context).t('ders_notu'),
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w800)),
+                Text(
+                  AppScope.sOf(context).t('ders_notu'),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
                 const SizedBox(height: 8),
                 for (final p in pts)
                   Card(
@@ -70,8 +73,10 @@ class NotesPage extends StatelessWidget {
                         children: [
                           const Padding(
                             padding: EdgeInsets.only(top: 2, right: 10),
-                            child: Icon(Icons.lightbulb_outline_rounded,
-                                size: 20),
+                            child: Icon(
+                              Icons.lightbulb_outline_rounded,
+                              size: 20,
+                            ),
                           ),
                           Expanded(child: Text(p)),
                         ],
@@ -95,16 +100,16 @@ class NotesPage extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.info_outline_rounded,
-                            size: 20,
-                            color: Theme.of(context).colorScheme.onErrorContainer),
+                        Icon(
+                          Icons.info_outline_rounded,
+                          size: 20,
+                          color: Theme.of(context).colorScheme.onErrorContainer,
+                        ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             AppScope.sOf(context).t('ilk_yardim_uyarisi'),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
+                            style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(
                                   fontWeight: FontWeight.w600,
                                   color: Theme.of(context)

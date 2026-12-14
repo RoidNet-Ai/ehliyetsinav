@@ -14,8 +14,10 @@ import 'package:ehliyetsinav/features/quiz/quiz_page.dart';
 Future<(ProgressStore, QuestionBank)> boot() async {
   // Pro here: this test is about the answer flow, not the free tier. The tier
   // boundary has its own tests, so the practice screen opens without a gate.
-  SharedPreferences.setMockInitialValues(
-      {'onboarded': true, 'is_premium': true});
+  SharedPreferences.setMockInitialValues({
+    'onboarded': true,
+    'is_premium': true,
+  });
   final prefs = await SharedPreferences.getInstance();
   final bank = await QuestionBank.load(_FileBundle());
   return (ProgressStore(prefs), bank);
@@ -39,19 +41,22 @@ void main() {
     expect(find.text('İlk Yardım', skipOffstage: false), findsWidgets);
   });
 
-  testWidgets('practice: wrong answer reveals explanation and is recorded',
-      (tester) async {
+  testWidgets('practice: wrong answer reveals explanation and is recorded', (
+    tester,
+  ) async {
     final (store, bank) = (await tester.runAsync(boot))!;
     // The free-tier boundary now gates the topic list, and this test is about
     // recording an answer and revealing the explanation, so the quiz is driven
     // directly instead of walking a list that may be locked.
-    await tester.pumpWidget(AppScope(
-      store: store,
-      bank: bank,
-      child: MaterialApp(
-        home: QuizPage(title: 'Trafik', questions: bank.all.take(5).toList()),
+    await tester.pumpWidget(
+      AppScope(
+        store: store,
+        bank: bank,
+        child: MaterialApp(
+          home: QuizPage(title: 'Trafik', questions: bank.all.take(5).toList()),
+        ),
       ),
-    ));
+    );
     await tester.pump();
     await tester.tap(find.byType(OptionTile).first);
     await tester.pump(const Duration(milliseconds: 300));
@@ -59,13 +64,17 @@ void main() {
     expect(find.textContaining('Sonraki soru'), findsOneWidget);
   });
 
-  testWidgets('plan page shows days left, goal and today tasks', (tester) async {
+  testWidgets('plan page shows days left, goal and today tasks', (
+    tester,
+  ) async {
     final (store, bank) = (await tester.runAsync(boot))!;
-    await tester.pumpWidget(AppScope(
-      store: store,
-      bank: bank,
-      child: MaterialApp(home: PlanPage(now: DateTime(2027, 6, 9))),
-    ));
+    await tester.pumpWidget(
+      AppScope(
+        store: store,
+        bank: bank,
+        child: MaterialApp(home: PlanPage(now: DateTime(2027, 6, 9))),
+      ),
+    );
     await tester.pump();
     expect(find.text('Sınav tarihini ana sayfadan seç'), findsOneWidget);
     expect(find.textContaining('Bugünün görevleri'), findsOneWidget);

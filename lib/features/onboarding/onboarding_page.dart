@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/store/progress_store.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/config/iap_config.dart';
@@ -40,29 +41,30 @@ class _OnboardingPageState extends State<OnboardingPage> {
   /// The three intro pages, in the language the student picked. Built on each
   /// build rather than held as a constant, because the text is no longer fixed.
   List<_IntroPage> _pagesFor(S tx) => [
-        _IntroPage(
-          Icons.event_note_rounded,
-          tx.t('onb_plan_hazir'),
-          tx.t('onb_plan_detay'),
-        ),
-        _IntroPage(
-          Icons.menu_book_rounded,
-          tx.t('onb_konu_konu'),
-          tx.t('onb_konu_detay'),
-        ),
-        _IntroPage(
-          Icons.directions_car_rounded,
-          tx.t('onb_deneme'),
-          tx.t('onb_deneme_detay'),
-        ),
-      ];
-
+    _IntroPage(
+      Icons.event_note_rounded,
+      tx.t('onb_plan_hazir'),
+      tx.t('onb_plan_detay'),
+    ),
+    _IntroPage(
+      Icons.menu_book_rounded,
+      tx.t('onb_konu_konu'),
+      tx.t('onb_konu_detay'),
+    ),
+    _IntroPage(
+      Icons.directions_car_rounded,
+      tx.t('onb_deneme'),
+      tx.t('onb_deneme_detay'),
+    ),
+  ];
 
   Future<void> _next() async {
     if (_busy) return;
     if (_page < _pageCount - 1) {
       await _controller.nextPage(
-          duration: const Duration(milliseconds: 280), curve: Curves.easeOut);
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOut,
+      );
       return;
     }
     setState(() => _busy = true);
@@ -112,90 +114,91 @@ class _OnboardingPageState extends State<OnboardingPage> {
       onBack: () {
         if (_page == 0) return false;
         _controller.previousPage(
-            duration: const Duration(milliseconds: 280), curve: Curves.easeOut);
+          duration: const Duration(milliseconds: 280),
+          curve: Curves.easeOut,
+        );
         return true;
       },
       child: Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: PageView.builder(
-                controller: _controller,
-                itemCount: pages.length,
-                onPageChanged: (i) => setState(() => _page = i),
-                itemBuilder: (_, i) {
-                  final p = pages[i];
-                  return Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 32, 24, 8),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 160,
-                          height: 160,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [Color(0xFFC62828), Color(0xFF7F0000)],
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: PageView.builder(
+                  controller: _controller,
+                  itemCount: pages.length,
+                  onPageChanged: (i) => setState(() => _page = i),
+                  itemBuilder: (_, i) {
+                    final p = pages[i];
+                    return Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 32, 24, 8),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: 160,
+                            height: 160,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [Color(0xFFC62828), Color(0xFF7F0000)],
+                              ),
                             ),
+                            child: Icon(p.icon, size: 80, color: Colors.white),
                           ),
-                          child: Icon(p.icon, size: 80, color: Colors.white),
-                        ),
-                        const SizedBox(height: 36),
-                        Text(
-                          p.title,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineSmall
-                              ?.copyWith(fontWeight: FontWeight.w900),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          p.body,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge,
-                        ),
-                      ],
-                    ),
-                  );
-                },
+                          const SizedBox(height: 36),
+                          Text(
+                            p.title,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(fontWeight: FontWeight.w900),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            p.body,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
               ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var i = 0; i < pages.length; i++)
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    width: i == _page ? 22 : 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: i == _page
-                          ? scheme.primary
-                          : scheme.outlineVariant,
-                      borderRadius: BorderRadius.circular(4),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (var i = 0; i < pages.length; i++)
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                      width: i == _page ? 22 : 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: i == _page
+                            ? scheme.primary
+                            : scheme.outlineVariant,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
                     ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
+                child: FilledButton(
+                  onPressed: _busy ? null : _next,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(54),
                   ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-              child: FilledButton(
-                onPressed: _busy ? null : _next,
-                style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(54)),
-                child: Text(last ? tx.t('basla') : tx.t('ileri')),
+                  child: Text(last ? tx.t('basla') : tx.t('ileri')),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
     );
   }
 }

@@ -30,9 +30,11 @@ class MistakesPage extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.check_circle_outline_rounded,
-                          size: 64,
-                          color: Theme.of(context).colorScheme.primary),
+                      Icon(
+                        Icons.check_circle_outline_rounded,
+                        size: 64,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
                       const SizedBox(height: 16),
                       Text(
                         s.t('yanlis_sorun_yok'),
@@ -50,63 +52,76 @@ class MistakesPage extends StatelessWidget {
             : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  Text(s.f('sorular_seni_bekliyor', {'n': '${qs.length}'}),
-                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    s.f('sorular_seni_bekliyor', {'n': '${qs.length}'}),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 12),
                   // Mistakes made on free questions are reviewed free;
                   // only the paid remainder sits behind Pro. Gating the
                   // whole list read as "everything is locked".
-                  Builder(builder: (context) {
-                    final freeQs = FreeTier.openOnly(bank, qs,
-                        isPro: ProService.isPro);
-                    final paidCount = qs.length - freeQs.length;
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        FilledButton.icon(
-                          onPressed: () async {
-                            if (freeQs.isEmpty &&
-                                !await PaywallPage.show(context,
-                                    source: PaywallSource.locked)) {
-                              return;
-                            }
-                            if (!context.mounted) return;
-                            Navigator.of(context).pushReplacement(
-                              MaterialPageRoute<void>(
-                                builder: (_) => QuizPage(
-                                  title: s.t('yanlislarim'),
-                                  questions: freeQs.isEmpty ? qs : freeQs,
+                  Builder(
+                    builder: (context) {
+                      final freeQs = FreeTier.openOnly(
+                        bank,
+                        qs,
+                        isPro: ProService.isPro,
+                      );
+                      final paidCount = qs.length - freeQs.length;
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          FilledButton.icon(
+                            onPressed: () async {
+                              if (freeQs.isEmpty &&
+                                  !await PaywallPage.show(
+                                    context,
+                                    source: PaywallSource.locked,
+                                  )) {
+                                return;
+                              }
+                              if (!context.mounted) return;
+                              Navigator.of(context).pushReplacement(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => QuizPage(
+                                    title: s.t('yanlislarim'),
+                                    questions: freeQs.isEmpty ? qs : freeQs,
+                                  ),
                                 ),
-                              ),
-                            );
-                          },
-                          icon: const Icon(Icons.replay_rounded),
-                          label: Text(freeQs.isEmpty
-                              ? s.t('tekrar_coz_pro')
-                              : s.f('yanlisi_tekrar_coz',
-                                  {'n': '${freeQs.length}'})),
-                        ),
-                        if (paidCount > 0)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 6),
-                            child: InkWell(
-                              onTap: () => PaywallPage.show(context,
-                                  source: PaywallSource.locked),
-                              child: Text(
-                                s.f('pro_ile_daha', {'n': '$paidCount'}),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onSurfaceVariant),
-                              ),
+                              );
+                            },
+                            icon: const Icon(Icons.replay_rounded),
+                            label: Text(
+                              freeQs.isEmpty
+                                  ? s.t('tekrar_coz_pro')
+                                  : s.f('yanlisi_tekrar_coz', {
+                                      'n': '${freeQs.length}',
+                                    }),
                             ),
                           ),
-                      ],
-                    );
-                  }),
+                          if (paidCount > 0)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: InkWell(
+                                onTap: () => PaywallPage.show(
+                                  context,
+                                  source: PaywallSource.locked,
+                                ),
+                                child: Text(
+                                  s.f('pro_ile_daha', {'n': '$paidCount'}),
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurfaceVariant,
+                                      ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
                   const SizedBox(height: 16),
                   for (final q in qs)
                     Padding(
@@ -118,7 +133,9 @@ class MistakesPage extends StatelessWidget {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          subtitle: Text('${q.subject.label(AppScope.sOf(context))} · ${q.topic}'),
+                          subtitle: Text(
+                            '${q.subject.label(AppScope.sOf(context))} · ${q.topic}',
+                          ),
                         ),
                       ),
                     ),

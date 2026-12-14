@@ -19,7 +19,9 @@ const _allow = <String, String>{
 final _arabic = RegExp(r'[\u0621-\u064A]');
 final _latinRun = RegExp(r'(?<![A-Za-z0-9_])[0-9]+(?![A-Za-z0-9_])');
 final _exempt = RegExp(r'https?://|\$\{[^}]*\}|\{[^{}]*\}|%[sdf]');
-final _urduOrPersian = RegExp(r'strings_(ur|fa)\.dart$|/(ur|fa)/|_(ur|fa)\.(txt|md|json)$');
+final _urduOrPersian = RegExp(
+  r'strings_(ur|fa)\.dart$|/(ur|fa)/|_(ur|fa)\.(txt|md|json)$',
+);
 
 void main() {
   final offenders = <String>[];
@@ -33,12 +35,16 @@ void main() {
       final line = lines[i];
       if (_arabic.allMatches(line).length < 3) continue;
       if (_latinRun.hasMatch(line.replaceAll(_exempt, ''))) {
-        final locale = _urduOrPersian.hasMatch(path) ? 'Urdu/Persian (۰۱۲۳۴۵۶۷۸۹)' : 'Arabic (٠١٢٣٤٥٦٧٨٩)';
+        final locale = _urduOrPersian.hasMatch(path)
+            ? 'Urdu/Persian (۰۱۲۳۴۵۶۷۸۹)'
+            : 'Arabic (٠١٢٣٤٥٦٧٨٩)';
         offenders.add('$path:${i + 1} [$locale]: ${line.trim()}');
       }
     }
   }
   if (offenders.isNotEmpty) {
-    throw StateError('Shipped text with Latin digits:\n${offenders.join('\n')}');
+    throw StateError(
+      'Shipped text with Latin digits:\n${offenders.join('\n')}',
+    );
   }
 }

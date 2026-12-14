@@ -73,19 +73,19 @@ class _ScenarioViewState extends State<ScenarioView>
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 320),
           child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: AspectRatio(
-            aspectRatio: 1.0,
-            child: AnimatedBuilder(
-              animation: _c,
-              builder: (_, _) => CustomPaint(
-                key: const Key('scenario_canvas'),
-                painter: ScenePainter(widget.scene, _c.value),
-                size: Size.infinite,
+            borderRadius: BorderRadius.circular(16),
+            child: AspectRatio(
+              aspectRatio: 1.0,
+              child: AnimatedBuilder(
+                animation: _c,
+                builder: (_, _) => CustomPaint(
+                  key: const Key('scenario_canvas'),
+                  painter: ScenePainter(widget.scene, _c.value),
+                  size: Size.infinite,
+                ),
               ),
             ),
           ),
-        ),
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -99,13 +99,20 @@ class _ScenarioViewState extends State<ScenarioView>
               key: const Key('scenario_toggle'),
               tooltip: _playing ? 'Duraklat' : 'Oynat',
               onPressed: _toggle,
-              icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded),
+              icon: Icon(
+                _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+              ),
             ),
-            Icon(Icons.directions_car_filled_rounded,
-                size: 18, color: scheme.primary),
+            Icon(
+              Icons.directions_car_filled_rounded,
+              size: 18,
+              color: scheme.primary,
+            ),
             const SizedBox(width: 6),
-            Text(AppScope.sOf(context).t('mavi_arac_sensin'),
-                style: Theme.of(context).textTheme.labelMedium),
+            Text(
+              AppScope.sOf(context).t('mavi_arac_sensin'),
+              style: Theme.of(context).textTheme.labelMedium,
+            ),
           ],
         ),
       ],
@@ -129,7 +136,10 @@ class ScenePainter extends CustomPainter {
     canvas.save();
     canvas.scale(s, sy);
     // Uniform unit sizes are drawn in a square-ish space; sy/s ~ 1/1.2.
-    canvas.drawRect(const Rect.fromLTWH(0, 0, 100, 100), Paint()..color = _grass);
+    canvas.drawRect(
+      const Rect.fromLTWH(0, 0, 100, 100),
+      Paint()..color = _grass,
+    );
     _road(canvas, scene['road'] as String? ?? 'cross');
     for (final sg in (scene['signs'] as List? ?? const [])) {
       _sign(canvas, sg as Map<String, dynamic>);
@@ -144,7 +154,13 @@ class ScenePainter extends CustomPainter {
   void _rect(Canvas c, double x0, double y0, double x1, double y1, Color col) =>
       c.drawRect(Rect.fromLTRB(x0, y0, x1, y1), Paint()..color = col);
 
-  void _dashedV(Canvas c, double x, double y0, double y1, {Color col = Colors.white}) {
+  void _dashedV(
+    Canvas c,
+    double x,
+    double y0,
+    double y1, {
+    Color col = Colors.white,
+  }) {
     final p = Paint()..color = col;
     for (var y = y0; y < y1; y += 8) {
       c.drawRect(Rect.fromLTWH(x - 0.5, y, 1, 4.5), p);
@@ -232,11 +248,16 @@ class ScenePainter extends CustomPainter {
   }
 
   void _sign(Canvas c, Map<String, dynamic> sg) {
-    final pos = Offset((sg['x'] as num).toDouble(), (sg['y'] as num).toDouble());
+    final pos = Offset(
+      (sg['x'] as num).toDouble(),
+      (sg['y'] as num).toDouble(),
+    );
     final kind = sg['kind'] as String;
     final red = Paint()..color = const Color(0xFFD62828);
-    c.drawRect(Rect.fromCenter(center: pos.translate(0, 5), width: 0.9, height: 9),
-        Paint()..color = Colors.grey.shade600);
+    c.drawRect(
+      Rect.fromCenter(center: pos.translate(0, 5), width: 0.9, height: 9),
+      Paint()..color = Colors.grey.shade600,
+    );
     switch (kind) {
       case 'stop':
         final path = Path();
@@ -247,8 +268,10 @@ class ScenePainter extends CustomPainter {
         }
         path.close();
         c.drawPath(path, red);
-        c.drawRect(Rect.fromCenter(center: pos, width: 7, height: 1.6),
-            Paint()..color = Colors.white);
+        c.drawRect(
+          Rect.fromCenter(center: pos, width: 7, height: 1.6),
+          Paint()..color = Colors.white,
+        );
       case 'yield':
         final path = Path()
           ..moveTo(pos.dx - 5.5, pos.dy - 3.5)
@@ -275,8 +298,16 @@ class ScenePainter extends CustomPainter {
           ..lineTo(pos.dx - 3.3, pos.dy + 2.6)
           ..close();
         c.drawPath(inner, Paint()..color = const Color(0xFFFFD60A));
-        c.drawCircle(pos.translate(-0.9, 0), 0.7, Paint()..color = Colors.black);
-        c.drawCircle(pos.translate(0.9, 0.3), 0.7, Paint()..color = Colors.black);
+        c.drawCircle(
+          pos.translate(-0.9, 0),
+          0.7,
+          Paint()..color = Colors.black,
+        );
+        c.drawCircle(
+          pos.translate(0.9, 0.3),
+          0.7,
+          Paint()..color = Colors.black,
+        );
     }
   }
 
@@ -296,7 +327,10 @@ class ScenePainter extends CustomPainter {
 
   // Position and heading along the actor's polyline for the current t.
   (Offset, double) _pose(List pts, double t0, double t1) {
-    final P = [for (final p in pts) Offset((p[0] as num).toDouble(), (p[1] as num).toDouble())];
+    final P = [
+      for (final p in pts)
+        Offset((p[0] as num).toDouble(), (p[1] as num).toDouble()),
+    ];
     var u = t1 <= t0 ? 1.0 : ((t - t0) / (t1 - t0)).clamp(0.0, 1.0);
     u = u * u * (3 - 2 * u);
     final lens = <double>[];
@@ -321,21 +355,37 @@ class ScenePainter extends CustomPainter {
 
   void _actor(Canvas c, Map<String, dynamic> a, double aspect) {
     final win = (a['t'] as List?) ?? const [0, 1];
-    final (pos, ang) = _pose(a['p'] as List, (win[0] as num).toDouble(), (win[1] as num).toDouble());
+    final (pos, ang) = _pose(
+      a['p'] as List,
+      (win[0] as num).toDouble(),
+      (win[1] as num).toDouble(),
+    );
     final kind = a['k'] as String? ?? 'car';
     c.save();
     c.translate(pos.dx, pos.dy);
     if (kind == 'ped') {
       c.scale(1, aspect);
-      final moving = (a['p'] as List).length > 1 &&
+      final moving =
+          (a['p'] as List).length > 1 &&
           t > ((win[0] as num).toDouble()) &&
           t < ((win[1] as num).toDouble());
       final step = moving ? math.sin(t * 60) * 0.4 : 0.0;
-      c.drawOval(Rect.fromCenter(center: Offset(step, 0), width: 6.4, height: 3.6),
-          Paint()..color = Color(a['c'] as int? ?? 0xFFF4A261));
-      c.drawOval(Rect.fromCenter(center: Offset(step, 0), width: 6.4, height: 3.6),
-          Paint()..color = Colors.black38..style = PaintingStyle.stroke..strokeWidth = 0.4);
-      c.drawCircle(Offset(step, 0), 1.7, Paint()..color = const Color(0xFF3A2E2A));
+      c.drawOval(
+        Rect.fromCenter(center: Offset(step, 0), width: 6.4, height: 3.6),
+        Paint()..color = Color(a['c'] as int? ?? 0xFFF4A261),
+      );
+      c.drawOval(
+        Rect.fromCenter(center: Offset(step, 0), width: 6.4, height: 3.6),
+        Paint()
+          ..color = Colors.black38
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.4,
+      );
+      c.drawCircle(
+        Offset(step, 0),
+        1.7,
+        Paint()..color = const Color(0xFF3A2E2A),
+      );
       c.restore();
       return;
     }
@@ -345,28 +395,59 @@ class ScenePainter extends CustomPainter {
     final h = kind == 'truck' ? 20.0 : 13.0;
     final col = Color(a['c'] as int? ?? 0xFFE76F51);
     final body = RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset.zero, width: w, height: h), const Radius.circular(1.8));
-    c.drawRRect(body.shift(const Offset(0.4, 0.6)), Paint()..color = Colors.black26);
+      Rect.fromCenter(center: Offset.zero, width: w, height: h),
+      const Radius.circular(1.8),
+    );
+    c.drawRRect(
+      body.shift(const Offset(0.4, 0.6)),
+      Paint()..color = Colors.black26,
+    );
     c.drawRRect(body, Paint()..color = col);
     if (kind == 'truck') {
-      c.drawRect(Rect.fromLTWH(-w / 2 + 0.6, -h / 2 + 5.5, w - 1.2, h - 6.5),
-          Paint()..color = Colors.white.withValues(alpha: 0.85));
-      c.drawRect(Rect.fromLTWH(-w / 2 + 0.8, -h / 2 + 0.8, w - 1.6, 3.2),
-          Paint()..color = const Color(0xFF9AD1FF));
+      c.drawRect(
+        Rect.fromLTWH(-w / 2 + 0.6, -h / 2 + 5.5, w - 1.2, h - 6.5),
+        Paint()..color = Colors.white.withValues(alpha: 0.85),
+      );
+      c.drawRect(
+        Rect.fromLTWH(-w / 2 + 0.8, -h / 2 + 0.8, w - 1.6, 3.2),
+        Paint()..color = const Color(0xFF9AD1FF),
+      );
     } else {
       c.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromLTWH(-w / 2 + 0.9, -h / 2 + 2.6, w - 1.8, 3.4), const Radius.circular(0.8)),
-          Paint()..color = const Color(0xFF9AD1FF));
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(-w / 2 + 0.9, -h / 2 + 2.6, w - 1.8, 3.4),
+          const Radius.circular(0.8),
+        ),
+        Paint()..color = const Color(0xFF9AD1FF),
+      );
       c.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromLTWH(-w / 2 + 0.9, h / 2 - 4.4, w - 1.8, 2.2), const Radius.circular(0.8)),
-          Paint()..color = const Color(0xFF7BB3E0));
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(-w / 2 + 0.9, h / 2 - 4.4, w - 1.8, 2.2),
+          const Radius.circular(0.8),
+        ),
+        Paint()..color = const Color(0xFF7BB3E0),
+      );
     }
     if (kind == 'ambulance') {
       final on = (t * 16).floor().isEven;
-      c.drawRect(Rect.fromLTWH(-0.5, -1.5, 1, 3), Paint()..color = const Color(0xFFD62828));
-      c.drawRect(Rect.fromLTWH(-1.5, -0.5, 3, 1), Paint()..color = const Color(0xFFD62828));
-      c.drawCircle(Offset(-2, -h / 2 + 4), 1.1, Paint()..color = on ? const Color(0xFFFF3B30) : const Color(0xFF3A86FF));
-      c.drawCircle(Offset(2, -h / 2 + 4), 1.1, Paint()..color = on ? const Color(0xFF3A86FF) : const Color(0xFFFF3B30));
+      c.drawRect(
+        Rect.fromLTWH(-0.5, -1.5, 1, 3),
+        Paint()..color = const Color(0xFFD62828),
+      );
+      c.drawRect(
+        Rect.fromLTWH(-1.5, -0.5, 3, 1),
+        Paint()..color = const Color(0xFFD62828),
+      );
+      c.drawCircle(
+        Offset(-2, -h / 2 + 4),
+        1.1,
+        Paint()..color = on ? const Color(0xFFFF3B30) : const Color(0xFF3A86FF),
+      );
+      c.drawCircle(
+        Offset(2, -h / 2 + 4),
+        1.1,
+        Paint()..color = on ? const Color(0xFF3A86FF) : const Color(0xFFFF3B30),
+      );
     }
     // Brake lights.
     final br = a['brake'] as List?;
@@ -384,8 +465,14 @@ class ScenePainter extends CustomPainter {
       c.drawCircle(Offset(x, h / 2 - 0.8), 0.9, p);
     }
     if (a['you'] == true) {
-      c.drawCircle(Offset.zero, h * 0.62,
-          Paint()..color = Colors.white..style = PaintingStyle.stroke..strokeWidth = 0.6);
+      c.drawCircle(
+        Offset.zero,
+        h * 0.62,
+        Paint()
+          ..color = Colors.white
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.6,
+      );
     }
     c.restore();
   }

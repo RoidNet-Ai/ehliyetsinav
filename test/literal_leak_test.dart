@@ -17,8 +17,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-final _table =
-    RegExp(r'const (k\w+) = <String, String>\{(.*?)\n\};', dotAll: true);
+final _table = RegExp(
+  r'const (k\w+) = <String, String>\{(.*?)\n\};',
+  dotAll: true,
+);
 final _entry = RegExp(r"'([^']+)':\s*'([^']*)'");
 
 /// Parses every `const kXxx = <String, String>{...}` table out of [source].
@@ -40,8 +42,10 @@ Map<String, String> translatedValues(Map<String, Map<String, String>> tables) {
   final out = <String, String>{};
   for (final table in tables.values) {
     for (final row in table.entries) {
-      final values =
-          tables.values.map((t) => t[row.key]).whereType<String>().toSet();
+      final values = tables.values
+          .map((t) => t[row.key])
+          .whereType<String>()
+          .toSet();
       if (values.length < 2) continue;
       if (row.value.length < 4 || row.value.contains('{')) continue;
       out[row.value] = row.key;
@@ -52,7 +56,8 @@ Map<String, String> translatedValues(Map<String, Map<String, String>> tables) {
 
 /// A literal only counts where a person reads it.
 final RegExp _textPosition = RegExp(
-    r'(Text\(|TextSpan\(|label:|title:|subtitle:|tooltip:|hintText:|helperText:|semanticLabel:)');
+  r'(Text\(|TextSpan\(|label:|title:|subtitle:|tooltip:|hintText:|helperText:|semanticLabel:)',
+);
 
 /// One line per hardcoded translation in [files] (path -> source).
 List<String> findLeaks(
@@ -113,40 +118,55 @@ void main() {
     final leaks = findLeaks(readTables(_sampleTable), {
       'lib/screen.dart': "Text('Konular'),\nText(tx.t('devam_et')),",
     });
-    expect(leaks, hasLength(1),
-        reason: 'the hardcoded Konular must be caught');
+    expect(leaks, hasLength(1), reason: 'the hardcoded Konular must be caught');
     expect(leaks.single, contains('konular'));
   });
 
   test('the check passes on a language-keyed map', () {
     final leaks = findLeaks(readTables(_sampleTable), {
-      'lib/nav.dart': "const m = {AppLang.tr: 'Konular', "
+      'lib/nav.dart':
+          "const m = {AppLang.tr: 'Konular', "
           "AppLang.ar: 'المواضيع', AppLang.en: 'Topics'};",
     });
-    expect(leaks, isEmpty,
-        reason: 'a map that carries every language is not a leak');
+    expect(
+      leaks,
+      isEmpty,
+      reason: 'a map that carries every language is not a leak',
+    );
   });
 
   test('no screen hardcodes a string the table already translates', () {
     final stringsFile = File('lib/core/l10n/strings.dart');
-    expect(stringsFile.existsSync(), isTrue,
-        reason: 'the string table moved; point this test at it');
+    expect(
+      stringsFile.existsSync(),
+      isTrue,
+      reason: 'the string table moved; point this test at it',
+    );
     final tables = readTables(stringsFile.readAsStringSync());
-    expect(tables, isNotEmpty, reason: 'no tables parsed out of the string file');
+    expect(
+      tables,
+      isNotEmpty,
+      reason: 'no tables parsed out of the string file',
+    );
 
     final files = <String, String>{};
-    for (final f in Directory('lib')
-        .listSync(recursive: true)
-        .whereType<File>()
-        .where((f) => f.path.endsWith('.dart'))) {
+    for (final f
+        in Directory('lib')
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.dart'))) {
       if (f.path.endsWith('core/l10n/strings.dart')) continue;
       files[f.path] = f.readAsStringSync();
     }
     expect(files, isNotEmpty, reason: 'no Dart files found under lib');
 
     final leaks = findLeaks(tables, files);
-    expect(leaks, isEmpty,
-        reason: 'these lines hardcode a string the table already translates:\n'
-            '${leaks.join('\n')}');
+    expect(
+      leaks,
+      isEmpty,
+      reason:
+          'these lines hardcode a string the table already translates:\n'
+          '${leaks.join('\n')}',
+    );
   });
 }

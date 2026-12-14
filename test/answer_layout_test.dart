@@ -20,8 +20,11 @@ void main() {
       for (var c = 0; c < q.options.length; c++) {
         final j = laid.options.indexOf(q.options[c]);
         expect(j, isNonNegative, reason: '${q.id} option $c');
-        expect(laid.optionExplanations[j], q.optionExplanations[c],
-            reason: '${q.id} optionExpl $c');
+        expect(
+          laid.optionExplanations[j],
+          q.optionExplanations[c],
+          reason: '${q.id} optionExpl $c',
+        );
         if (isLockedChoice(q.options[c])) {
           expect(laid.options[c], q.options[c], reason: 'locked ${q.id}');
         }
@@ -37,8 +40,16 @@ void main() {
     final expected = bank.length / 4;
     for (var slot = 0; slot < 4; slot++) {
       final c = counts[slot] ?? 0;
-      expect(c, greaterThan(expected * 0.5), reason: 'slot $slot starved: $counts');
-      expect(c, lessThan(expected * 1.5 + 2), reason: 'slot $slot overloaded: $counts');
+      expect(
+        c,
+        greaterThan(expected * 0.5),
+        reason: 'slot $slot starved: $counts',
+      );
+      expect(
+        c,
+        lessThan(expected * 1.5 + 2),
+        reason: 'slot $slot overloaded: $counts',
+      );
     }
   });
 }

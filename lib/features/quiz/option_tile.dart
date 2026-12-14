@@ -59,7 +59,8 @@ class OptionTile extends StatelessWidget {
     return Semantics(
       button: true,
       selected: state == OptionState.selected,
-      label: AppScope.sOf(context).f('secenek_satiri', {'l': letter, 't': text}),
+      label: AppScope.sOf(context)
+          .f('secenek_satiri', {'l': letter, 't': text}),
       child: Opacity(
         opacity: state == OptionState.dimmed ? 0.6 : 1,
         child: Material(
@@ -68,8 +69,7 @@ class OptionTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(
               color: border,
-              width: state == OptionState.normal ||
-                      state == OptionState.dimmed
+              width: state == OptionState.normal || state == OptionState.dimmed
                   ? 1
                   : 2,
             ),
@@ -103,9 +103,7 @@ class OptionTile extends StatelessWidget {
                     Expanded(
                       child: Text(
                         text,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodyLarge
+                        style: Theme.of(context).textTheme.bodyLarge
                             ?.copyWith(height: 1.3, fontSize: 17),
                       ),
                     ),
@@ -134,7 +132,10 @@ class QuestionText extends StatelessWidget {
     if (parts.length < 2) {
       return Text(
         text,
-        style: theme.titleLarge?.copyWith(height: 1.4, fontWeight: FontWeight.w800),
+        style: theme.titleLarge?.copyWith(
+          height: 1.4,
+          fontWeight: FontWeight.w800,
+        ),
       );
     }
     final passage = parts.sublist(0, parts.length - 1).join('\n\n');
@@ -153,7 +154,10 @@ class QuestionText extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           parts.last,
-          style: theme.titleLarge?.copyWith(height: 1.4, fontWeight: FontWeight.w800),
+          style: theme.titleLarge?.copyWith(
+            height: 1.4,
+            fontWeight: FontWeight.w800,
+          ),
         ),
       ],
     );

@@ -3,15 +3,15 @@ import 'package:ehliyetsinav/core/exam_report.dart';
 import 'package:ehliyetsinav/core/models/question.dart';
 
 Question q(String id, Subject s) => Question(
-      id: id,
-      subject: s,
-      topic: 't',
-      text: 'x',
-      options: const ['a', 'b', 'c', 'd'],
-      answer: 0,
-      explanation: 'explanation text',
-      optionExplanations: const ['e1', 'e2', 'e3', 'e4'],
-    );
+  id: id,
+  subject: s,
+  topic: 't',
+  text: 'x',
+  options: const ['a', 'b', 'c', 'd'],
+  answer: 0,
+  explanation: 'explanation text',
+  optionExplanations: const ['e1', 'e2', 'e3', 'e4'],
+);
 
 void main() {
   // 50 questions: 23 trafik, 12 ilkyardim, 9 aracteknigi, 6 adap.

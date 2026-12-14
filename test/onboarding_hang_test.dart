@@ -32,10 +32,9 @@ Future<void> _throughOnboarding(WidgetTester t) async {
   t.view.physicalSize = const Size(1170, 2532);
   t.view.devicePixelRatio = 3.0;
   addTearDown(t.view.reset);
-  await t.pumpWidget(MaterialApp(
-    theme: AppTheme.build(Brightness.light),
-    home: const _Host(),
-  ));
+  await t.pumpWidget(
+    MaterialApp(theme: AppTheme.build(Brightness.light), home: const _Host()),
+  );
   await t.pumpAndSettle();
   await t.tap(find.text('İleri'));
   await t.pumpAndSettle();
@@ -64,9 +63,7 @@ void main() {
     expect(find.byType(PaywallPage), findsNothing);
   });
 
-  testWidgets('the paywall opens on top of the app when plans load', (
-    t,
-  ) async {
+  testWidgets('the paywall opens on top of the app when plans load', (t) async {
     SharedPreferences.setMockInitialValues({});
     final y = Package(
       'pro_yearly',

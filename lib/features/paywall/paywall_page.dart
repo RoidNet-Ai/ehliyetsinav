@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/store/progress_store.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -34,16 +35,20 @@ class PaywallPage extends StatefulWidget {
   final Offering? previewAdRemoval;
 
   /// Opens the paywall. Resolves to true when the user ends up with Pro.
-  static Future<bool> show(BuildContext context,
-      {PaywallSource source = PaywallSource.settings}) async {
+  static Future<bool> show(
+    BuildContext context, {
+    PaywallSource source = PaywallSource.settings,
+  }) async {
     await openOn(Navigator.of(context, rootNavigator: true), source: source);
     return ProService.isPro;
   }
 
   /// Same as [show], for a caller that no longer has the context it started
   /// with: onboarding leaves the screen before the paywall opens.
-  static Future<void> openOn(NavigatorState navigator,
-      {PaywallSource source = PaywallSource.settings}) {
+  static Future<void> openOn(
+    NavigatorState navigator, {
+    PaywallSource source = PaywallSource.settings,
+  }) {
     return navigator.push<void>(
       MaterialPageRoute(
         fullscreenDialog: true,
@@ -105,9 +110,11 @@ class _PaywallPageState extends State<PaywallPage> {
   }
 
   Future<void> _load() async {
-    final plans = widget.previewPlans ??
+    final plans =
+        widget.previewPlans ??
         await ProService.offering(IAPConfig.offeringDefault);
-    final ads = widget.previewAdRemoval ??
+    final ads =
+        widget.previewAdRemoval ??
         await ProService.offering(IAPConfig.offeringAdRemoval);
     final welcome = await ProService.offering(IAPConfig.offeringWelcome);
     if (!mounted) return;
@@ -145,21 +152,23 @@ class _PaywallPageState extends State<PaywallPage> {
   /// chains a second purchase popup behind it.
   Future<void> _close() async {
     try {
-      final automatic = widget.source == PaywallSource.firstOpen ||
+      final automatic =
+          widget.source == PaywallSource.firstOpen ||
           widget.source == PaywallSource.result ||
           widget.source == PaywallSource.welcome;
       if (!automatic && !ProService.isPro) {
         final prefs = await SharedPreferences.getInstance();
         final already = prefs.getBool('pw_welcome_shown') ?? false;
         if (!already) {
-          final welcome =
-              await ProService.offering(IAPConfig.offeringWelcome);
+          final welcome = await ProService.offering(IAPConfig.offeringWelcome);
           if (!mounted) return;
           if (welcome != null && welcome.availablePackages.isNotEmpty) {
             await prefs.setBool('pw_welcome_shown', true);
             if (!mounted) return;
-            Navigator.of(context, rootNavigator: true)
-                .pushReplacement<void, void>(
+            Navigator.of(
+              context,
+              rootNavigator: true,
+            ).pushReplacement<void, void>(
               MaterialPageRoute(
                 fullscreenDialog: true,
                 builder: (_) =>
@@ -191,11 +200,15 @@ class _PaywallPageState extends State<PaywallPage> {
     final ok = await ProService.restore();
     if (!mounted) return;
     setState(() => _busy = false);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(ok
-          ? AppScope.sOf(context).t('geri_yuklendi')
-          : AppScope.sOf(context).t('geri_yuklenecek_yok')),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok
+              ? AppScope.sOf(context).t('geri_yuklendi')
+              : AppScope.sOf(context).t('geri_yuklenecek_yok'),
+        ),
+      ),
+    );
     if (ok) Navigator.of(context).pop();
   }
 
@@ -233,15 +246,15 @@ class _PaywallPageState extends State<PaywallPage> {
   Widget build(BuildContext context) {
     final tx = AppScope.sOf(context);
     final scheme = Theme.of(context).colorScheme;
-    final src =
-        widget.source == PaywallSource.welcome ? _welcome : _plans;
+    final src = widget.source == PaywallSource.welcome ? _welcome : _plans;
     final plans = [
       if (src?.weekly != null) src!.weekly!,
       if (src?.monthly != null) src!.monthly!,
       if (src?.annual != null) src!.annual!,
       if (src?.lifetime != null) src!.lifetime!,
     ];
-    final adPack = _adRemoval?.lifetime ??
+    final adPack =
+        _adRemoval?.lifetime ??
         (_adRemoval?.availablePackages.isNotEmpty == true
             ? _adRemoval!.availablePackages.first
             : null);
@@ -251,148 +264,171 @@ class _PaywallPageState extends State<PaywallPage> {
         if (!didPop) _close();
       },
       child: Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.close_rounded),
-          onPressed: _close,
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.close_rounded),
+            onPressed: _close,
+          ),
         ),
-      ),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-          children: [
-            if (widget.source == PaywallSource.welcome)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Chip(
-                  avatar: const Icon(Icons.local_offer_rounded, size: 18),
-                  label: Text(tx.t('tek_seferlik_hos_geldin_teklifi')),
-                ),
-              ),
-            _Hero(source: widget.source),
-            const SizedBox(height: 16),
-            const _CompareCard(),
-            const SizedBox(height: 16),
-            if (_loading)
-              const Center(child: CircularProgressIndicator())
-            else if (plans.isEmpty)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      Text(tx.t('planlar_su_an_yuklenemedi_internet_bagla')),
-                      const SizedBox(height: 8),
-                      OutlinedButton(
-                        onPressed: () {
-                          setState(() => _loading = true);
-                          _load();
-                        },
-                        child: Text(tx.t('tekrar_dene')),
-                      ),
-                    ],
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+            children: [
+              if (widget.source == PaywallSource.welcome)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Chip(
+                    avatar: const Icon(Icons.local_offer_rounded, size: 18),
+                    label: Text(tx.t('tek_seferlik_hos_geldin_teklifi')),
                   ),
                 ),
-              )
-            else ...[
-              for (final p in plans)
+              _Hero(source: widget.source),
+              const SizedBox(height: 16),
+              const _CompareCard(),
+              const SizedBox(height: 16),
+              if (_loading)
+                const Center(child: CircularProgressIndicator())
+              else if (plans.isEmpty)
                 Card(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    side: BorderSide(
-                      color: _selected == p ? scheme.primary : scheme.outlineVariant,
-                      width: _selected == p ? 2 : 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        Text(tx.t('planlar_su_an_yuklenemedi_internet_bagla')),
+                        const SizedBox(height: 8),
+                        OutlinedButton(
+                          onPressed: () {
+                            setState(() => _loading = true);
+                            _load();
+                          },
+                          child: Text(tx.t('tekrar_dene')),
+                        ),
+                      ],
                     ),
                   ),
-                  child: ListTile(
-                    onTap: () => setState(() => _selected = p),
-                    leading: Icon(
-                      _selected == p
-                          ? Icons.radio_button_checked_rounded
-                          : Icons.radio_button_off_rounded,
-                      color: scheme.primary,
+                )
+              else ...[
+                for (final p in plans)
+                  Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(
+                        color: _selected == p
+                            ? scheme.primary
+                            : scheme.outlineVariant,
+                        width: _selected == p ? 2 : 1,
+                      ),
                     ),
-                    title: Text(_title(p),
-                        style: const TextStyle(fontWeight: FontWeight.w800)),
-                    subtitle: Text(_periodNote(p)),
-                    trailing: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        if (_compareAt(p) != null)
-                          Text(_compareAt(p)!,
+                    child: ListTile(
+                      onTap: () => setState(() => _selected = p),
+                      leading: Icon(
+                        _selected == p
+                            ? Icons.radio_button_checked_rounded
+                            : Icons.radio_button_off_rounded,
+                        color: scheme.primary,
+                      ),
+                      title: Text(
+                        _title(p),
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                      subtitle: Text(_periodNote(p)),
+                      trailing: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          if (_compareAt(p) != null)
+                            Text(
+                              _compareAt(p)!,
                               style: TextStyle(
                                 fontSize: 12,
                                 decoration: TextDecoration.lineThrough,
                                 color: scheme.onSurfaceVariant,
-                              )),
-                        Text(p.storeProduct.priceString,
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w800)),
-                      ],
+                              ),
+                            ),
+                          Text(
+                            p.storeProduct.priceString,
+                            style: const TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              const SizedBox(height: 8),
-              FilledButton(
-                onPressed: _busy || _selected == null ? null : () => _buy(_selected),
-                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                child: _busy
-                    ? const SizedBox(
-                        height: 20, width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2))
-                    : Text(tx.t('devam_et')),
-              ),
-            ],
-            if (adPack != null) ...[
-              const SizedBox(height: 12),
-              OutlinedButton(
-                onPressed: _busy ? null : () => _buy(adPack),
-                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                child: Text(tx.f('reklam_paketi',
-                    {'p': adPack.storeProduct.priceString})),
-              ),
-            ],
-            const SizedBox(height: 12),
-            TextButton(
-              onPressed: _close,
-              child: Text(tx.t('simdi_degil_ucretsiz_devam_et')),
-            ),
-            TextButton(
-              onPressed: _busy ? null : _restore,
-              child: Text(tx.t('satin_alimlari_geri_yukle')),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              tx.t(Theme.of(context).platform == TargetPlatform.iOS
-                  ? 'abonelik_kosullari_ios'
-                  : 'abonelik_kosullari_android'),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                TextButton(
-                  onPressed: () => launchUrl(Uri.parse(AppConfig.termsOfUseUrl),
-                      mode: LaunchMode.externalApplication),
-                  child: Text(tx.t('kullanim_kosullari')),
-                ),
-                TextButton(
-                  onPressed: () => launchUrl(Uri.parse(AppConfig.privacyPolicyUrl),
-                      mode: LaunchMode.externalApplication),
-                  child: Text(tx.t('gizlilik_politikasi')),
+                const SizedBox(height: 8),
+                FilledButton(
+                  onPressed: _busy || _selected == null
+                      ? null
+                      : () => _buy(_selected),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                  ),
+                  child: _busy
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Text(tx.t('devam_et')),
                 ),
               ],
-            ),
-          ],
+              if (adPack != null) ...[
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: _busy ? null : () => _buy(adPack),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                  child: Text(
+                    tx.f('reklam_paketi', {
+                      'p': adPack.storeProduct.priceString,
+                    }),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 12),
+              TextButton(
+                onPressed: _close,
+                child: Text(tx.t('simdi_degil_ucretsiz_devam_et')),
+              ),
+              TextButton(
+                onPressed: _busy ? null : _restore,
+                child: Text(tx.t('satin_alimlari_geri_yukle')),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                tx.t(
+                  Theme.of(context).platform == TargetPlatform.iOS
+                      ? 'abonelik_kosullari_ios'
+                      : 'abonelik_kosullari_android',
+                ),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: () => launchUrl(
+                      Uri.parse(AppConfig.termsOfUseUrl),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                    child: Text(tx.t('kullanim_kosullari')),
+                  ),
+                  TextButton(
+                    onPressed: () => launchUrl(
+                      Uri.parse(AppConfig.privacyPolicyUrl),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                    child: Text(tx.t('gizlilik_politikasi')),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
 }
-
 
 class _Hero extends StatelessWidget {
   const _Hero({required this.source});
@@ -401,35 +437,20 @@ class _Hero extends StatelessWidget {
   (String, String) _copyFor(S tx) {
     switch (source) {
       case PaywallSource.limit:
-        return (
-          tx.t('bugunku_ucretsiz_deneme'),
-          tx.t('pro_ile_deneme')
-        );
+        return (tx.t('bugunku_ucretsiz_deneme'), tx.t('pro_ile_deneme'));
       case PaywallSource.result:
         return (
           tx.t('sonraki_denemeye_hazir'),
-          tx.t('pro_ile_sinirsiz_deneme')
+          tx.t('pro_ile_sinirsiz_deneme'),
         );
       case PaywallSource.locked:
-        return (
-          tx.t('yanlislarini_temizle'),
-          tx.t('yanlislari_tekrar_coz')
-        );
+        return (tx.t('yanlislarini_temizle'), tx.t('yanlislari_tekrar_coz'));
       case PaywallSource.firstOpen:
-        return (
-          tx.t('kilidi_ac'),
-          tx.t('ucretsiz_sinirlar')
-        );
+        return (tx.t('kilidi_ac'), tx.t('ucretsiz_sinirlar'));
       case PaywallSource.settings:
-        return (
-          tx.t('pro_baslik'),
-          tx.t('pro_ayarlar_alt')
-        );
+        return (tx.t('pro_baslik'), tx.t('pro_ayarlar_alt'));
       case PaywallSource.welcome:
-        return (
-          tx.t('sana_ozel_fiyat'),
-          tx.t('hos_geldin_indirimi')
-        );
+        return (tx.t('sana_ozel_fiyat'), tx.t('hos_geldin_indirimi'));
     }
   }
 
@@ -456,22 +477,30 @@ class _Hero extends StatelessWidget {
               color: Colors.white.withValues(alpha: 0.18),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.workspace_premium_rounded,
-                size: 36, color: Color(0xFFFFC857)),
+            child: const Icon(
+              Icons.workspace_premium_rounded,
+              size: 36,
+              color: Color(0xFFFFC857),
+            ),
           ),
           const SizedBox(height: 14),
           Text(
             title,
             textAlign: TextAlign.center,
             style: const TextStyle(
-                color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+              color: Colors.white,
+              fontSize: 22,
+              fontWeight: FontWeight.w900,
+            ),
           ),
           const SizedBox(height: 6),
           Text(
             sub,
             textAlign: TextAlign.center,
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.88), fontSize: 14),
+              color: Colors.white.withValues(alpha: 0.88),
+              fontSize: 14,
+            ),
           ),
         ],
       ),
@@ -485,16 +514,31 @@ class _CompareCard extends StatelessWidget {
 
   static List<(IconData, String, String, String)> _rowsOf(S tx) =>
       <(IconData, String, String, String)>[
-    (
-      Icons.quiz_rounded,
-      tx.t('sorular_ve_aciklamalar'),
-      tx.t('konu_basina_yuzde'),
-      tx.t('tumu_sinirsiz')
-    ),
-    (Icons.timer_rounded, tx.t('deneme_sinavi'), tx.t('gunde_bir'), tx.t('sinirsiz')),
-    (Icons.replay_rounded, tx.t('yanlislarimdan_tekrar'), tx.t('kilitli'), tx.t('acik')),
-    (Icons.block_rounded, tx.t('reklamlar'), tx.t('var'), tx.t('tum_reklamlar_kalkar')),
-  ];
+        (
+          Icons.quiz_rounded,
+          tx.t('sorular_ve_aciklamalar'),
+          tx.t('konu_basina_yuzde'),
+          tx.t('tumu_sinirsiz'),
+        ),
+        (
+          Icons.timer_rounded,
+          tx.t('deneme_sinavi'),
+          tx.t('gunde_bir'),
+          tx.t('sinirsiz'),
+        ),
+        (
+          Icons.replay_rounded,
+          tx.t('yanlislarimdan_tekrar'),
+          tx.t('kilitli'),
+          tx.t('acik'),
+        ),
+        (
+          Icons.block_rounded,
+          tx.t('reklamlar'),
+          tx.t('var'),
+          tx.t('tum_reklamlar_kalkar'),
+        ),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -507,12 +551,19 @@ class _CompareCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Row(
               children: [
-                Icon(Icons.check_circle_rounded, size: 22, color: scheme.primary),
+                Icon(
+                  Icons.check_circle_rounded,
+                  size: 22,
+                  color: scheme.primary,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     '${r.$2}: ${r.$4}',
-                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],

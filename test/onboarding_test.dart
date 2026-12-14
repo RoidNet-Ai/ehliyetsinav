@@ -7,22 +7,25 @@ import 'package:ehliyetsinav/core/theme/app_theme.dart';
 import 'package:ehliyetsinav/features/onboarding/onboarding_page.dart';
 
 void main() {
-  testWidgets('onboarding: three pages, last opens the paywall step',
-      (tester) async {
+  testWidgets('onboarding: three pages, last opens the paywall step', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
     var done = false;
     SharedPreferences.setMockInitialValues({});
     final store = ProgressStore(await SharedPreferences.getInstance());
-    await tester.pumpWidget(AppScope(
-      store: store,
-      bank: QuestionBank(const []),
-      child: MaterialApp(
-        theme: AppTheme.build(Brightness.light),
-        home: OnboardingPage(onDone: () => done = true),
+    await tester.pumpWidget(
+      AppScope(
+        store: store,
+        bank: QuestionBank(const []),
+        child: MaterialApp(
+          theme: AppTheme.build(Brightness.light),
+          home: OnboardingPage(onDone: () => done = true),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     expect(find.text('Sınav gününe kadar planın hazır'), findsOneWidget);
     await tester.tap(find.text('İleri'));

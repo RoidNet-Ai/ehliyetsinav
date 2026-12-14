@@ -1,4 +1,5 @@
 import '../../core/widgets/native_ad_card.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -65,7 +66,10 @@ class _QuizPageState extends State<QuizPage> {
     _secondsLeft = (widget.examMinutes ?? 0) * 60;
     final r = widget.resume;
     if (r != null) {
-      _index = ((r['index'] as int?) ?? 0).clamp(0, widget.questions.length - 1);
+      _index = ((r['index'] as int?) ?? 0).clamp(
+        0,
+        widget.questions.length - 1,
+      );
       for (final e in ((r['chosen'] as Map?) ?? const {}).entries) {
         _chosen[int.parse(e.key as String)] = e.value as int;
       }
@@ -132,15 +136,18 @@ class _QuizPageState extends State<QuizPage> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.of(ctx).pop('later'),
-              child: Text(tx.t('simdi_degil'))),
+            onPressed: () => Navigator.of(ctx).pop('later'),
+            child: Text(tx.t('simdi_degil')),
+          ),
           TextButton(
-              onPressed: () => Navigator.of(ctx).pop('pro'),
-              child: Text(tx.t('pro_yu_gor'))),
+            onPressed: () => Navigator.of(ctx).pop('pro'),
+            child: Text(tx.t('pro_yu_gor')),
+          ),
           if (canAd)
             FilledButton(
-                onPressed: () => Navigator.of(ctx).pop('ad'),
-                child: Text(tx.t('video_izle_10_soru_daha'))),
+              onPressed: () => Navigator.of(ctx).pop('ad'),
+              child: Text(tx.t('video_izle_10_soru_daha')),
+            ),
         ],
       ),
     );
@@ -155,8 +162,11 @@ class _QuizPageState extends State<QuizPage> {
       onClosed: () async {
         if (!earned) {
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content: Text(tx.t('soru_acilmadi_reklam_tamamlanmadi'))));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(tx.t('soru_acilmadi_reklam_tamamlanmadi')),
+              ),
+            );
           }
           return;
         }
@@ -168,8 +178,11 @@ class _QuizPageState extends State<QuizPage> {
       },
       onFailed: () {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(tx.t('reklam_su_anda_hazir_degil_birazdan_tekr'))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(tx.t('reklam_su_anda_hazir_degil_birazdan_tekr')),
+          ),
+        );
       },
     );
   }
@@ -251,24 +264,30 @@ class _QuizPageState extends State<QuizPage> {
         right ? bucket[0]++ : bucket[1]++;
         await store.record(widget.questions[i].id, right, exam: true);
       }
-      await store.addDeneme(DenemeResult(
-        date: DateTime.now(),
-        correct: d,
-        wrong: y,
-        blank: widget.questions.length - d - y,
-        bySubject: per,
-        mock: int.tryParse(RegExp(r'^Deneme (\d+)$').firstMatch(widget.title)?.group(1) ?? ''),
-      ));
+      await store.addDeneme(
+        DenemeResult(
+          date: DateTime.now(),
+          correct: d,
+          wrong: y,
+          blank: widget.questions.length - d - y,
+          bySubject: per,
+          mock: int.tryParse(
+            RegExp(r'^Deneme (\d+)$').firstMatch(widget.title)?.group(1) ?? '',
+          ),
+        ),
+      );
     }
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
-      builder: (_) => ResultsPage(
-        title: widget.title,
-        questions: widget.questions,
-        chosen: Map.of(_chosen),
-        exam: _exam,
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => ResultsPage(
+          title: widget.title,
+          questions: widget.questions,
+          chosen: Map.of(_chosen),
+          exam: _exam,
+        ),
       ),
-    ));
+    );
   }
 
   Future<bool> _confirmExit() async {
@@ -277,9 +296,9 @@ class _QuizPageState extends State<QuizPage> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tx.t('cikmak_istiyor_musun')),
-        content: Text(_exam
-            ? tx.t('deneme_kaydedildi')
-            : tx.t('sorular_kaydedildi')),
+        content: Text(
+          _exam ? tx.t('deneme_kaydedildi') : tx.t('sorular_kaydedildi'),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
@@ -338,9 +357,7 @@ class _QuizPageState extends State<QuizPage> {
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
                   const SizedBox(width: 12),
-                  Expanded(
-                    child: ProgressLine(value: (_index + 1) / total),
-                  ),
+                  Expanded(child: ProgressLine(value: (_index + 1) / total)),
                 ],
               ),
             ),
@@ -377,7 +394,8 @@ class _QuizPageState extends State<QuizPage> {
                           key: const Key('scenario_lang'),
                           showSelectedIcon: false,
                           style: const ButtonStyle(
-                              visualDensity: VisualDensity.compact),
+                            visualDensity: VisualDensity.compact,
+                          ),
                           segments: const [
                             ButtonSegment(value: 'tr', label: Text('TR')),
                             ButtonSegment(value: 'en', label: Text('EN')),
@@ -389,8 +407,7 @@ class _QuizPageState extends State<QuizPage> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      ScenarioView(
-                          key: ValueKey(_q.id), scene: _q.scene!),
+                      ScenarioView(key: ValueKey(_q.id), scene: _q.scene!),
                       const SizedBox(height: 12),
                     ],
                     Directionality(
@@ -398,20 +415,24 @@ class _QuizPageState extends State<QuizPage> {
                           ? TextDirection.rtl
                           : TextDirection.ltr,
                       child: QuestionText(
-                          _q.isScenario ? _q.textFor(_lang) : _q.text),
+                        _q.isScenario ? _q.textFor(_lang) : _q.text,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     for (var o = 0; o < _q.options.length; o++) ...[
                       OptionTile(
                         letter: Question.letters[o],
-                        text: _q.isScenario ? _q.optionsFor(_lang)[o] : _q.options[o],
+                        text: _q.isScenario
+                            ? _q.optionsFor(_lang)[o]
+                            : _q.options[o],
                         state: _stateOf(o, chosen),
                         onTap: () => _pick(o),
                       ),
                       const SizedBox(height: 10),
                     ],
                     const NativeAdCard(),
-                    if (_revealed && !_exam) _Explanation(question: _q, chosen: chosen, lang: _lang),
+                    if (_revealed && !_exam)
+                      _Explanation(question: _q, chosen: chosen, lang: _lang),
                   ],
                 ),
               ),
@@ -450,14 +471,17 @@ class ProgressLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(4),
-        child: LinearProgressIndicator(value: value, minHeight: 6),
-      );
+    borderRadius: BorderRadius.circular(4),
+    child: LinearProgressIndicator(value: value, minHeight: 6),
+  );
 }
 
 class _Explanation extends StatelessWidget {
-  const _Explanation(
-      {required this.question, required this.chosen, this.lang = 'tr'});
+  const _Explanation({
+    required this.question,
+    required this.chosen,
+    this.lang = 'tr',
+  });
   final Question question;
   final String lang;
   final int? chosen;
@@ -480,23 +504,23 @@ class _Explanation extends StatelessWidget {
           Text(
             right
                 ? AppScope.sOf(context).t('dogru')
-                : AppScope.sOf(context)
-                    .f('yanlis_dogru_cevap', {'l': Question.letters[question.answer]}),
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
+                : AppScope.sOf(context).f('yanlis_dogru_cevap', {
+                    'l': Question.letters[question.answer],
+                  }),
+            style: Theme.of(context).textTheme.titleMedium
                 ?.copyWith(color: color, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
           if (question.isScenario && lang != 'tr')
             Directionality(
-              textDirection:
-                  lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-              child: Text(question.explanationFor(lang),
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(height: 1.4)),
+              textDirection: lang == 'ar'
+                  ? TextDirection.rtl
+                  : TextDirection.ltr,
+              child: Text(
+                question.explanationFor(lang),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(height: 1.4),
+              ),
             )
           else
             OptionExplanations(question: question),
@@ -550,7 +574,10 @@ class _BottomBar extends StatelessWidget {
             ),
             if (onFinishEarly != null) ...[
               const SizedBox(width: 10),
-              TextButton(onPressed: onFinishEarly, child: Text(AppScope.sOf(context).t('bitir'))),
+              TextButton(
+                onPressed: onFinishEarly,
+                child: Text(AppScope.sOf(context).t('bitir')),
+              ),
             ],
           ],
         ),

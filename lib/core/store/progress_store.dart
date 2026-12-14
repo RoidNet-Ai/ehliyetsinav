@@ -18,16 +18,16 @@ class DenemeResult {
   });
 
   factory DenemeResult.fromJson(Map<String, dynamic> j) => DenemeResult(
-        date: DateTime.parse(j['date'] as String),
-        correct: j['d'] as int,
-        wrong: j['y'] as int,
-        blank: j['b'] as int,
-        bySubject: {
-          for (final e in ((j['s'] as Map?) ?? const {}).entries)
-            e.key as String: List<int>.from(e.value as List),
-        },
-        mock: j['m'] as int?,
-      );
+    date: DateTime.parse(j['date'] as String),
+    correct: j['d'] as int,
+    wrong: j['y'] as int,
+    blank: j['b'] as int,
+    bySubject: {
+      for (final e in ((j['s'] as Map?) ?? const {}).entries)
+        e.key as String: List<int>.from(e.value as List),
+    },
+    mock: j['m'] as int?,
+  );
 
   final DateTime date;
   final int correct;
@@ -48,19 +48,19 @@ class DenemeResult {
   }
 
   Map<String, dynamic> toJson() => {
-        'date': date.toIso8601String(),
-        'd': correct,
-        'y': wrong,
-        'b': blank,
-        's': bySubject,
-        if (mock != null) 'm': mock,
-      };
+    'date': date.toIso8601String(),
+    'd': correct,
+    'y': wrong,
+    'b': blank,
+    's': bySubject,
+    if (mock != null) 'm': mock,
+  };
 }
 
 /// Local progress: everything stays on the device.
 class ProgressStore extends ChangeNotifier {
   ProgressStore(this._prefs, {DateTime Function()? clock})
-      : _clock = clock ?? DateTime.now {
+    : _clock = clock ?? DateTime.now {
     _load();
   }
 
@@ -74,7 +74,9 @@ class ProgressStore extends ChangeNotifier {
     await _prefs.setBool(_onboardedKey, true);
     notifyListeners();
   }
+
   static const _langKey = 'app_lang';
+
   /// The language the UI is drawn in. Turkish until the student picks another
   /// one, and Turkish again if the stored value is not a language this build
   /// knows, so a downgrade can never leave the app with no text at all.
@@ -90,6 +92,7 @@ class ProgressStore extends ChangeNotifier {
     await _prefs.setString(_langKey, l.name);
     notifyListeners();
   }
+
   static const _themeKey = 'theme_mode';
   static const _goalKey = 'daily_goal';
   static const _remOnKey = 'reminder_on';
@@ -183,8 +186,10 @@ class ProgressStore extends ChangeNotifier {
   List<DenemeResult> get denemeler => List.unmodifiable(_denemeler);
 
   /// Ids of questions whose last answer was wrong.
-  Set<String> get mistakeIds =>
-      {for (final e in _last.entries) if (!e.value) e.key};
+  Set<String> get mistakeIds => {
+    for (final e in _last.entries)
+      if (!e.value) e.key,
+  };
 
   /// Number of distinct questions answered correctly last time.
   int get masteredCount => _last.values.where((v) => v).length;
@@ -274,8 +279,13 @@ class ProgressStore extends ChangeNotifier {
   /// Question ids whose spaced-review date has arrived (oldest first).
   List<String> dueIds() {
     final today = dayKey(_clock());
-    final out = _due.entries.where((e) => (e.value[1] as String).compareTo(today) <= 0).toList()
-      ..sort((a, b) => (a.value[1] as String).compareTo(b.value[1] as String));
+    final out =
+        _due.entries
+            .where((e) => (e.value[1] as String).compareTo(today) <= 0)
+            .toList()
+          ..sort(
+            (a, b) => (a.value[1] as String).compareTo(b.value[1] as String),
+          );
     return [for (final e in out) e.key];
   }
 
@@ -333,15 +343,16 @@ class ProgressStore extends ChangeNotifier {
       _correct = j['correct'] as int;
       _daily.addAll((j['daily'] as Map).cast<String, int>());
       _practiceDaily.addAll(
-          ((j['practiceDaily'] as Map?) ?? const {}).cast<String, int>());
+        ((j['practiceDaily'] as Map?) ?? const {}).cast<String, int>(),
+      );
       for (final e in ((j['due'] as Map?) ?? const {}).entries) {
         final v = e.value as List;
         _due[e.key as String] = [v[0] as int, v[1] as String];
       }
       _denemeler.addAll(
-        (j['denemeler'] as List)
-            .cast<Map<String, dynamic>>()
-            .map(DenemeResult.fromJson),
+        (j['denemeler'] as List).cast<Map<String, dynamic>>().map(
+          DenemeResult.fromJson,
+        ),
       );
     } catch (_) {
       // Corrupt data: start clean instead of crashing.
@@ -355,17 +366,17 @@ class ProgressStore extends ChangeNotifier {
   }
 
   Future<void> _save() => _prefs.setString(
-        _key,
-        jsonEncode({
-          'last': _last,
-          'answered': _answered,
-          'correct': _correct,
-          'daily': _daily,
-          'practiceDaily': _practiceDaily,
-          'due': _due,
-          'denemeler': _denemeler.map((e) => e.toJson()).toList(),
-        }),
-      );
+    _key,
+    jsonEncode({
+      'last': _last,
+      'answered': _answered,
+      'correct': _correct,
+      'daily': _daily,
+      'practiceDaily': _practiceDaily,
+      'due': _due,
+      'denemeler': _denemeler.map((e) => e.toJson()).toList(),
+    }),
+  );
 }
 
 /// Gives the widget tree access to the store and the question bank.

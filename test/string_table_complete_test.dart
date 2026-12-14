@@ -20,10 +20,11 @@ void main() {
   });
 
   test('the formatted tables cover the same keys as their plain tables', () {
-    final missing = missingKeysByLocale(
-      {'tr': kTrFmt, 'ar': kArFmt, 'en': kEnFmt},
-      reference: 'tr',
-    );
+    final missing = missingKeysByLocale({
+      'tr': kTrFmt,
+      'ar': kArFmt,
+      'en': kEnFmt,
+    }, reference: 'tr');
     expect(missing, isEmpty, reason: describeGaps(missing));
   });
 }
