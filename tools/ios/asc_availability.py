@@ -49,7 +49,9 @@ def getall(path, **params):
 
 
 def report(app, label):
-    st, d = call('GET', f'/v1/apps/{app}/appAvailability')
+    st, d = call('GET', f'/v2/appAvailabilities/{app}')
+    if st >= 300:
+        st, d = call('GET', f'/v1/apps/{app}/appAvailability')
     av = d.get('data') or {}
     print(label, 'APP_AVAILABILITY', st, av.get('id'), av.get('attributes'))
     tas = []
