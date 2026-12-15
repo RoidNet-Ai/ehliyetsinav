@@ -49,12 +49,12 @@ def getall(path, **params):
 
 
 def report(app, label):
-    st, d = call('GET', f'/v1/apps/{app}/appAvailability')
+    st, d = call('GET', f'/v2/apps/{app}/appAvailability')
     av = d.get('data') or {}
     print(label, 'APP_AVAILABILITY', st, av.get('id'), av.get('attributes'))
     tas = []
     if av.get('id'):
-        tas = getall(f"/v1/appAvailabilities/{av['id']}/territoryAvailabilities",
+        tas = getall(f"/v2/appAvailabilities/{av['id']}/territoryAvailabilities",
                      **{'limit': 200, 'include': 'territory'})
     avail, unavail = [], []
     for ta in tas:
@@ -120,7 +120,7 @@ if MODE == 'apply':
                              'app': {'data': {'type': 'apps', 'id': app}},
                              'territoryAvailabilities': {'data': rels}}},
                 'included': included}
-        st, d = call('POST', '/v1/appAvailabilities', body)
+        st, d = call('POST', '/v2/appAvailabilities', body)
         print('APPLY_POST', st, (d.get('data') or {}).get('id'),
               (d.get('data') or {}).get('attributes'))
         if st >= 300:
