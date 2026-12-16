@@ -75,6 +75,24 @@ for d in sorted(os.listdir(M)):
         print(f'STATE {code} featureGraphic: DIFFERS max {diff.max():.0f}  {n} px  '
               f'rows {ys.min()}-{ys.max()} cols {xs.min()}-{xs.max()}')
 
+
+    # Live listing icon must pixel-match the repo icon (Apple master art).
+    r = s.get(f'{B}/edits/{eid}/listings/{code}/icon')
+    local_icon = f'{M}/{d}/images/icon.png'
+    if r.ok and r.json().get('images') and os.path.exists(local_icon):
+        url = r.json()['images'][0]['url']
+        live = requests.get(url + '=s0' if '=' not in url.split('/')[-1] else url, timeout=60)
+        live.raise_for_status()
+        A = np.asarray(Image.open(io.BytesIO(live.content)).convert('RGB').resize((512, 512)), dtype=float)
+        Bp = np.asarray(Image.open(local_icon).convert('RGB').resize((512, 512)), dtype=float)
+        md = np.abs(A - Bp).mean()
+        print(f'STATE {code} icon: meanAbsDiff {md:.2f} vs repo')
+        if md > 2:
+            bad += 1
+    else:
+        print(f'STATE {code} icon: missing live or repo')
+        bad += 1
+
     r = s.get(f'{B}/edits/{eid}/listings/{code}/phoneScreenshots')
     if r.ok:
         shots = [i.get('sha256', '') for i in r.json().get('images', [])]

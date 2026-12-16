@@ -28,4 +28,4 @@ for d in sorted(os.listdir(M)):
             if r.ok: n+=1
             else: print(f'IMAGES {code} {t}: REJECTED {os.path.basename(f)} {r.status_code} {r.text[:250]!r}')
         print(f'IMAGES {code} {t}: uploaded {n}/{len(files)}')
-r=s.post(f'{B}/edits/{eid}:commit'); print('COMMIT',r.status_code,r.text[:300].replace('\n',' '))
+r=s.post(f'{B}/edits/{eid}:commit',params={'changesNotSentForReview':'false'}); print('COMMIT',r.status_code,r.text[:300].replace('\n',' '))
