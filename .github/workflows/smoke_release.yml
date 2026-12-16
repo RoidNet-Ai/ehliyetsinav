@@ -84,8 +84,11 @@ jobs:
             unzip -l build/app/outputs/flutter-apk/app-release.apk | grep -iE 'ic_launcher|adaptive' || true
             adb shell input keyevent 3
             sleep 3
+            adb shell input swipe 720 2200 720 600 300
+            sleep 3
             adb shell screencap -p /sdcard/launcher.png
             adb pull /sdcard/launcher.png launcher.png
+            adb shell input keyevent 3
             adb shell logcat -c
             adb shell monkey -p com.roidnet.ehliyetsinav 1
             sleep 20
