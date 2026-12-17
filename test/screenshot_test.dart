@@ -150,8 +150,7 @@ Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
     final dir = Directory(
       'build/store_shots${shotSize == 'play' ? '' : '_$shotSize'}/$shotLang',
-    )
-      ..createSync(recursive: true);
+    )..createSync(recursive: true);
     await File('${dir.path}/$name.png')
         .writeAsBytes(data!.buffer.asUint8List());
   });

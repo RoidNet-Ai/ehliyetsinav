@@ -296,8 +296,7 @@ const kAr = <String, String>{
       'محتوى الإسعافات الأولية للتحضير للامتحان، وليس نصيحة طبية.',
   'ilk_denemeni_coz':
       'لم تحل أي اختبار تجريبي بعد. ابدأ أول اختبار لتظهر نتائجك هنا.',
-  'deneme_kurallari_soru':
-      '{n} سؤالاً بنظام e-Sınav: 23 Trafik، 12 İlk Yardım، 9 Araç Tekniği، 6 Trafik Adabı',
+  'deneme_kurallari_soru': '{n} سؤالاً بنظام e-Sınav: 23 Trafik، 12 İlk Yardım، 9 Araç Tekniği، 6 Trafik Adabı',
   'numarali_denemeler': 'اختبارات مرقّمة',
   'bos_birakildi': 'تُرك فارغاً',
   'yanlis_ve_bos_sorular': 'الأسئلة الخطأ والفارغة',
@@ -777,8 +776,7 @@ const kArFmt = <String, String>{
   'deneme_kural_ucretsiz': 'اختبار واحد يومياً مجاناً، وبلا حد مع Pro',
   'deneme_kural_aciklama': 'تُعرض الإجابات مع شروحها بعد انتهاء الاختبار',
   'deneme_kural_puan': 'الأخطاء لا تُنقص من الصحيح؛ درجة النجاح 70',
-  'deneme_kural_soru':
-      '{n} سؤالاً بنظام e-Sınav: 23 Trafik، 12 İlk Yardım، 9 Araç Tekniği، 6 Trafik Adabı',
+  'deneme_kural_soru': '{n} سؤالاً بنظام e-Sınav: 23 Trafik، 12 İlk Yardım، 9 Araç Tekniği، 6 Trafik Adabı',
   'deneme_dakika': '{n} دقيقة',
   'en_cok_kaybedilen_ders': 'الدرس الذي خسرت فيه أكبر عدد من النقاط: {s} ({p} نقطة). ابدأ بهذا الدرس.',
   'baraja_kalan': 'بقي {p} نقطة للحد: كان عليك حل {m} أسئلة أخرى بشكل صحيح (الحد الأدنى {n} صحيحة).',

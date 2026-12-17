@@ -155,7 +155,9 @@ class TopicList extends StatelessWidget {
               vertical: 4,
             ),
             leading: Icon(Icons.shuffle_rounded, color: color),
-            title: Text(tx.f('tum_konu_sorulari', {'s': subject.shortLabel(tx)})),
+            title: Text(
+              tx.f('tum_konu_sorulari', {'s': subject.shortLabel(tx)}),
+            ),
             // Mixed practice is open to everyone: free users shuffle this
             // section's free questions, Pro shuffles the whole section.
             // It used to be locked outright without Pro, which made the

@@ -152,7 +152,9 @@ class PlanPage extends StatelessWidget {
               newQs.isEmpty
                   ? null
                   : () => open(
-                      tx.f('yeni_sorular_baslik', {'s': subject.shortLabel(tx)}),
+                      tx.f('yeni_sorular_baslik', {
+                        's': subject.shortLabel(tx),
+                      }),
                       (FreeTier.openOnly(
                         bank,
                         newQs,
