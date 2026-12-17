@@ -58,8 +58,8 @@ class AppConfig {
       'https://roidnet.com/links/apps.html?utm_source=$packageSuffix';
 
   static const String supportEmail = 'info@roidnet.com';
-  // One number for the contact row and the WhatsApp link: the fleet's support
-  // line, which is also where the wa.me link delivers.
+  // One number inside the app, the owner's ruling of 2026-12-17: the Syrian
+  // line, and no other number anywhere in the interface.
   static const String supportPhone = '+963 933 025 098';
   static String get whatsapp =>
       'https://wa.me/963933025098?utm_source=$packageSuffix';
