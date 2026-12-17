@@ -17,9 +17,14 @@ enum Subject {
   static Subject fromKey(String key) =>
       Subject.values.firstWhere((s) => s.key == key);
 
-  /// The subject name as the student's language writes it; the enum keeps only
-  /// the key, so the label can never drift from the table.
-  String label(S tx) => tx.t('ders_$key');
+  /// The subject name as the student's language writes it, with the official
+  /// Turkish term beside it on Arabic screens; the enum keeps only the key, so
+  /// the label can never drift from the table.
+  String label(S tx) => tx.tWithOfficialTerm('ders_$key');
+
+  /// The same name without the Turkish term, for a sentence that already names
+  /// the section ("all questions of X"), where the pair reads as two names.
+  String shortLabel(S tx) => tx.t('ders_$key');
 }
 
 class Question {

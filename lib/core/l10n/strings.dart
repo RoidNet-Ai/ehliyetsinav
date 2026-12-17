@@ -255,16 +255,16 @@ const kAr = <String, String>{
   'kilitli': 'مقفل',
   'yanlislarimdan_tekrar': 'مراجعة من أخطائي',
   'sinirsiz': 'بلا حد',
-  'gunde_bir': '١ يومياً',
+  'gunde_bir': '1 يومياً',
   'tumu_sinirsiz': 'الكل، بلا حد',
-  'konu_basina_yuzde': '٦٠% من كل قسم مفتوح، ٥٠ يومياً',
+  'konu_basina_yuzde': '60% من كل قسم مفتوح، 50 يومياً',
   'sorular_ve_aciklamalar': 'الأسئلة والشروح',
   'hos_geldin_indirimi':
       'عرض الترحيب يُقدَّم مرة واحدة فقط. الأسعار من المتجر.',
   'sana_ozel_fiyat': 'سعر خاص لمرة واحدة لك',
   'pro_alt_uzun': 'اختبارات بلا حد، تدريب على الأخطاء، وإزالة كل الإعلانات.',
   'pro_baslik': 'رخصة القيادة Pro',
-  'ucretsiz_sinirlar': 'مجاناً: ٦٠% من كل قسم مفتوح، و٥٠ سؤالاً يومياً، واختبار واحد يومياً. Pro يزيل الحدود.',
+  'ucretsiz_sinirlar': 'مجاناً: 60% من كل قسم مفتوح، و50 سؤالاً يومياً، واختبار واحد يومياً. Pro يزيل الحدود.',
   'kilidi_ac': 'افتح كل شيء لامتحان الرخصة',
   'yanlislari_tekrar_coz': 'أعد حل الأسئلة التي أخطأت فيها، وأغلق نقاط ضعفك.',
   'yanlislarini_temizle': 'نظّف أخطاءك مع Pro',
@@ -284,8 +284,8 @@ const kAr = <String, String>{
   'gunler': 'الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|الأحد',
   'zayif_konun_burada': 'سيظهر موضوعك الضعيف هنا بعد حل بعض الأسئلة',
   'sinav_gunu': 'يوم الامتحان',
-  'ehliyet_esinavin_icin': 'لاختبار الرخصة e-sınav',
-  'esinav_randevu': 'أدخل موعد اختبار e-sınav',
+  'ehliyet_esinavin_icin': 'لاختبار الرخصة e-Sınav',
+  'esinav_randevu': 'أدخل موعد اختبار e-Sınav',
   'tarihini_sec': 'اختر تاريخك',
   'sinav_tarihin': 'تاريخ امتحانك',
   'hizli_basla': 'ابدأ سريعاً',
@@ -297,7 +297,7 @@ const kAr = <String, String>{
   'ilk_denemeni_coz':
       'لم تحل أي اختبار تجريبي بعد. ابدأ أول اختبار لتظهر نتائجك هنا.',
   'deneme_kurallari_soru':
-      '{n} سؤالاً: ٢٣ مرور، ١٢ إسعافات أولية، ٩ تقنية مركبة، ٦ أدب مرور',
+      '{n} سؤالاً بنظام e-Sınav: 23 Trafik، 12 İlk Yardım، 9 Araç Tekniği، 6 Trafik Adabı',
   'numarali_denemeler': 'اختبارات مرقّمة',
   'bos_birakildi': 'تُرك فارغاً',
   'yanlis_ve_bos_sorular': 'الأسئلة الخطأ والفارغة',
@@ -344,14 +344,14 @@ const kAr = <String, String>{
   'onb_plan_hazir': 'خطتك جاهزة حتى يوم الامتحان',
   'baslamadin': 'لم تبدأ',
   'konulari': 'مواضيع',
-  'son_yedi_gun': 'آخر ٧ أيام',
+  'son_yedi_gun': 'آخر 7 أيام',
   'derse_gore_basari': 'النجاح حسب الدرس (آخر الاختبارات)',
   'tekrar_coz': 'أعد الحل',
   'tekrar_coz_pro': 'أعد الحل (Pro)',
 
-  '10_karisik_soru_coz': 'حلّ ١٠ أسئلة متنوعة',
+  '10_karisik_soru_coz': 'حلّ 10 أسئلة متنوعة',
   '50_soru_45_dakika_gercek_sinav_duzeninde':
-      '٥٠ سؤالاً، ٤٥ دقيقة، بنظام الامتحان الحقيقي',
+      '50 سؤالاً، 45 دقيقة، بنظام e-Sınav الحقيقي',
   'ar': 'AR',
   'ana_sayfa': 'الرئيسية',
   'arkadaslarinla_paylas': 'شارك مع أصدقائك',
@@ -363,7 +363,7 @@ const kAr = <String, String>{
   'bu_islem_geri_alinamaz': 'لا يمكن التراجع عن هذا الإجراء.',
   'bu_konuda_soru_coz': 'حلّ أسئلة في هذا الموضوع',
   'bugun_icin_ucretsiz_soru_hakkin_doldu_bi':
-      'انتهت أسئلتك المجانية لهذا اليوم. شاهد فيديو لفتح ١٠ أسئلة أخرى.',
+      'انتهت أسئلتك المجانية لهذا اليوم. شاهد فيديو لفتح 10 أسئلة أخرى.',
   'bugunluk_bonus_bitti': 'انتهى رصيد اليوم',
   'bugunluk_bonus_bitti_gece_yarisi_yenilen':
       'انتهى رصيد اليوم، ويتجدد عند منتصف الليل.',
@@ -392,7 +392,7 @@ const kAr = <String, String>{
   'henuz_deneme_cozmedin_ilk_denemeni_coz_p':
       'لم تحلّ أي اختبار تجريبي بعد. ابدأ أول اختبار لتظهر نتائجك هنا.',
   'hepsi_dogru_harika': 'كلها صحيحة. ممتاز!',
-  'her_numara_hep_ayni_50_soruyu_verir_3_an': 'كل رقم يعطيك الأسئلة الخمسين نفسها (مع ٣ سيناريوهات متحركة). أعِد الاختبار نفسه لمقارنة تقدّمك.',
+  'her_numara_hep_ayni_50_soruyu_verir_3_an': 'كل رقم يعطيك الأسئلة الخمسين نفسها (مع 3 سيناريوهات متحركة). أعِد الاختبار نفسه لمقارنة تقدّمك.',
   'kal': 'ابقَ',
   'kaldigin_yerden_devam_et': 'تابع من حيث توقفت',
   'karisik_sorular': 'أسئلة متنوعة',
@@ -432,12 +432,12 @@ const kAr = <String, String>{
   'tum_istatistikler_bu_cihazdan_silinir': 'ستُحذف كل الإحصاءات من هذا الجهاز',
   'uygulamayi_puanla': 'قيّم التطبيق',
   'vazgec': 'إلغاء',
-  'video_izle_10_soru_daha': 'شاهد فيديو وافتح ١٠ أسئلة أخرى',
+  'video_izle_10_soru_daha': 'شاهد فيديو وافتح 10 أسئلة أخرى',
   'whatsapp': 'WhatsApp',
   'yanlis_sorun_yok': 'لا مشكلة',
   'yanlis_yaptigin_sorular_burada_toplanir': 'تُجمع هنا الأسئلة التي أخطأت فيها. تُحذف من القائمة عندما تحلها بشكل صحيح.',
   'yanlislar_dogruyu_goturmez_gecme_puani_7':
-      'الأخطاء لا تُنقص من الصحيح، ودرجة النجاح ٧٠',
+      'الأخطاء لا تُنقص من الصحيح، ودرجة النجاح 70',
   'yanlislarim': 'أخطائي',
   'bugun_cozulen': 'المحلولة اليوم',
   'dogru_orani': 'نسبة الصحيح',
@@ -454,7 +454,7 @@ const kAr = <String, String>{
   'istatistik': 'الإحصاءات',
   'simdi_degil': 'ليس الآن',
   'simdi_degil_ucretsiz_devam_et': 'ليس الآن، تابع مجاناً',
-  'abonelik_kosullari_ios': 'يتجدّد الاشتراك تلقائيًا للمدة التي اخترتها وبالسعر نفسه ما لم تُلغِه قبل ٢٤ ساعة على الأقل من انتهاء المدة الحالية. يُخصم المبلغ من حساب Apple ID عند تأكيد الشراء، ويُخصم مبلغ التجديد من الحساب خلال ٢٤ ساعة قبل انتهاء المدة. يمكنك إدارة الاشتراك أو إلغاؤه من إعدادات Apple ID، قسم الاشتراكات؛ وإذا ألغيت يبقى Pro حتى نهاية المدة. حزمة دعم المطوّر عملية شراء لمرة واحدة ولا تتجدّد.',
+  'abonelik_kosullari_ios': 'يتجدّد الاشتراك تلقائيًا للمدة التي اخترتها وبالسعر نفسه ما لم تُلغِه قبل 24 ساعة على الأقل من انتهاء المدة الحالية. يُخصم المبلغ من حساب Apple ID عند تأكيد الشراء، ويُخصم مبلغ التجديد من الحساب خلال 24 ساعة قبل انتهاء المدة. يمكنك إدارة الاشتراك أو إلغاؤه من إعدادات Apple ID، قسم الاشتراكات؛ وإذا ألغيت يبقى Pro حتى نهاية المدة. حزمة دعم المطوّر عملية شراء لمرة واحدة ولا تتجدّد.',
   'abonelik_kosullari_android': 'يتجدّد الاشتراك تلقائيًا للمدة التي اخترتها وبالسعر نفسه. يُخصم المبلغ من حساب Google Play عند تأكيد الشراء. يمكنك الإلغاء في أي وقت من Google Play، قسم المدفوعات والاشتراكات؛ وإذا ألغيت يبقى Pro مفعّلًا حتى نهاية المدة المدفوعة. حزمة دعم المطوّر عملية شراء لمرة واحدة ولا تتجدّد.',
   'pro_ayarlar_alt':
       'اختبارات تجريبية غير محدودة، وتدرّب على أخطائك، وإزالة كل الإعلانات.',
@@ -776,24 +776,24 @@ const kArFmt = <String, String>{
   'deneme_baslik': 'اختبار {n}',
   'deneme_kural_ucretsiz': 'اختبار واحد يومياً مجاناً، وبلا حد مع Pro',
   'deneme_kural_aciklama': 'تُعرض الإجابات مع شروحها بعد انتهاء الاختبار',
-  'deneme_kural_puan': 'الأخطاء لا تُنقص من الصحيح؛ درجة النجاح ٧٠',
+  'deneme_kural_puan': 'الأخطاء لا تُنقص من الصحيح؛ درجة النجاح 70',
   'deneme_kural_soru':
-      '{n} سؤالاً: ٢٣ مرور، ١٢ إسعافات أولية، ٩ تقنية مركبة، ٦ أدب مرور',
+      '{n} سؤالاً بنظام e-Sınav: 23 Trafik، 12 İlk Yardım، 9 Araç Tekniği، 6 Trafik Adabı',
   'deneme_dakika': '{n} دقيقة',
   'en_cok_kaybedilen_ders': 'الدرس الذي خسرت فيه أكبر عدد من النقاط: {s} ({p} نقطة). ابدأ بهذا الدرس.',
   'baraja_kalan': 'بقي {p} نقطة للحد: كان عليك حل {m} أسئلة أخرى بشكل صحيح (الحد الأدنى {n} صحيحة).',
-  'antrenman_puani': 'الحد ٧٠، ونتيجتك في التمرين {s}.',
+  'antrenman_puani': 'الحد 70، ونتيجتك في التمرين {s}.',
   'senin_cevabin': 'إجابتك: {l}',
   'yanlis_dogru_cevap': 'خطأ. الإجابة الصحيحة: {l}',
   'yanlis_soru_bekliyor': '{n} سؤال في انتظارك',
   'yeni_sorular_baslik': '{s}: أسئلة جديدة',
   'yeni_sorular': '{n} سؤال جديد',
   'yeni_konu': 'موضوع جديد: {s}',
-  'zayif_konu_satiri': '%{p} صحيح، حل ١٠ أسئلة',
+  'zayif_konu_satiri': '%{p} صحيح، حل 10 أسئلة',
   'zayif_konu': 'موضوع ضعيف: {s}',
   'kalan_soru_plani': 'بقي {f} سؤالاً لم تحله. تكفي نحو {n} سؤالاً في اليوم لإنهائها. هدفك اليومي: {g}.',
   'sinava_gun_var': 'بقي {d} يوم على الامتحان',
-  'hakkinda_metni': 'الأسئلة والشروح أُعدّت خصيصاً لهذا التطبيق. بنية الامتحان تتبع نظام e-sınav في MEB. هذا التطبيق غير مرتبط بـ MEB أو أي جهة رسمية. راجع {url} للبيانات الرسمية.',
+  'hakkinda_metni': 'الأسئلة والشروح أُعدّت خصيصاً لهذا التطبيق. بنية الامتحان تتبع نظام e-Sınav في MEB. هذا التطبيق غير مرتبط بـ MEB أو أي جهة رسمية. راجع {url} للبيانات الرسمية.',
   'paylas_metni': '{app}: أسئلة المرور والإسعافات الأولية وتقنية المركبة وأدب المرور، حلول مشروحة واختبارات تجريبية. {url}',
   'sinav_tarihi_ek': '{d}، التاريخ الذي أدخلته',
   'dogru_orani_satiri': '{r} / {t} صحيح',
@@ -918,6 +918,21 @@ class S {
       case AppLang.tr:
         return kTr[key] ?? key;
     }
+  }
+
+  /// [key] with the official Turkish term beside it, on Arabic screens only.
+  ///
+  /// The e-Sınav is sat in Turkish, so the section names a candidate meets on
+  /// the paper are Trafik ve Çevre, İlk Yardım, Araç Tekniği and Trafik Adabı.
+  /// An Arabic name on its own leaves an Arabic speaker unable to match a
+  /// section on the real test, so Arabic screens carry both. Turkish and
+  /// English screens already show their own name.
+  String tWithOfficialTerm(String key) {
+    final name = t(key);
+    if (lang != AppLang.ar) return name;
+    final tr = kTr[key];
+    if (tr == null || tr.isEmpty) return name;
+    return '$name \u00b7 $tr';
   }
 
   /// A formatted line: [key] names a template whose {placeholders} are filled

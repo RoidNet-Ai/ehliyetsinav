@@ -110,7 +110,7 @@ class StatsPage extends StatelessWidget {
             ),
           ),
           for (final s in Subject.values) ...[
-            SectionTitle(tx.f('konu_listesi', {'s': s.label(tx)})),
+            SectionTitle(tx.f('konu_listesi', {'s': s.shortLabel(tx)})),
             for (final topic in bank.topics(s)) ...[
               _TopicStat(
                 topic: topic,

@@ -134,7 +134,7 @@ class MistakesPage extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                           subtitle: Text(
-                            '${q.subject.label(AppScope.sOf(context))} · ${q.topic}',
+                            '${q.subject.shortLabel(AppScope.sOf(context))} · ${q.topic}',
                           ),
                         ),
                       ),

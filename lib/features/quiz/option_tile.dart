@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/text_direction.dart';
 import '../../core/store/progress_store.dart';
 
 import '../../core/theme/app_theme.dart';
@@ -101,8 +102,12 @@ class OptionTile extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     Expanded(
+                      // Answer text is Turkish even on an Arabic screen, and a
+                      // date range that opens with a day number draws with that
+                      // number at the far end of the line unless the run is
+                      // isolated from the right-to-left paragraph around it.
                       child: Text(
-                        text,
+                        isolateRun(text, Directionality.of(context)),
                         style: Theme.of(context).textTheme.bodyLarge
                             ?.copyWith(height: 1.3, fontSize: 17),
                       ),

@@ -289,7 +289,7 @@ class _ExamBreakdown extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 tx.f('en_cok_kaybedilen_ders', {
-                  's': w.subject.label(tx),
+                  's': w.subject.shortLabel(tx),
                   'p': '${report.lost(w).round()}',
                 }),
                 style: theme.bodySmall,

@@ -21,7 +21,7 @@ class TopicListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(subject.label(AppScope.sOf(context)))),
+    appBar: AppBar(title: Text(subject.shortLabel(AppScope.sOf(context)))),
     body: SafeArea(child: TopicList(subject: subject)),
   );
 }
@@ -155,7 +155,7 @@ class TopicList extends StatelessWidget {
               vertical: 4,
             ),
             leading: Icon(Icons.shuffle_rounded, color: color),
-            title: Text(tx.f('tum_konu_sorulari', {'s': subject.label(tx)})),
+            title: Text(tx.f('tum_konu_sorulari', {'s': subject.shortLabel(tx)})),
             // Mixed practice is open to everyone: free users shuffle this
             // section's free questions, Pro shuffles the whole section.
             // It used to be locked outright without Pro, which made the
@@ -170,7 +170,7 @@ class TopicList extends StatelessWidget {
               final pool = ProService.isPro ? all : freeQs;
               _start(
                 context,
-                tx.f('karisik_baslik', {'s': subject.label(tx)}),
+                tx.f('karisik_baslik', {'s': subject.shortLabel(tx)}),
                 List<Question>.of(pool)..shuffle(),
               );
             },

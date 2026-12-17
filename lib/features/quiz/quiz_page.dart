@@ -523,7 +523,13 @@ class _Explanation extends StatelessWidget {
               ),
             )
           else
-            OptionExplanations(question: question),
+            // The per-option explanations are Turkish on every screen, so on an
+            // Arabic one each line is isolated from the right-to-left paragraph
+            // or its leading numbers land at the wrong end.
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: OptionExplanations(question: question),
+            ),
         ],
       ),
     );

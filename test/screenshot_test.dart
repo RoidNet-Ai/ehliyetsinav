@@ -16,6 +16,7 @@ import 'package:ehliyetsinav/core/models/question.dart';
 import 'package:ehliyetsinav/core/l10n/strings.dart';
 import 'package:ehliyetsinav/core/store/progress_store.dart';
 import 'package:ehliyetsinav/core/theme/app_theme.dart';
+import 'package:ehliyetsinav/features/quiz/option_tile.dart';
 import 'package:ehliyetsinav/features/quiz/quiz_page.dart';
 import 'package:ehliyetsinav/features/quiz/results_page.dart';
 
@@ -28,6 +29,13 @@ import 'package:ehliyetsinav/features/quiz/results_page.dart';
 /// and an Arabic compose ends up with Turkish screens under Arabic captions.
 const shotLang = String.fromEnvironment('SHOT_LANG', defaultValue: 'tr');
 const _knownLangs = ['tr', 'ar', 'en'];
+
+/// The frame size to draw. `play` is the 6.1" phone the Play composition reads
+/// (1170x2532); `ios` is the 6.7" slot App Store Connect wants for the phone
+/// set (1290x2796); `ipad` is the 13" slot (2048x2732 at 2x). Same walk, same
+/// screens, only the canvas changes, so a locale cannot be captured at one size
+/// and missed at another.
+const shotSize = String.fromEnvironment('SHOT_SIZE', defaultValue: 'play');
 
 class _FileBundle extends CachingAssetBundle {
   @override
@@ -135,7 +143,9 @@ Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 3);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    final dir = Directory('build/store_shots/$shotLang')
+    final dir = Directory(
+      'build/store_shots${shotSize == 'play' ? '' : '_$shotSize'}/$shotLang',
+    )
       ..createSync(recursive: true);
     await File('${dir.path}/$name.png')
         .writeAsBytes(data!.buffer.asUint8List());
@@ -177,8 +187,13 @@ void main() {
         'draws; use tr, ar or en',
       );
     }
-    tester.view.physicalSize = const Size(1170, 2532);
-    tester.view.devicePixelRatio = 3.0;
+    final (double w, double h, double dpr) = switch (shotSize) {
+      'ios' => (1290, 2796, 3.0),
+      'ipad' => (2048, 2732, 2.0),
+      _ => (1170, 2532, 3.0),
+    };
+    tester.view.physicalSize = Size(w, h);
+    tester.view.devicePixelRatio = dpr;
     addTearDown(tester.view.reset);
     final (store, bank) = (await tester.runAsync(() async {
       await _loadFonts();
@@ -210,6 +225,15 @@ void main() {
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
               theme: AppTheme.build(brightness),
+              // The app sets its locale from the stored language, and the
+              // direction of the layout follows it. Without this the walk drew
+              // Arabic text in a left-to-right layout, which is not a screen
+              // the app ever shows.
+              locale: Locale(shotLang),
+              supportedLocales: [
+                for (final l in AppLang.values) Locale(l.name),
+              ],
+              localizationsDelegates: GlobalMaterialLocalizations.delegates,
               home: home,
             ),
           ),
@@ -242,17 +266,22 @@ void main() {
 
     // Quiz states
     final para = qFind('Yerleşim yeri içinde');
-    await show(QuizPage(title: 'Hız Sınırları', questions: [para]));
+    await show(QuizPage(title: para.topic, questions: [para]));
     await _shot(tester, key, '05_quiz_question');
     final yazim = qFind('Kış lastiği');
-    await show(QuizPage(title: 'Zorunlu Ekipman', questions: [yazim]));
-    await tester.tap(find.text(yazim.options[(yazim.answer + 1) % 4]));
+    await show(QuizPage(title: yazim.topic, questions: [yazim]));
+    // By position, not by text: the tile isolates a Turkish answer run from the
+    // Arabic paragraph, so its Text data carries the isolate marks and no longer
+    // equals the option string.
+    await tester.tap(
+      find.byType(OptionTile).at((yazim.answer + 1) % yazim.options.length),
+    );
     await tester.pumpAndSettle();
     await _shot(tester, key, '06_quiz_wrong_explained');
 
     final math = qFind('göğüs basısı derinliği');
-    await show(QuizPage(title: 'Temel Yaşam Desteği', questions: [math]));
-    await tester.tap(find.text(math.options[math.answer]));
+    await show(QuizPage(title: math.topic, questions: [math]));
+    await tester.tap(find.byType(OptionTile).at(math.answer));
     await tester.pumpAndSettle();
     await _shot(tester, key, '07_quiz_math_correct');
 
