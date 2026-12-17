@@ -279,18 +279,29 @@ class _ExamBreakdown extends StatelessWidget {
                       ),
                     ),
                     SizedBox(
-                      width: 112,
-                      child: Text(
-                        // Points and the word for them come from the table: the
-                        // Turkish word used to sit here as a literal, which an
-                        // Arabic screen showed untranslated and out of order.
-                        isolateRun(
-                          '${l.correct}/${l.total} \u00b7 '
-                          '-${report.lost(l).round()} ${tx.t('puan')}',
-                          Directionality.of(context),
-                        ),
-                        textAlign: TextAlign.end,
-                        style: theme.bodySmall,
+                      width: 128,
+                      // Two pieces, each laid out left to right, instead of one
+                      // mixed string: a string holding an Arabic word turns the
+                      // whole line right-to-left and bidi then moves the score
+                      // and the minus to the far end, which read as "1/1 نقطة
+                      // 0-". The fraction and the points lost keep their own
+                      // order here, so the line reads 1/1 then -0 نقطة.
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        textDirection: TextDirection.ltr,
+                        children: [
+                          Text(
+                            '${l.correct}/${l.total}',
+                            style: theme.bodySmall,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            // The word for points comes from the table; it used
+                            // to sit here as a Turkish literal.
+                            '-${report.lost(l).round()} ${tx.t('puan')}',
+                            style: theme.bodySmall,
+                          ),
+                        ],
                       ),
                     ),
                   ],
