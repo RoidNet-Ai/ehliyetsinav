@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/free_tier.dart';
+import '../../core/l10n/text_direction.dart';
 import '../../core/models/question.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/services/pro_service.dart';
@@ -129,7 +130,10 @@ class MistakesPage extends StatelessWidget {
                       child: Card(
                         child: ListTile(
                           title: Text(
-                            q.text.split('\n\n').last,
+                            isolateRun(
+                              q.text.split('\n\n').last,
+                              Directionality.of(context),
+                            ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),

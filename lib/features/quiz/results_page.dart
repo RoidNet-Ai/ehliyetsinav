@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/text_direction.dart';
 import '../../core/models/question.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
@@ -177,7 +178,10 @@ class _ReviewTile extends StatelessWidget {
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           title: Text(
-            '$number. $stem',
+            // The question is Turkish on every screen; on an Arabic one the
+            // paragraph is right-to-left and would draw the number at the end of
+            // the line and the question mark at the start.
+            isolateRun('$number. $stem', Directionality.of(context)),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -277,7 +281,14 @@ class _ExamBreakdown extends StatelessWidget {
                     SizedBox(
                       width: 112,
                       child: Text(
-                        '${l.correct}/${l.total}  -${report.lost(l).round()} puan',
+                        // Points and the word for them come from the table: the
+                        // Turkish word used to sit here as a literal, which an
+                        // Arabic screen showed untranslated and out of order.
+                        isolateRun(
+                          '${l.correct}/${l.total} \u00b7 '
+                          '-${report.lost(l).round()} ${tx.t('puan')}',
+                          Directionality.of(context),
+                        ),
                         textAlign: TextAlign.end,
                         style: theme.bodySmall,
                       ),

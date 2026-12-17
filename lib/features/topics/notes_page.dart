@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/text_direction.dart';
 import '../../core/store/progress_store.dart';
 
 /// Short study notes of one topic. Points come from the explanations of the
@@ -78,7 +79,14 @@ class NotesPage extends StatelessWidget {
                               size: 20,
                             ),
                           ),
-                          Expanded(child: Text(p)),
+                          // The notes are Turkish; on an Arabic screen the
+                          // right-to-left paragraph would otherwise put the
+                          // full stop at the start of every line.
+                          Expanded(
+                            child: Text(
+                              isolateRun(p, Directionality.of(context)),
+                            ),
+                          ),
                         ],
                       ),
                     ),

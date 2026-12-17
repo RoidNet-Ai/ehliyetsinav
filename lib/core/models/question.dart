@@ -25,6 +25,10 @@ enum Subject {
   /// The same name without the Turkish term, for a sentence that already names
   /// the section ("all questions of X"), where the pair reads as two names.
   String shortLabel(S tx) => tx.t('ders_$key');
+
+  /// The Turkish section name on its own, for a row that prints it under the
+  /// Arabic one instead of beside it.
+  String officialTerm(S tx) => tx.officialTerm('ders_$key');
 }
 
 class Question {

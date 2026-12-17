@@ -11,7 +11,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ehliyetsinav/app.dart';
+import 'package:ehliyetsinav/features/glossary/glossary_page.dart';
+import 'package:ehliyetsinav/features/mistakes/mistakes_page.dart';
+import 'package:ehliyetsinav/features/onboarding/onboarding_page.dart';
 import 'package:ehliyetsinav/features/plan/plan_page.dart';
+import 'package:ehliyetsinav/features/topics/notes_page.dart';
+import 'package:ehliyetsinav/features/topics/topic_list_page.dart';
 import 'package:ehliyetsinav/core/models/question.dart';
 import 'package:ehliyetsinav/core/l10n/strings.dart';
 import 'package:ehliyetsinav/core/store/progress_store.dart';
@@ -296,7 +301,39 @@ void main() {
       ),
     );
     await _shot(tester, key, '08_results');
+
+    // The rest of the app, so the audit covers every screen a candidate can
+    // reach rather than the eight the store happens to use.
+    await show(const AppShell());
+    await tester.tap(findNav(4));
+    await tester.pumpAndSettle();
+    await _shot(tester, key, '11_settings');
+    await show(const GlossaryPage());
+    await _shot(tester, key, '13_glossary');
+    await show(const MistakesPage());
+    await _shot(tester, key, '15_mistakes');
+    await show(const TopicListPage(subject: Subject.trafik));
+    await _shot(tester, key, '16_topic_list');
+    final String topic = await tester.runAsync(_firstAidTopic) ?? '';
+    if (topic.isNotEmpty) {
+      await show(NotesPage(topic: topic, onPractice: () {}));
+      await _shot(tester, key, '14_notes');
+    }
+    await show(OnboardingPage(onDone: () {}));
+    await _shot(tester, key, '12_onboarding');
   });
 }
 
 Finder findNav(int i) => find.byType(NavigationDestination).at(i);
+
+/// The first topic whose notes are first-aid notes, read from the app's own
+/// asset so the harness cannot fall behind the content.
+Future<String> _firstAidTopic() async {
+  final raw = File('assets/data/notes.json').readAsStringSync();
+  final map = jsonDecode(raw) as Map<String, dynamic>;
+  for (final e in map.entries) {
+    final v = e.value as Map<String, dynamic>;
+    if (v['subject'] == 'ilkyardim') return e.key;
+  }
+  return '';
+}

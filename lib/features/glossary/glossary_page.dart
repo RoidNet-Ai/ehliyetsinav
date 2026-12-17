@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/content/glossary_tr.dart';
+import '../../core/l10n/text_direction.dart';
 import '../../core/store/progress_store.dart';
 
 class GlossaryPage extends StatefulWidget {
@@ -46,7 +47,16 @@ class _GlossaryPageState extends State<GlossaryPage> {
                 children: [
                   for (final e in items)
                     Card(
-                      child: ListTile(title: Text(e.$1), subtitle: Text(e.$2)),
+                      // The glossary is Turkish, so each entry is isolated from
+                      // the Arabic paragraph around it.
+                      child: ListTile(
+                        title: Text(
+                          isolateRun(e.$1, Directionality.of(context)),
+                        ),
+                        subtitle: Text(
+                          isolateRun(e.$2, Directionality.of(context)),
+                        ),
+                      ),
                     ),
                   Padding(
                     padding: const EdgeInsets.only(top: 8),

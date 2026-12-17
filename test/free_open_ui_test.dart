@@ -55,7 +55,9 @@ void main() {
 
     // Section page: positive header, no lock row on topic cards, and a
     // clear filled start-free button per topic.
-    await tester.tap(find.text('المرور والبيئة').first);
+    // The section name carries the official Turkish term on Arabic screens, so
+    // the label is matched by its Arabic part rather than by exact text.
+    await tester.tap(find.textContaining('المرور والبيئة').first);
     await settle(tester);
     expect(find.textContaining('242 سؤالاً مجانياً مفتوحاً'), findsWidgets);
     expect(find.byIcon(Icons.lock_outline), findsNothing);

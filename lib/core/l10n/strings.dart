@@ -920,6 +920,10 @@ class S {
     }
   }
 
+  /// The official Turkish term behind [key], for a screen that shows the Arabic
+  /// name and the term the candidate meets on the paper as two lines.
+  String officialTerm(String key) => kTr[key] ?? '';
+
   /// [key] with the official Turkish term beside it, on Arabic screens only.
   ///
   /// The e-Sınav is sat in Turkish, so the section names a candidate meets on

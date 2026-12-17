@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/store/progress_store.dart';
 import '../../core/theme/app_theme.dart';
@@ -198,9 +199,21 @@ class _NetRow extends StatelessWidget {
           children: [
             SizedBox(
               width: 96,
-              child: Text(
-                subject.label(AppScope.sOf(context)),
-                style: const TextStyle(fontWeight: FontWeight.w800),
+              // Two lines rather than one: the Arabic name over the Turkish
+              // section name, which is what the candidate reads on the paper.
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    subject.shortLabel(AppScope.sOf(context)),
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  if (AppScope.sOf(context).lang == AppLang.ar)
+                    Text(
+                      subject.officialTerm(AppScope.sOf(context)),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                ],
               ),
             ),
             Expanded(

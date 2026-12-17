@@ -425,7 +425,10 @@ class _TopicRowState extends State<_TopicRow> {
                                 'n': '${widget.questions.length}',
                               })
                             : tx.f('ucretsiz_basla', {'n': '$_freeLimit'}),
-                        maxLines: 1,
+                        // Two lines: the Arabic label is longer than the Turkish
+                        // one and one line cut it to an ellipsis mid-word.
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
