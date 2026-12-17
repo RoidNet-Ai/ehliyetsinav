@@ -25,31 +25,34 @@ def wrap_text(d,text,font,maxw,rtl=False,lang=None):
     if cur: lines.append(cur)
     return lines
 
-def frame(raw_path,title,sub,out,pal,font_path,sub_font_path=None,rtl=False,lang=None,W=1080,H=1920,crop_top=0,phone_w=860,align=None):
+def frame(raw_path,title,sub,out,pal,font_path,sub_font_path=None,rtl=False,lang=None,W=1080,H=1920,crop_top=0,phone_w=860,align=None,S=1.0):
+    # S scales the caption geometry with the canvas: the defaults are sized for
+    # the 1080x1920 Play frame, and an App Store 1290x2796 frame drawn at those
+    # sizes reads as a caption shrunk into the corner.
     bg=gradient(W,H,pal['bg1'],pal['bg2'])
     d=ImageDraw.Draw(bg,'RGBA')
     # decorative shapes
     d.ellipse([W-420,-260,W+260,420],fill=pal['accent']+(46,))
     d.ellipse([-300,H-700,380,H-20],fill=(255,255,255,18))
-    tf=ImageFont.truetype(font_path,76); sf=ImageFont.truetype(sub_font_path or font_path,38)
-    m=70; maxw=W-2*m
+    tf=ImageFont.truetype(font_path,int(76*S)); sf=ImageFont.truetype(sub_font_path or font_path,int(38*S))
+    m=int(70*S); maxw=W-2*m
     lines=wrap_text(d,title,tf,maxw,rtl,lang)
-    y=110
+    y=int(110*S)
     for ln in lines:
         w=d.textlength(ln,font=tf,direction='rtl' if rtl else None,language=lang)
         x=(W-m-w) if rtl else m
         d.text((x,y),ln,font=tf,fill=pal['fg'],direction='rtl' if rtl else None,language=lang)
-        y+=96
+        y+=int(96*S)
     if sub:
         y+=10
         for ln in wrap_text(d,sub,sf,maxw,rtl,lang):
             w=d.textlength(ln,font=sf,direction='rtl' if rtl else None,language=lang)
             x=(W-m-w) if rtl else m
-            d.text((x,y),ln,font=sf,fill=pal['fg2'],direction='rtl' if rtl else None,language=lang); y+=52
+            d.text((x,y),ln,font=sf,fill=pal['fg2'],direction='rtl' if rtl else None,language=lang); y+=int(52*S)
     # accent bar
-    bx=(W-m-120) if rtl else m
-    d.rounded_rectangle([bx,y+18,bx+120,y+26],4,fill=pal['accent'])
-    top=y+70
+    bx=(W-m-int(120*S)) if rtl else m
+    d.rounded_rectangle([bx,y+int(18*S),bx+int(120*S),y+int(26*S)],4,fill=pal['accent'])
+    top=y+int(70*S)
     raw=Image.open(raw_path).convert('RGB')
     if crop_top: raw=raw.crop((0,crop_top,raw.width,raw.height))
     sw=phone_w; sh=int(raw.height*sw/raw.width)

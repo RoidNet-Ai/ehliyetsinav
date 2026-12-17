@@ -275,18 +275,19 @@ void main() {
     await _shot(tester, key, '05_quiz_question');
     final yazim = qFind('Kış lastiği');
     await show(QuizPage(title: yazim.topic, questions: [yazim]));
-    // By position, not by text: the tile isolates a Turkish answer run from the
-    // Arabic paragraph, so its Text data carries the isolate marks and no longer
-    // equals the option string.
+    // By the tile's own option string: the Text inside carries isolate marks on
+    // an Arabic screen, but the widget still holds the option as written.
     await tester.tap(
-      find.byType(OptionTile).at((yazim.answer + 1) % yazim.options.length),
+      _optionWith(yazim.options[(yazim.answer + 1) % yazim.options.length]),
     );
     await tester.pumpAndSettle();
     await _shot(tester, key, '06_quiz_wrong_explained');
 
     final math = qFind('göğüs basısı derinliği');
     await show(QuizPage(title: math.topic, questions: [math]));
-    await tester.tap(find.byType(OptionTile).at(math.answer));
+    // The frame shows a right answer, so this picks the right option by the
+    // tile's own text rather than by its position.
+    await tester.tap(_optionWith(math.options[math.answer]));
     await tester.pumpAndSettle();
     await _shot(tester, key, '07_quiz_math_correct');
 
@@ -325,6 +326,11 @@ void main() {
 }
 
 Finder findNav(int i) => find.byType(NavigationDestination).at(i);
+
+/// The option tile that holds [text], whatever the paragraph around it does to
+/// the rendered string.
+Finder _optionWith(String text) =>
+    find.byWidgetPredicate((w) => w is OptionTile && w.text == text);
 
 /// The first topic whose notes are first-aid notes, read from the app's own
 /// asset so the harness cannot fall behind the content.
