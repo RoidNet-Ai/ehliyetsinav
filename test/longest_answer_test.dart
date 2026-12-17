@@ -15,9 +15,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// small subject and too tight on a large one. See judgeLengthCue below for the
 /// band that replaced it.
 void main() {
-  final list =
-      (jsonDecode(File('assets/data/questions.json').readAsStringSync()) as List)
-          .cast<Map<String, dynamic>>();
+  final list = (jsonDecode(
+    File('assets/data/questions.json').readAsStringSync(),
+  ) as List).cast<Map<String, dynamic>>();
 
   test('the bank was read', () {
     expect(list, isNotEmpty);
@@ -86,7 +86,8 @@ String judgeLengthCue(
   final floor = math.min(0.5 * chance, chance - 3 * sd);
   final obs = longest / n;
   final mult = obs / chance;
-  final line = '$label n=$n uniq=$uniq slots=$slots '
+  final line =
+      '$label n=$n uniq=$uniq slots=$slots '
       'chance=${(chance * 100).toStringAsFixed(1)}% '
       'ceiling=${(ceiling * 100).toStringAsFixed(1)}% '
       'floor=${(floor * 100).toStringAsFixed(1)}% '
@@ -102,14 +103,22 @@ String judgeLengthCue(
 /// it just judged. These two synthetic banks go through the same function.
 void bandControls() {
   final hot = [
-    for (var i = 0; i < 60; i++) {'choices': ['a', 'b', 'c', 'dddddddd'], 'answer': 3},
+    for (var i = 0; i < 60; i++)
+      {
+        'choices': ['a', 'b', 'c', 'dddddddd'],
+        'answer': 3,
+      },
   ];
   expect(
     judgeLengthCue('planted-longest', hot, 'choices', 'answer'),
     startsWith('RED '),
   );
   final cold = [
-    for (var i = 0; i < 60; i++) {'choices': ['dddddddd', 'b', 'c', 'd'], 'answer': 3},
+    for (var i = 0; i < 60; i++)
+      {
+        'choices': ['dddddddd', 'b', 'c', 'd'],
+        'answer': 3,
+      },
   ];
   expect(
     judgeLengthCue('planted-shortest', cold, 'choices', 'answer'),
