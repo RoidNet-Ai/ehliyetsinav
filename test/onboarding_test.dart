@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ehliyetsinav/core/models/question.dart';
 import 'package:ehliyetsinav/core/store/progress_store.dart';
 import 'package:ehliyetsinav/core/theme/app_theme.dart';
+import 'package:ehliyetsinav/core/services/pro_service.dart';
 import 'package:ehliyetsinav/features/onboarding/onboarding_page.dart';
 
 void main() {
@@ -14,6 +15,13 @@ void main() {
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
     var done = false;
+    // The last step asks the store for plans before it may open the paywall. A
+    // widget test has no store, so the call would sit on its 5 second timeout and
+    // the test would end with a live timer. Answer "no plans" instead: that is the
+    // path a user with no store connection takes, and it is the one this test is
+    // about. The override is cleared afterwards so it cannot leak into another test.
+    ProService.offeringOverride = () async => null;
+    addTearDown(() => ProService.offeringOverride = null);
     SharedPreferences.setMockInitialValues({});
     final store = ProgressStore(await SharedPreferences.getInstance());
     await tester.pumpWidget(
