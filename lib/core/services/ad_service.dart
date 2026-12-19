@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../store/progress_store.dart';
 
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -129,13 +128,6 @@ class AdService {
 
       // iOS: ATT prompt before the ad SDK starts, after the app is active.
       // Denied/restricted simply means non-personalized ads.
-      if (Platform.isIOS) {
-        try {
-          await Future<void>.delayed(const Duration(milliseconds: 1200));
-          await AppTrackingTransparency.requestTrackingAuthorization();
-        } catch (_) {}
-      }
-
       final completer = Completer<void>();
       final params = ConsentRequestParameters();
       ConsentInformation.instance.requestConsentInfoUpdate(
@@ -319,7 +311,7 @@ class AdService {
     _isInterstitialLoading = true;
     InterstitialAd.load(
       adUnitId: AdConfig.interstitialAdUnitId,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
           _interstitial = ad;
@@ -352,7 +344,7 @@ class AdService {
     _isRewardedLoading = true;
     RewardedAd.load(
       adUnitId: AdConfig.rewardedAdUnitId,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           _rewarded = ad;
@@ -383,7 +375,7 @@ class AdService {
     _isAppOpenLoading = true;
     AppOpenAd.load(
       adUnitId: AdConfig.appOpenAdUnitId,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
           _appOpen = ad;

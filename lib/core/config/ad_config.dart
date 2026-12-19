@@ -74,16 +74,17 @@ class AdConfig {
   );
   static const String _nativeIos = String.fromEnvironment('ADMOB_NATIVE_IOS');
 
-  static const String _testNativeAndroid =
-      'ca-app-pub-3940256099942544/2247696110';
-  static const String _testNativeIos = 'ca-app-pub-3940256099942544/3986624511';
-
   static String get nativeAdUnitId {
     if (_ios) {
-      return _nativeIos.isNotEmpty ? _nativeIos : _testNativeIos;
+      return _nativeIos;
     }
-    return _nativeAndroid.isNotEmpty ? _nativeAndroid : _testNativeAndroid;
+    return _nativeAndroid;
   }
 
   static bool get hasNative => nativeAdUnitId.isNotEmpty;
+
+  /// True only when a real unit id is configured for this build.
+  /// No test id is ever used as a fallback: without a real unit the app
+  /// shows no ads at all.
+  static bool get isConfigured => bannerUnitId.isNotEmpty;
 }
