@@ -133,4 +133,46 @@ void main() {
 
     expect(offenders, isEmpty, reason: offenders.join('\n'));
   });
+
+  // Play's Families ad format rules, the part a source tree can prove. Two of his
+  // apps were rejected for "unclosable ads", and the pattern behind that is an ad
+  // the app places where the SDK's own close control does not reach: inside a dialog
+  // it draws itself, or a full-screen ad fired straight after the icon tap. Neither
+  // is present here, and this keeps it that way.
+  test('Families ad format rules', () {
+    final offenders = <String>[];
+    var usesAppOpen = false;
+    var hasLifecyclePath = false;
+    final lib = Directory('lib');
+    if (lib.existsSync()) {
+      for (final f in lib.listSync(recursive: true).whereType<File>()) {
+        if (!f.path.endsWith('.dart')) continue;
+        final t = stripComments(f.readAsStringSync());
+        final hasAdWidget = RegExp(r'BannerAd\(|AdWidget\(|NativeAd\(')
+            .hasMatch(t);
+        // A dialog the app draws has no close control of its own: an ad inside one
+        // is an ad the user cannot dismiss, which is the rejection.
+        if (hasAdWidget && RegExp(r'showDialog\(|\bDialog\(').hasMatch(t)) {
+          offenders.add(
+            '${f.path}: an ad widget in the same file as a dialog the app draws',
+          );
+        }
+        if (t.contains('AppOpenAd')) usesAppOpen = true;
+        if (RegExp(
+          r'AppLifecycleState|didChangeAppLifecycleState|maybeShowOnResume',
+        ).hasMatch(t)) {
+          hasLifecyclePath = true;
+        }
+      }
+    }
+    // An app-open ad belongs to the return-from-background path. Without one it can
+    // only be fired at launch, which Families prohibits for children and
+    // unknown-age users, and which is the first thing a user sees.
+    if (usesAppOpen && !hasLifecyclePath) {
+      offenders.add(
+        'lib: app-open ads with no lifecycle path, so they can only fire on launch',
+      );
+    }
+    expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
 }
