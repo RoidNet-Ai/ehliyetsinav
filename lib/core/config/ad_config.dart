@@ -21,23 +21,36 @@ class AdConfig {
 
   static bool get _ios => defaultTargetPlatform == TargetPlatform.iOS;
 
+  /// Proof builds (ADMOB_PROOF=true) serve Google's public test units so the
+  /// ad path can be proven end to end. A release build cannot take this path:
+  /// both values are compile-time constants, so it is compiled out. Without
+  /// the flag a build with no real unit id shows no ads at all.
+  static const bool proofMode =
+      bool.fromEnvironment('ADMOB_PROOF') && !kReleaseMode;
+
   static String get bannerAdUnitId => kReleaseMode
       ? (_ios ? _bannerI : _bannerA)
-      : (_ios
-            ? 'ca-app-pub-3940256099942544/2934735716'
-            : 'ca-app-pub-3940256099942544/6300978111');
+      : (proofMode
+            ? (_ios
+                  ? 'ca-app-pub-3940256099942544/2934735716'
+                  : 'ca-app-pub-3940256099942544/6300978111')
+            : '');
 
   static String get interstitialAdUnitId => kReleaseMode
       ? (_ios ? _interI : _interA)
-      : (_ios
-            ? 'ca-app-pub-3940256099942544/4411468910'
-            : 'ca-app-pub-3940256099942544/1033173712');
+      : (proofMode
+            ? (_ios
+                  ? 'ca-app-pub-3940256099942544/4411468910'
+                  : 'ca-app-pub-3940256099942544/1033173712')
+            : '');
 
   static String get appOpenAdUnitId => kReleaseMode
       ? (_ios ? _openI : _openA)
-      : (_ios
-            ? 'ca-app-pub-3940256099942544/5575463023'
-            : 'ca-app-pub-3940256099942544/9257395921');
+      : (proofMode
+            ? (_ios
+                  ? 'ca-app-pub-3940256099942544/5575463023'
+                  : 'ca-app-pub-3940256099942544/9257395921')
+            : '');
 
   /// Rewarded placement (opt-in topic unlock): real ids from CI secrets
   /// via dart-define; debug builds use Google's test units; empty = off.
@@ -49,13 +62,12 @@ class AdConfig {
   );
 
   static String get rewardedAdUnitId {
-    if (_ios) {
-      return _prodRewardedIos.isNotEmpty
-          ? _prodRewardedIos
-          : 'ca-app-pub-3940256099942544/1712485313';
-    }
-    return _prodRewardedAndroid.isNotEmpty
-        ? _prodRewardedAndroid
+    final real = _ios ? _prodRewardedIos : _prodRewardedAndroid;
+    if (real.isNotEmpty) return real;
+    // No real unit: the placement is off, not a test id.
+    if (!proofMode) return '';
+    return _ios
+        ? 'ca-app-pub-3940256099942544/1712485313'
         : 'ca-app-pub-3940256099942544/5224354917';
   }
 
