@@ -13,7 +13,8 @@ import 'ad_service.dart';
 /// real lessons, question banks and answered states instead of rows with a lock
 /// on them. Only the capture workflow passes this define; a release build never
 /// sets it, so shipped users are gated exactly as before.
-const bool captureUnlocked = bool.fromEnvironment('SHOTS_UNLOCKED');
+const bool captureUnlocked =
+    bool.fromEnvironment('SHOTS_UNLOCKED') && !kReleaseMode;
 
 class ProService {
   ProService._();
