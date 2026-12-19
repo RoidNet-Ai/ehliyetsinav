@@ -40,8 +40,10 @@ class _NativeAdCardState extends State<NativeAdCard> {
     await AdService.init();
     if (!mounted || _ad != null) return;
     if (!AdService.sdkReady || ProService.isPro) return;
+    final unitId = AdConfig.nativeAdUnitId;
+    if (unitId == null) return;
     _ad = NativeAd(
-      adUnitId: AdConfig.nativeAdUnitId,
+      adUnitId: unitId,
       listener: NativeAdListener(
         onAdLoaded: (ad) {
           if (mounted) setState(() => _loaded = true);

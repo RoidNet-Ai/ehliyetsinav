@@ -32,7 +32,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     if (!AppConfig.adsEnabled) return;
     // Widget tests have no ad plugin: collapse without touching channels.
     if (AdService.isTestEnv) return;
-    if (AdConfig.bannerAdUnitId.isEmpty) return;
+    // Null means this build has no real unit: render nothing, never a test ad.
+    final unitId = AdConfig.bannerAdUnitId;
+    if (unitId == null) return;
     // Wait out the consent flow on first launch instead of giving up.
     if (!AdService.initialized) {
       await AdService.init();
@@ -45,7 +47,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     if (!mounted || size == null) return;
 
     final banner = BannerAd(
-      adUnitId: AdConfig.bannerAdUnitId,
+      adUnitId: unitId,
       size: size,
       request: const AdRequest(nonPersonalizedAds: true),
       listener: BannerAdListener(

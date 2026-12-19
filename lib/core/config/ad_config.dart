@@ -28,32 +28,40 @@ class AdConfig {
   static const bool proofMode =
       bool.fromEnvironment('ADMOB_PROOF') && !kReleaseMode;
 
-  static String get bannerAdUnitId => kReleaseMode
-      ? (_ios ? _bannerI : _bannerA)
-      : (proofMode
-            ? (_ios
-                  ? 'ca-app-pub-3940256099942544/2934735716'
-                  : 'ca-app-pub-3940256099942544/6300978111')
-            : '');
+  /// A placement's unit id for this build, or null when this build has none.
+  ///
+  /// Null means the placement is OFF and the caller renders nothing. There is no
+  /// fallback to Google's test unit in any build: a shipped test creative earns
+  /// nothing, looks unbranded and goes unnoticed for months, and a debug build
+  /// that silently shows test ads hides a missing define just as well.
+  static String? _unit(String real, String proof) {
+    if (real.isNotEmpty) return real;
+    return proofMode ? proof : null;
+  }
 
-  static String get interstitialAdUnitId => kReleaseMode
-      ? (_ios ? _interI : _interA)
-      : (proofMode
-            ? (_ios
-                  ? 'ca-app-pub-3940256099942544/4411468910'
-                  : 'ca-app-pub-3940256099942544/1033173712')
-            : '');
+  static String? get bannerAdUnitId => _unit(
+    _ios ? _bannerI : _bannerA,
+    _ios
+        ? 'ca-app-pub-3940256099942544/2934735716'
+        : 'ca-app-pub-3940256099942544/6300978111',
+  );
 
-  static String get appOpenAdUnitId => kReleaseMode
-      ? (_ios ? _openI : _openA)
-      : (proofMode
-            ? (_ios
-                  ? 'ca-app-pub-3940256099942544/5575463023'
-                  : 'ca-app-pub-3940256099942544/9257395921')
-            : '');
+  static String? get interstitialAdUnitId => _unit(
+    _ios ? _interI : _interA,
+    _ios
+        ? 'ca-app-pub-3940256099942544/4411468910'
+        : 'ca-app-pub-3940256099942544/1033173712',
+  );
 
-  /// Rewarded placement (opt-in topic unlock): real ids from CI secrets
-  /// via dart-define; debug builds use Google's test units; empty = off.
+  static String? get appOpenAdUnitId => _unit(
+    _ios ? _openI : _openA,
+    _ios
+        ? 'ca-app-pub-3940256099942544/5575463023'
+        : 'ca-app-pub-3940256099942544/9257395921',
+  );
+
+  /// Rewarded placement (opt-in topic unlock): real id from CI secrets via
+  /// dart-define, or off. Test units only in a proof build.
   static const String _prodRewardedAndroid = String.fromEnvironment(
     'ADMOB_REWARDED_ANDROID',
   );
@@ -61,20 +69,17 @@ class AdConfig {
     'ADMOB_REWARDED_IOS',
   );
 
-  static String get rewardedAdUnitId {
-    final real = _ios ? _prodRewardedIos : _prodRewardedAndroid;
-    if (real.isNotEmpty) return real;
-    // No real unit: the placement is off, not a test id.
-    if (!proofMode) return '';
-    return _ios
+  static String? get rewardedAdUnitId => _unit(
+    _ios ? _prodRewardedIos : _prodRewardedAndroid,
+    _ios
         ? 'ca-app-pub-3940256099942544/1712485313'
-        : 'ca-app-pub-3940256099942544/5224354917';
-  }
+        : 'ca-app-pub-3940256099942544/5224354917',
+  );
 
   static bool get anyUnitConfigured =>
-      bannerAdUnitId.isNotEmpty ||
-      interstitialAdUnitId.isNotEmpty ||
-      appOpenAdUnitId.isNotEmpty;
+      bannerAdUnitId != null ||
+      interstitialAdUnitId != null ||
+      appOpenAdUnitId != null;
 
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'PG';
@@ -86,17 +91,15 @@ class AdConfig {
   );
   static const String _nativeIos = String.fromEnvironment('ADMOB_NATIVE_IOS');
 
-  static String get nativeAdUnitId {
-    if (_ios) {
-      return _nativeIos;
-    }
-    return _nativeAndroid;
+  static String? get nativeAdUnitId {
+    final real = _ios ? _nativeIos : _nativeAndroid;
+    return real.isEmpty ? null : real;
   }
 
-  static bool get hasNative => nativeAdUnitId.isNotEmpty;
+  static bool get hasNative => nativeAdUnitId != null;
 
   /// True only when a real unit id is configured for this build.
   /// No test id is ever used as a fallback: without a real unit the app
   /// shows no ads at all.
-  static bool get isConfigured => bannerAdUnitId.isNotEmpty;
+  static bool get isConfigured => bannerAdUnitId != null;
 }

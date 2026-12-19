@@ -304,13 +304,15 @@ class AdService {
   static void _loadInterstitial() async {
     if (!_sdkReady) return;
     if (await isPremiumUser()) return;
-    if (AdConfig.interstitialAdUnitId.isEmpty) return;
+    // Null means this build has no real unit: the placement is off, not a test ad.
+    final unitId = AdConfig.interstitialAdUnitId;
+    if (unitId == null) return;
     if (_isInterstitialLoading || _interstitial != null) return;
     if (_interstitialFailures >= 5) return; // retry cap: stop hammering
 
     _isInterstitialLoading = true;
     InterstitialAd.load(
-      adUnitId: AdConfig.interstitialAdUnitId,
+      adUnitId: unitId,
       request: const AdRequest(nonPersonalizedAds: true),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
@@ -341,9 +343,11 @@ class AdService {
     if (_isRewardedLoading || _rewarded != null) return;
     if (_rewardedFailures >= 5) return;
 
+    final unitId = AdConfig.rewardedAdUnitId;
+    if (unitId == null) return;
     _isRewardedLoading = true;
     RewardedAd.load(
-      adUnitId: AdConfig.rewardedAdUnitId,
+      adUnitId: unitId,
       request: const AdRequest(nonPersonalizedAds: true),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
@@ -368,13 +372,14 @@ class AdService {
   static void _loadAppOpen() async {
     if (!_sdkReady) return;
     if (await isPremiumUser()) return;
-    if (AdConfig.appOpenAdUnitId.isEmpty) return;
+    final unitId = AdConfig.appOpenAdUnitId;
+    if (unitId == null) return;
     if (_isAppOpenLoading || _appOpen != null) return;
     if (_appOpenFailures >= 5) return;
 
     _isAppOpenLoading = true;
     AppOpenAd.load(
-      adUnitId: AdConfig.appOpenAdUnitId,
+      adUnitId: unitId,
       request: const AdRequest(nonPersonalizedAds: true),
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
