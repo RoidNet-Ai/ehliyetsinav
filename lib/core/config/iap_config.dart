@@ -15,8 +15,9 @@ class IAPConfig {
   static const String _androidBuiltIn = 'goog_YqCqJnZdCdyGiEPeaXUTIzXjTJl';
   static const String _iosBuiltIn = 'appl_UIuijuqneCbEVxsIYieNFpGIiHT';
 
-  static const String rcAndroidKey =
-      _androidDefine == '' ? _androidBuiltIn : _androidDefine;
+  static const String rcAndroidKey = _androidDefine == ''
+      ? _androidBuiltIn
+      : _androidDefine;
   static const String rcIosKey = _iosDefine == '' ? _iosBuiltIn : _iosDefine;
 
   /// Subscriptions (weekly / monthly / yearly) unlock this entitlement.
