@@ -1,0 +1,64 @@
+name: store screenshots
+
+# Every push renders the app's store screenshot set from the app's own screens
+# and uploads it. Nothing is committed and no store is touched: the artifact is
+# the deliverable, and a release consumes the artifact from the build it is
+# releasing rather than from a folder somebody filled by hand.
+#
+# The pass draws one language at a time (SHOT_LANG), so the job loops the
+# languages the harness draws. The check afterwards is what makes the result a
+# deliverable: the same walk in every language, every frame 1170x2532, and a
+# manifest that ties the frames to this run.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LANGS: tr,ar,en
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Dependencies
+        run: flutter pub get
+      - name: Render the set
+        env:
+          STORE_SHOTS: '1'
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          GITHUB_SHA: ${{ github.sha }}
+        # Both switches are needed and they are not the same switch. STORE_SHOTS
+        # lets the walk run at all; CAPTURE_MODE has to be a --dart-define,
+        # because bool.fromEnvironment reads a compile-time define and an
+        # environment variable of the same name does nothing at all. Under it the
+        # store is the seed and nothing else.
+        run: |
+          set -euo pipefail
+          for lang in ${LANGS//,/ }; do
+            echo "::group::render $lang"
+            flutter test test/screenshot_test.dart --tags screenshots \
+              --dart-define=CAPTURE_MODE=true \
+              --dart-define=SHOT_LANG="$lang"
+            echo "::endgroup::"
+          done
+      - name: Write this run's manifest
+        run: python3 tool/store_shots_check.py write build/store_shots --langs "$LANGS"
+      - name: Check the set is one run of the right size
+        run: python3 tool/store_shots_check.py check build/store_shots --langs "$LANGS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots
+          path: build/store_shots/
+          if-no-files-found: error
