@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -59,6 +60,14 @@ class DenemeResult {
 
 /// Local progress: everything stays on the device.
 class ProgressStore extends ChangeNotifier {
+  /// True while the store screenshots are being rendered. A capture drives the
+  /// app to reach the screens it photographs, and a tap on an option records the
+  /// answer and saves the quiz position, which makes a frame a function of the
+  /// walk rather than of the seed. `!kReleaseMode` is part of the constant: a
+  /// flag a release build can reach is a flag the app's own rule refuses.
+  static const bool captureMode =
+      bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
+
   ProgressStore(this._prefs, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now {
     _load();
@@ -249,6 +258,7 @@ class ProgressStore extends ChangeNotifier {
   }
 
   Future<void> record(String id, bool isCorrect, {bool exam = false}) async {
+    if (captureMode) return;
     _last[id] = isCorrect;
     _answered++;
     if (isCorrect) _correct++;
@@ -304,6 +314,7 @@ class ProgressStore extends ChangeNotifier {
   }
 
   Future<void> saveSession(Map<String, dynamic> s) async {
+    if (captureMode) return;
     await _prefs.setString(_sessionKey, jsonEncode(s));
     notifyListeners();
   }

@@ -138,7 +138,23 @@ Map<String, Object> _seed(QuestionBank bank, String lang) {
   };
 }
 
+/// The store as the seed left it, taken before the first frame is drawn.
+/// Every frame is compared against this. A snapshot taken inside the shot would
+/// be taken after the taps that reached the screen, so a tap that recorded an
+/// answer would already be inside it: the check would pass while the frame
+/// showed the walk instead of the seed.
+Map<String, String> _seedStore = const {};
+
+void _captureSeed(SharedPreferences prefs) {
+  _seedStore = {for (final k in prefs.getKeys()) k: prefs.get(k).toString()};
+}
+
 Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
+  // A frame is a function of the seed only if drawing it changes nothing in the
+  // store, so the whole store is compared with the seed after the file is
+  // written, including keys that were not there before.
+  final shotPrefs = await SharedPreferences.getInstance();
+
   await tester.runAsync(
     () => Future.delayed(const Duration(milliseconds: 200)),
   );
@@ -153,6 +169,21 @@ Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
     )..createSync(recursive: true);
     await File('${dir.path}/$name.png')
         .writeAsBytes(data!.buffer.asUint8List());
+  final now = <String, String>{
+    for (final k in shotPrefs.getKeys()) k: shotPrefs.get(k).toString(),
+  };
+  for (final k in {..._seedStore.keys, ...now.keys}) {
+    expect(
+      now[k],
+      _seedStore[k],
+      reason: _seedStore.containsKey(k)
+          ? 'drawing $name changed "$k": seeded ${_seedStore[k]}, stored '
+              '${now[k]}. The frame shows the taps rather than the seed; run '
+              'with --dart-define=CAPTURE_MODE=true.'
+          : 'drawing $name wrote "$k", which the seed does not have: '
+              '${now[k]}. A frame may not add to the store either.',
+    );
+  }
   });
 }
 
@@ -203,7 +234,9 @@ void main() {
       await _loadFonts();
       final bank = await QuestionBank.load(_FileBundle());
       SharedPreferences.setMockInitialValues(_seed(bank, shotLang));
-      return (ProgressStore(await SharedPreferences.getInstance()), bank);
+      final prefs = await SharedPreferences.getInstance();
+      _captureSeed(prefs);
+      return (ProgressStore(prefs), bank);
     }))!;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('dev.fluttercommunity.plus/package_info'),
@@ -321,7 +354,12 @@ void main() {
     }
     await show(OnboardingPage(onDone: () {}));
     await _shot(tester, key, '12_onboarding');
-  });
+    // Only the capture job asks for the walk, and it asks twice: STORE_SHOTS
+    // here, CAPTURE_MODE in the dart-define. A plain `flutter test` must not go
+    // red because a walk it never asked for recorded an answer, and a job that
+    // loses the define must not go green: without it this test fails, and with
+    // neither it is skipped and the count guard sees an empty set.
+  }, skip: Platform.environment['STORE_SHOTS'] != '1');
 }
 
 Finder findNav(int i) => find.byType(NavigationDestination).at(i);
