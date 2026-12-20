@@ -169,21 +169,21 @@ Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
     )..createSync(recursive: true);
     await File('${dir.path}/$name.png')
         .writeAsBytes(data!.buffer.asUint8List());
-  final now = <String, String>{
-    for (final k in shotPrefs.getKeys()) k: shotPrefs.get(k).toString(),
-  };
-  for (final k in {..._seedStore.keys, ...now.keys}) {
-    expect(
-      now[k],
-      _seedStore[k],
-      reason: _seedStore.containsKey(k)
-          ? 'drawing $name changed "$k": seeded ${_seedStore[k]}, stored '
-              '${now[k]}. The frame shows the taps rather than the seed; run '
-              'with --dart-define=CAPTURE_MODE=true.'
-          : 'drawing $name wrote "$k", which the seed does not have: '
-              '${now[k]}. A frame may not add to the store either.',
-    );
-  }
+    final now = <String, String>{
+      for (final k in shotPrefs.getKeys()) k: shotPrefs.get(k).toString(),
+    };
+    for (final k in {..._seedStore.keys, ...now.keys}) {
+      expect(
+        now[k],
+        _seedStore[k],
+        reason: _seedStore.containsKey(k)
+            ? 'drawing $name changed "$k": seeded ${_seedStore[k]}, stored '
+                  '${now[k]}. The frame shows the taps rather than the seed; run '
+                  'with --dart-define=CAPTURE_MODE=true.'
+            : 'drawing $name wrote "$k", which the seed does not have: '
+                  '${now[k]}. A frame may not add to the store either.',
+      );
+    }
   });
 }
 
