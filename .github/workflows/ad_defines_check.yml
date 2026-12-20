@@ -1,0 +1,41 @@
+name: Ad defines check
+
+# Read-only: reports whether each ADMOB_* secret arrives at a build, and never the
+# value. A secret that exists but is empty is the difference between a dead banner
+# and a working one; this answers that without a device, an ad request or an
+# impression. It does NOT prove a creative draws - for that, the ads proof lane.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Which ad defines arrive
+        env:
+          ADMOB_BANNER_ANDROID: ${{ secrets.ADMOB_BANNER_ANDROID }}
+          ADMOB_BANNER_IOS: ${{ secrets.ADMOB_BANNER_IOS }}
+          ADMOB_INTERSTITIAL_ANDROID: ${{ secrets.ADMOB_INTERSTITIAL_ANDROID }}
+          ADMOB_INTERSTITIAL_IOS: ${{ secrets.ADMOB_INTERSTITIAL_IOS }}
+          ADMOB_APPOPEN_ANDROID: ${{ secrets.ADMOB_APPOPEN_ANDROID }}
+          ADMOB_APPOPEN_IOS: ${{ secrets.ADMOB_APPOPEN_IOS }}
+          ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID }}
+          ADMOB_REWARDED_IOS: ${{ secrets.ADMOB_REWARDED_IOS }}
+          ADMOB_NATIVE_ANDROID: ${{ secrets.ADMOB_NATIVE_ANDROID }}
+          ADMOB_NATIVE_IOS: ${{ secrets.ADMOB_NATIVE_IOS }}
+        run: |
+          set -u
+          empty=0
+          for v in ADMOB_BANNER_ANDROID ADMOB_BANNER_IOS ADMOB_INTERSTITIAL_ANDROID \
+                   ADMOB_INTERSTITIAL_IOS ADMOB_APPOPEN_ANDROID ADMOB_APPOPEN_IOS \
+                   ADMOB_REWARDED_ANDROID ADMOB_REWARDED_IOS ADMOB_NATIVE_ANDROID ADMOB_NATIVE_IOS; do
+            val="${!v:-}"
+            if [ -z "$val" ]; then echo "$v: EMPTY"; empty=$((empty+1))
+            else echo "$v: set, ${#val} chars"; fi
+          done
+          echo "RESULT empty=$empty of 10"
