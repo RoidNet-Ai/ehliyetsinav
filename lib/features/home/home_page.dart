@@ -332,10 +332,12 @@ class _SubjectCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      tx.f('cozulen_dogru', {
-                        'd': '$done',
-                        't': '${qs.length}',
-                      }),
+                      done == 0
+                          ? tx.f('cozulen_yok', const {})
+                          : tx.f('cozulen_dogru', {
+                              'd': '$done',
+                              't': '${qs.length}',
+                            }),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(height: 8),
