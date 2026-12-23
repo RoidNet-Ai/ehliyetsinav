@@ -17,6 +17,7 @@ jobs:
           cache: true
       - name: Build simulator app
         run: |
+          set -o pipefail
           flutter pub get
           flutter build ios --simulator --debug 2>&1 | tail -30
       - name: Launch and screenshot
