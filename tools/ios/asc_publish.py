@@ -353,7 +353,7 @@ def submit_for_review(client, app, ver, dry_run):
         return state
     client.call('PATCH', '/v1/appStoreVersions/%s' % ver,
                 {'data': {'type': 'appStoreVersions', 'id': ver,
-                          'attributes': {'releaseType': 'MANUAL'}}})
+                          'attributes': {'releaseType': 'AFTER_APPROVAL'}}})
     say('submit', 'releaseType set to MANUAL')
 
     # API-fillable submission requirements: content rights + free pricing.
@@ -478,14 +478,14 @@ def main():
             ver = editable[0]['id']
             body = client.call('PATCH', '/v1/appStoreVersions/%s' % ver, {'data': {
                 'type': 'appStoreVersions', 'id': ver,
-                'attributes': {'versionString': short, 'releaseType': 'MANUAL'}}})
+                'attributes': {'versionString': short, 'releaseType': 'AFTER_APPROVAL'}}})
             state = body['data']['attributes'].get('appStoreState')
             say('renamed', 'open iOS version -> %s (%s)' % (short, state))
         else:
             body = client.call('POST', '/v1/appStoreVersions', {'data': {
                 'type': 'appStoreVersions',
                 'attributes': {'platform': 'IOS', 'versionString': short,
-                               'releaseType': 'MANUAL'},
+                               'releaseType': 'AFTER_APPROVAL'},
                 'relationships': {'app': {'data': {'type': 'apps', 'id': app}}}}})
             ver, state = body['data']['id'], body['data']['attributes'].get('appStoreState')
             say('created', 'iOS version %s (%s)' % (short, state))
