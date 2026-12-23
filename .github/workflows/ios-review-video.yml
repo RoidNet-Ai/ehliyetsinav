@@ -34,6 +34,7 @@ jobs:
           dart analyze integration_test/review_video_test.dart
       - name: Boot iPhone simulator and record the walk
         run: |
+          set -o pipefail
           set -x
           xcrun simctl list devices available | grep -E "iPhone" | tail -5
           UDID=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/^ *(.*) \(([0-9A-F-]{36})\).*/\2/')
