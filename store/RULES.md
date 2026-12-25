@@ -188,3 +188,108 @@ which reads as yes: one 1290x2796 set per language covers the required medium-di
 is a submission-time behaviour, so it stays an open question until the first Apple upload through
 our own hands settles it. If that upload asks for a 1179x2556 file of its own, the answer is one
 more render pass at that size for whichever apps go to Apple, not a redesign.
+
+## 9. A seeded state must be one the running app could reach
+
+A store frame may show a populated app. What it may not show is a state the app
+has no path to, and the seed in the capture harness is where that happens: the
+harness calls `SharedPreferences.setMockInitialValues({...})` and the widgets
+then draw whatever that map says, whether or not any sequence of taps could have
+written it.
+
+Two shapes of it, both real:
+
+- realestateprep's harness builds its own answer maps in a loop and seeds them
+  into `progress_v1`: fifty attempts, an exam 42/50 taken today, a daily count of
+  14. The app's own writer bumps `attempts`, `correct`, `missedStreak` and
+  `daily` together, once per answer (`recordAnswer`, app_state.dart:289), and
+  `recordExam` writes only the result. So the seeded state is one the app cannot
+  hold: fifty attempts means fifty answers, which means the day map totals
+  fifty, not fourteen, and eight wrong answers leave eight entries in the missed
+  queue, not two. Every number is individually plausible and the combination is
+  impossible.
+- movingday and emergencybinder seed `records` from a list the harness writes by
+  hand. The app's own first run seeds a worked example from `assets/spec.json`
+  (`seedExampleFor`), marks every record it writes with `example: true`, and sets
+  `example_seeded` and `example_active` together; `clearExample()` removes
+  exactly those records and sets `example_active` false (data/store.dart:147-205).
+  The seed carries example content with `example_active: false`, which is the one
+  combination the app cannot produce: the only route to that flag is the call
+  that empties the records. To see this frame a user would have to clear the
+  example and retype ten identical boxes.
+
+The rule, in terms a generator can apply without asking:
+
+1. **A seeded key must be a key the app writes.** A key the app only reads (or
+   never mentions) means the frame draws a default while the harness believes it
+   set something.
+2. **A seeded value must be in the domain the app's writer produces**: a literal
+   its writer stores, a number inside its clamp, an id that exists in its own
+   content.
+3. **A seeded blob must satisfy the arithmetic the app applies while writing
+   it.** Where the app bumps two counters together, the seed's totals must agree.
+4. **The harness may not author state.** A value the test computes itself - a map
+   built in a loop, a hand-written list of records - is a fiction by
+   construction, even when every field is plausible. If a frame needs populated
+   state, the app ships the seeder (budgetplanner's `capture_seed.dart` writes
+   through the app's own `Entry`, `Bill`, `SavingsGoal` and `Debt` types, gated on
+   `AdConfig.captureMode`), and the harness calls it. Then the state is reachable
+   by the only definition that matters: the app's own code produced it.
+5. **A language pass is not a fiction.** Choosing which translation the frame is
+   shot in is a capture decision, not a state the user had.
+
+What a script can check, and what it cannot: `.github/scripts/seed_reach.py` reads
+the seed and the app's write sites and fails on a key the app does not use, a key
+only read, a blob field nothing reads, a literal contradiction, and a blob the
+harness computes itself. It cannot prove reachability - a seed of literals can
+still be a history nobody had - and it cannot evaluate arithmetic the harness
+performs, so it fails those by construction instead of guessing. The rule that
+covers what the script cannot is rule 4: state comes from the app, not from the
+test.
+
+The check counts a key as dead on strict absence only: the literal must appear
+nowhere under `lib/` - not as a constant, not as a parameter, not as an
+interpolation prefix. A reader that cannot see every write must not claim a key
+is unused, so a key that appears anywhere in the app is not a finding. That
+leaves the class small and certain, which is what a gate in audit mode over a
+thousand repos needs.
+
+Two things the check deliberately does not call defects. A map keyed by an id the
+app generates - `tasks.t1`, `daily.2026-12-13`, `flags.due_date` - is reachable
+by construction: the app makes those ids itself, so a seed that names ids is a
+choice of which ones, not a state it cannot hold. And a seed in a test that never
+draws a picture is a fixture, not a frame; the rule is about store art, so only
+harnesses that render are judged.
+
+Measured on 24 December over all 893 apps that carry a SharedPreferences seed:
+630 clean, 261 with findings, 2 with no seed at all. 259 of the 261 carry only
+`computed_seed` - a demo state the harness builds itself - which is a standard,
+not a defect, and is not being swept.
+
+The defect class came to eight apps: three are fixed, four are notes, and one
+turned out to be this reader rather than the app (einbuergerungstest writes its
+keys through a store wrapper, `s.set('exam_date', ...)`, which the reader did not
+recognise until it was taught to).
+
+- neetmcq `upsc_acc`, physicsformulas `x` and rosaryapp `nov_holy_spirit` seeded
+  a key that appears nowhere in the app. Removed; the seeds now hold only keys
+  the apps read.
+- kpssales, learnarabic and series7series63 seed `locale`, a key their app never
+  reads: the language lives in the progress blob as `localeCode`. No listed image
+  is affected - the Play sets come from a different harness that seeds the app's
+  own blob - so this is a note, not an edit: whoever next shoots
+  `build/pw/paywall.png` by hand (or learnarabic's `saved_ar.png`) gets the
+  device language, because the seed they think sets Turkish or Arabic does
+  nothing.
+- emeklilikhesap seeds `retAsOf`, which its `asOfProvider` reads and nothing
+  writes; the provider's own comment says "overridden in tests", so the honest
+  fix is the provider override the app was designed around, not a pref key.
+
+The `examples_seeded` seeds removed on 24 December (coparenting, renovationledger,
+giftplanner, six files) were removed on a static basis - no code under `lib/`
+reads that key - and frame-neutrality has not been observed, because the machine
+that made the change has no Flutter SDK. They were also, on the frame rule, in
+unit tests rather than capture harnesses, so they were never frame defects. The
+empirical answer arrives with giftplanner's next capture: if its frames come back
+byte-identical the removal was free, and if they move, the reader was wrong and
+one render said so.
