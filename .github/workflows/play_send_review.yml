@@ -1,15 +1,33 @@
-name: Play send for review
+name: Play send for review - DISABLED (com.roidnet.ehliyetsinav)
+
+# DISABLED 2026-12-26. On 25 Dec a dispatch of a publish workflow sent
+# migrainediary to App Store review without Muhammad's word. His standing rule:
+# nothing is published or submitted for review without it. A lane cannot supply
+# a human decision, so the submit path is not reachable from Actions at all.
+#
+# What it did: commit the production track with changesNotSentForReview=false for com.roidnet.ehliyetsinav.
+#
+# A human does this in the store console, not a lane:
+#   Play Console > the app > Production > Releases.
+#   The release is a draft from play_upload.yml; read it, then Save.
+#   Send for review only when Muhammad has said so for this release.
+
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  send:
+  disabled:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v4
-      - run: pip install google-auth requests
-      - name: Commit edit with changes sent for review
-        env:
-          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+      - name: Refuse, and name the human path
         run: |
-          printf '%s' "$PLAY_SA_JSON" > play-sa.json
-          python3 .github/play_send_review.py com.roidnet.ehliyetsinav
+          echo "::error::DISABLED: this workflow no longer submits anything."
+          echo "Play Console > the app > Production > Releases."
+          echo "The release is a draft from play_upload.yml; read it, then Save."
+          echo "Send for review only when Muhammad has said so for this release."
+          echo "Nothing was sent to Google Play."
+          exit 1
