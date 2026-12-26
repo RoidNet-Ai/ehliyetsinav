@@ -269,7 +269,9 @@ NavigatorState rootNavigator(WidgetTester t) {
 /// Icons.close_rounded, a different IconData, so a loop that knows only
 /// Icons.close walks past the one control on screen and leaves an opaque
 /// fullscreenDialog covering the shell for the rest of the walk.
-const Set<IconData> kCloseIcons = <IconData>{
+// Not const: IconData's == and hashCode are not const-evaluable, so a const
+// set literal of icons does not compile.
+final Set<IconData> kCloseIcons = <IconData>{
   Icons.close,
   Icons.cancel,
   Icons.close_rounded,
