@@ -390,6 +390,12 @@ void main() {
     // the capture never wants it, and the app's own widget tests seed this same
     // flag for the same reason.
     await sp.setBool('pw_shown_first', true);
+    // The second trigger: the results page shows the same paywall once, on the
+    // first result it ever draws ('pw_shown_result'). Seeding only the first-open
+    // flag moved the paywall rather than removing it - run 51942362902 captured
+    // the shell correctly and still photographed the paywall as the frame it calls
+    // results. Both flags are the app's own, and the widget tests seed the first.
+    await sp.setBool('pw_shown_result', true);
     await sp.setInt('daily_goal', 30);
     await sp.setString('exam_date', _d(-21));
     // The interface is drawn in the language stored in app_lang and falls back to
