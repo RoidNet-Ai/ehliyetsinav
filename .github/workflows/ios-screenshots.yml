@@ -45,6 +45,14 @@ jobs:
         env:
           LANG_CODE: ${{ github.event.inputs.lang }}
         run: |
+          # A run that dies leaves nothing behind: the last one burned 55 minutes
+          # and its log came back BlobNotFound, so which phase it reached was a
+          # guess. Every phase now writes a line to a file that is uploaded with
+          # if: always(), so a killed run still says where it was.
+          PHASE_FILE="$RUNNER_TEMP/phase.txt"
+          : > "$PHASE_FILE"
+          phase() { printf '%s %s\n' "$(date -u +%H:%M:%S)" "$*" | tee -a "$PHASE_FILE"; }
+          phase "start lang=$LANG_CODE device=${{ github.event.inputs.device || 'both' }}"
           case "$LANG_CODE" in
             ar) LOC=ar_SA ;;
             tr) LOC=tr_TR ;;
@@ -57,9 +65,14 @@ jobs:
           for entry in "phone:$PHONE" "pad:$PAD"; do
             kind=${entry%%:*}; UDID=${entry#*:}
             if [ "${{ github.event.inputs.device || 'both' }}" != "both" ] && [ "${{ github.event.inputs.device }}" != "$kind" ]; then continue; fi
-            xcrun simctl boot "$UDID" || true
+            phase "boot $kind $UDID"
+            # Bounded: an unbounded boot is how a job sits on its hour with nothing
+            # to show. 180s is generous for a cold simulator boot.
+            perl -e 'alarm 180; exec @ARGV' xcrun simctl boot "$UDID" || true
+            phase "booted $kind"
             sleep 25
             if [ "$LANG_CODE" != "en" ]; then
+              phase "language $kind"
               perl -e 'alarm 90; exec @ARGV' xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array "$LANG_CODE" || true
               perl -e 'alarm 90; exec @ARGV' xcrun simctl spawn "$UDID" defaults write -g AppleLocale -string "$LOC" || true
               xcrun simctl shutdown "$UDID" || true
@@ -78,6 +91,7 @@ jobs:
                 *) echo "::error::device language is '$got', not '$LANG_CODE': the write did not take, so the frames would not be in the language they are named for"; exit 1 ;;
               esac
             fi
+            phase "walk $kind"
             mkdir -p /tmp/shots/live
             ( for i in $(seq 1 70); do xcrun simctl io "$UDID" screenshot /tmp/shots/live/${kind}_$i.png >/dev/null 2>&1; sleep 12; done ) &
             # A cold run fetches Swift packages for about seven minutes and then
@@ -95,6 +109,7 @@ jobs:
                 --dart-define=SHOT_LANG=${LANG_CODE} \
                 --dart-define=FIREBASE_ENABLED=false
               local st=$?
+              phase "walk $kind ($tag) done exit=$st"
               local mani=/tmp/shots/${kind}_${LANG_CODE}/manifest.txt
               local frames=none
               if [ -f "$mani" ]; then frames=$(wc -l < "$mani" | tr -d ' '); fi
@@ -115,8 +130,10 @@ jobs:
                 fi
               fi
             fi
-            xcrun simctl shutdown "$UDID" || true
+            phase "shutdown $kind"
+            perl -e 'alarm 120; exec @ARGV' xcrun simctl shutdown "$UDID" || true
           done
+          phase "capture done"
           find /tmp/shots -name '*.png' | sort
       - name: Verify the capture produced shots
         if: always()
@@ -145,6 +162,7 @@ jobs:
           # the frames, the other by seeding a baseline. The verifier's own RESULT
           # line reaches the job summary through report().
           set +e
+          printf '%s %s\n' "$(date -u +%H:%M:%S)" "verify $LANG_CODE" | tee -a "$RUNNER_TEMP/phase.txt"
           bash tool/verify_shots.sh /tmp/shots "$LANG_CODE" tool/shot_baseline_en.txt "$PKG"
           rc=$?
           set -e
@@ -172,3 +190,14 @@ jobs:
             tool/verify_report.txt
           if-no-files-found: warn
           retention-days: 14
+
+      # Runs whether the job succeeded, failed or was cancelled. This is the whole
+      # point: a dead run must still say which phase it died in.
+      - name: Phase trail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase
+          path: ${{ runner.temp }}/phase.txt
+          retention-days: 7
+          if-no-files-found: ignore
