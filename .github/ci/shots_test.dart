@@ -264,12 +264,28 @@ NavigatorState rootNavigator(WidgetTester t) {
 
 /// A dialog or an ad close button, found by icon. Nothing here depends on a
 /// word, so it works in every locale.
+/// Every icon an app or an SDK draws on a dialog's dismiss control. It is wider
+/// than Icons.close on purpose: this app's paywall closes with
+/// Icons.close_rounded, a different IconData, so a loop that knows only
+/// Icons.close walks past the one control on screen and leaves an opaque
+/// fullscreenDialog covering the shell for the rest of the walk.
+// Not const: IconData's == and hashCode are not const-evaluable, so a const
+// set literal of icons does not compile.
+final Set<IconData> kCloseIcons = <IconData>{
+  Icons.close,
+  Icons.cancel,
+  Icons.close_rounded,
+  Icons.cancel_rounded,
+  Icons.clear,
+  Icons.clear_rounded,
+};
+
 Offset? closeIcon(WidgetTester t) {
   final Size size = t.view.physicalSize / t.view.devicePixelRatio;
   Offset? best;
   for (final Element e in find.byType(Icon).evaluate()) {
     final Icon w = e.widget as Icon;
-    if (w.icon != Icons.close && w.icon != Icons.cancel) continue;
+    if (!kCloseIcons.contains(w.icon)) continue;
     try {
       final Offset c = t.getCenter(find.byElementPredicate((Element x) => x == e));
       if (c.dy < size.height * 0.25 && (best == null || c.dy < best.dy)) best = c;
@@ -366,6 +382,14 @@ void main() {
       return '${x.year.toString().padLeft(4, '0')}-${x.month.toString().padLeft(2, '0')}-${x.day.toString().padLeft(2, '0')}';
     }
     await sp.setBool('onboarded', true);
+    // The shell opens its own paywall once, 1.5s after its first frame, as soon
+    // as the store offering loads. It is a fullscreenDialog: an opaque route
+    // over the shell, so while it is up find.byType(NavigationBar) matches
+    // nothing and every shell screen is lost while the pushed routes still
+    // capture on top of it. The paywall is _How.excluded from the contract, so
+    // the capture never wants it, and the app's own widget tests seed this same
+    // flag for the same reason.
+    await sp.setBool('pw_shown_first', true);
     await sp.setInt('daily_goal', 30);
     await sp.setString('exam_date', _d(-21));
     // The interface is drawn in the language stored in app_lang and falls back to
@@ -411,7 +435,30 @@ void main() {
 
     // ---- Phase 1: the shell's own destinations ------------------------------
     final int contractTabs = _screens.where((_Screen s) => s.how == _How.shellTab).length;
-    final List<Offset> tabs = navTargets(t);
+    List<Offset> tabs = navTargets(t);
+    if (tabs.isEmpty) {
+      // Nothing of the shell is in the tree: either it never built, or an
+      // opaque route is on top of it. The two are fixed differently, so say
+      // which one this is and try to get back before recording the failure. A
+      // run that reports only "0 destinations" costs a whole capture to find
+      // out what one line here answers.
+      final int scaffolds = find.byType(Scaffold).evaluate().length;
+      final int barriers = find.byType(ModalBarrier).evaluate().length;
+      final List<String> seen = <String>[];
+      for (final Element e in find.byType(Text).evaluate()) {
+        final String line = (e.widget as Text).data ?? '';
+        if (line.isNotEmpty) seen.add(line);
+        if (seen.length == 6) break;
+      }
+      debugPrint('BACK shell: no destinations; scaffolds=$scaffolds '
+          'barriers=$barriers top="${seen.join(' | ')}"');
+      for (var i = 0; i < 3 && navTargets(t).isEmpty; i++) {
+        await t.binding.handlePopRoute();
+        await pumpFor(t, 1800);
+      }
+      tabs = navTargets(t);
+      debugPrint('STEP tabs after back ${tabs.length}');
+    }
     if (tabs.length < contractTabs) {
       // Recorded, not thrown. A broken shell must not cost the frames that do
       // not need it: the pushed routes still work without a tab bar, and a run
