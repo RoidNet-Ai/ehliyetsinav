@@ -252,6 +252,30 @@ List<Offset> navTargets(WidgetTester t) {
 /// The running app's navigator, so a contract route is pushed into the real app
 /// rather than into a bare MaterialApp. A finder that cannot resolve here is a
 /// broken harness and must stop loudly.
+/// Which screen the frame just taken is on, named by its own heading: the first
+/// real title drawn near the top of it. This walker has no route observer, so the
+/// heading is what it can honestly say - an empty string when nothing readable is
+/// on screen, which the verifier treats as a missing marker rather than a guess.
+String screenMarker(WidgetTester t) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  final cutoff = size.height * 0.22;
+  final looksNumeric = RegExp(r'^[0-9:.,/ %+-]+$');
+  var title = '';
+  var bestY = double.infinity;
+  for (final e in find.byType(Text).evaluate().take(40)) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+    if (s.length < 4 || looksNumeric.hasMatch(s)) continue;
+    final ro = e.renderObject;
+    if (ro is! RenderBox || !ro.hasSize) continue;
+    final y = ro.localToGlobal(Offset.zero).dy;
+    if (y > cutoff || y >= bestY) continue;
+    bestY = y;
+    title = s.length > 48 ? s.substring(0, 48) : s;
+  }
+  return title;
+}
+
 NavigatorState rootNavigator(WidgetTester t) {
   final Finder f = find.byType(Navigator);
   if (f.evaluate().isEmpty) {
@@ -346,9 +370,13 @@ void main() {
         capturedBytes.add(bytes);
         final String p = '$dirPath/${(++n).toString().padLeft(2, '0')}.png';
         File(p).writeAsBytesSync(bytes);
-        // The guard reads this: which screen each file is.
+        // The guard reads this: which screen each file is, and the marker is
+        // the screen's own heading - two ids on one screen cannot be told from
+        // two screens by their filenames alone.
+        final String mk = screenMarker(t);
         File('$dirPath/manifest.txt')
-            .writeAsStringSync('$p $label#$n\n', mode: FileMode.append);
+            .writeAsStringSync('$p $label#$n${mk.isEmpty ? '' : ' marker=$mk'}\n',
+                mode: FileMode.append);
         debugPrint('SHOT $n $label');
         return true;
       }
