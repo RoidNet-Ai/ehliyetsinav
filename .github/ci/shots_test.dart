@@ -252,6 +252,30 @@ List<Offset> navTargets(WidgetTester t) {
 /// The running app's navigator, so a contract route is pushed into the real app
 /// rather than into a bare MaterialApp. A finder that cannot resolve here is a
 /// broken harness and must stop loudly.
+/// Which screen the frame just taken is on, named by its own heading: the first
+/// real title drawn near the top of it. This walker has no route observer, so the
+/// heading is what it can honestly say - an empty string when nothing readable is
+/// on screen, which the verifier treats as a missing marker rather than a guess.
+String screenMarker(WidgetTester t) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  final cutoff = size.height * 0.22;
+  final looksNumeric = RegExp(r'^[0-9:.,/ %+-]+$');
+  var title = '';
+  var bestY = double.infinity;
+  for (final e in find.byType(Text).evaluate().take(40)) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+    if (s.length < 4 || looksNumeric.hasMatch(s)) continue;
+    final ro = e.renderObject;
+    if (ro is! RenderBox || !ro.hasSize) continue;
+    final y = ro.localToGlobal(Offset.zero).dy;
+    if (y > cutoff || y >= bestY) continue;
+    bestY = y;
+    title = s.length > 48 ? s.substring(0, 48) : s;
+  }
+  return title;
+}
+
 NavigatorState rootNavigator(WidgetTester t) {
   final Finder f = find.byType(Navigator);
   if (f.evaluate().isEmpty) {
@@ -310,7 +334,17 @@ void main() {
     Directory(dirPath).createSync(recursive: true);
     // A retried run writes into the same directory; start from an empty manifest
     // so no screen id is recorded twice.
-    File('$dirPath/manifest.txt').writeAsStringSync('');
+    // Which device kind this set was drawn on. The verifier matches a set to a
+    // table row by this line, and without it the whole set is unmeasurable: a
+    // complete capture that nothing can compare, which is what happened on the
+    // first dispatch. The workflow declares the kind because it booted the
+    // simulator and cannot be wrong about it, and there is deliberately no
+    // default here - a run that forgot to say which device writes no line at
+    // all, and the verifier keeps refusing that set rather than filing it under
+    // a guess.
+    const shotKind = String.fromEnvironment('SHOT_KIND');
+    File('$dirPath/manifest.txt')
+        .writeAsStringSync(shotKind.isEmpty ? '' : '# kind: $shotKind\n');
 
     // flutter_test checks that the test left ErrorWidget.builder alone, and the
     // app sets it in main(). Save it here and put it back when the test ends.
@@ -352,9 +386,13 @@ void main() {
         capturedBytes.add(bytes);
         final String p = '$dirPath/${(++n).toString().padLeft(2, '0')}.png';
         File(p).writeAsBytesSync(bytes);
-        // The guard reads this: which screen each file is.
+        // The guard reads this: which screen each file is, and the marker is
+        // the screen's own heading - two ids on one screen cannot be told from
+        // two screens by their filenames alone.
+        final String mk = screenMarker(t);
         File('$dirPath/manifest.txt')
-            .writeAsStringSync('$p $label#$n\n', mode: FileMode.append);
+            .writeAsStringSync('$p $label#$n${mk.isEmpty ? '' : ' marker=$mk'}\n',
+                mode: FileMode.append);
         debugPrint('SHOT $n $label');
         return true;
       }
