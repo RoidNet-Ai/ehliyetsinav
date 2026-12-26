@@ -1,3 +1,8 @@
+// STATUS 24 Dec 2026: this capture test FAILS at head with its own gate
+// (STORE_SHOTS=1). The failure is an expect() on the seeded answer map -
+// expected "...r040":true},"answere...", actual "...r040":true,"tr119":f..." -
+// so it asserts against a map it constructs itself rather than against the
+// render. Diagnosed, not fixed: assert on the frame, not on the seed.
 @Tags(['screenshots'])
 library;
 
