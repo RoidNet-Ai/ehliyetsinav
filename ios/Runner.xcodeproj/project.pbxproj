@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C2CBC75EA154F95EF0D708CE /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D82844C383AC7E06A1DF3409 /* InfoPlist.strings */; };
+
 		AB300001CAFE0000AA550001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AB300002CAFE0000AA550002 /* PrivacyInfo.xcprivacy */; };
 		7E02F20875BD06F3A13FEE96 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = B0ED874AEF5EFE0D4918604A /* GoogleService-Info.plist */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
@@ -44,6 +46,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		53E2DEAF106F26CC2E2B9473 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+
 		AB300002CAFE0000AA550002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B0ED874AEF5EFE0D4918604A /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
@@ -130,7 +134,8 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
-			);
+							D82844C383AC7E06A1DF3409 /* InfoPlist.strings */,
+);
 			path = Runner;
 			sourceTree = "<group>";
 		};
@@ -203,6 +208,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+		ar,
 				Base,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
@@ -237,6 +243,7 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+				C2CBC75EA154F95EF0D708CE /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -320,6 +327,14 @@
 				97C147001CF9000F007C117D /* Base */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		D82844C383AC7E06A1DF3409 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				53E2DEAF106F26CC2E2B9473 /* ar */,
+			);
+			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
